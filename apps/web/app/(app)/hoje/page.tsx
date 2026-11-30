@@ -54,6 +54,7 @@ function trechosDoDia(dia: number, lidos: ReadonlyMap<string, string>) {
             ? `Capítulos ${g.caps[0]} e ${g.caps[1]}`
             : `Capítulos ${g.caps[0]} a ${g.caps.at(-1)}`,
       ancora: `cap-${g.ab}-${g.caps[0]}`,
+      primeiro: g.caps[0] ?? 1,
       lido: g.caps.every((c) => lidos.has(`${g.ab}.${c}`)),
     };
   });
@@ -370,7 +371,7 @@ export default function Hoje() {
           </div>
           <div className="grid gap-6 lg:grid-cols-2">
             {trechos.map((t) => {
-              const a = ARTE[arteDoLivro(t.ab)];
+              const a = ARTE[arteDoLivro(t.ab, t.primeiro)];
               const nt = ehNovoTestamento(t.ab);
               return (
                 <Link
