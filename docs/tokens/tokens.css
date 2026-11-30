@@ -1,5 +1,6 @@
 /* Back to Base: tokens transcritos do guia de identidade visual (seção D), mais o modo automático. */
-@import url('https://fonts.googleapis.com/css2?family=Anton&family=Literata:ital,opsz,wght@0,7..72,400;0,7..72,600;1,7..72,400&family=Outfit:wght@400;500;600;700;800&family=Playfair+Display:ital,wght@1,500&display=swap');
+/* Fontes: carregadas pelo next/font (sem link externo em runtime, funciona offline).
+   As variáveis --font-outfit, --font-anton, --font-literata e --font-playfair vêm do <html>. */
 
 :root {
   /* Cores de marca (fixas) */
@@ -34,10 +35,10 @@
   --focus: var(--bb-petroleo);
 
   /* Tipografia */
-  --font-ui: 'Outfit', system-ui, sans-serif;
-  --font-display: 'Anton', 'Bebas Neue', Impact, sans-serif;
-  --font-read: 'Literata', Georgia, serif;
-  --font-accent: 'Playfair Display', Georgia, serif;
+  --font-ui: var(--font-outfit, 'Outfit'), system-ui, sans-serif;
+  --font-display: var(--font-anton, 'Anton'), 'Bebas Neue', Impact, sans-serif;
+  --font-read: var(--font-literata, 'Literata'), Georgia, serif;
+  --font-accent: var(--font-playfair, 'Playfair Display'), Georgia, serif;
   --fs-display: 3.5rem;
   --fs-h1: 2.25rem;
   --fs-h2: 1.75rem;

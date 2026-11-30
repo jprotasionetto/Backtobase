@@ -12,3 +12,5 @@ playwright-report/
 test-results/
 supabase/.temp/
 supabase/.temp
+apps/web/next-env.d.ts
+apps/web/tsconfig.tsbuildinfo

@@ -1,0 +1,195 @@
+@import '../../../docs/tokens/tokens.css';
+@import 'tailwindcss';
+@config '../tailwind.config.cjs';
+
+/* ---------- base */
+html {
+  -webkit-text-size-adjust: 100%;
+  scroll-behavior: smooth;
+}
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+}
+body {
+  background: var(--bg);
+  color: var(--text);
+  font-family: var(--font-ui);
+  font-size: var(--fs-body);
+  line-height: 1.5;
+  -webkit-font-smoothing: antialiased;
+  text-rendering: optimizeLegibility;
+  min-height: 100svh;
+}
+::selection {
+  background: rgb(254 85 2 / 0.25);
+}
+:focus-visible {
+  outline: 2px solid var(--focus);
+  outline-offset: 3px;
+  border-radius: var(--radius-sm);
+}
+.palco :focus-visible {
+  outline-color: var(--bb-ceu);
+}
+
+/* ---------- componentes de marca */
+@layer components {
+  .sobrelinha {
+    font-family: var(--font-ui);
+    font-size: var(--fs-eyebrow);
+    font-weight: 600;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+  }
+  /* Botão principal: laranja com texto Noite Base (6,0:1). Nunca texto branco. */
+  .botao-principal {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 0.5rem;
+    min-height: 48px;
+    padding: 0 1.5rem;
+    border-radius: var(--radius-pill);
+    background: var(--accent);
+    color: var(--on-accent);
+    font: 600 0.9375rem/1 var(--font-ui);
+    letter-spacing: 0.02em;
+    transition:
+      transform var(--dur-fast) ease,
+      box-shadow var(--dur-base) ease;
+  }
+  .botao-principal:hover {
+    box-shadow: var(--glow-accent);
+    transform: translateY(-1px);
+  }
+  .botao-principal:active {
+    transform: translateY(0);
+  }
+  .botao-secundario {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 0.5rem;
+    min-height: 48px;
+    padding: 0 1.25rem;
+    border-radius: var(--radius-pill);
+    border: 1px solid currentColor;
+    font: 600 0.9375rem/1 var(--font-ui);
+    transition: background var(--dur-fast) ease;
+  }
+  .botao-secundario:hover {
+    background: rgb(127 127 127 / 0.08);
+  }
+  .palco {
+    background: var(--bb-palco);
+    color: #ede6da;
+    color-scheme: dark;
+  }
+  .texto-biblico {
+    font-family: var(--font-read);
+    font-size: var(--fs-read);
+    line-height: var(--lh-read);
+    max-width: var(--measure);
+    text-align: left;
+  }
+  /* Palavras entre colchetes: acrescentadas pelos tradutores. */
+  .colchete {
+    opacity: 0.6;
+  }
+}
+
+/* ---------- movimento (150 a 250 ms nas interações; entradas mais longas só na landing) */
+@keyframes subir {
+  from {
+    opacity: 0;
+    transform: translateY(14px);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+@keyframes revelar-palavra {
+  from {
+    opacity: 0;
+    filter: blur(6px);
+    transform: translateY(0.25em);
+  }
+  to {
+    opacity: 1;
+    filter: blur(0);
+    transform: none;
+  }
+}
+@keyframes crescer-barra {
+  from {
+    transform: scaleY(0);
+  }
+  to {
+    transform: scaleY(1);
+  }
+}
+@keyframes halo-girar {
+  to {
+    transform: rotate(1turn);
+  }
+}
+
+.entra {
+  animation: subir 700ms cubic-bezier(0.2, 0.7, 0.2, 1) both;
+  animation-delay: calc(var(--i, 0) * 90ms + 100ms);
+}
+.palavra {
+  display: inline-block;
+  animation: revelar-palavra 600ms ease-out both;
+  animation-delay: calc(var(--i, 0) * 70ms + 500ms);
+}
+[data-visivel='nao'] .revela {
+  opacity: 0;
+  transform: translateY(18px);
+}
+.revela {
+  transition:
+    opacity 700ms ease,
+    transform 700ms cubic-bezier(0.2, 0.7, 0.2, 1);
+  transition-delay: calc(var(--i, 0) * 80ms);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .entra,
+  .palavra {
+    animation: none;
+  }
+  .revela {
+    transition: none;
+  }
+  [data-visivel='nao'] .revela {
+    opacity: 1;
+    transform: none;
+  }
+}
+
+/* ---------- trilha do ano (landing) */
+.trilha {
+  grid-template-columns: repeat(73, minmax(0, 1fr));
+}
+@media (min-width: 768px) {
+  .trilha {
+    grid-template-columns: repeat(365, minmax(0, 1fr));
+  }
+}
+[data-trilha='sim'] .barra {
+  animation: crescer-barra 500ms cubic-bezier(0.2, 0.7, 0.2, 1) both;
+  animation-delay: calc(var(--i) * 2.2ms);
+}
+[data-trilha='nao'] .barra {
+  transform: scaleY(0);
+}
+@media (prefers-reduced-motion: reduce) {
+  [data-trilha] .barra {
+    animation: none;
+    transform: none;
+  }
+}
