@@ -1,0 +1,37 @@
+/// <reference lib="webworker" />
+import { defaultCache } from '@serwist/next/worker';
+import type { PrecacheEntry, SerwistGlobalConfig } from 'serwist';
+import { CacheFirst, ExpirationPlugin, Serwist } from 'serwist';
+
+declare global {
+  interface WorkerGlobalScope extends SerwistGlobalConfig {
+    __SW_MANIFEST: (PrecacheEntry | string)[] | undefined;
+  }
+}
+declare const self: ServiceWorkerGlobalScope;
+
+export const CACHE_BIBLIA = 'biblia-blivre-v1';
+
+const serwist = new Serwist({
+  precacheEntries: self.__SW_MANIFEST ?? [],
+  skipWaiting: true,
+  clientsClaim: true,
+  navigationPreload: true,
+  runtimeCaching: [
+    // Texto bíblico por livro: guardado conforme é aberto, e não muda.
+    {
+      matcher: ({ url }) =>
+        url.pathname.startsWith('/biblia/') || url.pathname.startsWith('/estudos/'),
+      handler: new CacheFirst({
+        cacheName: CACHE_BIBLIA,
+        plugins: [new ExpirationPlugin({ maxEntries: 80 })],
+      }),
+    },
+    ...defaultCache,
+  ],
+  fallbacks: {
+    entries: [{ url: '/offline', matcher: ({ request }) => request.destination === 'document' }],
+  },
+});
+
+serwist.addEventListeners();

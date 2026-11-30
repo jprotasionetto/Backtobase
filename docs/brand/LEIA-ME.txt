@@ -1,0 +1,12 @@
+BACK TO BASE | PACOTE DE MARCA
+
+/svg: arquivos vetoriais com transparência e letras em contornos. Use no site, impressão e produção gráfica. Escuro = off-white e vinho, para fundos escuros. Claro = preto e vinho, para fundos claros. Mono = preto sólido, para produção em uma tinta; para mono branco, substitua #0A0A0A por #F2EFE8 no SVG.
+/png: arquivos transparentes. Símbolos quadrados em 1024, 512, 256 e 64 px; outras assinaturas com 2400 px de largura.
+/app-icons: iOS 1024 sem cantos arredondados; Android foreground transparente e background preto, ambos 432 px. Use as duas camadas no recurso adaptive icon.
+/favicon: ICO 16/32/48, SVG e Apple Touch 180 px. Copie para a pasta pública do site.
+/web: brand.css com Google Fonts, variáveis e classes; og-image.png (1200 x 630) para compartilhamento social.
+/manual: guia de identidade de nove páginas, com aplicações ilustradas.
+
+Use a logo vertical em capas, a horizontal com endosso em cabeçalhos institucionais, o wordmark quando já houver símbolo e o símbolo isolado em ícones. Preserve a margem X, igual à largura da porta. Não altere as cores ou proporções.
+
+Nota técnica: reconstrução manual em curvas, a partir da imagem aprovada, sem auto-trace. Contorno externo aproximado visualmente; contraformas ajustadas para alinhamento e reforço solicitado. Porta 106 x 233,2 unidades (2,2:1), ponte 107,8 unidades e parede direita máxima 175 unidades (61,6%). Soleira 13,99 unidades (6%). Os PNGs usam antialiasing nas bordas. O mínimo de 16 px preserva a leitura do B, mas a soleira pode perder destaque em telas de baixa densidade.

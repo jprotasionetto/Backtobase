@@ -1,0 +1,383 @@
+@import './marca.css';
+@import 'tailwindcss';
+@config '../tailwind.config.cjs';
+
+/* ---------- base */
+html {
+  -webkit-text-size-adjust: 100%;
+  scroll-behavior: smooth;
+}
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+}
+body {
+  background: var(--bg);
+  color: var(--text);
+  font-family: var(--font-ui);
+  font-size: var(--fs-body);
+  line-height: 1.55;
+  -webkit-font-smoothing: antialiased;
+  text-rendering: optimizeLegibility;
+  min-height: 100svh;
+}
+::selection {
+  background: rgb(122 30 58 / 0.55);
+  color: var(--btb-offwhite);
+}
+:focus-visible {
+  outline: 2px solid var(--focus);
+  outline-offset: 3px;
+  border-radius: var(--radius-sm);
+}
+
+/* ---------- componentes */
+@layer components {
+  /* Sobrelinha: Montserrat SemiBold, caixa alta, tracking 0.25em */
+  .sobrelinha {
+    font-family: var(--btb-font-title);
+    font-size: 0.6875rem;
+    font-weight: 600;
+    letter-spacing: 0.25em;
+    text-transform: uppercase;
+  }
+  .titulo-marca {
+    font-family: var(--btb-font-title);
+    font-weight: 600;
+    letter-spacing: 0.25em;
+    text-transform: uppercase;
+  }
+  .frase {
+    font-family: var(--btb-font-subtitle);
+    font-weight: 500;
+    font-style: italic;
+  }
+  /* Botão principal: bloco off-white, texto preto, cantos retos (manual, tela do celular). */
+  .botao-principal {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 0.625rem;
+    min-height: 48px;
+    padding: 0 1.75rem;
+    border-radius: var(--radius-sm);
+    background: var(--accent);
+    color: var(--on-accent);
+    font: 600 0.75rem/1 var(--btb-font-title);
+    letter-spacing: 0.2em;
+    text-transform: uppercase;
+    transition:
+      opacity var(--dur-fast) ease,
+      transform var(--dur-fast) ease;
+  }
+  .botao-principal:hover {
+    opacity: 0.88;
+  }
+  .botao-principal:active {
+    transform: translateY(1px);
+  }
+  .botao-secundario {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 0.625rem;
+    min-height: 48px;
+    padding: 0 1.5rem;
+    border-radius: var(--radius-sm);
+    border: 1px solid var(--border);
+    font: 600 0.75rem/1 var(--btb-font-title);
+    letter-spacing: 0.2em;
+    text-transform: uppercase;
+    transition: border-color var(--dur-fast) ease;
+  }
+  .botao-secundario:hover {
+    border-color: currentColor;
+  }
+  /* Palco: superfície sempre escura (sorteio, abertura), sem gradiente. */
+  .palco {
+    --bg: var(--btb-black);
+    --surface: #111110;
+    --surface-2: #171716;
+    --border: rgb(242 239 232 / 0.14);
+    --text: var(--btb-offwhite);
+    --text-muted: rgb(242 239 232 / 0.64);
+    --accent: var(--btb-offwhite);
+    --accent-text: var(--btb-offwhite);
+    --on-accent: var(--btb-black);
+    --success: var(--btb-offwhite);
+    --info: rgb(242 239 232 / 0.64);
+    --focus: var(--btb-offwhite);
+    background: var(--btb-black);
+    color: var(--btb-offwhite);
+    color-scheme: dark;
+  }
+  /* Texto bíblico e estudo: serifa da marca, confortável para leitura longa. */
+  .texto-biblico {
+    font-family: var(--font-read);
+    font-weight: 500;
+    font-size: var(--fs-read);
+    line-height: var(--lh-read);
+    max-width: var(--measure);
+    text-align: left;
+  }
+  .colchete {
+    opacity: 0.6;
+  }
+  /* Soleira: a faixa vinho da marca, usada como detalhe (progresso, seleção, marcação). */
+  .soleira {
+    height: 2px;
+    background: var(--detalhe);
+  }
+}
+
+/* ---------- movimento (150 a 250 ms nas interações; entradas mais longas só na abertura) */
+@keyframes subir {
+  from {
+    opacity: 0;
+    transform: translateY(12px);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+@keyframes revelar-palavra {
+  from {
+    opacity: 0;
+    filter: blur(4px);
+  }
+  to {
+    opacity: 1;
+    filter: blur(0);
+  }
+}
+@keyframes crescer-barra {
+  from {
+    transform: scaleY(0);
+  }
+  to {
+    transform: scaleY(1);
+  }
+}
+@keyframes acender-soleira {
+  from {
+    transform: scaleX(0);
+    opacity: 0.2;
+  }
+  to {
+    transform: scaleX(1);
+    opacity: 1;
+  }
+}
+.entra {
+  animation: subir 800ms cubic-bezier(0.2, 0.7, 0.2, 1) both;
+  animation-delay: calc(var(--i, 0) * 110ms + 120ms);
+}
+.palavra {
+  display: inline-block;
+  animation: revelar-palavra 700ms ease-out both;
+  animation-delay: calc(var(--i, 0) * 70ms + 600ms);
+}
+[data-visivel='nao'] .revela {
+  opacity: 0;
+  transform: translateY(16px);
+}
+.revela {
+  transition:
+    opacity 800ms ease,
+    transform 800ms cubic-bezier(0.2, 0.7, 0.2, 1);
+  transition-delay: calc(var(--i, 0) * 90ms);
+}
+@media (prefers-reduced-motion: reduce) {
+  .entra,
+  .palavra {
+    animation: none;
+  }
+  .revela {
+    transition: none;
+  }
+  [data-visivel='nao'] .revela {
+    opacity: 1;
+    transform: none;
+  }
+}
+
+/* ---------- trilha do ano (abertura) */
+.trilha {
+  grid-template-columns: repeat(73, minmax(0, 1fr));
+}
+@media (min-width: 768px) {
+  .trilha {
+    grid-template-columns: repeat(365, minmax(0, 1fr));
+  }
+}
+[data-trilha='sim'] .barra {
+  animation: crescer-barra 500ms cubic-bezier(0.2, 0.7, 0.2, 1) both;
+  animation-delay: calc(var(--i) * 2.2ms);
+}
+[data-trilha='nao'] .barra {
+  transform: scaleY(0);
+}
+@media (prefers-reduced-motion: reduce) {
+  [data-trilha] .barra {
+    animation: none;
+    transform: none;
+  }
+}
+
+/* ---------- celebração: a luz acende na soleira (sem halo, sem brilho) */
+.soleira-acende {
+  transform-origin: center;
+  animation: acender-soleira 1200ms cubic-bezier(0.2, 0.7, 0.2, 1) both;
+}
+@media (prefers-reduced-motion: reduce) {
+  .soleira-acende {
+    animation: none;
+  }
+}
+
+/* Faixa off-white (25% da marca): texto preto, vinho nos detalhes. */
+.papel {
+  --bg: var(--btb-offwhite);
+  --surface: #f7f5f0;
+  --surface-2: #e9e5dc;
+  --border: rgb(10 10 10 / 0.14);
+  --text: var(--btb-black);
+  --text-muted: rgb(10 10 10 / 0.64);
+  --accent: var(--btb-black);
+  --accent-text: var(--btb-wine);
+  --on-accent: var(--btb-offwhite);
+  --focus: var(--btb-wine);
+  background: var(--btb-offwhite);
+  color: var(--btb-black);
+  color-scheme: light;
+}
+.papel .logo-escuro {
+  display: none !important;
+}
+.papel .logo-claro {
+  display: inline-block !important;
+}
+
+/* ---------- ilustrações em traço: desenham-se e depois respiram */
+@keyframes desenhar {
+  to {
+    stroke-dashoffset: 0;
+  }
+}
+@keyframes ondular {
+  from {
+    transform: translateX(-5px);
+  }
+  to {
+    transform: translateX(5px);
+  }
+}
+@keyframes piscar {
+  0%,
+  100% {
+    opacity: 0.25;
+  }
+  50% {
+    opacity: 1;
+  }
+}
+@keyframes tremular {
+  from {
+    transform: scale(0.94, 0.9);
+  }
+  to {
+    transform: scale(1.04, 1.06);
+  }
+}
+@keyframes pulsar {
+  0%,
+  100% {
+    opacity: 0.35;
+  }
+  50% {
+    opacity: 0.9;
+  }
+}
+@keyframes vibrar {
+  0%,
+  100% {
+    transform: translateX(0);
+  }
+  50% {
+    transform: translateX(0.6px);
+  }
+}
+@keyframes flutuar {
+  from {
+    transform: translateY(0);
+  }
+  to {
+    transform: translateY(-4px);
+  }
+}
+.ilustra .traco {
+  stroke-dasharray: 1;
+  stroke-dashoffset: 1;
+  animation: desenhar 2200ms cubic-bezier(0.3, 0.6, 0.2, 1) forwards;
+  animation-delay: calc(var(--i, 0) * 160ms);
+}
+.ilustra .onda {
+  animation:
+    desenhar 2200ms cubic-bezier(0.3, 0.6, 0.2, 1) forwards,
+    ondular 5s ease-in-out infinite alternate;
+  animation-delay: calc(var(--i, 0) * 160ms), calc(var(--i, 0) * 160ms + 2200ms);
+}
+.ilustra .brilho {
+  animation:
+    desenhar 900ms ease-out forwards,
+    piscar 3.2s ease-in-out infinite;
+  animation-delay: calc(var(--i, 0) * 160ms), calc(var(--i, 0) * 400ms + 1600ms);
+}
+.ilustra .raio {
+  animation:
+    desenhar 1600ms ease-out forwards,
+    pulsar 4s ease-in-out infinite;
+  animation-delay: calc(var(--i, 0) * 120ms), calc(var(--i, 0) * 200ms + 2000ms);
+}
+.ilustra .chama {
+  animation: tremular 1.4s ease-in-out infinite alternate;
+  animation-delay: calc(var(--i, 0) * 230ms);
+}
+.ilustra .corda {
+  animation:
+    desenhar 1400ms ease-out forwards,
+    vibrar 0.5s linear infinite;
+  animation-delay: calc(var(--i, 0) * 160ms), calc(var(--i, 0) * 160ms + 1400ms);
+}
+.ilustra .nota,
+.ilustra .voo {
+  animation:
+    desenhar 1400ms ease-out forwards,
+    flutuar 2.8s ease-in-out infinite alternate;
+  animation-delay: calc(var(--i, 0) * 160ms), calc(var(--i, 0) * 160ms + 1400ms);
+}
+@media (prefers-reduced-motion: reduce) {
+  .ilustra .traco,
+  .ilustra .chama {
+    animation: none;
+    stroke-dashoffset: 0;
+  }
+}
+
+/* No tema claro, a folha de papel se destaca do fundo off-white: um branco quente com borda fina. */
+:root[data-theme='light'] .papel {
+  --bg: #fcfbf7;
+  --surface: #ffffff;
+  background: #fcfbf7;
+  box-shadow: 0 0 0 1px rgb(10 10 10 / 0.08);
+}
+@media (prefers-color-scheme: light) {
+  :root:not([data-theme]) .papel {
+    --bg: #fcfbf7;
+    --surface: #ffffff;
+    background: #fcfbf7;
+    box-shadow: 0 0 0 1px rgb(10 10 10 / 0.08);
+  }
+}

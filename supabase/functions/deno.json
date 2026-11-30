@@ -1,0 +1,16 @@
+{
+  "imports": {
+    "@back-to-base/core": "../../packages/core/src/index.ts",
+    "@back-to-base/data": "../../packages/data/src/index.ts",
+    "@anthropic-ai/sdk": "npm:@anthropic-ai/sdk@1.14.0",
+    "@supabase/supabase-js": "npm:@supabase/supabase-js@2.119.2"
+  },
+  "compilerOptions": {
+    "lib": [
+      "deno.ns",
+      "deno.window",
+      "dom",
+      "esnext"
+    ]
+  }
+}
