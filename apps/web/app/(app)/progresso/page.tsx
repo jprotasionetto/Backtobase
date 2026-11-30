@@ -1,11 +1,11 @@
 'use client';
 
-import { diaDoPlano, livroPorAb, resumoProgresso, type StatusLivro } from '@back-to-base/core';
+import { diaDoPlano, formatarNumero, livroPorAb, resumoProgresso, type StatusLivro } from '@back-to-base/core';
 import { secoes } from '@back-to-base/data';
 import Link from 'next/link';
 import { useEffect, useMemo, useRef, useState } from 'react';
 import { Carregando } from '@/components/app/Estados';
-import { IconeCheck, IconeFechar } from '@/components/app/Icones';
+import { IconeFechar } from '@/components/app/Icones';
 import { useLeitor } from '@/lib/leitor';
 
 type Filtro = 'todos' | StatusLivro;
@@ -31,51 +31,38 @@ function Bloco({
 }) {
   const nome = livroPorAb(ab)?.nome ?? ab;
   const pct = (lidos / total) * 100;
+  const concluido = status === 'concluido';
   return (
     <button
       type="button"
       onClick={aoAbrir}
-      aria-label={`${nome}: ${lidos} de ${total} capítulos${status === 'concluido' ? ', concluído' : ''}`}
-      className={`relative flex aspect-square min-h-[88px] flex-col items-center justify-center gap-1 rounded-md p-2 transition-transform hover:-translate-y-0.5 ${
-        status === 'concluido'
-          ? 'bg-success text-bg'
-          : status === 'em-andamento'
-            ? 'bg-surface text-ink ring-1 ring-line'
-            : 'border border-line text-ink'
+      aria-label={`${nome}: ${lidos} de ${total} capítulos${concluido ? ', concluído' : ''}`}
+      className={`relative flex min-h-[76px] flex-col items-start justify-between overflow-hidden rounded-sm p-3 text-left transition-colors ${
+        concluido ? 'bg-ink text-bg' : 'border border-line text-ink hover:border-ink-muted'
       }`}
     >
-      {status === 'em-andamento' && (
-        <svg
-          width="26"
-          height="26"
-          viewBox="0 0 26 26"
-          className="absolute right-2 top-2 -rotate-90"
-          aria-hidden
-        >
-          <circle cx="13" cy="13" r="10" fill="none" stroke="var(--border)" strokeWidth="3" />
-          <circle
-            cx="13"
-            cy="13"
-            r="10"
-            fill="none"
-            stroke="var(--accent)"
-            strokeWidth="3"
-            strokeLinecap="round"
-            strokeDasharray={2 * Math.PI * 10}
-            strokeDashoffset={2 * Math.PI * 10 * (1 - pct / 100)}
-          />
-        </svg>
-      )}
-      <span className="font-display text-[1.625rem] uppercase leading-none">{ab}</span>
-      <span
-        className={`line-clamp-1 text-[0.6875rem] ${status === 'concluido' ? '' : 'text-ink-muted'}`}
-      >
-        {nome}
+      <span className="font-display text-[0.8125rem] font-semibold uppercase tracking-[0.18em]">{ab}</span>
+      <span className={`line-clamp-1 text-[0.75rem] ${concluido ? 'opacity-70' : 'text-ink-muted'}`}>
+        {status === 'em-andamento' ? `${lidos}/${total}` : nome}
       </span>
-      {status === 'concluido' && <IconeCheck className="absolute right-1.5 top-1.5 h-4 w-4" />}
+      {status === 'em-andamento' && (
+        <span className="absolute inset-x-0 bottom-0 h-[2px] bg-line" aria-hidden>
+          <span className="block h-full bg-detalhe" style={{ width: `${pct}%` }} />
+        </span>
+      )}
     </button>
   );
 }
+
+const NOME_GRUPO: Record<string, string> = {
+  'Livros históricos': 'Históricos',
+  'Poéticos e sapienciais': 'Poéticos',
+  'Profetas maiores': 'Profetas Maiores',
+  'Profetas menores': 'Profetas Menores',
+  Histórico: 'Atos',
+  'Cartas gerais': 'Cartas Gerais',
+  Profecia: 'Apocalipse',
+};
 
 function FolhaLivro({ ab, aoFechar }: { ab: string; aoFechar: () => void }) {
   const { lidos, alternar, estado } = useLeitor();
@@ -94,12 +81,12 @@ function FolhaLivro({ ab, aoFechar }: { ab: string; aoFechar: () => void }) {
       onClose={aoFechar}
       onClick={(e) => e.target === ref.current && ref.current.close()}
       aria-labelledby="titulo-livro"
-      className="m-0 mt-auto max-h-[85svh] w-full max-w-none rounded-t-lg bg-bg p-0 text-ink backdrop:bg-black/50 md:m-auto md:max-w-lg md:rounded-lg"
+      className="m-0 mt-auto max-h-[85svh] w-full max-w-none rounded-t-md bg-bg p-0 text-ink backdrop:bg-black/50 md:m-auto md:max-w-lg md:rounded-md"
     >
       <div className="p-5 pb-[calc(20px+env(safe-area-inset-bottom))]">
         <div className="flex items-start justify-between">
           <div>
-            <h2 id="titulo-livro" className="font-display text-[2rem] uppercase leading-none">
+            <h2 id="titulo-livro" className="titulo-marca text-[1.25rem] leading-tight">
               {livro.nome}
             </h2>
             <p className="mt-1 text-[0.9375rem] text-ink-muted">
@@ -126,8 +113,8 @@ function FolhaLivro({ ab, aoFechar }: { ab: string; aoFechar: () => void }) {
                 aria-label={`Capítulo ${i + 1}${doDia.has(c) ? ', leitura de hoje' : ''}`}
                 onClick={() => void alternar([c], !lido)}
                 className={`grid h-11 place-items-center rounded-sm text-[0.9375rem] font-semibold tabular-nums ${
-                  lido ? 'bg-success text-bg' : 'bg-surface text-ink ring-1 ring-line'
-                } ${doDia.has(c) ? 'outline outline-2 outline-offset-1 outline-accent' : ''}`}
+                  lido ? 'bg-ink text-bg' : 'border border-line text-ink'
+                } ${doDia.has(c) ? 'outline outline-2 outline-offset-1 outline-detalhe' : ''}`}
               >
                 {i + 1}
               </button>
@@ -136,7 +123,7 @@ function FolhaLivro({ ab, aoFechar }: { ab: string; aoFechar: () => void }) {
         </div>
         {doDia.size > 0 && caps.some((c) => doDia.has(c)) && (
           <p className="mt-3 text-[0.8125rem] text-ink-muted">
-            Contorno laranja: capítulos da leitura de hoje.
+            Contorno vinho: capítulos da leitura de hoje.
           </p>
         )}
         <div className="mt-6 flex flex-wrap gap-3">
@@ -147,7 +134,7 @@ function FolhaLivro({ ab, aoFechar }: { ab: string; aoFechar: () => void }) {
             <button
               type="button"
               onClick={() => void alternar(caps, true)}
-              className="botao-secundario"
+              className="botao-secundario text-ink"
             >
               Marcar livro inteiro
             </button>
@@ -167,7 +154,7 @@ function FolhaLivro({ ab, aoFechar }: { ab: string; aoFechar: () => void }) {
   );
 }
 
-export default function Mapa() {
+export default function Progresso() {
   const { lidos, pronto } = useLeitor();
   const [filtro, setFiltro] = useState<Filtro>('todos');
   const [aberto, setAberto] = useState<string | null>(null);
@@ -176,10 +163,16 @@ export default function Mapa() {
 
   return (
     <main className="mx-auto max-w-5xl px-4 pb-10 pt-[max(env(safe-area-inset-top),20px)] sm:px-8">
-      <p className="sobrelinha pt-4 text-ink-muted">Mapa da Bíblia</p>
-      <h1 className="mt-2 font-display text-[3rem] uppercase leading-none text-ink">
+      <p className="sobrelinha pt-4 text-ink-muted">Meu progresso</p>
+      <h1 className="titulo-marca mt-3 text-[1.375rem] text-ink">
         {p.livrosConcluidos} de 66 livros
       </h1>
+      <p className="frase mt-2 text-[1.25rem] text-ink">
+        {formatarNumero(p.total)} de 1.189 capítulos lidos
+      </p>
+      <div className="mt-4 h-[3px] w-full max-w-md bg-line" aria-hidden>
+        <div className="h-full bg-detalhe" style={{ width: `${p.percentual}%` }} />
+      </div>
       <div
         role="group"
         aria-label="Filtrar livros"
@@ -191,7 +184,7 @@ export default function Mapa() {
             type="button"
             aria-pressed={filtro === f.id}
             onClick={() => setFiltro(f.id)}
-            className={`min-h-11 shrink-0 rounded-pill px-4 text-[0.9375rem] font-semibold ${filtro === f.id ? 'bg-ink text-bg' : 'bg-surface text-ink-muted ring-1 ring-line'}`}
+            className={`min-h-11 shrink-0 rounded-sm px-4 text-[0.875rem] font-medium ${filtro === f.id ? 'bg-ink text-bg' : 'border border-line text-ink-muted'}`}
           >
             {f.rotulo}
           </button>
@@ -200,7 +193,7 @@ export default function Mapa() {
 
       {secoes.map((t) => (
         <section key={t.testamento} className="mt-10">
-          <h2 className="font-ui text-h3 font-semibold text-ink">{t.titulo}</h2>
+          <h2 className="sobrelinha border-b border-line pb-3 text-ink">{t.titulo}</h2>
           {t.grupos.map((g) => {
             const livros = g.livros.filter(
               (ab) => filtro === 'todos' || p.porLivro[ab]?.status === filtro,
@@ -208,8 +201,8 @@ export default function Mapa() {
             if (!livros.length) return null;
             return (
               <div key={g.nome} className="mt-5">
-                <h3 className="sobrelinha mb-3 text-ink-muted">{g.nome}</h3>
-                <div className="grid grid-cols-3 gap-3 sm:grid-cols-5 lg:grid-cols-6">
+                <h3 className="sobrelinha mb-3 text-ink-muted">{NOME_GRUPO[g.nome] ?? g.nome}</h3>
+                <div className="grid grid-cols-3 gap-2 sm:grid-cols-5 lg:grid-cols-7">
                   {livros.map((ab) => {
                     const l = p.porLivro[ab];
                     return l ? (

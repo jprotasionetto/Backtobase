@@ -10,13 +10,13 @@ function Retorno() {
   const { pronto, sessao, perfil } = useLeitor();
   const router = useRouter();
   const params = useSearchParams();
-  const voltar = params.get('voltar') ?? '/inicio';
+  const voltar = params.get('voltar') ?? '/hoje';
   const [demorou, setDemorou] = useState(false);
 
   useEffect(() => {
     if (!pronto || !sessao) return;
     if (perfil && !perfil.data_inicio) router.replace('/boas-vindas');
-    else if (perfil) router.replace(voltar.startsWith('/') ? voltar : '/inicio');
+    else if (perfil) router.replace(voltar.startsWith('/') ? voltar : '/hoje');
   }, [pronto, sessao, perfil, router, voltar]);
 
   useEffect(() => {

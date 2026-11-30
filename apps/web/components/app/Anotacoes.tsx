@@ -1,12 +1,29 @@
 'use client';
 
 import { lerAnotacao, salvarAnotacao } from '@back-to-base/api';
+import Link from 'next/link';
 import { useEffect, useRef, useState } from 'react';
+import { useLeitor } from '@/lib/leitor';
 import { supabase } from '@/lib/supabase';
 import { ErroComTentar, Esqueleto } from './Estados';
 
 /** Texto livre por dia, salvo automaticamente. */
 export function Anotacoes({ dia }: { dia: number }) {
+  const { local } = useLeitor();
+  if (local)
+    return (
+      <p className="text-ink-muted">
+        As anotações ficam guardadas na sua conta.{' '}
+        <Link href="/entrar?voltar=/hoje" className="text-ink underline underline-offset-4">
+          Entre com seu e-mail
+        </Link>{' '}
+        para escrever as suas.
+      </p>
+    );
+  return <AnotacoesConta dia={dia} />;
+}
+
+function AnotacoesConta({ dia }: { dia: number }) {
   const [texto, setTexto] = useState<string | null>(null);
   const [status, setStatus] = useState<'salvo' | 'salvando' | 'pendente' | 'erro'>('salvo');
   const [erro, setErro] = useState<string | null>(null);

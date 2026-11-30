@@ -4,18 +4,23 @@ import Link from 'next/link';
 import { usePathname } from 'next/navigation';
 import { useLeitor } from '@/lib/leitor';
 import { Assinatura } from '@/components/marca/Logo';
-import { IconeBiblia, IconeInicio, IconeLeitura, IconeMapa, IconeSorteio } from './Icones';
+import { IconeBiblia, IconeInicio, IconeMapa, IconeSorteio } from './Icones';
 
 const ITENS = [
-  { href: '/inicio', rotulo: 'Início', Icone: IconeInicio },
-  { href: '/leitura', rotulo: 'Leitura', Icone: IconeLeitura },
-  { href: '/mapa', rotulo: 'Mapa', Icone: IconeMapa },
-  { href: '/sorteio', rotulo: 'Sorteio', Icone: IconeSorteio },
+  { href: '/hoje', rotulo: 'Hoje', Icone: IconeInicio },
+  { href: '/progresso', rotulo: 'Progresso', Icone: IconeMapa },
+  { href: '/sorteio', rotulo: 'Passagem', Icone: IconeSorteio },
   { href: '/biblia', rotulo: 'Bíblia', Icone: IconeBiblia },
 ] as const;
 
 function Avatar() {
-  const { perfil, sessao } = useLeitor();
+  const { perfil, sessao, local } = useLeitor();
+  if (local)
+    return (
+      <Link href="/conta" aria-label="Conta e entrar" className="sobrelinha grid h-11 min-w-11 place-items-center rounded-sm border border-line px-3 text-ink">
+        Entrar
+      </Link>
+    );
   const nome = perfil?.nome || sessao?.user.email || '';
   return (
     <Link
@@ -35,7 +40,7 @@ export function Navegacao() {
   return (
     <>
       <aside className="fixed inset-y-0 left-0 z-30 hidden w-60 flex-col border-r border-line bg-surface px-4 py-6 md:flex">
-        <Link href="/inicio" className="px-3 text-ink">
+        <Link href="/hoje" className="px-3 text-ink">
           <Assinatura />
         </Link>
         <nav aria-label="Principal" className="mt-10 flex flex-col gap-1">
@@ -70,7 +75,7 @@ export function Navegacao() {
         aria-label="Principal"
         className="fixed inset-x-0 bottom-0 z-30 border-t border-line bg-surface/95 pb-[env(safe-area-inset-bottom)] backdrop-blur md:hidden"
       >
-        <ul className="grid grid-cols-5">
+        <ul className="grid grid-cols-4">
           {ITENS.map(({ href, rotulo, Icone }) => (
             <li key={href}>
               <Link

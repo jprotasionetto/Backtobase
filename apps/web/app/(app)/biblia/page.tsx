@@ -7,6 +7,7 @@ import { Suspense, useEffect, useRef, useState } from 'react';
 import { useAviso } from '@/components/app/Avisos';
 import { Carregando } from '@/components/app/Estados';
 import { IconeAvancar, IconeBusca, IconeVoltar } from '@/components/app/Icones';
+import { ControleFonte } from '@/components/app/ControleFonte';
 import { CREDITO_BLIVRE, Leitor, NOTA_COLCHETES } from '@/components/app/Leitor';
 import { useLeitor } from '@/lib/leitor';
 
@@ -157,7 +158,7 @@ function Biblia() {
   }
 
   const campo =
-    'min-h-11 w-full rounded-pill border border-line bg-surface px-4 text-ink placeholder:text-ink-muted';
+    'min-h-11 w-full rounded-sm border border-line bg-surface px-4 text-ink placeholder:text-ink-muted';
 
   return (
     <main className="mx-auto max-w-6xl px-4 pb-10 pt-[max(env(safe-area-inset-top),20px)] sm:px-8 lg:grid lg:grid-cols-[220px_1fr] lg:gap-10">
@@ -288,7 +289,7 @@ function Biblia() {
               </option>
             ))}
           </select>
-          <h1 className="hidden font-display text-[2.75rem] uppercase leading-none text-ink lg:block">
+          <h1 className="hidden titulo-marca text-[1.375rem] text-ink lg:block">
             {livro.nome}
           </h1>
           <nav aria-label="Capítulos" className="mt-4 flex flex-wrap gap-1.5">
@@ -303,7 +304,7 @@ function Biblia() {
                   c === pos.cap
                     ? 'bg-ink text-bg'
                     : lidos.has(`${pos.ab}.${c}`)
-                      ? 'bg-success text-bg'
+                      ? 'bg-ink text-bg'
                       : 'bg-surface text-ink-muted ring-1 ring-line'
                 }`}
               >
@@ -317,9 +318,7 @@ function Biblia() {
           <p className="text-[0.8125rem] text-ink-muted">
             {livro.nome} {pos.cap}
           </p>
-          <span className="rounded-pill border border-line px-2.5 py-1 text-[0.6875rem] font-semibold tracking-[0.12em] text-ink-muted">
-            BLIVRE
-          </span>
+          <ControleFonte />
         </div>
         <div className="mt-6">
           <Leitor key={id} capitulos={[{ ab: pos.ab, capitulo: pos.cap }]} />
@@ -331,7 +330,7 @@ function Biblia() {
             type="button"
             onClick={() => void alternar([id], !lido)}
             aria-pressed={lido}
-            className={lido ? 'botao-secundario text-success' : 'botao-principal'}
+            className={lido ? 'botao-secundario text-ink' : 'botao-principal'}
           >
             {lido ? 'Lido · desmarcar' : 'Marcar capítulo como lido'}
           </button>

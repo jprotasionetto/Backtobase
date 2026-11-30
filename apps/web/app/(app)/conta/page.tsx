@@ -18,7 +18,7 @@ const TEMAS = [
 ] as const;
 
 export default function Conta() {
-  const { perfil, sessao, atualizarPerfil, sair } = useLeitor();
+  const { perfil, sessao, local, atualizarPerfil, sair } = useLeitor();
   const avisar = useAviso();
   const router = useRouter();
   const [nome, setNome] = useState('');
@@ -76,10 +76,22 @@ export default function Conta() {
     <main className="mx-auto max-w-2xl space-y-6 px-4 pb-12 pt-[max(env(safe-area-inset-top),20px)] sm:px-8">
       <div className="pt-4">
         <p className="sobrelinha text-ink-muted">Conta</p>
-        <h1 className="mt-2 font-ui text-h2 font-extrabold text-ink">
+        <h1 className="mt-2 frase text-[2rem] leading-tight text-ink">
           {perfil.nome || 'Sua conta'}
         </h1>
-        <p className="text-[0.9375rem] text-ink-muted">{sessao?.user.email}</p>
+        {local ? (
+          <div className="mt-4 border border-line p-5">
+            <p className="text-ink">Seu progresso está guardado só neste aparelho.</p>
+            <p className="mt-1 text-[0.9375rem] text-ink-muted">
+              Entre com seu e-mail para levar o progresso para a sua conta, usar grifos e anotações e ler em outros aparelhos.
+            </p>
+            <Link href="/entrar?voltar=/conta" className="botao-principal mt-4">
+              Entrar com e-mail
+            </Link>
+          </div>
+        ) : (
+          <p className="text-[0.9375rem] text-ink-muted">{sessao?.user.email}</p>
+        )}
       </div>
 
       <section className={cartao} aria-labelledby="t-plano">
@@ -141,7 +153,7 @@ export default function Conta() {
                 type="button"
                 aria-pressed={perfil.tema === t.id}
                 onClick={() => void salvar({ tema: t.id }, 'Tema atualizado.')}
-                className={`min-h-11 rounded-pill px-4 font-semibold ${perfil.tema === t.id ? 'bg-ink text-bg' : 'bg-surface-2 text-ink-muted'}`}
+                className={`min-h-11 rounded-sm px-4 font-semibold ${perfil.tema === t.id ? 'bg-ink text-bg' : 'bg-surface-2 text-ink-muted'}`}
               >
                 {t.rotulo}
               </button>
@@ -184,7 +196,7 @@ export default function Conta() {
         </p>
         {download ? (
           <div role="status">
-            <div className="h-2 overflow-hidden rounded-pill bg-surface-2">
+            <div className="h-2 overflow-hidden rounded-sm bg-surface-2">
               <div
                 className="h-full bg-accent transition-[width]"
                 style={{ width: `${(download.feitos / download.total) * 100}%` }}
@@ -208,6 +220,7 @@ export default function Conta() {
           Seus dados
         </h2>
         <div className="flex flex-wrap gap-3">
+          {!local && (
           <button
             type="button"
             onClick={() => void exportar()}
@@ -215,10 +228,12 @@ export default function Conta() {
           >
             Exportar meus dados (JSON)
           </button>
+          )}
           <Link href="/sobre" className="botao-secundario text-ink">
             Sobre o Back to Base
           </Link>
         </div>
+        {!local && (
         <button
           type="button"
           onClick={() => void sair().then(() => router.replace('/'))}
@@ -226,6 +241,7 @@ export default function Conta() {
         >
           Sair da conta
         </button>
+        )}
       </section>
     </main>
   );

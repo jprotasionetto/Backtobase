@@ -1,6 +1,7 @@
 'use client';
 
 import {
+  importarLidos,
   desmarcarCapitulos,
   lerLidos,
   lerPerfil,
@@ -33,6 +34,8 @@ import { aplicarTema, type Tema } from './tema';
 
 interface ContextoLeitor {
   pronto: boolean;
+  /** Sem conta: progresso e preferências ficam no aparelho e vão para a conta ao entrar. */
+  local: boolean;
   sessao: Session | null;
   perfil: Perfil | null;
   /** "Gn.1" -> lido_em */
@@ -71,9 +74,46 @@ function gravarCache(id: string, perfil: Perfil | null, lidos: Map<string, strin
   }
 }
 
+// ---------------------------------------------------------------- modo sem login (no aparelho)
+const CHAVE_LOCAL = 'bb-local';
+interface DadosLocais {
+  perfil: Partial<Perfil>;
+  lidos: [string, string][];
+}
+function lerLocal(): DadosLocais {
+  try {
+    return JSON.parse(localStorage.getItem(CHAVE_LOCAL) ?? 'null') ?? { perfil: {}, lidos: [] };
+  } catch {
+    return { perfil: {}, lidos: [] };
+  }
+}
+function gravarLocal(d: DadosLocais) {
+  try {
+    localStorage.setItem(CHAVE_LOCAL, JSON.stringify(d));
+  } catch {
+    /* sem espaço ou modo privado */
+  }
+}
+function perfilLocal(p: Partial<Perfil>): Perfil {
+  const agora = new Date().toISOString();
+  return {
+    id: 'local',
+    nome: null,
+    data_inicio: null,
+    fuso: Intl.DateTimeFormat().resolvedOptions().timeZone || FUSO_PADRAO,
+    hora_lembrete: '05:24:00',
+    lembrete_ativo: false,
+    tema: 'escuro',
+    fonte_leitura: 21,
+    criado_em: agora,
+    atualizado_em: agora,
+    ...p,
+  } as Perfil;
+}
+
 export function aplicarPreferencias(p: Perfil | null) {
   if (!p) return;
-  const tema: Tema = p.tema === 'escuro' ? 'escuro' : p.tema === 'auto' ? 'auto' : 'claro';
+  const tema: Tema = p.tema === 'claro' ? 'claro' : p.tema === 'auto' ? 'auto' : 'escuro';
   aplicarTema(tema);
   document.documentElement.style.setProperty('--fs-read', `${p.fonte_leitura / 16}rem`);
   try {
@@ -115,10 +155,30 @@ export function ProvedorLeitor({ children }: { children: React.ReactNode }) {
   const carregar = useCallback(async (s: Session | null) => {
     setSessao(s);
     if (!s) {
-      setPerfil(null);
-      setLidos(new Map());
+      const loc = lerLocal();
+      const p = perfilLocal(loc.perfil);
+      setPerfil(p);
+      setLidos(new Map(loc.lidos));
+      aplicarPreferencias(p);
+      setErro(null);
       setPronto(true);
       return;
+    }
+    // Entrou na conta: leva o que foi feito no aparelho sem login.
+    const loc = lerLocal();
+    if (loc.lidos.length || loc.perfil.data_inicio) {
+      try {
+        await importarLidos(supabase(), new Map(loc.lidos));
+        const atual = await lerPerfil(supabase());
+        const mudancas: PerfilEditavel = {};
+        if (!atual?.data_inicio && loc.perfil.data_inicio) mudancas.data_inicio = loc.perfil.data_inicio;
+        if (!atual?.nome && loc.perfil.nome) mudancas.nome = loc.perfil.nome;
+        if (Object.keys(mudancas).length) await salvarPerfil(supabase(), mudancas);
+        localStorage.removeItem(CHAVE_LOCAL);
+        if (loc.lidos.length) avisar('Seu progresso deste aparelho foi guardado na sua conta.', 'sucesso');
+      } catch {
+        /* tenta de novo no próximo acesso; os dados locais continuam guardados */
+      }
     }
     // Primeiro o que está no aparelho (abre na hora, inclusive offline), depois o servidor.
     const cache = lerCache(s.user.id);
@@ -140,7 +200,7 @@ export function ProvedorLeitor({ children }: { children: React.ReactNode }) {
     } finally {
       setPronto(true);
     }
-  }, []);
+  }, [avisar]);
 
   useEffect(() => {
     const sb = supabase();
@@ -181,6 +241,11 @@ export function ProvedorLeitor({ children }: { children: React.ReactNode }) {
         else depois.delete(id);
       }
       setLidos(depois);
+      if (!sessao) {
+        const loc = lerLocal();
+        gravarLocal({ ...loc, lidos: [...depois] });
+        return true;
+      }
       try {
         if (marcar)
           await marcarCapitulos(
@@ -202,12 +267,20 @@ export function ProvedorLeitor({ children }: { children: React.ReactNode }) {
         return false;
       }
     },
-    [avisar],
+    [avisar, sessao],
   );
 
   const atualizarPerfil = useCallback(
     async (m: PerfilEditavel) => {
       const anterior = perfil;
+      if (!sessao) {
+        const loc = lerLocal();
+        const p = perfilLocal({ ...loc.perfil, ...m });
+        gravarLocal({ ...loc, perfil: { ...loc.perfil, ...m } as Partial<Perfil> });
+        setPerfil(p);
+        aplicarPreferencias(p);
+        return;
+      }
       if (perfil) {
         const otimista = { ...perfil, ...m } as Perfil;
         setPerfil(otimista);
@@ -223,7 +296,7 @@ export function ProvedorLeitor({ children }: { children: React.ReactNode }) {
         throw e;
       }
     },
-    [perfil, avisar],
+    [perfil, avisar, sessao],
   );
 
   const sair = useCallback(async () => {
@@ -251,6 +324,7 @@ export function ProvedorLeitor({ children }: { children: React.ReactNode }) {
 
   const valor: ContextoLeitor = {
     pronto,
+    local: !sessao,
     sessao,
     perfil,
     lidos,

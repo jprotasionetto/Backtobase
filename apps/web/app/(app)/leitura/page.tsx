@@ -14,6 +14,7 @@ import Link from 'next/link';
 import { useRouter, useSearchParams } from 'next/navigation';
 import { Suspense, useCallback, useEffect, useMemo, useState } from 'react';
 import { Anotacoes } from '@/components/app/Anotacoes';
+import { ControleFonte } from '@/components/app/ControleFonte';
 import { Celebracao } from '@/components/app/Celebracao';
 import { Carregando } from '@/components/app/Estados';
 import { Estudo } from '@/components/app/Estudo';
@@ -74,7 +75,7 @@ function LeituraDoDia() {
     );
     if (dia === 365 || depois.total === 1189)
       setFesta({
-        titulo: 'Bíblia completa!',
+        titulo: 'Bíblia completa.',
         texto: 'Um ano de volta à base. Glória a Deus.',
         duracao: 2500,
       });
@@ -93,7 +94,7 @@ function LeituraDoDia() {
     else
       setFesta({
         titulo: 'Leitura de hoje feita.',
-        texto: 'O céu celebra cada passo, família.',
+        texto: 'Amanhã a porta continua aberta.',
         duracao: 1500,
       });
   }
@@ -105,7 +106,7 @@ function LeituraDoDia() {
     <main>
       <header className="sticky top-0 z-20 border-b border-line bg-bg/95 pt-[env(safe-area-inset-top)] backdrop-blur">
         <div className="mx-auto max-w-3xl px-4 sm:px-8">
-          <div className="flex items-center justify-between gap-3 py-3 pr-14 md:pr-0">
+          <div className="flex items-center justify-between gap-3 py-3 pr-28 md:pr-0">
             <div>
               <p className="font-ui text-[1.0625rem] font-semibold text-ink">
                 {aba === 'leitura' ? titulo : leituraDoDia(dia)}
@@ -117,7 +118,7 @@ function LeituraDoDia() {
                     {' · '}
                     <Link
                       href={`/leitura?dia=${estado.D}`}
-                      className="font-semibold text-accent-text underline-offset-2 hover:underline"
+                      className="text-ink underline underline-offset-2 hover:underline"
                     >
                       ir para o dia atual
                     </Link>
@@ -125,9 +126,7 @@ function LeituraDoDia() {
                 )}
               </p>
             </div>
-            <span className="rounded-pill border border-line px-2.5 py-1 text-[0.6875rem] font-semibold tracking-[0.12em] text-ink-muted">
-              BLIVRE
-            </span>
+            <ControleFonte />
           </div>
           <div role="tablist" aria-label="Conteúdo do dia" className="-mb-px flex gap-1">
             {(['leitura', 'estudo', 'anotacoes'] as const)
@@ -140,7 +139,7 @@ function LeituraDoDia() {
                   aria-selected={aba === a}
                   aria-controls={`painel-${a}`}
                   onClick={() => setAba(a)}
-                  className={`min-h-11 border-b-2 px-4 text-[0.9375rem] font-semibold ${aba === a ? 'border-accent text-ink' : 'border-transparent text-ink-muted hover:text-ink'}`}
+                  className={`min-h-11 border-b-2 px-4 text-[0.9375rem] font-semibold ${aba === a ? 'border-detalhe text-ink' : 'border-transparent text-ink-muted hover:text-ink'}`}
                 >
                   {a === 'leitura' ? 'Leitura' : a === 'estudo' ? 'Estudo' : 'Anotações'}
                 </button>
@@ -158,7 +157,7 @@ function LeituraDoDia() {
                   <a
                     key={`${c.ab}${c.capitulo}`}
                     href={`#cap-${c.ab}-${c.capitulo}`}
-                    className="min-h-11 content-center rounded-pill border border-line px-4 text-[0.8125rem] font-semibold text-ink-muted hover:text-ink"
+                    className="min-h-11 content-center rounded-sm border border-line px-4 text-[0.8125rem] font-medium text-ink-muted hover:text-ink"
                   >
                     {c.ab} {c.capitulo}
                   </a>
@@ -171,7 +170,7 @@ function LeituraDoDia() {
             <div className="mt-10 flex flex-col items-start gap-3 border-t border-line pt-8">
               {feito ? (
                 <>
-                  <p className="font-semibold text-success">Leitura do dia {dia} marcada.</p>
+                  <p className="font-medium text-ink">Leitura do dia {dia} marcada.</p>
                   <div className="flex flex-wrap gap-3">
                     {estado.D !== null && estado.D !== dia && (
                       <button
@@ -204,7 +203,7 @@ function LeituraDoDia() {
                   onClick={() => void marcar()}
                   className="botao-principal w-full sm:w-auto"
                 >
-                  Marcar como lida
+                  Marcar como lido
                 </button>
               )}
             </div>

@@ -5,6 +5,7 @@ import { livroPorAb, separarTituloSalmo, textoParaCopiar } from '@back-to-base/c
 import type { TextoLivro } from '@back-to-base/data';
 import { useCallback, useEffect, useRef, useState } from 'react';
 import { carregarLivro } from '@/lib/biblia';
+import { useLeitor } from '@/lib/leitor';
 import { supabase } from '@/lib/supabase';
 import { useAviso } from './Avisos';
 import { ErroComTentar, Esqueleto } from './Estados';
@@ -148,6 +149,7 @@ export function Leitor({
   aoMudarCapitulo?: (rotulo: string) => void;
 }) {
   const avisar = useAviso();
+  const { local } = useLeitor();
   const [livros, setLivros] = useState<Record<string, TextoLivro>>({});
   const [erro, setErro] = useState<string | null>(null);
   const [grifos, setGrifos] = useState<Record<string, Map<number, CorGrifo>>>({});
@@ -167,6 +169,7 @@ export function Leitor({
           : 'Sem internet e este livro ainda não foi guardado no aparelho.',
       );
     }
+    if (local) return;
     try {
       const gs = await Promise.all(capitulos.map((c) => lerGrifos(supabase(), c.ab, c.capitulo)));
       setGrifos(
@@ -175,7 +178,7 @@ export function Leitor({
     } catch {
       /* grifos são opcionais offline */
     }
-  }, [chaveCaps]);
+  }, [chaveCaps, local]);
 
   useEffect(() => {
     void carregar();
@@ -212,6 +215,11 @@ export function Leitor({
 
   async function aplicarCor(cor: CorGrifo | null) {
     if (!sel) return;
+    if (local) {
+      setSel(null);
+      avisar('Entre com seu e-mail para guardar grifos na sua conta.');
+      return;
+    }
     const [ab = '', capStr = '0'] = sel.chave.split('.');
     const cap = Number(capStr);
     const versos = [...sel.versos];

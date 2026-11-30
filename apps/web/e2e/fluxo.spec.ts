@@ -16,27 +16,25 @@ async function semRolagemHorizontal(page: Page) {
 test.describe.serial('fluxo do leitor', () => {
   test('landing em 360px, sem rolagem horizontal', async ({ page }) => {
     await page.goto('/');
-    await expect(page.getByRole('heading', { level: 1 })).toContainText('Gênesis');
+    await expect(page.getByRole('heading', { level: 1 })).toContainText('Bíblia inteira');
     await expect(page.getByRole('slider', { name: 'Os 365 dias do plano' })).toBeVisible();
     await semRolagemHorizontal(page);
   });
 
-  test('primeiro acesso, marcar o dia (com celebração) e ver o próximo', async ({ page }) => {
-    await entrar(page);
-    await page.goto('/inicio');
+  test('sem login: primeiro acesso, marcar o dia em Hoje e ver o próximo', async ({ page }) => {
+    await page.goto('/hoje');
     await page.waitForURL('**/boas-vindas');
     await page.fill('input[type=date]', '2026-10-15');
     await page.getByRole('button', { name: 'Começar no dia 1' }).click();
-    await page.waitForURL('**/inicio');
-    await expect(page.getByText('Back to Base · Dia 1 de 365')).toBeVisible();
+    await page.waitForURL('**/hoje');
+    await expect(page.getByRole('heading', { name: 'Dia 1 de 365' })).toBeVisible();
     await semRolagemHorizontal(page);
 
-    await page.getByRole('link', { name: 'Começar' }).click();
-    await page.waitForSelector('[data-capitulo]');
-    await page.getByRole('button', { name: 'Marcar como lida' }).click();
+    await page.getByRole('button', { name: 'Marcar como lido' }).click();
     await expect(page.getByText('Leitura de hoje feita.')).toBeVisible();
-    await page.goto('/inicio');
-    await expect(page.getByText('Back to Base · Dia 2 de 365')).toBeVisible();
+    await page.reload();
+    await expect(page.getByRole('heading', { name: 'Dia 2 de 365' })).toBeVisible();
+    expect(await page.evaluate(() => localStorage.getItem('bb-local'))).toContain('Gn.1');
   });
 
   test('abrir o leitor e grifar um versículo', async ({ page }) => {

@@ -10,13 +10,13 @@ import { supabase } from '@/lib/supabase';
 function Entrar() {
   const { pronto, sessao } = useLeitor();
   const router = useRouter();
-  const voltar = useSearchParams().get('voltar') ?? '/inicio';
+  const voltar = useSearchParams().get('voltar') ?? '/hoje';
   const [email, setEmail] = useState('');
   const [estado, setEstado] = useState<'livre' | 'enviando' | 'enviado' | 'erro'>('livre');
   const [mensagem, setMensagem] = useState('');
 
   useEffect(() => {
-    if (pronto && sessao) router.replace(voltar.startsWith('/') ? voltar : '/inicio');
+    if (pronto && sessao) router.replace(voltar.startsWith('/') ? voltar : '/hoje');
   }, [pronto, sessao, router, voltar]);
 
   const retorno = () =>
@@ -59,7 +59,7 @@ function Entrar() {
       </header>
       <div className="mx-auto flex w-full max-w-sm flex-1 flex-col justify-center">
         <p className="sobrelinha text-ink-muted">Entrar</p>
-        <h1 className="mt-3 font-ui text-h2 font-extrabold text-ink">Bem-vindo de volta à base.</h1>
+        <h1 className="mt-3 frase text-[2rem] leading-tight text-ink">Bem-vindo de volta à base.</h1>
         <p className="mt-2 font-accent text-lg italic text-ink">Todo dia, de volta à base.</p>
 
         {estado === 'enviado' ? (

@@ -10,7 +10,7 @@ import { useLeitor } from '@/lib/leitor';
 
 /** Primeiro acesso: cada pessoa escolhe a própria data de início (padrão: hoje). */
 export default function BoasVindas() {
-  const { pronto, sessao, perfil, atualizarPerfil } = useLeitor();
+  const { pronto, perfil, local, atualizarPerfil } = useLeitor();
   const router = useRouter();
   const hoje = dataNoFuso(new Date(), FUSO_PADRAO);
   const [nome, setNome] = useState('');
@@ -19,12 +19,11 @@ export default function BoasVindas() {
   const [salvando, setSalvando] = useState(false);
 
   useEffect(() => {
-    if (pronto && !sessao) router.replace('/entrar');
-    if (perfil?.data_inicio) router.replace('/inicio');
+    if (perfil?.data_inicio) router.replace('/hoje');
     if (perfil?.nome) setNome(perfil.nome);
-  }, [pronto, sessao, perfil, router]);
+  }, [perfil, router]);
 
-  if (!pronto || !sessao) return <Carregando />;
+  if (!pronto) return <Carregando />;
 
   async function comecar(e: React.FormEvent) {
     e.preventDefault();
@@ -37,7 +36,7 @@ export default function BoasVindas() {
         hora_lembrete: hora,
         fuso,
       });
-      router.replace('/inicio');
+      router.replace('/hoje');
     } catch {
       setSalvando(false);
     }
@@ -49,8 +48,8 @@ export default function BoasVindas() {
       <Assinatura className="text-ink" />
       <form onSubmit={comecar} className="mt-12 flex flex-1 flex-col gap-6">
         <div>
-          <p className="sobrelinha text-accent-text">Primeiro passo</p>
-          <h1 className="mt-3 font-ui text-h2 font-extrabold text-ink">
+          <p className="sobrelinha text-ink-muted">Primeiro passo</p>
+          <h1 className="mt-3 frase text-[2rem] leading-tight text-ink">
             Vamos montar o seu plano.
           </h1>
           <p className="mt-2 text-ink-muted">
@@ -95,6 +94,12 @@ export default function BoasVindas() {
             O lembrete diário chega numa próxima versão.
           </span>
         </label>
+        {local && (
+          <p className="text-[0.8125rem] text-ink-muted">
+            Sem login, seu progresso fica guardado neste aparelho. Quando entrar com seu e-mail, ele
+            vai junto para a sua conta.
+          </p>
+        )}
         <button
           type="submit"
           disabled={salvando}

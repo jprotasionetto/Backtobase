@@ -6,7 +6,7 @@ export default function manifest(): MetadataRoute.Manifest {
     short_name: 'Back to Base',
     description: 'A Bíblia inteira em um ano. Every day, back to the Word.',
     lang: 'pt-BR',
-    start_url: '/inicio',
+    start_url: '/hoje',
     scope: '/',
     display: 'standalone',
     orientation: 'portrait',

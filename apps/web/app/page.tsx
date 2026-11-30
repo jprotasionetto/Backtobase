@@ -84,7 +84,7 @@ export default function Abertura() {
             className="entra mt-12 flex flex-wrap justify-center gap-3"
             style={{ ['--i' as string]: 5 }}
           >
-            <Link href="/inicio" className="botao-principal">
+            <Link href="/hoje" className="botao-principal">
               Começar agora
             </Link>
             <a href="#como-funciona" className="botao-secundario text-ink">
@@ -216,7 +216,7 @@ export default function Abertura() {
             Apocalipse 22.21 · BLIVRE · Dia 364
           </figcaption>
         </figure>
-        <Link href="/inicio" className="botao-principal mt-14">
+        <Link href="/hoje" className="botao-principal mt-14">
           Começar agora
         </Link>
         <nav aria-label="Rodapé" className="mt-16 flex justify-center gap-8">

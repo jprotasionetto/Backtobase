@@ -15,7 +15,24 @@ import { Estudo } from '@/components/app/Estudo';
 import { IconeCompartilhar } from '@/components/app/Icones';
 import { carregarLivro } from '@/lib/biblia';
 import { compartilharImagem, gerarImagemVersiculo } from '@/lib/imagem-compartilhar';
+import { useLeitor } from '@/lib/leitor';
 import { supabase } from '@/lib/supabase';
+
+const CHAVE_VISTAS = 'bb-vistas';
+function vistasLocais(): Set<string> {
+  try {
+    return new Set(JSON.parse(localStorage.getItem(CHAVE_VISTAS) ?? '[]') as string[]);
+  } catch {
+    return new Set();
+  }
+}
+function gravarVistas(v: Set<string>) {
+  try {
+    localStorage.setItem(CHAVE_VISTAS, JSON.stringify([...v]));
+  } catch {
+    /* sem armazenamento: o sorteio só pode repetir */
+  }
+}
 
 type Categoria = 'todas' | 'uma' | 'tema';
 const CATEGORIAS: { id: Categoria; rotulo: string }[] = [
@@ -51,6 +68,7 @@ async function versiculoPrincipal(
 
 export default function Sorteio() {
   const avisar = useAviso();
+  const { local, pronto } = useLeitor();
   const [categoria, setCategoria] = useState<Categoria>('todas');
   const [vistas, setVistas] = useState<Set<string> | null>(null);
   const [erro, setErro] = useState<string | null>(null);
@@ -62,11 +80,13 @@ export default function Sorteio() {
 
   const carregarVistas = () => {
     setErro(null);
+    if (!pronto) return;
+    if (local) return setVistas(vistasLocais());
     lerPassagensVistas(supabase())
       .then(setVistas)
       .catch((e: Error) => setErro(e.message));
   };
-  useEffect(carregarVistas, []);
+  useEffect(carregarVistas, [local, pronto]);
 
   async function sortear() {
     if (!vistas || girando) return;
@@ -78,19 +98,21 @@ export default function Sorteio() {
       pool = todas;
       const ids = todas.map((p) => p.id);
       ids.forEach((id) => vistasNovas.delete(id));
-      void limparPassagensVistas(supabase(), ids).catch(() => undefined);
+      if (!local) void limparPassagensVistas(supabase(), ids).catch(() => undefined);
       avisar('Você já viu todas desta categoria. O ciclo recomeçou.');
     }
     const p = pool[Math.floor(Math.random() * pool.length)] as Passagem;
     vistasNovas = new Set(vistasNovas).add(p.id);
     setVistas(vistasNovas);
+    if (local) gravarVistas(vistasNovas);
     try {
       const [v] = await Promise.all([
         versiculoPrincipal(p),
         new Promise((r) => setTimeout(r, 650)),
       ]);
       setAtual({ p, v });
-      registrarPassagemVista(supabase(), p.id).catch(() =>
+      if (!local)
+        registrarPassagemVista(supabase(), p.id).catch(() =>
         avisar('Não deu para guardar este sorteio. Ele pode aparecer de novo.', 'erro'),
       );
     } catch {
@@ -124,7 +146,7 @@ export default function Sorteio() {
     <main className="palco min-h-[100svh] px-4 pb-16 pt-[max(env(safe-area-inset-top),20px)] sm:px-8">
       <div className="mx-auto max-w-2xl">
         <p className="sobrelinha pt-4 text-ink-muted">Sorteio</p>
-        <h1 className="mt-2 font-ui text-h2 font-extrabold text-ink">Uma passagem para hoje.</h1>
+        <h1 className="mt-2 frase text-[2rem] leading-tight text-ink">Uma passagem para hoje.</h1>
 
         <div
           role="group"
@@ -137,7 +159,7 @@ export default function Sorteio() {
               type="button"
               aria-pressed={categoria === c.id}
               onClick={() => setCategoria(c.id)}
-              className={`min-h-11 shrink-0 rounded-pill px-4 text-[0.9375rem] font-semibold ${categoria === c.id ? 'bg-ink text-bg' : 'text-ink ring-1 ring-line'}`}
+              className={`min-h-11 shrink-0 rounded-sm px-4 text-[0.9375rem] font-semibold ${categoria === c.id ? 'bg-ink text-bg' : 'text-ink ring-1 ring-line'}`}
             >
               {c.rotulo}
             </button>

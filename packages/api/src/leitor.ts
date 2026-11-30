@@ -64,6 +64,20 @@ export async function marcarCapitulos(c: ClienteBB, ids: readonly string[]): Pro
   if (error) falhar('marcar a leitura', error);
 }
 
+/** Leva para a conta o progresso feito sem login (mantém a data de cada marcação). Idempotente. */
+export async function importarLidos(c: ClienteBB, lidos: ReadonlyMap<string, string>): Promise<void> {
+  if (!lidos.size) return;
+  const user_id = await usuarioId(c);
+  const linhas = [...lidos].map(([id, lido_em]) => {
+    const { ab, capitulo } = separarCapId(id);
+    return { user_id, livro: ab, capitulo, lido_em };
+  });
+  for (let i = 0; i < linhas.length; i += 500) {
+    const { error } = await c.from('capitulos_lidos').upsert(linhas.slice(i, i + 500), { onConflict: 'user_id,livro,capitulo', ignoreDuplicates: true });
+    if (error) falhar('guardar seu progresso na conta', error);
+  }
+}
+
 export async function desmarcarCapitulos(c: ClienteBB, ids: readonly string[]): Promise<void> {
   if (!ids.length) return;
   const user_id = await usuarioId(c);
