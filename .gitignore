@@ -14,3 +14,4 @@ supabase/.temp/
 supabase/.temp
 apps/web/next-env.d.ts
 apps/web/tsconfig.tsbuildinfo
+apps/web/e2e/.sessao.json
