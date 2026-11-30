@@ -5,8 +5,14 @@ import {
   limparPassagensVistas,
   registrarPassagemVista,
 } from '@back-to-base/api';
-import { parseReferencia, rotuloReferencia, separarTituloSalmo } from '@back-to-base/core';
-import { passagens, type Passagem } from '@back-to-base/data';
+import {
+  leituraDoDia,
+  parseReferencia,
+  rotuloReferencia,
+  secoesEstudo,
+  separarTituloSalmo,
+} from '@back-to-base/core';
+import { passagens } from '@back-to-base/data';
 import Link from 'next/link';
 import { useEffect, useState } from 'react';
 import { useAviso } from '@/components/app/Avisos';
@@ -14,6 +20,7 @@ import { ErroComTentar } from '@/components/app/Estados';
 import { EstudoPrevia } from '@/components/app/EstudoPrevia';
 import { IconeCompartilhar } from '@/components/app/Icones';
 import { carregarLivro } from '@/lib/biblia';
+import { buscarEstudo } from '@/lib/estudos';
 import { compartilharImagem, gerarImagemVersiculo } from '@/lib/imagem-compartilhar';
 import { useLeitor } from '@/lib/leitor';
 import { supabase } from '@/lib/supabase';
@@ -36,12 +43,76 @@ function gravarVistas(v: Set<string>) {
 
 type Categoria = 'todas' | 'uma' | 'tema';
 const CATEGORIAS: { id: Categoria; rotulo: string; descricao: string }[] = [
-  { id: 'todas', rotulo: 'Todas', descricao: 'Qualquer passagem da lista, uma de cada vez.' },
-  { id: 'uma', rotulo: 'Uma passagem', descricao: 'Um texto só, para levar no dia.' },
+  {
+    id: 'todas',
+    rotulo: 'Todas',
+    descricao: 'Versículos de toda a Bíblia e passagens por tema, cada um com a sua análise.',
+  },
+  {
+    id: 'uma',
+    rotulo: 'Uma passagem',
+    descricao: 'Um texto só, com a análise do estudo de onde ele vem.',
+  },
   { id: 'tema', rotulo: 'Por tema', descricao: 'Vários textos que falam do mesmo assunto.' },
 ];
-const daCategoria = (c: Categoria) =>
-  passagens.filter((p) => c === 'todas' || (c === 'tema' ? p.set : !p.set));
+
+/** O que pode ser sorteado: uma das 72 passagens ou um versículo-chave de um dos 365 estudos. */
+interface Item {
+  id: string;
+  t: string;
+  refs: string[];
+  set: boolean;
+  ens?: string;
+  ap?: string;
+  /** Versículo-chave: o dia do estudo de onde vem e o texto já citado nele. */
+  dia?: number;
+  texto?: string;
+}
+
+const PASSAGENS: Item[] = passagens.map((p) => ({
+  id: p.id,
+  t: p.t,
+  refs: p.refs.map((r) => r[0]),
+  set: p.set,
+  ens: p.ens,
+  ap: p.ap,
+}));
+
+let cacheChaves: Promise<Item[]> | null = null;
+/** Versículos-chave dos estudos (gerados na preparação dos dados: public/versiculos-chave.json). */
+function carregarChaves(): Promise<Item[]> {
+  cacheChaves ??= fetch('/versiculos-chave.json')
+    .then((r) =>
+      r.ok ? (r.json() as Promise<{ id: string; dia: number; ref: string; texto: string }[]>) : [],
+    )
+    .then((cs) =>
+      cs.flatMap((c) => {
+        const ref = parseReferencia(c.ref);
+        return ref
+          ? [
+              {
+                id: c.id,
+                t: `${ref.livro.nome} ${ref.capitulo}`,
+                refs: [c.ref],
+                set: false,
+                dia: c.dia,
+                texto: c.texto,
+              },
+            ]
+          : [];
+      }),
+    )
+    .catch(() => {
+      cacheChaves = null;
+      return [];
+    });
+  return cacheChaves;
+}
+
+const daCategoria = (c: Categoria, chaves: Item[]) =>
+  c === 'tema'
+    ? PASSAGENS.filter((p) => p.set)
+    : [...chaves, ...PASSAGENS.filter((p) => c === 'todas' || !p.set)];
 
 /** "Fp 4.6-7" -> rótulo por extenso e destino no leitor. */
 function trechoDaRef(rotulo: string) {
@@ -54,10 +125,18 @@ function trechoDaRef(rotulo: string) {
 }
 
 async function versiculoPrincipal(
-  p: Passagem,
+  p: Item,
 ): Promise<{ texto: string; referencia: string; ab: string; cap: number; v: number }> {
-  const ref = parseReferencia(p.refs[0]?.[0] ?? '');
+  const ref = parseReferencia(p.refs[0] ?? '');
   if (!ref) throw new Error('Referência inválida');
+  if (p.texto)
+    return {
+      texto: p.texto,
+      referencia: rotuloReferencia(ref, true),
+      ab: ref.livro.ab,
+      cap: ref.capitulo,
+      v: ref.versiculoInicio ?? 1,
+    };
   const livro = await carregarLivro(ref.livro.ab);
   const cap = livro[ref.capitulo - 1] ?? [];
   const de = ref.versiculoInicio ?? 1;
@@ -83,10 +162,17 @@ export default function Sorteio() {
   const [vistas, setVistas] = useState<Set<string> | null>(null);
   const [erro, setErro] = useState<string | null>(null);
   const [girando, setGirando] = useState(false);
+  const [chaves, setChaves] = useState<Item[] | null>(null);
   const [atual, setAtual] = useState<{
-    p: Passagem;
+    p: Item;
     v: Awaited<ReturnType<typeof versiculoPrincipal>>;
+    /** Versículo-chave: trechos do estudo do dia. */
+    paraHoje?: string | undefined;
+    pergunta?: string | undefined;
   } | null>(null);
+  useEffect(() => {
+    void carregarChaves().then(setChaves);
+  }, []);
 
   const carregarVistas = () => {
     setErro(null);
@@ -99,9 +185,9 @@ export default function Sorteio() {
   useEffect(carregarVistas, [local, pronto]);
 
   async function sortear() {
-    if (!vistas || girando) return;
+    if (!vistas || !chaves || girando) return;
     setGirando(true);
-    const todas = daCategoria(categoria);
+    const todas = daCategoria(categoria, chaves);
     let pool = todas.filter((p) => !vistas.has(p.id));
     let vistasNovas = new Set(vistas);
     if (!pool.length) {
@@ -111,16 +197,19 @@ export default function Sorteio() {
       if (!local) void limparPassagensVistas(supabase(), ids).catch(() => undefined);
       avisar('Você já viu todas desta categoria. O ciclo recomeçou.');
     }
-    const p = pool[Math.floor(Math.random() * pool.length)] as Passagem;
+    const p = pool[Math.floor(Math.random() * pool.length)] as Item;
     vistasNovas = new Set(vistasNovas).add(p.id);
     setVistas(vistasNovas);
     if (local) gravarVistas(vistasNovas);
     try {
-      const [v] = await Promise.all([
+      const [v, estudo] = await Promise.all([
         versiculoPrincipal(p),
+        p.dia ? buscarEstudo('dia', p.dia) : Promise.resolve(null),
         new Promise((r) => setTimeout(r, 650)),
       ]);
-      setAtual({ p, v });
+      const secoes = estudo ? secoesEstudo(estudo) : [];
+      const corpo = (re: RegExp) => secoes.find((s) => re.test(s.titulo))?.corpo.trim();
+      setAtual({ p, v, paraHoje: corpo(/aplica/i), pergunta: corpo(/pergunta|reflex/i) });
       if (!local)
         registrarPassagemVista(supabase(), p.id).catch(() =>
           avisar('Não deu para guardar este sorteio. Ele pode aparecer de novo.', 'erro'),
@@ -150,9 +239,12 @@ export default function Sorteio() {
     }
   }
 
-  const restantes = vistas ? daCategoria(categoria).filter((p) => !vistas.has(p.id)).length : null;
+  const restantes =
+    vistas && chaves
+      ? daCategoria(categoria, chaves).filter((p) => !vistas.has(p.id)).length
+      : null;
   const descricao = CATEGORIAS.find((c) => c.id === categoria)?.descricao;
-  const trechos = atual ? atual.p.refs.map(([r]) => trechoDaRef(r)).filter((t) => t !== null) : [];
+  const trechos = atual ? atual.p.refs.map((r) => trechoDaRef(r)).filter((t) => t !== null) : [];
 
   return (
     <main className="mx-auto max-w-2xl px-4 pb-16 pt-[max(env(safe-area-inset-top),28px)] sm:px-8">
@@ -176,7 +268,7 @@ export default function Sorteio() {
           >
             <span className="whitespace-nowrap">{c.rotulo}</span>
             <span className="mt-0.5 text-[0.75rem] tabular-nums opacity-80">
-              {daCategoria(c.id).length}
+              {chaves ? daCategoria(c.id, chaves).length : '…'}
             </span>
           </button>
         ))}
@@ -195,7 +287,11 @@ export default function Sorteio() {
                 className={`papel -mx-4 px-6 pb-10 pt-9 transition-opacity duration-300 motion-reduce:transition-none sm:mx-0 sm:px-10 sm:pb-12 sm:pt-11 ${girando ? 'opacity-0' : 'opacity-100'}`}
               >
                 <p className="sobrelinha text-ink-muted">
-                  {atual.p.set ? `Por tema · ${atual.p.refs.length} textos` : 'Uma passagem'}
+                  {atual.p.dia
+                    ? `Do estudo do dia ${atual.p.dia} · ${leituraDoDia(atual.p.dia)}`
+                    : atual.p.set
+                      ? `Por tema · ${atual.p.refs.length} textos`
+                      : 'Uma passagem'}
                 </p>
                 <h2 className="titulo-marca mt-3 text-[1.0625rem] leading-relaxed text-ink">
                   {atual.p.t}
@@ -221,7 +317,7 @@ export default function Sorteio() {
             <button
               type="button"
               onClick={() => void sortear()}
-              disabled={!vistas || girando}
+              disabled={!vistas || !chaves || girando}
               className="botao-principal disabled:opacity-60"
             >
               {girando ? 'Sorteando…' : atual ? 'Sortear outra' : 'Sortear'}
@@ -255,14 +351,34 @@ export default function Sorteio() {
                   ))}
                 </ul>
               </section>
-              <section>
-                <h2 className="sobrelinha text-ink-muted">Em resumo</h2>
-                <p className="texto-biblico mt-3 text-ink">{atual.p.ens}</p>
-              </section>
-              <section>
-                <h2 className="sobrelinha text-ink-muted">Para hoje</h2>
-                <p className="frase mt-3 text-[1.375rem] leading-snug text-ink">{atual.p.ap}</p>
-              </section>
+              {atual.p.ens && (
+                <section>
+                  <h2 className="sobrelinha text-ink-muted">Em resumo</h2>
+                  <p className="texto-biblico mt-3 text-ink">{atual.p.ens}</p>
+                </section>
+              )}
+              {(atual.p.ap ?? atual.paraHoje) && (
+                <section>
+                  <h2 className="sobrelinha text-ink-muted">Para hoje</h2>
+                  {atual.p.ap ? (
+                    <p className="frase mt-3 text-[1.375rem] leading-snug text-ink">{atual.p.ap}</p>
+                  ) : (
+                    (atual.paraHoje ?? '').split(/\n{2,}/).map((par, i) => (
+                      <p key={i} className="texto-biblico mt-3 text-ink">
+                        {par}
+                      </p>
+                    ))
+                  )}
+                </section>
+              )}
+              {atual.pergunta && (
+                <section>
+                  <h2 className="sobrelinha text-ink-muted">Para pensar</h2>
+                  <p className="frase mt-3 border-l-2 border-detalhe pl-5 text-[1.375rem] leading-snug text-ink">
+                    {atual.pergunta}
+                  </p>
+                </section>
+              )}
               <button
                 type="button"
                 onClick={() => void compartilhar()}
@@ -270,9 +386,27 @@ export default function Sorteio() {
               >
                 <IconeCompartilhar /> Compartilhar versículo
               </button>
-              <section className="border-t border-line pt-10">
-                <h2 className="sobrelinha mb-6 text-ink-muted">Estudo</h2>
-                <EstudoPrevia tipo="passagem" id={atual.p.id} />
+              <section className="papel -mx-4 px-6 pb-10 pt-9 sm:mx-0 sm:px-10 sm:pb-12 sm:pt-11">
+                <div className="flex items-baseline justify-between gap-4 border-b border-line pb-5">
+                  <h2 className="sobrelinha text-ink">
+                    {atual.p.dia ? `Estudo do dia ${atual.p.dia}` : 'Estudo'}
+                  </h2>
+                  {atual.p.dia && (
+                    <Link
+                      href={`/leitura?dia=${atual.p.dia}`}
+                      className="frase min-h-11 content-center text-[1.0625rem] text-ink underline-offset-4 hover:underline"
+                    >
+                      Abrir a leitura do dia
+                    </Link>
+                  )}
+                </div>
+                <div className="mt-8">
+                  {atual.p.dia ? (
+                    <EstudoPrevia key={atual.p.id} dia={atual.p.dia} />
+                  ) : (
+                    <EstudoPrevia key={atual.p.id} tipo="passagem" id={atual.p.id} />
+                  )}
+                </div>
               </section>
             </div>
           )}
