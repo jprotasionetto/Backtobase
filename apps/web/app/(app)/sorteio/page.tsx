@@ -11,7 +11,7 @@ import Link from 'next/link';
 import { useEffect, useState } from 'react';
 import { useAviso } from '@/components/app/Avisos';
 import { ErroComTentar } from '@/components/app/Estados';
-import { Estudo } from '@/components/app/Estudo';
+import { EstudoPrevia } from '@/components/app/EstudoPrevia';
 import { IconeCompartilhar } from '@/components/app/Icones';
 import { carregarLivro } from '@/lib/biblia';
 import { compartilharImagem, gerarImagemVersiculo } from '@/lib/imagem-compartilhar';
@@ -35,13 +35,23 @@ function gravarVistas(v: Set<string>) {
 }
 
 type Categoria = 'todas' | 'uma' | 'tema';
-const CATEGORIAS: { id: Categoria; rotulo: string }[] = [
-  { id: 'todas', rotulo: 'Todas' },
-  { id: 'uma', rotulo: 'Uma passagem' },
-  { id: 'tema', rotulo: 'Conjunto por tema' },
+const CATEGORIAS: { id: Categoria; rotulo: string; descricao: string }[] = [
+  { id: 'todas', rotulo: 'Todas', descricao: 'Qualquer passagem da lista, uma de cada vez.' },
+  { id: 'uma', rotulo: 'Uma passagem', descricao: 'Um texto só, para levar no dia.' },
+  { id: 'tema', rotulo: 'Por tema', descricao: 'Vários textos que falam do mesmo assunto.' },
 ];
 const daCategoria = (c: Categoria) =>
   passagens.filter((p) => c === 'todas' || (c === 'tema' ? p.set : !p.set));
+
+/** "Fp 4.6-7" -> rótulo por extenso e destino no leitor. */
+function trechoDaRef(rotulo: string) {
+  const ref = parseReferencia(rotulo);
+  if (!ref) return null;
+  return {
+    rotulo: rotuloReferencia(ref, true),
+    href: `/biblia?livro=${encodeURIComponent(ref.livro.ab)}&cap=${ref.capitulo}`,
+  };
+}
 
 async function versiculoPrincipal(
   p: Passagem,
@@ -141,137 +151,112 @@ export default function Sorteio() {
   }
 
   const restantes = vistas ? daCategoria(categoria).filter((p) => !vistas.has(p.id)).length : null;
+  const descricao = CATEGORIAS.find((c) => c.id === categoria)?.descricao;
+  const trechos = atual ? atual.p.refs.map(([r]) => trechoDaRef(r)).filter((t) => t !== null) : [];
 
   return (
-    <main className="palco min-h-[100svh] px-4 pb-16 pt-[max(env(safe-area-inset-top),20px)] sm:px-8">
-      <div className="mx-auto max-w-2xl">
-        <p className="sobrelinha pt-4 text-ink-muted">Sorteio</p>
-        <h1 className="mt-2 frase text-[2rem] leading-tight text-ink">Uma passagem para hoje.</h1>
+    <main className="mx-auto max-w-2xl px-4 pb-16 pt-[max(env(safe-area-inset-top),28px)] sm:px-8">
+      <header className="pr-28 md:pr-0">
+        <p className="sobrelinha text-ink-muted">Passagem aleatória</p>
+        <h1 className="frase mt-3 text-[2rem] leading-tight text-ink">Uma palavra para hoje.</h1>
+      </header>
 
-        <div
-          role="group"
-          aria-label="Tipo de passagem"
-          className="-mx-4 mt-6 flex gap-2 overflow-x-auto px-4 pb-2"
-        >
-          {CATEGORIAS.map((c) => (
-            <button
-              key={c.id}
-              type="button"
-              aria-pressed={categoria === c.id}
-              onClick={() => setCategoria(c.id)}
-              className={`min-h-11 shrink-0 rounded-sm px-4 text-[0.9375rem] font-semibold ${categoria === c.id ? 'bg-ink text-bg' : 'text-ink ring-1 ring-line'}`}
-            >
-              {c.rotulo}
-            </button>
-          ))}
-        </div>
-
-        {erro ? (
-          <div className="mt-8">
-            <ErroComTentar mensagem={erro} aoTentar={carregarVistas} />
-          </div>
-        ) : (
-          <>
-            <div className="mt-8 [perspective:1200px]">
-              <div
-                className={`relative min-h-[300px] rounded-lg border border-line bg-surface p-7 shadow-float transition-transform duration-[600ms] ease-[cubic-bezier(.2,.7,.2,1)] motion-reduce:transition-none sm:p-9 ${girando ? '[transform:rotateY(180deg)]' : ''}`}
-                aria-live="polite"
-              >
-                {atual && !girando ? (
-                  <figure>
-                    <p className="sobrelinha text-ink-muted">{atual.p.t}</p>
-                    <span
-                      aria-hidden
-                      className="mt-4 block font-accent text-[4.5rem] leading-[0.5] text-ink"
-                    >
-                      “
-                    </span>
-                    <blockquote className="font-read text-[1.375rem] italic leading-[1.55] text-ink">
-                      {atual.v.texto}
-                    </blockquote>
-                    <figcaption className="mt-5 font-ui text-[1rem] font-semibold text-ink">
-                      {atual.v.referencia}{' '}
-                      <span className="ml-2 text-[0.75rem] tracking-[0.12em] text-ink-muted">
-                        BLIVRE
-                      </span>
-                    </figcaption>
-                    {atual.p.refs.length > 1 && (
-                      <p className="mt-2 text-[0.8125rem] text-ink-muted">
-                        Também:{' '}
-                        {atual.p.refs
-                          .slice(1)
-                          .map((r) => r[0])
-                          .join('; ')}
-                      </p>
-                    )}
-                  </figure>
-                ) : (
-                  <div
-                    className={`grid min-h-[240px] place-items-center text-center ${girando ? 'opacity-0' : ''}`}
-                  >
-                    <p className="max-w-[28ch] font-accent text-xl italic text-ink">
-                      Toque em sortear e receba uma palavra para hoje.
-                    </p>
-                  </div>
-                )}
-              </div>
-            </div>
-
-            <div className="mt-6 flex flex-wrap items-center gap-3">
-              <button
-                type="button"
-                onClick={() => void sortear()}
-                disabled={!vistas || girando}
-                className="botao-principal disabled:opacity-60"
-              >
-                {girando ? 'Sorteando…' : atual ? 'Sortear outra' : 'Sortear'}
-              </button>
-              {restantes !== null && (
-                <p className="text-[0.8125rem] text-ink-muted">
-                  {restantes} ainda não vistas nesta categoria
-                </p>
-              )}
-            </div>
-
-            {atual && !girando && (
-              <div className="mt-10 space-y-8">
-                <section>
-                  <h2 className="sobrelinha text-ink-muted">Em resumo</h2>
-                  <p className="texto-biblico mt-2 text-ink">{atual.p.ens}</p>
-                </section>
-                <section>
-                  <h2 className="sobrelinha text-ink-muted">Para hoje</h2>
-                  <p className="texto-biblico mt-2 text-ink">{atual.p.ap}</p>
-                </section>
-                <div className="flex flex-wrap gap-3">
-                  <Link
-                    href={`/biblia?livro=${encodeURIComponent(atual.v.ab)}&cap=${atual.v.cap}`}
-                    className="botao-secundario text-ink"
-                  >
-                    Ler capítulo
-                  </Link>
-                  <button
-                    type="button"
-                    onClick={() => void compartilhar()}
-                    className="botao-secundario text-ink"
-                  >
-                    <IconeCompartilhar /> Compartilhar
-                  </button>
-                </div>
-                <section className="rounded-md">
-                  <Estudo
-                    key={atual.p.id}
-                    tipo="passagem"
-                    id={atual.p.id}
-                    gerarAoAbrir
-                    titulo="Estudo"
-                  />
-                </section>
-              </div>
-            )}
-          </>
-        )}
+      <div role="group" aria-label="Tipo de passagem" className="mt-8 grid grid-cols-3 border border-line">
+        {CATEGORIAS.map((c) => (
+          <button
+            key={c.id}
+            type="button"
+            aria-pressed={categoria === c.id}
+            onClick={() => setCategoria(c.id)}
+            className={`flex min-h-14 flex-col items-center justify-center px-1 py-2 text-[0.875rem] font-medium leading-tight transition-colors [&+&]:border-l [&+&]:border-line ${categoria === c.id ? 'bg-ink text-bg' : 'text-ink-muted hover:text-ink'}`}
+          >
+            <span className="whitespace-nowrap">{c.rotulo}</span>
+            <span className="mt-0.5 text-[0.75rem] tabular-nums opacity-60">{daCategoria(c.id).length}</span>
+          </button>
+        ))}
       </div>
+      <p className="mt-3 text-[0.875rem] text-ink-muted">{descricao}</p>
+
+      {erro ? (
+        <div className="mt-8">
+          <ErroComTentar mensagem={erro} aoTentar={carregarVistas} />
+        </div>
+      ) : (
+        <>
+          <div className="mt-10 border-t border-line pt-10" aria-live="polite" aria-busy={girando}>
+            {atual ? (
+              <figure className={`transition-opacity duration-300 motion-reduce:transition-none ${girando ? 'opacity-0' : 'opacity-100'}`}>
+                <p className="sobrelinha text-ink-muted">
+                  {atual.p.set ? `Por tema · ${atual.p.refs.length} textos` : 'Uma passagem'}
+                </p>
+                <h2 className="titulo-marca mt-3 text-[1.0625rem] leading-relaxed text-ink">{atual.p.t}</h2>
+                <blockquote className="texto-biblico frase mt-6 text-[1.5rem] leading-[1.5] text-ink">
+                  “{atual.v.texto}”
+                </blockquote>
+                <figcaption className="mt-5 flex items-center gap-3">
+                  <span className="soleira w-8" aria-hidden />
+                  <span className="font-ui font-medium text-ink">{atual.v.referencia}</span>
+                </figcaption>
+              </figure>
+            ) : (
+              <p className={`frase max-w-[26ch] text-[1.5rem] leading-snug text-ink-muted transition-opacity duration-300 ${girando ? 'opacity-0' : ''}`}>
+                Toque em sortear e receba uma passagem para meditar hoje.
+              </p>
+            )}
+          </div>
+
+          <div className="mt-10 flex flex-wrap items-center gap-4">
+            <button
+              type="button"
+              onClick={() => void sortear()}
+              disabled={!vistas || girando}
+              className="botao-principal disabled:opacity-60"
+            >
+              {girando ? 'Sorteando…' : atual ? 'Sortear outra' : 'Sortear'}
+            </button>
+            {restantes !== null && (
+              <p className="text-[0.8125rem] text-ink-muted">
+                {restantes} {restantes === 1 ? 'ainda não vista' : 'ainda não vistas'} nesta escolha
+              </p>
+            )}
+          </div>
+
+          {atual && !girando && (
+            <div className="mt-14 space-y-12">
+              <section aria-labelledby="t-textos">
+                <h2 id="t-textos" className="sobrelinha text-ink-muted">
+                  {trechos.length > 1 ? 'Os textos' : 'O texto'}
+                </h2>
+                <ul className="mt-3 border-t border-line">
+                  {trechos.map((t) => (
+                    <li key={t.rotulo} className="flex items-center justify-between gap-4 border-b border-line py-4">
+                      <span className="font-ui text-[1.0625rem] font-medium text-ink">{t.rotulo}</span>
+                      <Link href={t.href} className="botao-secundario min-h-11 px-4 text-ink">
+                        Ler
+                      </Link>
+                    </li>
+                  ))}
+                </ul>
+              </section>
+              <section>
+                <h2 className="sobrelinha text-ink-muted">Em resumo</h2>
+                <p className="texto-biblico mt-3 text-ink">{atual.p.ens}</p>
+              </section>
+              <section>
+                <h2 className="sobrelinha text-ink-muted">Para hoje</h2>
+                <p className="frase mt-3 text-[1.375rem] leading-snug text-ink">{atual.p.ap}</p>
+              </section>
+              <button type="button" onClick={() => void compartilhar()} className="botao-secundario text-ink">
+                <IconeCompartilhar /> Compartilhar versículo
+              </button>
+              <section className="border-t border-line pt-10">
+                <h2 className="sobrelinha mb-6 text-ink-muted">Estudo</h2>
+                <EstudoPrevia tipo="passagem" id={atual.p.id} />
+              </section>
+            </div>
+          )}
+        </>
+      )}
     </main>
   );
 }

@@ -22,7 +22,7 @@ export function TextoEstudo({ texto }: { texto: string }) {
     <div className="space-y-7">
       {secoes.map((s, i) => (
         <section key={i}>
-          {s.sobrelinha && <h3 className="sobrelinha mb-2 text-accent-text">{s.sobrelinha}</h3>}
+          {s.sobrelinha && <h3 className="sobrelinha mb-3 text-ink-muted">{s.sobrelinha}</h3>}
           {s.corpo.split(/\n{2,}/).map((p, j) => (
             <p key={j} className="texto-biblico mb-3 whitespace-pre-line text-ink last:mb-0">
               {p}
@@ -90,16 +90,16 @@ export function Estudo({
   if (!ESTUDOS_IA && estado.tipo === 'ausente' && !mostrarAusente) return null;
   if (!ESTUDOS_IA && estado.tipo === 'ausente') {
     return (
-      <p className="rounded-md bg-surface-2 p-5 text-ink-muted">
+      <p className="text-ink-muted">
         O estudo deste {tipo === 'dia' ? 'dia' : 'trecho'} chega em breve.
       </p>
     );
   }
   return (
     <>
-      {titulo && <h2 className="sobrelinha mb-3 text-ink-muted">{titulo}</h2>}
+      {titulo && <h2 className="sobrelinha mb-6 text-ink-muted">{titulo}</h2>}
       <article
-        className="rounded-md bg-surface-2 p-5 sm:p-8"
+        className="space-y-0"
         aria-busy={estado.tipo === 'carregando' || estado.tipo === 'escrevendo'}
       >
         {estado.tipo === 'carregando' && <Esqueleto linhas={8} />}

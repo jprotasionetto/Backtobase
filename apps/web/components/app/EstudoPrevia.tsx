@@ -1,5 +1,6 @@
 'use client';
 
+import type { TipoEstudo } from '@back-to-base/api';
 import { CREDITO_ESTUDO, secoesEstudo, type SecaoEstudo } from '@back-to-base/core';
 import { useEffect, useState } from 'react';
 import { buscarEstudo } from '@/lib/estudos';
@@ -18,22 +19,23 @@ function Secao({ s }: { s: SecaoEstudo }) {
   );
 }
 
-/** Estudo do dia na tela Hoje: começa pelas primeiras seções e abre por inteiro. */
-export function EstudoPrevia({ dia }: { dia: number }) {
+/** Estudo (do dia ou da passagem): começa pelas primeiras seções e abre por inteiro. */
+export function EstudoPrevia({ dia, tipo = 'dia', id }: { dia?: number; tipo?: TipoEstudo; id?: string }) {
+  const chave = tipo === 'dia' ? (dia ?? 1) : (id ?? '');
   const [texto, setTexto] = useState<string | null | undefined>(undefined);
   const [aberto, setAberto] = useState(false);
   useEffect(() => {
     let vivo = true;
     setTexto(undefined);
     setAberto(false);
-    void buscarEstudo('dia', dia).then((t) => vivo && setTexto(t));
+    void buscarEstudo(tipo, chave).then((t) => vivo && setTexto(t));
     return () => {
       vivo = false;
     };
-  }, [dia]);
+  }, [tipo, chave]);
 
   if (texto === undefined) return <Esqueleto linhas={6} />;
-  if (texto === null) return <p className="text-ink-muted">O estudo deste dia chega em breve.</p>;
+  if (texto === null) return <p className="text-ink-muted">O estudo deste {tipo === 'dia' ? 'dia' : 'trecho'} chega em breve.</p>;
   const secoes = secoesEstudo(texto);
   const visiveis = aberto ? secoes : secoes.slice(0, 2);
   return (
