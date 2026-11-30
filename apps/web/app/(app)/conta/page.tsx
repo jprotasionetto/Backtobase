@@ -73,13 +73,13 @@ export default function Conta() {
     }
   }
 
-  const campo = 'min-h-12 w-full rounded-md border border-line bg-surface px-4 text-ink';
-  const cartao = 'rounded-md bg-surface p-5 shadow-card space-y-4';
+  const campo = 'min-h-12 w-full rounded-sm border border-line bg-surface px-4 text-ink';
+  const cartao = 'cartao p-6 space-y-4';
 
   return (
     <main className="mx-auto max-w-2xl space-y-6 px-4 pb-12 pt-[max(env(safe-area-inset-top),20px)] sm:px-8">
       <div className="pt-4">
-        <p className="sobrelinha text-ink-muted">Conta</p>
+        <p className="rotulo-ouro">Conta</p>
         <h1 className="mt-2 frase text-[2rem] leading-tight text-ink">
           {perfil.nome || 'Sua conta'}
         </h1>

@@ -124,7 +124,7 @@ function Oracao() {
       <div className="mx-auto flex min-h-[calc(100svh-140px)] max-w-xl flex-col">
         <header className="flex items-center justify-between gap-4 pr-24 md:pr-0">
           <div>
-            <p className="sobrelinha text-ink-muted">Oração da noite</p>
+            <p className="rotulo-ouro">Oração da noite</p>
             <p className="mt-1 text-[0.8125rem] text-ink-muted">
               Dia {dia} · {leituraDoDia(dia)}
             </p>
@@ -189,7 +189,7 @@ function Oracao() {
             </h1>
             <p className="mt-8 text-[1.125rem] leading-relaxed text-ink">{passo.convite}</p>
             {passo.texto && (
-              <div className="papel -mx-4 mt-8 px-6 py-8 sm:mx-0 sm:px-8">
+              <div className="cartao mt-8 px-6 py-8 sm:px-8">
                 <p className="frase whitespace-pre-line text-[1.5rem] leading-[1.45] text-ink">
                   <TextoComReferencias texto={passo.texto} />
                 </p>

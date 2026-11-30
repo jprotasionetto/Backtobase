@@ -181,7 +181,7 @@ export function MiniPlayer() {
       <div
         role="region"
         aria-label="Áudio em andamento"
-        className="fixed inset-x-0 bottom-[calc(61px+env(safe-area-inset-bottom))] z-30 border-t border-line bg-surface/95 backdrop-blur md:bottom-0 md:left-60"
+        className="fixed inset-x-0 bottom-[calc(61px+env(safe-area-inset-bottom))] z-30 border-t border-line bg-surface/95 backdrop-blur md:bottom-0 md:left-[260px]"
       >
         <div className="relative mx-auto flex max-w-3xl items-center gap-2 px-3 py-2">
           <Barra compacta />

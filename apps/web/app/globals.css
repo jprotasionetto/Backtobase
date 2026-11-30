@@ -42,6 +42,33 @@ body {
     letter-spacing: 0.25em;
     text-transform: uppercase;
   }
+  /* Rótulo dourado (data, livro, versículo do dia): só em textos pequenos. */
+  .rotulo-ouro {
+    font-family: var(--btb-font-title);
+    font-size: 0.75rem;
+    font-weight: 600;
+    letter-spacing: 0.25em;
+    text-transform: uppercase;
+    color: var(--ouro);
+  }
+  /* Cartão escuro da referência: superfície #141414, borda #262626, cantos 24px. */
+  .cartao {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: var(--radius-lg);
+  }
+  /* Pintura de fundo em tela cheia, com o texto sobre o degradê. */
+  .arte {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+  }
+  .grao {
+    background-image: radial-gradient(rgb(242 239 232 / 0.05) 1px, transparent 1px);
+    background-size: 3px 3px;
+  }
   .titulo-marca {
     font-family: var(--btb-font-title);
     font-weight: 600;
@@ -54,25 +81,26 @@ body {
     font-style: italic;
   }
   /* Botão principal: bloco off-white, texto preto, cantos retos (manual, tela do celular). */
+  /* Botão principal: pílula vinho com texto off-white (referência da tela Hoje). */
   .botao-principal {
     display: inline-flex;
     align-items: center;
     justify-content: center;
     gap: 0.625rem;
-    min-height: 48px;
-    padding: 0 1.75rem;
-    border-radius: var(--radius-sm);
-    background: var(--accent);
-    color: var(--on-accent);
-    font: 600 0.75rem/1 var(--btb-font-title);
-    letter-spacing: 0.2em;
+    min-height: 54px;
+    padding: 0 1.875rem;
+    border-radius: var(--radius-pill);
+    background: var(--btb-wine);
+    color: var(--btb-offwhite);
+    font: 600 0.8125rem/1 var(--btb-font-title);
+    letter-spacing: 0.18em;
     text-transform: uppercase;
     transition:
       opacity var(--dur-fast) ease,
       transform var(--dur-fast) ease;
   }
   .botao-principal:hover {
-    opacity: 0.88;
+    background: #8c2445;
   }
   .botao-principal:active {
     transform: translateY(1px);
@@ -82,12 +110,13 @@ body {
     align-items: center;
     justify-content: center;
     gap: 0.625rem;
-    min-height: 48px;
-    padding: 0 1.5rem;
-    border-radius: var(--radius-sm);
-    border: 1px solid var(--border);
-    font: 600 0.75rem/1 var(--btb-font-title);
-    letter-spacing: 0.2em;
+    min-height: 54px;
+    padding: 0 1.625rem;
+    border-radius: var(--radius-pill);
+    border: 1px solid rgb(242 239 232 / 0.35);
+    background: rgb(10 10 10 / 0.35);
+    font: 600 0.8125rem/1 var(--btb-font-title);
+    letter-spacing: 0.18em;
     text-transform: uppercase;
     transition: border-color var(--dur-fast) ease;
   }
@@ -97,11 +126,13 @@ body {
   /* Palco: superfície sempre escura (sorteio, abertura), sem gradiente. */
   .palco {
     --bg: var(--btb-black);
-    --surface: #111110;
-    --surface-2: #171716;
-    --border: rgb(242 239 232 / 0.14);
+    --surface: #141414;
+    --surface-2: #1a1416;
+    --border: #262626;
     --text: var(--btb-offwhite);
-    --text-muted: rgb(242 239 232 / 0.64);
+    --text-muted: #b9b4aa;
+    --text-soft: #d9d4ca;
+    --ouro: var(--btb-gold);
     --accent: var(--btb-offwhite);
     --accent-text: var(--btb-offwhite);
     --on-accent: var(--btb-black);

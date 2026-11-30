@@ -139,11 +139,11 @@ function JanelaReferencia({
       onClose={aoFechar}
       onClick={(e) => e.target === ref.current && ref.current.close()}
       aria-labelledby="titulo-ref"
-      className="papel m-0 mt-auto not-italic max-h-[80svh] w-full max-w-none overflow-y-auto p-0 text-ink backdrop:bg-black/50 md:m-auto md:max-w-lg"
+      className="m-0 mt-auto max-h-[80svh] w-full max-w-none overflow-y-auto rounded-t-lg border border-line bg-surface p-0 not-italic text-ink backdrop:bg-black/60 md:m-auto md:max-w-lg md:rounded-lg"
     >
       <div className="px-6 pb-[calc(24px+env(safe-area-inset-bottom))] pt-6">
         <div className="flex items-start justify-between gap-4">
-          <h2 id="titulo-ref" className="titulo-marca text-[1rem] leading-snug text-ink">
+          <h2 id="titulo-ref" className="rotulo-ouro text-[0.8125rem] leading-snug">
             {rotuloReferencia(r, true)}
           </h2>
           <button
