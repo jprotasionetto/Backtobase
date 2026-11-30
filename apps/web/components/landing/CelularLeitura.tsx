@@ -1,4 +1,4 @@
-import { LogoPlaceholder } from '@/components/marca/LogoPlaceholder';
+import { Logo } from '@/components/marca/Logo';
 
 /** Prévia estática da tela de leitura, com o texto real de Gênesis 8. */
 export function CelularLeitura({ versos }: { versos: string[] }) {
@@ -33,7 +33,7 @@ export function CelularLeitura({ versos }: { versos: string[] }) {
           ))}
         </div>
         <div className="flex items-center justify-between border-t border-[#E8E1D5] px-5 py-3">
-          <LogoPlaceholder tamanho={20} className="text-[#6B6570]" />
+          <Logo tamanho={24} />
           <span className="rounded-pill bg-base-laranja px-4 py-2 text-[0.6875rem] font-semibold text-base-noite">
             Marcar como lida
           </span>

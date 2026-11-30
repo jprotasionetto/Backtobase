@@ -82,7 +82,18 @@ body {
   .botao-secundario:hover {
     background: rgb(127 127 127 / 0.08);
   }
+  /* Palco: sempre escuro, e redefine os tokens para os componentes de dentro. */
   .palco {
+    --bg: var(--bb-noite);
+    --surface: #18151b;
+    --surface-2: #2a252d;
+    --border: #2a252d;
+    --text: #ede6da;
+    --text-muted: #a49ca6;
+    --accent-text: var(--bb-laranja-claro);
+    --success: var(--bb-teal);
+    --info: var(--bb-ceu);
+    --focus: var(--bb-ceu);
     background: var(--bb-palco);
     color: #ede6da;
     color-scheme: dark;
@@ -192,4 +203,19 @@ body {
     animation: none;
     transform: none;
   }
+}
+
+/* ---------- celebração (halo iridescente só aqui) */
+@keyframes halo-pulso {
+  0% { opacity: 0; transform: scale(0.6) rotate(0deg); }
+  30% { opacity: 0.9; }
+  100% { opacity: 0; transform: scale(1.15) rotate(200deg); }
+}
+.halo-celebracao {
+  background: var(--bb-halo);
+  filter: blur(28px);
+  animation: halo-pulso var(--dur, 1500ms) ease-out both;
+}
+@media (prefers-reduced-motion: reduce) {
+  .halo-celebracao { animation: none; opacity: 0.35; }
 }

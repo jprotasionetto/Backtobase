@@ -1,10 +1,11 @@
 import Link from 'next/link';
-import { Assinatura } from '@/components/marca/LogoPlaceholder';
+import { Assinatura } from '@/components/marca/Logo';
 import { CelularLeitura } from '@/components/landing/CelularLeitura';
 import { Revela } from '@/components/landing/Revela';
 import { TextoComColchetes } from '@/components/landing/TextoComColchetes';
 import { TrilhaDoAno } from '@/components/landing/TrilhaDoAno';
 import { diasDaTrilha, nomesDosGrupos, versiculo } from '@/lib/landing-dados';
+import './landing.css';
 
 export const dynamic = 'force-static';
 
@@ -19,8 +20,17 @@ export default function Landing() {
 
   return (
     <main className="overflow-x-clip">
-      {/* ===== 1. No princípio */}
-      <section className="palco relative flex min-h-[100svh] flex-col px-4 pb-10 pt-[max(env(safe-area-inset-top),16px)] sm:px-8">
+      {/* ===== 1. No princípio: a luz nasce enquanto Gn 1.1 aparece (Gn 1.3) */}
+      <section
+        className="palco abertura relative isolate flex min-h-[100svh] flex-col px-4 pb-10 pt-[max(env(safe-area-inset-top),16px)] sm:px-8"
+        style={{ background: 'var(--bb-noite)' }}
+      >
+        <div aria-hidden className="abertura-luz pointer-events-none absolute inset-0 -z-10">
+          <div
+            className="abertura-luz-rolagem absolute inset-0"
+            style={{ background: 'var(--bb-palco)' }}
+          />
+        </div>
         <header
           className="entra flex items-center justify-between py-4"
           style={{ ['--i' as string]: 0 }}
@@ -38,32 +48,34 @@ export default function Landing() {
           <p className="sobrelinha entra text-[#A49CA6]" style={{ ['--i' as string]: 1 }}>
             Back to Base · a Bíblia em 1 ano
           </p>
-          <h1 className="mt-10 font-display uppercase leading-[0.96] text-[#EDE6DA]">
-            <span
-              className="entra block text-[clamp(4.25rem,19vw,11rem)]"
-              style={{ ['--i' as string]: 2 }}
-            >
-              Gênesis
-            </span>
-            <span
-              className="entra mt-1 flex flex-col sm:mt-3 sm:flex-row sm:items-baseline sm:gap-5"
-              style={{ ['--i' as string]: 3 }}
-            >
-              <span className="font-accent text-[clamp(1.75rem,5vw,3.5rem)] normal-case italic leading-none text-base-laranja-claro">
-                até
+          <div className="abertura-titulo">
+            <h1 className="mt-10 font-display uppercase leading-[0.96] text-[#EDE6DA]">
+              <span
+                className="entra block text-[clamp(4.25rem,19vw,11rem)]"
+                style={{ ['--i' as string]: 2 }}
+              >
+                Gênesis
               </span>
-              <span className="text-[clamp(4.25rem,19vw,11rem)]">Apocalipse</span>
-            </span>
-          </h1>
-          <p
-            className="entra mt-6 font-accent text-[clamp(1.25rem,3vw,1.75rem)] italic text-[#EDE6DA]"
-            style={{ ['--i' as string]: 4 }}
-          >
-            Todo dia, de volta à base.
-          </p>
+              <span
+                className="entra mt-1 flex flex-col sm:mt-3 sm:flex-row sm:items-baseline sm:gap-5"
+                style={{ ['--i' as string]: 3 }}
+              >
+                <span className="font-accent text-[clamp(1.75rem,5vw,3.5rem)] normal-case italic leading-none text-base-laranja-claro">
+                  até
+                </span>
+                <span className="text-[clamp(4.25rem,19vw,11rem)]">Apocalipse</span>
+              </span>
+            </h1>
+            <p
+              className="entra mt-6 font-accent text-[clamp(1.25rem,3vw,1.75rem)] italic text-[#EDE6DA]"
+              style={{ ['--i' as string]: 4 }}
+            >
+              Todo dia, de volta à base.
+            </p>
+          </div>
 
           <div className="mt-12 grid items-end gap-10 md:grid-cols-[1fr_auto]">
-            <figure className="max-w-[34ch] border-l border-[rgb(237_230_218/0.25)] pl-5">
+            <figure className="abertura-frase max-w-[34ch] border-l border-[rgb(237_230_218/0.25)] pl-5">
               <blockquote className="font-read text-[1.375rem] italic leading-[1.55] text-[#EDE6DA]">
                 <TextoComColchetes texto={inicio} palavras />
               </blockquote>
@@ -252,11 +264,20 @@ export default function Landing() {
         </div>
       </Revela>
 
-      {/* ===== 7. Amém */}
-      <section className="palco px-4 pb-10 pt-28 text-center sm:px-8">
+      {/* ===== 7. Amém: Ap 22.21 acende palavra a palavra e a luz do palco se recolhe */}
+      <Revela
+        as="section"
+        className="palco fim relative isolate px-4 pb-10 pt-28 text-center sm:px-8"
+        style={{ background: 'var(--bb-noite)' }}
+      >
+        <div
+          aria-hidden
+          className="fim-luz pointer-events-none absolute inset-0 -z-10"
+          style={{ background: 'var(--bb-palco)' }}
+        />
         <figure className="mx-auto max-w-3xl">
-          <blockquote className="font-read text-[clamp(1.5rem,4vw,2.25rem)] italic leading-[1.4] text-[#EDE6DA]">
-            <TextoComColchetes texto={fim} />
+          <blockquote className="fim-versiculo font-read text-[clamp(1.5rem,4vw,2.25rem)] italic leading-[1.4] text-[#EDE6DA]">
+            <TextoComColchetes texto={fim} palavras classePalavra="palavra-rolagem" />
           </blockquote>
           <figcaption className="mt-4 font-ui text-[0.8125rem] font-semibold tracking-wide text-[#A49CA6]">
             Apocalipse 22.21 · BLIVRE · Dia 364
@@ -288,7 +309,7 @@ export default function Landing() {
             pelos tradutores.
           </p>
         </footer>
-      </section>
+      </Revela>
     </main>
   );
 }

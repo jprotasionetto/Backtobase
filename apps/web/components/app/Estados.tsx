@@ -1,0 +1,75 @@
+'use client';
+
+/** Estados obrigatórios em toda tela: carregando, vazio, erro com tentar de novo, offline. */
+export function Carregando({ texto = 'Carregando…' }: { texto?: string }) {
+  return (
+    <div
+      role="status"
+      className="flex min-h-[40vh] flex-col items-center justify-center gap-4 text-ink-muted"
+    >
+      <span
+        className="h-8 w-8 animate-spin rounded-full border-2 border-line border-t-accent motion-reduce:animate-none"
+        aria-hidden
+      />
+      <span className="text-[0.9375rem]">{texto}</span>
+    </div>
+  );
+}
+
+export function Esqueleto({ linhas = 6 }: { linhas?: number }) {
+  return (
+    <div className="space-y-3" aria-hidden>
+      {Array.from({ length: linhas }, (_, i) => (
+        <div
+          key={i}
+          className="h-4 animate-pulse rounded-sm bg-surface-2 motion-reduce:animate-none"
+          style={{ width: `${70 + ((i * 37) % 30)}%` }}
+        />
+      ))}
+    </div>
+  );
+}
+
+export function ErroComTentar({ mensagem, aoTentar }: { mensagem: string; aoTentar: () => void }) {
+  return (
+    <div
+      role="alert"
+      className="mx-auto flex max-w-md flex-col items-start gap-4 rounded-md border border-line bg-surface p-6"
+    >
+      <p className="sobrelinha text-accent-text">Algo não deu certo</p>
+      <p className="text-ink">{mensagem}</p>
+      <button type="button" onClick={aoTentar} className="botao-principal">
+        Tentar de novo
+      </button>
+    </div>
+  );
+}
+
+export function Vazio({
+  titulo,
+  texto,
+  acao,
+}: {
+  titulo: string;
+  texto: string;
+  acao?: React.ReactNode;
+}) {
+  return (
+    <div className="mx-auto flex max-w-md flex-col items-start gap-3 py-10">
+      <h2 className="font-ui text-h3 font-semibold text-ink">{titulo}</h2>
+      <p className="text-ink-muted">{texto}</p>
+      {acao}
+    </div>
+  );
+}
+
+export function FaixaOffline() {
+  return (
+    <div
+      role="status"
+      className="bg-base-noite px-4 py-2 text-center text-[0.8125rem] text-[#EDE6DA]"
+    >
+      Você está sem internet. O que você marcar será salvo quando a conexão voltar.
+    </div>
+  );
+}
