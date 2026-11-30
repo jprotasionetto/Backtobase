@@ -1,311 +1,503 @@
-import Link from 'next/link';
-import { Rodape } from '@/components/app/Rodape';
 import Image from 'next/image';
-import { ARTE, type IdArte } from '@/lib/arte';
-import { Revela } from '@/components/landing/Revela';
-import { TextoComColchetes } from '@/components/landing/TextoComColchetes';
-import { TrilhaDoAno } from '@/components/landing/TrilhaDoAno';
-import { Assinatura } from '@/components/marca/Logo';
-import { diasDaTrilha, nomesDosGrupos, versiculo } from '@/lib/landing-dados';
+import Link from 'next/link';
+import { CREDITO_TEXTO_BIBLICO } from '@/components/app/Rodape';
+import { BotaoRastreado } from '@/components/landing/BotaoRastreado';
+import { Cabecalho } from '@/components/landing/Cabecalho';
+import { VideoTopo } from '@/components/landing/VideoTopo';
 
 export const dynamic = 'force-static';
 
-/** Um dia com a Palavra: os três momentos que o app acompanha. */
-const MOMENTOS: { quando: string; titulo: string; texto: string; arte: IdArte }[] = [
+/** Para onde vai "Quero para minha igreja" (WhatsApp, e-mail ou formulário). Definir antes de publicar. */
+const CONTATO_IGREJAS = process.env.NEXT_PUBLIC_CONTATO_IGREJAS || '#igrejas';
+
+const ROTULO = 'font-display text-[0.75rem] font-semibold uppercase tracking-[0.25em]';
+const TITULO = 'frase m-0 leading-[1.02]';
+const BOTAO =
+  'inline-flex min-h-[58px] items-center justify-center rounded-full bg-[#7A1E3A] px-[34px] font-display text-[0.8125rem] font-semibold uppercase tracking-[0.18em] text-[#F2EFE8] transition-colors hover:bg-[#8c2445]';
+const CONTEUDO = 'mx-auto w-full max-w-[1320px] px-5 py-24 sm:px-10 lg:px-14 lg:py-[120px]';
+
+function Check({ tamanho = 16, traco = 2.4 }: { tamanho?: number; traco?: number }) {
+  return (
+    <svg
+      aria-hidden
+      width={tamanho}
+      height={tamanho}
+      viewBox="0 0 24 24"
+      fill="none"
+      stroke="#D4A857"
+      strokeWidth={traco}
+      className="mt-[3px] shrink-0"
+    >
+      <path d="M5 12l5 5 9-10" />
+    </svg>
+  );
+}
+
+const TELAS = [
   {
+    arquivo: 'tela-hoje',
+    nome: 'Hoje',
+    texto: 'A leitura do dia, o áudio e o progresso.',
+    alt: 'Tela Hoje do app: Dia 1, No princípio, com o botão Começar leitura',
+  },
+  {
+    arquivo: 'tela-passagem',
+    nome: 'Passagem',
+    texto: 'Um texto para meditar, sem repetir.',
+    alt: 'Tela Passagem aleatória: Romanos 5, Justificados, temos paz',
+  },
+  {
+    arquivo: 'tela-biblia',
+    nome: 'Bíblia',
+    texto: 'Os 66 livros, também sem internet.',
+    alt: 'Tela Bíblia completa: busca por livro, referência ou palavra e os capítulos de Salmos',
+  },
+  {
+    arquivo: 'tela-progresso',
+    nome: 'Progresso',
+    texto: 'Cada capítulo marcado, cada livro concluído.',
+    alt: 'Tela Meu progresso: capítulos lidos e livros concluídos com o anel dourado',
+  },
+] as const;
+
+const MOMENTOS = [
+  {
+    arquivo: 'leia',
     quando: 'Manhã',
     titulo: 'Leia',
     texto:
-      'Os capítulos do dia em letra confortável, do Antigo e do Novo Testamento, com um estudo escrito para cada leitura.',
-    arte: 'criacao',
+      'Os capítulos do dia em letra confortável, do Antigo e do Novo Testamento, com um estudo para cada leitura.',
+    alt: 'Homem lendo no celular ao lado de uma Bíblia aberta e uma caneca de café, junto à janela',
   },
   {
+    arquivo: 'ouca',
     quando: 'Durante o dia',
     titulo: 'Ouça e leve',
-    texto:
-      'A leitura e o estudo em voz, no carro ou na caminhada, mesmo com a tela apagada. E um versículo do dia para levar e compartilhar.',
-    arte: 'criancas',
+    texto: 'A leitura e o estudo em voz, no carro ou na caminhada, mesmo com a tela apagada.',
+    alt: 'Mulher caminhando à beira de um lago ao amanhecer',
   },
   {
+    arquivo: 'ore',
     quando: 'À noite',
     titulo: 'Ore',
     texto:
       'Cinco minutos em quatro passos: pausa, gratidão, pedido e entrega, com a oração do estudo do dia.',
-    arte: 'pedro',
+    alt: 'Mãos postas sobre uma Bíblia aberta à luz de um abajur',
   },
-];
+] as const;
 
-const RECURSOS = [
+const SEMANA = [
+  ['Seg', 'Novo'],
+  ['Ter', 'Novo'],
+  ['Qua', 'Novo'],
+  ['Qui', 'Novo'],
+  ['Sex', 'Novo'],
+  ['Sáb', 'Salmos'],
+  ['Dom', 'Salmos'],
+] as const;
+
+const PERGUNTAS = [
+  ['É grátis?', 'Sim. Ler, ouvir e acompanhar o seu progresso não custa nada.'],
   [
-    '365 estudos',
-    'Um estudo para cada dia do plano: contexto, o que o texto diz, Cristo em toda a Bíblia, aplicação e oração.',
+    'Preciso criar conta?',
+    'Não para começar. Seu progresso fica salvo no aparelho; crie uma conta quando quiser continuar em outro celular ou computador.',
+  ],
+  ['Qual tradução da Bíblia?', 'A Bíblia Livre (BLIVRE), uma tradução em português de uso livre.'],
+  ['Funciona sem internet?', 'Sim. A Bíblia completa funciona sem internet.'],
+  [
+    'Como coloco na tela do celular?',
+    'Abra o site no navegador do celular e toque em Adicionar à tela de início. Ele passa a abrir como um aplicativo.',
   ],
   [
-    'Áudio em todos os dias',
-    'A leitura e o estudo em voz, começando de qualquer capítulo, em 1x, 1,5x ou 2x.',
-  ],
-  [
-    'Oração da noite',
-    'Quatro passos guiados com um minuto de silêncio, para fechar o dia com Deus.',
-  ],
-  [
-    'Passagem aleatória',
-    '1.120 textos de toda a Bíblia, cada um com a análise do estudo de onde vem, sem repetir.',
-  ],
-  [
-    'Bíblia completa',
-    'Busca enquanto você digita, por livro, referência ou palavra. Funciona sem internet.',
-  ],
-  [
-    'Meu progresso',
-    'Os 66 livros em grupos, com cada capítulo para marcar. O plano só avança quando você marca.',
+    'Quem está por trás do Back to Base?',
+    'O Back to Base foi criado em Palmas-TO por um membro da Base Church, para ajudar a igreja a ler a Bíblia inteira junta.',
   ],
 ] as const;
 
 export default function Abertura() {
-  const rocha = versiculo('MAT', 7, 24);
-  const fim = versiculo('REV', 22, 21);
-  const dias = diasDaTrilha();
-
   return (
-    <main className="overflow-x-clip bg-bg">
-      {/* ===== Abertura: a primeira luz, em tela cheia */}
-      <section className="palco relative flex min-h-[100svh] flex-col overflow-hidden px-5 pb-14 pt-[max(env(safe-area-inset-top),16px)] sm:px-10 md:px-16">
-        <Image
-          src={ARTE.criacao.arquivo}
-          alt={ARTE.criacao.alt}
-          fill
-          priority
-          sizes="100vw"
-          className="object-cover"
-          style={{ objectPosition: ARTE.criacao.foco }}
+    <main className="overflow-x-clip bg-[#0A0A0A] font-ui text-[1.0625rem] leading-[1.6] text-[#F2EFE8]">
+      <Cabecalho />
+
+      {/* ===== Topo: o vídeo da porta */}
+      <section className="relative flex min-h-[100svh] items-center overflow-hidden lg:min-h-[820px]">
+        <VideoTopo />
+        <div
+          aria-hidden
+          className="absolute inset-0 bg-[linear-gradient(0deg,rgb(10_10_10/0.96)_0%,rgb(10_10_10/0.82)_50%,rgb(10_10_10/0.35)_100%)] md:bg-[linear-gradient(90deg,rgb(10_10_10/0.95)_0%,rgb(10_10_10/0.8)_38%,rgb(10_10_10/0.1)_75%)]"
         />
         <div
           aria-hidden
-          className="absolute inset-0 bg-[linear-gradient(0deg,#0a0a0a_0%,rgb(10_10_10/0.85)_40%,rgb(10_10_10/0.25)_100%)] md:bg-[linear-gradient(90deg,rgb(10_10_10/0.95)_0%,rgb(10_10_10/0.7)_45%,rgb(10_10_10/0.1)_100%)]"
+          className="absolute inset-0 bg-[linear-gradient(0deg,#0A0A0A_0%,rgb(10_10_10/0)_30%)]"
         />
-        <div
-          aria-hidden
-          className="absolute inset-0 bg-[linear-gradient(0deg,#0a0a0a_0%,rgb(10_10_10/0)_40%)]"
-        />
-        <div aria-hidden className="grao absolute inset-0" />
-        <header
-          className="entra relative flex items-center justify-between py-4"
-          style={{ ['--i' as string]: 0 }}
-        >
-          <Assinatura sempreEscuro />
-          <Link
-            href="/entrar"
-            className="sobrelinha min-h-11 content-center rounded-full border border-[rgb(242_239_232/0.35)] px-5 text-[#F2EFE8] hover:bg-[rgb(242_239_232/0.08)]"
-          >
-            Entrar
-          </Link>
-        </header>
-        <div className="relative mt-auto max-w-[640px] pt-40">
-          <p className="rotulo-ouro entra" style={{ ['--i' as string]: 1 }}>
-            A Bíblia inteira em um ano
-          </p>
-          <h1
-            className="frase entra mt-5 text-[clamp(4rem,13vw,8rem)] leading-[0.92] text-[#F2EFE8]"
-            style={{ ['--i' as string]: 2 }}
-          >
-            Volte à base.
-          </h1>
-          <p
-            className="entra mt-6 max-w-[46ch] text-[1.125rem] leading-relaxed text-[#D9D4CA]"
-            style={{ ['--i' as string]: 3 }}
-          >
-            Gênesis ao Apocalipse em 365 dias, um dia de cada vez. Ler, ouvir e orar no mesmo lugar.
-            Se um dia passar, o plano espera por você.
-          </p>
-          <div
-            className="entra mt-10 flex flex-wrap items-center gap-3"
-            style={{ ['--i' as string]: 4 }}
-          >
-            <Link href="/hoje" className="botao-principal">
-              Começar agora
-            </Link>
-            <a href="#um-dia" className="botao-secundario text-[#F2EFE8]">
-              Como funciona
-            </a>
+        <div className="relative mx-auto w-full max-w-[1320px] px-5 pb-20 pt-40 sm:px-10 lg:px-14 lg:pt-[140px]">
+          <div className="flex max-w-[620px] flex-col gap-6">
+            <span className={`${ROTULO} entra text-[#D4A857]`}>A Bíblia inteira em um ano</span>
+            <h1
+              className={`${TITULO} entra text-[clamp(4rem,9vw,7rem)]`}
+              style={{ ['--i' as string]: 1 }}
+            >
+              Volte à base.
+            </h1>
+            <p
+              className="entra m-0 text-[1.1875rem] text-[#D9D4CA] sm:text-[1.25rem]"
+              style={{ ['--i' as string]: 2 }}
+            >
+              Gênesis ao Apocalipse em 365 dias, um dia de cada vez. Ler, ouvir e orar no mesmo
+              lugar, junto com a sua igreja.
+            </p>
+            <div className="entra mt-2 flex flex-wrap gap-3" style={{ ['--i' as string]: 3 }}>
+              <BotaoRastreado href="/hoje" evento="comecar_agora" origem="topo" className={BOTAO}>
+                Começar agora
+              </BotaoRastreado>
+              <a
+                href="#igrejas"
+                className="inline-flex min-h-[58px] items-center justify-center rounded-full border border-[rgb(242_239_232/0.4)] bg-[rgb(10_10_10/0.35)] px-[30px] font-display text-[0.8125rem] font-semibold uppercase tracking-[0.18em] hover:bg-[rgb(242_239_232/0.08)]"
+              >
+                Para igrejas
+              </a>
+            </div>
+            <ul
+              className="entra m-0 mt-1.5 flex list-none flex-wrap gap-x-[22px] gap-y-2 p-0 text-[0.875rem] text-[#D9D4CA]"
+              style={{ ['--i' as string]: 4 }}
+            >
+              {['Grátis', 'Sem cadastro para começar', 'Funciona sem internet'].map((s) => (
+                <li key={s} className="flex items-center gap-2">
+                  <Check />
+                  {s}
+                </li>
+              ))}
+            </ul>
           </div>
-          <p
-            className="entra mt-4 text-[0.8125rem] text-[#B9B4AA]"
-            style={{ ['--i' as string]: 5 }}
-          >
-            Sem cadastro: seu progresso fica no aparelho até você entrar.
-          </p>
+        </div>
+      </section>
+
+      {/* ===== Sem culpa */}
+      <section className="bg-[#F2EFE8] text-[#0A0A0A]">
+        <div className={`${CONTEUDO} flex flex-wrap items-center gap-16`}>
+          <div className="relative min-h-[300px] flex-[1_1_520px] overflow-hidden rounded-lg sm:min-h-[440px]">
+            <Image
+              src="/arte/landing/espera.webp"
+              alt="Mesa com a Bíblia aberta, óculos e café ao lado de uma cadeira vazia, iluminada pela luz da manhã"
+              fill
+              sizes="(min-width: 1024px) 640px, 100vw"
+              className="object-cover"
+            />
+          </div>
+          <div className="flex flex-[1_1_440px] flex-col gap-[22px]">
+            <span className={`${ROTULO} text-[#7A1E3A]`}>Sem culpa</span>
+            <h2 className={`${TITULO} text-[clamp(2.5rem,5.5vw,4rem)]`}>
+              Perdeu um dia? O plano espera por você.
+            </h2>
+            <p className="m-0 text-[#3D3A35]">
+              Quase todo mundo que tentou ler a Bíblia em um ano parou em algum momento. Aqui não
+              existe atraso: o plano só avança quando você marca a leitura, e amanhã você continua
+              de onde parou.
+            </p>
+            <div className="mt-2 grid gap-4 sm:grid-cols-2">
+              <div className="rounded-[16px] bg-[#E8E3D9] p-5">
+                <p className="m-0 font-semibold">Seu ritmo</p>
+                <p className="m-0 mt-1 text-[0.9375rem] text-[#3D3A35]">
+                  O dia 40 é o seu dia 40, quando ele chegar.
+                </p>
+              </div>
+              <div className="rounded-[16px] bg-[#E8E3D9] p-5">
+                <p className="m-0 font-semibold">Progresso salvo</p>
+                <p className="m-0 mt-1 text-[0.9375rem] text-[#3D3A35]">
+                  Fica no aparelho, mesmo sem cadastro.
+                </p>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      {/* ===== Veja o app: capturas reais das telas */}
+      <section id="app" className="scroll-mt-4 bg-[#0A0A0A]">
+        <div className={`${CONTEUDO} flex flex-col gap-14`}>
+          <div className="flex max-w-[720px] flex-col gap-[18px]">
+            <span className={`${ROTULO} text-[#D4A857]`}>Veja o app</span>
+            <h2 className={`${TITULO} text-[clamp(2.5rem,5.5vw,4rem)]`}>
+              Tudo o que você precisa para hoje, numa tela só.
+            </h2>
+          </div>
+          <div className="grid grid-cols-2 gap-x-4 gap-y-10 sm:gap-7 lg:grid-cols-4">
+            {TELAS.map((t) => (
+              <figure key={t.arquivo} className="m-0 flex flex-col gap-[18px]">
+                <div className="relative aspect-[9/18] overflow-hidden rounded-[28px] border-[6px] border-[#1E1E1E] bg-[#0A0A0A] shadow-[0_30px_60px_rgba(0,0,0,0.5)] sm:rounded-[36px] sm:border-8">
+                  <Image
+                    src={`/arte/landing/${t.arquivo}.webp`}
+                    alt={t.alt}
+                    fill
+                    sizes="(min-width: 1024px) 300px, 50vw"
+                    className="object-cover object-top"
+                  />
+                </div>
+                <figcaption>
+                  <p className="m-0 font-semibold">{t.nome}</p>
+                  <p className="m-0 mt-0.5 text-[0.9375rem] text-[#B9B4AA]">{t.texto}</p>
+                </figcaption>
+              </figure>
+            ))}
+          </div>
         </div>
       </section>
 
       {/* ===== Um dia com a Palavra */}
-      <Revela as="section" className="px-4 py-24 sm:px-8 sm:py-32">
-        <div id="um-dia" className="mx-auto max-w-6xl scroll-mt-8">
-          <p className="rotulo-ouro revela">Um dia com a Palavra</p>
-          <h2
-            className="frase revela mt-4 max-w-[20ch] text-[clamp(2.2rem,5vw,3.5rem)] leading-[1.1] text-ink"
-            style={{ ['--i' as string]: 1 }}
-          >
-            Da primeira luz da manhã à última oração da noite.
-          </h2>
-          <ol className="mt-16 grid gap-14 md:grid-cols-3 md:gap-10">
-            {MOMENTOS.map((m, i) => (
-              <li key={m.titulo} className="revela" style={{ ['--i' as string]: i + 2 }}>
-                <div className="relative aspect-[4/3] overflow-hidden rounded-lg">
+      <section className="bg-[#F2EFE8] text-[#0A0A0A]">
+        <div className={`${CONTEUDO} flex flex-col gap-14`}>
+          <div className="flex max-w-[760px] flex-col gap-[18px]">
+            <span className={`${ROTULO} text-[#7A1E3A]`}>Um dia com a Palavra</span>
+            <h2 className={`${TITULO} text-[clamp(2.5rem,5.5vw,4rem)]`}>
+              Da primeira luz da manhã à última oração da noite.
+            </h2>
+          </div>
+          <div className="grid gap-7 md:grid-cols-3">
+            {MOMENTOS.map((m) => (
+              <article key={m.arquivo} className="flex flex-col gap-3.5">
+                <div className="relative aspect-[4/5] overflow-hidden rounded-[20px]">
                   <Image
-                    src={ARTE[m.arte].arquivo}
-                    alt={ARTE[m.arte].alt}
+                    src={`/arte/landing/${m.arquivo}.webp`}
+                    alt={m.alt}
                     fill
                     sizes="(min-width: 768px) 33vw, 100vw"
                     className="object-cover"
-                    style={{ objectPosition: ARTE[m.arte].foco }}
                   />
                 </div>
-                <p className="rotulo-ouro mt-6">{m.quando}</p>
-                <h3 className="frase mt-2 text-[2.25rem] leading-none text-ink">{m.titulo}</h3>
-                <p className="mt-4 text-ink-muted">{m.texto}</p>
-              </li>
+                <span className={`${ROTULO} text-[0.6875rem] text-[#5E5951]`}>{m.quando}</span>
+                <h3 className={`${TITULO} text-[2.5rem]`}>{m.titulo}</h3>
+                <p className="m-0 text-[#3D3A35]">{m.texto}</p>
+              </article>
             ))}
-          </ol>
-        </div>
-      </Revela>
-
-      {/* ===== O ano inteiro em uma linha */}
-      <section id="trilha" className="palco px-4 py-24 sm:px-8 sm:py-32">
-        <div className="mx-auto max-w-6xl">
-          <p className="rotulo-ouro">Plano Dois Trilhos</p>
-          <h2 className="frase mt-4 max-w-[22ch] text-[clamp(2.2rem,5vw,3.5rem)] leading-[1.1] text-ink">
-            1.189 capítulos em 365 dias, em dois trilhos lado a lado.
-          </h2>
-          <p className="mt-6 max-w-[58ch] text-ink-muted">
-            Toque em qualquer dia para ver a leitura. O Antigo Testamento segue em ordem todos os
-            dias; o Novo Testamento acompanha durante a semana e os Salmos chegam no fim de semana.
-          </p>
-          <div className="mt-14">
-            <TrilhaDoAno dias={dias} grupos={nomesDosGrupos} />
           </div>
         </div>
       </section>
 
-      {/* ===== A porta está aberta */}
-      <Revela as="section" className="px-4 py-24 sm:px-8 sm:py-32">
-        <div className="mx-auto grid max-w-6xl items-center gap-14 md:grid-cols-[1fr_1.1fr] md:gap-20">
-          <div className="revela relative aspect-[4/5] overflow-hidden rounded-xl">
-            <Image
-              src={ARTE.ressurreicao.arquivo}
-              alt={ARTE.ressurreicao.alt}
-              fill
-              sizes="(min-width: 768px) 45vw, 100vw"
-              className="object-cover"
-              style={{ objectPosition: ARTE.ressurreicao.foco }}
-            />
-          </div>
-          <div>
-            <p className="sobrelinha revela text-ink-muted" style={{ ['--i' as string]: 1 }}>
-              A marca
-            </p>
-            <h2
-              className="frase revela mt-4 text-[clamp(2.2rem,5vw,3.5rem)] leading-[1.1] text-ink"
-              style={{ ['--i' as string]: 2 }}
-            >
-              A porta está aberta.
+      {/* ===== Plano dois trilhos */}
+      <section className="bg-[#0A0A0A]">
+        <div className={`${CONTEUDO} flex flex-wrap items-center gap-14`}>
+          <div className="flex flex-[1_1_420px] flex-col gap-5">
+            <span className={`${ROTULO} text-[#D4A857]`}>Plano dois trilhos</span>
+            <h2 className={`${TITULO} text-[clamp(2.5rem,5.2vw,3.75rem)]`}>
+              1.189 capítulos em 365 dias, em dois trilhos lado a lado.
             </h2>
-            <p className="revela mt-6 max-w-[48ch] text-ink-muted" style={{ ['--i' as string]: 3 }}>
-              O B esconde a porta de casa. A faixa vinho é a luz acesa na soleira: alguém esperando
-              você voltar. Se um dia passar, o plano espera. A Palavra continua sendo a base.
+            <p className="m-0 text-[#D9D4CA]">
+              O Antigo Testamento segue em ordem todos os dias. O Novo Testamento acompanha de
+              segunda a sexta, e os Salmos chegam no fim de semana. São cerca de 3 capítulos por
+              dia.
             </p>
-            <figure
-              className="revela mt-10 border-l-2 border-detalhe pl-6"
-              style={{ ['--i' as string]: 4 }}
-            >
-              <blockquote className="frase max-w-[40ch] text-[1.5rem] leading-[1.4] text-ink">
-                <TextoComColchetes texto={rocha} />
-              </blockquote>
-              <figcaption className="mt-3 text-[0.8125rem] text-ink-muted">
-                Mateus 7.24 · BLIVRE
-              </figcaption>
-            </figure>
-          </div>
-        </div>
-      </Revela>
-
-      {/* ===== Recursos */}
-      <Revela as="section" className="border-t border-line px-4 py-24 sm:px-8 sm:py-32">
-        <div className="mx-auto max-w-6xl">
-          <p className="rotulo-ouro revela">Tudo no mesmo lugar</p>
-          <div className="mt-12 grid gap-x-10 gap-y-12 sm:grid-cols-2 lg:grid-cols-3">
-            {RECURSOS.map(([titulo, texto], i) => (
-              <div
-                key={titulo}
-                className="revela border-t border-ink pt-6"
-                style={{ ['--i' as string]: i }}
-              >
-                <h3 className="frase text-[1.75rem] leading-tight text-ink">{titulo}</h3>
-                <p className="mt-3 text-ink-muted">{texto}</p>
-              </div>
-            ))}
-          </div>
-        </div>
-      </Revela>
-
-      {/* ===== Para igrejas */}
-      <Revela as="section" className="palco px-4 py-24 sm:px-8 sm:py-32">
-        <div className="mx-auto grid max-w-6xl gap-10 md:grid-cols-[1.2fr_1fr] md:gap-20">
-          <div>
-            <p className="rotulo-ouro revela">Para igrejas</p>
-            <h2
-              className="frase revela mt-4 text-[clamp(2.2rem,5vw,3.5rem)] leading-[1.1] text-ink"
-              style={{ ['--i' as string]: 1 }}
-            >
-              Toda a igreja lendo a mesma porção, no mesmo ritmo.
-            </h2>
           </div>
           <div
-            className="revela space-y-4 self-end text-ink-muted"
-            style={{ ['--i' as string]: 2 }}
+            className="grid flex-[1_1_520px] grid-cols-7 gap-1.5 sm:gap-2"
+            role="table"
+            aria-label="A semana do plano"
           >
-            <p>
-              O plano padrão é o mesmo para todos: quem começa hoje lê com quem começou ontem, e
-              cada um avança no seu ritmo, sem pressa e sem culpa.
+            {SEMANA.map(([dia, segundo]) => (
+              <div key={dia} role="row" className="flex flex-col gap-2">
+                <span
+                  role="columnheader"
+                  className="text-center text-[0.75rem] font-semibold uppercase text-[#B9B4AA]"
+                >
+                  {dia}
+                </span>
+                <span
+                  role="cell"
+                  className="rounded-sm bg-[#1E1E1E] px-0.5 py-4 text-center text-[0.6875rem] font-semibold sm:text-[0.75rem]"
+                >
+                  Antigo
+                </span>
+                <span
+                  role="cell"
+                  className={`rounded-sm px-0.5 py-4 text-center text-[0.6875rem] font-semibold sm:text-[0.75rem] ${segundo === 'Salmos' ? 'bg-[#7A1E3A]' : 'bg-[#2A2A2A] text-[#D9D4CA]'}`}
+                >
+                  {segundo}
+                </span>
+              </div>
+            ))}
+            <p className="col-span-7 m-0 mt-2 text-[0.875rem] text-[#B9B4AA]">
+              Primeiro dia: Gênesis 1 e 2 e Mateus 1.
             </p>
-            <p>
-              Em breve, pastores e líderes poderão montar planos próprios para seus grupos, células
-              e ministérios.
-            </p>
-            <div className="soleira mt-8 w-12" aria-hidden />
           </div>
         </div>
-      </Revela>
+      </section>
+
+      {/* ===== Para pastores e igrejas */}
+      <section id="igrejas" className="scroll-mt-4 bg-[#141414]">
+        <div className={`${CONTEUDO} flex flex-col gap-14`}>
+          <div className="flex flex-wrap items-center gap-14">
+            <div className="flex flex-[1_1_460px] flex-col gap-5">
+              <span className={`${ROTULO} text-[#D4A857]`}>Para pastores e igrejas</span>
+              <h2 className={`${TITULO} text-[clamp(2.5rem,5.2vw,3.75rem)]`}>
+                Toda a igreja lendo a mesma porção, no mesmo ritmo.
+              </h2>
+              <p className="m-0 text-[#D9D4CA]">
+                Com o Estúdio, o pastor monta o plano de leitura da igreja, escreve estudos e
+                devocionais na linha teológica da sua comunidade e publica para a igreja inteira, um
+                ministério ou uma célula.
+              </p>
+              <ul className="m-0 flex list-none flex-col gap-3 p-0">
+                {[
+                  'Planos próprios: escolha livros, ordem, ritmo e data de início',
+                  'Estudos e devocionais em texto ou áudio, assinados pela igreja',
+                  'Painel da igreja e das células, com a leitura de cada membro privada',
+                ].map((b) => (
+                  <li key={b} className="flex gap-3">
+                    <Check tamanho={20} traco={2} />
+                    {b}
+                  </li>
+                ))}
+              </ul>
+              <div className="mt-1.5 flex flex-wrap items-center gap-3.5">
+                <BotaoRastreado
+                  href={CONTATO_IGREJAS}
+                  evento="quero_para_minha_igreja"
+                  origem="igrejas"
+                  className={BOTAO}
+                >
+                  Quero para minha igreja
+                </BotaoRastreado>
+                <span className="rounded-full border border-[#D4A857] px-3 py-1.5 text-[0.75rem] font-semibold text-[#D4A857]">
+                  Estúdio em breve
+                </span>
+              </div>
+            </div>
+            <div className="relative min-h-[460px] flex-[1_1_520px] overflow-hidden rounded-lg">
+              <Image
+                src="/arte/landing/pastor.webp"
+                alt="Pastor preparando um estudo bíblico à mesa, com Bíblia anotada e notebook"
+                fill
+                sizes="(min-width: 1024px) 640px, 100vw"
+                className="object-cover"
+              />
+              <div className="absolute bottom-5 right-5 flex w-[min(300px,calc(100%-40px))] flex-col gap-2.5 rounded-[18px] border border-[#2A2A2A] bg-[rgb(10_10_10/0.88)] p-5">
+                <span className="font-display text-[0.625rem] font-semibold uppercase tracking-[0.2em] text-[#D4A857]">
+                  Estúdio · Novo plano
+                </span>
+                <span className="frase text-[1.625rem] leading-[1.1]">Atos em 28 dias</span>
+                <span className="text-[0.8125rem] text-[#B9B4AA]">
+                  1 capítulo por dia · estudo em áudio aos domingos
+                </span>
+                <div className="flex flex-wrap gap-1.5 text-[0.75rem]">
+                  <span className="rounded-full bg-[#1E1E1E] px-2.5 py-1">Igreja toda</span>
+                  <span className="rounded-full bg-[#7A1E3A] px-2.5 py-1">Células</span>
+                  <span className="rounded-full bg-[#1E1E1E] px-2.5 py-1">Jovens</span>
+                </div>
+                <span
+                  aria-hidden
+                  className="mt-1 rounded-full bg-[#F2EFE8] p-2.5 text-center text-[0.8125rem] font-semibold text-[#0A0A0A]"
+                >
+                  Publicar para as células
+                </span>
+              </div>
+            </div>
+          </div>
+          <div className="relative flex min-h-[380px] items-end overflow-hidden rounded-lg">
+            <Image
+              src="/arte/landing/celula.webp"
+              alt="Grupo de jovens lendo a Bíblia juntos numa sala de estar"
+              fill
+              sizes="(min-width: 1320px) 1210px, 100vw"
+              className="object-cover"
+            />
+            <div
+              aria-hidden
+              className="absolute inset-0 bg-[linear-gradient(0deg,rgb(10_10_10/0.92)_0%,rgb(10_10_10/0.55)_45%,rgb(10_10_10/0)_75%)]"
+            />
+            <p
+              className={`${TITULO} relative max-w-[760px] p-7 text-[clamp(1.75rem,4vw,2.5rem)] sm:p-10`}
+            >
+              Na célula, cada um vê quem já leu hoje. Sem cobrança, com cuidado.
+            </p>
+          </div>
+        </div>
+      </section>
+
+      {/* ===== Perguntas frequentes */}
+      <section id="perguntas" className="scroll-mt-4 bg-[#F2EFE8] text-[#0A0A0A]">
+        <div className="mx-auto flex max-w-[980px] flex-col gap-9 px-5 py-24 sm:px-10 lg:px-14 lg:py-[120px]">
+          <div className="flex flex-col gap-3.5">
+            <span className={`${ROTULO} text-[#7A1E3A]`}>Perguntas frequentes</span>
+            <h2 className={`${TITULO} text-[clamp(2.5rem,5vw,3.5rem)]`}>Antes de começar.</h2>
+          </div>
+          <div className="flex flex-col border-t border-[#CFC9BD]">
+            {PERGUNTAS.map(([p, r]) => (
+              <details key={p} className="group border-b border-[#CFC9BD] py-6">
+                <summary className="flex cursor-pointer list-none items-center justify-between gap-4 rounded-sm text-[1.25rem] font-semibold [&::-webkit-details-marker]:hidden">
+                  {p}
+                  <span
+                    aria-hidden
+                    className="text-[1.5rem] leading-none text-[#7A1E3A] transition-transform group-open:rotate-45"
+                  >
+                    +
+                  </span>
+                </summary>
+                <p className="m-0 mt-3 text-[#3D3A35]">{r}</p>
+              </details>
+            ))}
+          </div>
+        </div>
+      </section>
 
       {/* ===== Fechamento */}
-      <section className="px-4 pb-16 pt-24 text-center sm:px-8 sm:pt-32">
-        <figure className="mx-auto max-w-3xl">
-          <blockquote className="frase text-[clamp(1.8rem,4.5vw,2.8rem)] leading-[1.3] text-ink">
-            <TextoComColchetes texto={fim} />
-          </blockquote>
-          <figcaption className="mt-4 text-[0.8125rem] text-ink-muted">
-            Apocalipse 22.21 · BLIVRE · Dia 364
-          </figcaption>
-        </figure>
-        <Link href="/hoje" className="botao-principal mt-14">
-          Começar agora
-        </Link>
-        <nav aria-label="Rodapé" className="mt-16 flex justify-center gap-8">
-          <Link
-            href="/sobre"
-            className="sobrelinha min-h-11 content-center text-ink-muted hover:text-ink"
+      <section className="relative flex min-h-[620px] items-center justify-center overflow-hidden text-center">
+        <Image
+          src="/arte/landing/amanhecer.webp"
+          alt="Amanhecer sobre um lago, com o sol refletido na água"
+          fill
+          sizes="100vw"
+          className="object-cover"
+        />
+        <div
+          aria-hidden
+          className="absolute inset-0 bg-[linear-gradient(180deg,rgb(10_10_10/0.9)_0%,rgb(10_10_10/0.6)_60%,rgb(10_10_10/0.85)_100%)]"
+        />
+        <div className="relative flex max-w-[860px] flex-col items-center gap-[26px] px-6 py-20 sm:px-10">
+          <p className={`${TITULO} text-[clamp(2.25rem,5.5vw,3.75rem)]`}>
+            “A graça do nosso Senhor Jesus Cristo seja com todos.”
+          </p>
+          <span className="text-[0.9375rem] text-[#D9D4CA]">
+            Apocalipse 22.21 · o último versículo do seu ano
+          </span>
+          <BotaoRastreado
+            href="/hoje"
+            evento="comecar_agora"
+            origem="fechamento"
+            className={`${BOTAO} mt-2.5`}
           >
-            Sobre
-          </Link>
-          <Link
-            href="/entrar"
-            className="sobrelinha min-h-11 content-center text-ink-muted hover:text-ink"
-          >
-            Entrar
-          </Link>
-        </nav>
+            Começar pelo dia 1
+          </BotaoRastreado>
+        </div>
       </section>
-      <Rodape />
+
+      {/* ===== Rodapé */}
+      <footer className="border-t border-[#1E1E1E]">
+        <div className="mx-auto flex max-w-[1320px] flex-wrap items-center justify-between gap-6 px-5 py-12 text-[0.875rem] text-[#B9B4AA] sm:px-10 lg:px-14">
+          <div className="flex items-center gap-3">
+            <img src="/brand/svg/simbolo-escuro.svg" alt="" width={22} height={27} />
+            <span>Back to Base · Feito em Palmas-TO</span>
+          </div>
+          <nav aria-label="Rodapé" className="flex flex-wrap gap-x-6 gap-y-2">
+            <Link href="/sobre" className="min-h-11 content-center hover:text-[#F2EFE8]">
+              Sobre
+            </Link>
+            <a href="#igrejas" className="min-h-11 content-center hover:text-[#F2EFE8]">
+              Para igrejas
+            </a>
+            <Link href="/privacidade" className="min-h-11 content-center hover:text-[#F2EFE8]">
+              Privacidade
+            </Link>
+            <Link href="/termos" className="min-h-11 content-center hover:text-[#F2EFE8]">
+              Termos
+            </Link>
+            <Link href="/entrar" className="min-h-11 content-center hover:text-[#F2EFE8]">
+              Entrar
+            </Link>
+          </nav>
+          <p className="m-0 w-full text-[0.75rem] leading-relaxed text-[#8F8A82]">
+            {CREDITO_TEXTO_BIBLICO}
+          </p>
+        </div>
+      </footer>
     </main>
   );
 }
