@@ -3,16 +3,16 @@
 /** Estados obrigatórios em toda tela: carregando, vazio, erro com tentar de novo, offline. */
 export function Carregando({ texto = 'Carregando…' }: { texto?: string }) {
   return (
-    <div
-      role="status"
-      className="flex min-h-[40vh] flex-col items-center justify-center gap-4 text-ink-muted"
-    >
-      <span
-        className="h-8 w-8 animate-spin rounded-full border-2 border-line border-t-accent motion-reduce:animate-none"
-        aria-hidden
-      />
-      <span className="text-[0.9375rem]">{texto}</span>
-    </div>
+    <main className="flex min-h-[40vh] flex-col items-center justify-center gap-4 text-ink-muted">
+      <h1 className="sr-only">Back to Base</h1>
+      <div role="status" className="flex flex-col items-center gap-4">
+        <span
+          className="h-8 w-8 animate-spin rounded-full border-2 border-line border-t-accent motion-reduce:animate-none"
+          aria-hidden
+        />
+        <span className="text-[0.9375rem]">{texto}</span>
+      </div>
+    </main>
   );
 }
 

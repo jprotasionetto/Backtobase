@@ -20,6 +20,7 @@ import { Carregando } from '@/components/app/Estados';
 import { EstudoPrevia } from '@/components/app/EstudoPrevia';
 import { IconeAvancar, IconeCheck, IconeVoltar } from '@/components/app/Icones';
 import { Porta } from '@/components/app/Porta';
+import { VersiculoParaLevar } from '@/components/app/VersiculoParaLevar';
 import { useLeitor } from '@/lib/leitor';
 import { useMarcarDia } from '@/lib/marcar-dia';
 
@@ -218,6 +219,8 @@ export default function Hoje() {
         </div>
       </section>
 
+      <VersiculoParaLevar dia={dia} />
+
       {/* Ouvir */}
       <section aria-labelledby="t-ouvir" className="mt-14">
         <h2 id="t-ouvir" className="sobrelinha text-ink-muted">
@@ -240,6 +243,27 @@ export default function Hoje() {
         <div className="mt-8">
           <EstudoPrevia dia={dia} />
         </div>
+      </section>
+
+      {/* À noite: a oração guiada com o estudo do dia */}
+      <section aria-labelledby="t-noite" className="mt-14">
+        <Link
+          href={`/oracao?dia=${dia}`}
+          className="group flex items-center justify-between gap-6 border border-line px-6 py-7 transition-colors hover:border-ink-muted"
+        >
+          <span>
+            <span id="t-noite" className="sobrelinha block text-ink-muted">
+              À noite
+            </span>
+            <span className="frase mt-2 block text-[2rem] leading-tight text-ink">
+              Oração guiada
+            </span>
+            <span className="mt-2 block text-[0.9375rem] text-ink-muted">
+              Pausa, gratidão, pedido e entrega. Uns cinco minutos.
+            </span>
+          </span>
+          <IconeAvancar className="h-6 w-6 shrink-0 text-ink transition-transform group-hover:translate-x-1" />
+        </Link>
       </section>
 
       {/* Caminho percorrido */}

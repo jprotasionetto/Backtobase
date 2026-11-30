@@ -1,12 +1,19 @@
 'use client';
 
-import { livroPorAb, parseReferencia, type ResultadoBusca } from '@back-to-base/core';
+import {
+  livroPorAb,
+  normalizarBusca,
+  parseReferencia,
+  rotuloReferencia,
+  type ResultadoBusca,
+} from '@back-to-base/core';
 import { livros, secoes } from '@back-to-base/data';
 import { useRouter, useSearchParams } from 'next/navigation';
 import { Suspense, useEffect, useRef, useState } from 'react';
 import { useAviso } from '@/components/app/Avisos';
 import { Carregando } from '@/components/app/Estados';
 import { IconeAvancar, IconeBusca, IconeVoltar } from '@/components/app/Icones';
+import { IndiceLivros } from '@/components/app/IndiceLivros';
 import { ControleFonte } from '@/components/app/ControleFonte';
 import { CREDITO_BLIVRE, Leitor, NOTA_COLCHETES } from '@/components/app/Leitor';
 import { useLeitor } from '@/lib/leitor';
@@ -35,7 +42,8 @@ function Biblia() {
   const avisar = useAviso();
   const { lidos, alternar } = useLeitor();
   const [pos, setPos] = useState<{ ab: string; cap: number } | null>(null);
-  const [irPara, setIrPara] = useState('');
+  const [indiceAberto, setIndiceAberto] = useState(false);
+  const campoBusca = useRef<HTMLInputElement>(null);
   const [consulta, setConsulta] = useState('');
   const [busca, setBusca] = useState<{
     estado: 'parado' | 'buscando' | 'pronto' | 'erro';
@@ -77,6 +85,19 @@ function Biblia() {
 
   useEffect(() => () => worker.current?.terminate(), []);
 
+  // Busca enquanto digita: referência e livros na hora; palavras a partir de 3 letras.
+  const q = consulta.trim();
+  const refDigitada = q ? parseReferencia(q) : null;
+  useEffect(() => {
+    if (q.length < 3 || refDigitada) {
+      if (!q) setBusca({ estado: 'parado', total: 0, resultados: [] });
+      return;
+    }
+    const t = setTimeout(() => executarBusca(q), 300);
+    return () => clearTimeout(t);
+    // executarBusca só usa refs estáveis
+  }, [q, !!refDigitada]);
+
   if (!pos) return <Carregando />;
   const livro = livroPorAb(pos.ab);
   if (!livro) return null;
@@ -99,16 +120,9 @@ function Biblia() {
         ? { ab: livros[idx + 1]?.ab ?? 'Ap', cap: 1 }
         : null;
 
-  function enviarIrPara(e: React.FormEvent) {
-    e.preventDefault();
-    const r = parseReferencia(irPara);
-    if (!r)
-      return avisar(
-        'Não encontrei essa referência. Tente “Jo 3.16”, “Sl 23” ou “1 Coríntios 13”.',
-        'erro',
-      );
+  function irParaReferencia(r: NonNullable<ReturnType<typeof parseReferencia>>) {
     ir(r.livro.ab, r.capitulo);
-    setIrPara('');
+    setConsulta('');
     if (r.versiculoInicio)
       setTimeout(
         () =>
@@ -121,15 +135,12 @@ function Biblia() {
       );
   }
 
-  function buscar(e: React.FormEvent) {
-    e.preventDefault();
-    const q = consulta.trim();
-    if (q.length < 2) return;
+  function executarBusca(texto: string) {
     worker.current ??= new Worker(new URL('../../../lib/busca.worker.ts', import.meta.url), {
       type: 'module',
     });
     const meu = ++pedido.current;
-    setBusca({ estado: 'buscando', total: 0, resultados: [] });
+    setBusca((b) => ({ ...b, estado: 'buscando' }));
     worker.current.onmessage = (m: MessageEvent) => {
       const d = m.data as {
         tipo: string;
@@ -154,7 +165,37 @@ function Biblia() {
         });
       setBusca({ estado: 'pronto', total: d.total, resultados: d.resultados });
     };
-    worker.current.postMessage({ id: meu, consulta: q });
+    worker.current.postMessage({ id: meu, consulta: texto });
+  }
+
+  const nq = normalizarBusca(q);
+  const livrosSugeridos =
+    nq && !/\d\s*$/.test(nq) && !refDigitada
+      ? livros
+          .filter((l) => normalizarBusca(l.nome).startsWith(nq) || normalizarBusca(l.ab) === nq)
+          .slice(0, 6)
+      : [];
+
+  function enviar(e: React.FormEvent) {
+    e.preventDefault();
+    if (refDigitada) return irParaReferencia(refDigitada);
+    const unico = livrosSugeridos.length === 1 ? livrosSugeridos[0] : undefined;
+    if (unico) {
+      ir(unico.ab, 1);
+      return setConsulta('');
+    }
+    if (/\d/.test(q))
+      return avisar(
+        'Não encontrei essa referência. Tente “Jo 3.16”, “Sl 23” ou “1 Coríntios 13”.',
+        'erro',
+      );
+    if (q.length >= 2) executarBusca(q);
+  }
+
+  /** Toque duplo no texto: volta para a busca (como no NeuBible). */
+  function focarBusca() {
+    window.scrollTo({ top: 0, behavior: 'smooth' });
+    setTimeout(() => campoBusca.current?.focus(), 250);
   }
 
   const campo =
@@ -194,43 +235,61 @@ function Biblia() {
         <h1 className="sobrelinha flex min-h-11 items-center pr-28 pt-1 text-ink-muted md:pr-0">
           Bíblia completa
         </h1>
-        <div className="mt-4 grid gap-3 sm:grid-cols-2">
-          <form onSubmit={enviarIrPara} role="search" aria-label="Ir para referência">
-            <label htmlFor="ir-para" className="sr-only">
-              Ir para
-            </label>
-            <input
-              id="ir-para"
-              className={campo}
-              value={irPara}
-              onChange={(e) => setIrPara(e.target.value)}
-              placeholder="Ir para: Jo 3.16, Sl 23"
-            />
-          </form>
-          <form onSubmit={buscar} role="search" aria-label="Buscar no texto" className="relative">
-            <label htmlFor="busca" className="sr-only">
-              Buscar palavras
-            </label>
-            <input
-              id="busca"
-              type="search"
-              className={`${campo} pr-12`}
-              value={consulta}
-              onChange={(e) => setConsulta(e.target.value)}
-              placeholder="Buscar: amou o mundo"
-            />
-            <button
-              type="submit"
-              aria-label="Buscar"
-              className="absolute right-1 top-0 grid h-11 w-11 place-items-center text-ink-muted"
-            >
-              <IconeBusca />
-            </button>
-          </form>
-        </div>
+        <form
+          onSubmit={enviar}
+          role="search"
+          aria-label="Buscar na Bíblia"
+          className="relative mt-4"
+        >
+          <label htmlFor="busca" className="sr-only">
+            Livro, referência ou palavra
+          </label>
+          <IconeBusca className="pointer-events-none absolute left-4 top-1/2 h-5 w-5 -translate-y-1/2 text-ink-muted" />
+          <input
+            ref={campoBusca}
+            id="busca"
+            type="search"
+            autoComplete="off"
+            className={`${campo} min-h-12 pl-12`}
+            value={consulta}
+            onChange={(e) => setConsulta(e.target.value)}
+            placeholder="Livro, referência ou palavra"
+            aria-describedby="dica-busca"
+          />
+          <p id="dica-busca" className="mt-2 text-[0.75rem] text-ink-muted">
+            Ex.: Romanos, Jo 3.16 ou amou o mundo. Toque duas vezes no texto para voltar aqui.
+          </p>
+        </form>
+
+        {(refDigitada || livrosSugeridos.length > 0) && (
+          <div className="mt-4 flex flex-wrap gap-2" aria-label="Sugestões">
+            {refDigitada && (
+              <button
+                type="button"
+                onClick={() => irParaReferencia(refDigitada)}
+                className="botao-principal min-h-11"
+              >
+                Ir para {rotuloReferencia(refDigitada, true)}
+              </button>
+            )}
+            {livrosSugeridos.map((l) => (
+              <button
+                key={l.ab}
+                type="button"
+                onClick={() => {
+                  ir(l.ab, 1);
+                  setConsulta('');
+                }}
+                className="frase min-h-11 rounded-sm border border-line px-4 text-[1.25rem] text-ink hover:border-ink-muted"
+              >
+                {l.nome}
+              </button>
+            ))}
+          </div>
+        )}
 
         {busca.estado !== 'parado' && (
-          <section aria-live="polite" className="mt-5 rounded-md bg-surface p-4 shadow-card">
+          <section aria-live="polite" className="mt-5 border border-line p-4">
             <div className="flex items-center justify-between">
               <h2 className="font-semibold text-ink">
                 {busca.estado === 'buscando'
@@ -241,7 +300,10 @@ function Biblia() {
               </h2>
               <button
                 type="button"
-                onClick={() => setBusca({ estado: 'parado', total: 0, resultados: [] })}
+                onClick={() => {
+                  setBusca({ estado: 'parado', total: 0, resultados: [] });
+                  setConsulta('');
+                }}
                 className="min-h-11 px-2 text-[0.8125rem] font-semibold text-ink-muted"
               >
                 Fechar
@@ -258,11 +320,12 @@ function Biblia() {
                     type="button"
                     onClick={() => {
                       ir(r.ab, r.capitulo);
+                      setConsulta('');
                       setBusca((b) => ({ ...b, estado: 'parado' }));
                     }}
                     className="w-full py-3 text-left"
                   >
-                    <span className="font-ui text-[0.8125rem] font-semibold text-accent-text">
+                    <span className="sobrelinha text-ink-muted">
                       {livroPorAb(r.ab)?.nome} {r.capitulo}.{r.versiculo}
                     </span>
                     <span className="mt-1 block font-read text-[1rem] leading-relaxed text-ink">
@@ -277,21 +340,15 @@ function Biblia() {
 
         {/* Livro e capítulos */}
         <div className="mt-8">
-          <label htmlFor="livro" className="sr-only">
-            Livro
-          </label>
-          <select
-            id="livro"
-            value={pos.ab}
-            onChange={(e) => ir(e.target.value, 1)}
-            className="min-h-11 w-full rounded-md border border-line bg-surface px-3 font-display text-[1.5rem] uppercase text-ink lg:hidden"
+          <button
+            type="button"
+            onClick={() => setIndiceAberto(true)}
+            aria-haspopup="dialog"
+            className="flex min-h-14 w-full items-center justify-between gap-4 border-y border-line text-left lg:hidden"
           >
-            {livros.map((l) => (
-              <option key={l.ab} value={l.ab}>
-                {l.nome}
-              </option>
-            ))}
-          </select>
+            <span className="titulo-marca text-[1.25rem] text-ink">{livro.nome}</span>
+            <span className="text-[0.8125rem] text-ink-muted">Trocar livro</span>
+          </button>
           <h2 className="hidden titulo-marca text-[1.375rem] text-ink lg:block">{livro.nome}</h2>
           <nav aria-label="Capítulos" className="mt-4 flex flex-wrap gap-1.5">
             {Array.from({ length: livro.caps }, (_, i) => i + 1).map((c) => (
@@ -321,7 +378,7 @@ function Biblia() {
           </p>
           <ControleFonte />
         </div>
-        <div className="mt-6">
+        <div className="mt-6" onDoubleClick={focarBusca}>
           <Leitor key={id} capitulos={[{ ab: pos.ab, capitulo: pos.cap }]} />
         </div>
         <p className="mt-8 text-[0.8125rem] text-ink-muted">{NOTA_COLCHETES}</p>
@@ -358,6 +415,16 @@ function Biblia() {
         </div>
         <p className="mt-12 text-[0.75rem] leading-relaxed text-ink-muted">{CREDITO_BLIVRE}</p>
       </div>
+      {indiceAberto && (
+        <IndiceLivros
+          atual={pos.ab}
+          aoEscolher={(ab) => {
+            setIndiceAberto(false);
+            ir(ab, 1);
+          }}
+          aoFechar={() => setIndiceAberto(false)}
+        />
+      )}
     </main>
   );
 }
