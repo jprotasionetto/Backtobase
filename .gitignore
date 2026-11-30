@@ -1,0 +1,13 @@
+node_modules/
+dist/
+.next/
+.turbo/
+packages/data/generated/
+apps/web/public/biblia/
+apps/web/public/sw.js*
+.env
+.env.local
+*.log
+playwright-report/
+test-results/
+supabase/.temp/

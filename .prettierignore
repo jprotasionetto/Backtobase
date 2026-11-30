@@ -1,0 +1,5 @@
+reference/
+docs/
+packages/data/raw/
+packages/data/generated/
+pnpm-lock.yaml

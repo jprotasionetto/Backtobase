@@ -1,0 +1,103 @@
+/* Back to Base: tokens transcritos do guia de identidade visual (seção D), mais o modo automático. */
+@import url('https://fonts.googleapis.com/css2?family=Anton&family=Literata:ital,opsz,wght@0,7..72,400;0,7..72,600;1,7..72,400&family=Outfit:wght@400;500;600;700;800&family=Playfair+Display:ital,wght@1,500&display=swap');
+
+:root {
+  /* Cores de marca (fixas) */
+  --bb-noite: #0E0C10;
+  --bb-creme-papel: #F7F2E9;
+  --bb-creme-cartao: #F3ECDF;
+  --bb-branco: #FFFFFF;
+  --bb-laranja: #FE5502;
+  --bb-laranja-profundo: #C2410C;
+  --bb-laranja-claro: #FF7A3D;
+  --bb-ambar: #F28637;
+  --bb-petroleo: #0A537D;
+  --bb-azul-noite: #05367C;
+  --bb-teal: #02C99B;
+  --bb-teal-escuro: #007A5E;
+  --bb-ceu: #60ADD8;
+  --bb-halo: conic-gradient(from 200deg, #E3502D, #C5DCB1, #60ADD8, #EABCEB, #E3502D);
+  --bb-palco: radial-gradient(120% 80% at 50% 0%, rgb(254 85 2 / 0.35), transparent 60%), linear-gradient(180deg, #0E0C10, #0E0C10);
+
+  /* Tema claro (padrão) */
+  --bg: var(--bb-creme-papel);
+  --surface: #FFFFFF;
+  --surface-2: var(--bb-creme-cartao);
+  --border: #E8E1D5;
+  --text: #1A1619;
+  --text-muted: #6B6570;
+  --accent: var(--bb-laranja);
+  --accent-text: var(--bb-laranja-profundo);
+  --on-accent: var(--bb-noite);
+  --success: var(--bb-teal-escuro);
+  --info: var(--bb-petroleo);
+  --focus: var(--bb-petroleo);
+
+  /* Tipografia */
+  --font-ui: 'Outfit', system-ui, sans-serif;
+  --font-display: 'Anton', 'Bebas Neue', Impact, sans-serif;
+  --font-read: 'Literata', Georgia, serif;
+  --font-accent: 'Playfair Display', Georgia, serif;
+  --fs-display: 3.5rem;
+  --fs-h1: 2.25rem;
+  --fs-h2: 1.75rem;
+  --fs-h3: 1.3125rem;
+  --fs-read: 1.1875rem;   /* usuário ajusta de 16 a 24px */
+  --fs-verse: 1.375rem;
+  --fs-body: 1rem;
+  --fs-caption: 0.8125rem;
+  --fs-eyebrow: 0.75rem;
+  --lh-read: 1.7;
+  --measure: 66ch;
+
+  /* Espaço, raio, sombra */
+  --space-1: 4px; --space-2: 8px; --space-3: 12px; --space-4: 16px;
+  --space-5: 24px; --space-6: 32px; --space-7: 48px; --space-8: 64px;
+  --radius-sm: 6px; --radius-md: 12px; --radius-lg: 20px; --radius-pill: 999px;
+  --shadow-card: 0 1px 2px rgb(14 12 16 / 0.06), 0 4px 16px rgb(14 12 16 / 0.06);
+  --shadow-float: 0 8px 32px rgb(14 12 16 / 0.18);
+  --glow-accent: 0 0 0 4px rgb(254 85 2 / 0.18);
+
+  /* Movimento */
+  --dur-fast: 150ms; --dur-base: 250ms;
+}
+
+/* Escuro: escolhido pelo usuário */
+:root[data-theme="dark"] {
+  --bg: var(--bb-noite);
+  --surface: #18151B;
+  --surface-2: #2A252D;
+  --border: #2A252D;
+  --text: #EDE6DA;
+  --text-muted: #A49CA6;
+  --accent: var(--bb-laranja);
+  --accent-text: var(--bb-laranja-claro);
+  --on-accent: var(--bb-noite);
+  --success: var(--bb-teal);
+  --info: var(--bb-ceu);
+  --focus: var(--bb-ceu);
+  --shadow-card: 0 1px 2px rgb(0 0 0 / 0.4);
+  color-scheme: dark;
+}
+/* Escuro: automático pelo sistema (quando o usuário não fixou o claro) */
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) {
+    --bg: var(--bb-noite);
+    --surface: #18151B;
+    --surface-2: #2A252D;
+    --border: #2A252D;
+    --text: #EDE6DA;
+    --text-muted: #A49CA6;
+    --accent: var(--bb-laranja);
+    --accent-text: var(--bb-laranja-claro);
+    --on-accent: var(--bb-noite);
+    --success: var(--bb-teal);
+    --info: var(--bb-ceu);
+    --focus: var(--bb-ceu);
+    --shadow-card: 0 1px 2px rgb(0 0 0 / 0.4);
+    color-scheme: dark;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  :root { --dur-fast: 0ms; --dur-base: 0ms; }
+}

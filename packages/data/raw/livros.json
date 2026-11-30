@@ -1,0 +1,532 @@
+{
+ "antigo": [
+  {
+   "ab": "Gn",
+   "nome": "Gênesis",
+   "caps": 50,
+   "usfm": "GEN"
+  },
+  {
+   "ab": "Êx",
+   "nome": "Êxodo",
+   "caps": 40,
+   "usfm": "EXO"
+  },
+  {
+   "ab": "Lv",
+   "nome": "Levítico",
+   "caps": 27,
+   "usfm": "LEV"
+  },
+  {
+   "ab": "Nm",
+   "nome": "Números",
+   "caps": 36,
+   "usfm": "NUM"
+  },
+  {
+   "ab": "Dt",
+   "nome": "Deuteronômio",
+   "caps": 34,
+   "usfm": "DEU"
+  },
+  {
+   "ab": "Js",
+   "nome": "Josué",
+   "caps": 24,
+   "usfm": "JOS"
+  },
+  {
+   "ab": "Jz",
+   "nome": "Juízes",
+   "caps": 21,
+   "usfm": "JDG"
+  },
+  {
+   "ab": "Rt",
+   "nome": "Rute",
+   "caps": 4,
+   "usfm": "RUT"
+  },
+  {
+   "ab": "1Sm",
+   "nome": "1 Samuel",
+   "caps": 31,
+   "usfm": "1SA"
+  },
+  {
+   "ab": "2Sm",
+   "nome": "2 Samuel",
+   "caps": 24,
+   "usfm": "2SA"
+  },
+  {
+   "ab": "1Rs",
+   "nome": "1 Reis",
+   "caps": 22,
+   "usfm": "1KI"
+  },
+  {
+   "ab": "2Rs",
+   "nome": "2 Reis",
+   "caps": 25,
+   "usfm": "2KI"
+  },
+  {
+   "ab": "1Cr",
+   "nome": "1 Crônicas",
+   "caps": 29,
+   "usfm": "1CH"
+  },
+  {
+   "ab": "2Cr",
+   "nome": "2 Crônicas",
+   "caps": 36,
+   "usfm": "2CH"
+  },
+  {
+   "ab": "Ed",
+   "nome": "Esdras",
+   "caps": 10,
+   "usfm": "EZR"
+  },
+  {
+   "ab": "Ne",
+   "nome": "Neemias",
+   "caps": 13,
+   "usfm": "NEH"
+  },
+  {
+   "ab": "Et",
+   "nome": "Ester",
+   "caps": 10,
+   "usfm": "EST"
+  },
+  {
+   "ab": "Jó",
+   "nome": "Jó",
+   "caps": 42,
+   "usfm": "JOB"
+  },
+  {
+   "ab": "Sl",
+   "nome": "Salmos",
+   "caps": 150,
+   "usfm": "PSA"
+  },
+  {
+   "ab": "Pv",
+   "nome": "Provérbios",
+   "caps": 31,
+   "usfm": "PRO"
+  },
+  {
+   "ab": "Ec",
+   "nome": "Eclesiastes",
+   "caps": 12,
+   "usfm": "ECC"
+  },
+  {
+   "ab": "Ct",
+   "nome": "Cantares",
+   "caps": 8,
+   "usfm": "SNG"
+  },
+  {
+   "ab": "Is",
+   "nome": "Isaías",
+   "caps": 66,
+   "usfm": "ISA"
+  },
+  {
+   "ab": "Jr",
+   "nome": "Jeremias",
+   "caps": 52,
+   "usfm": "JER"
+  },
+  {
+   "ab": "Lm",
+   "nome": "Lamentações",
+   "caps": 5,
+   "usfm": "LAM"
+  },
+  {
+   "ab": "Ez",
+   "nome": "Ezequiel",
+   "caps": 48,
+   "usfm": "EZK"
+  },
+  {
+   "ab": "Dn",
+   "nome": "Daniel",
+   "caps": 12,
+   "usfm": "DAN"
+  },
+  {
+   "ab": "Os",
+   "nome": "Oseias",
+   "caps": 14,
+   "usfm": "HOS"
+  },
+  {
+   "ab": "Jl",
+   "nome": "Joel",
+   "caps": 3,
+   "usfm": "JOL"
+  },
+  {
+   "ab": "Am",
+   "nome": "Amós",
+   "caps": 9,
+   "usfm": "AMO"
+  },
+  {
+   "ab": "Ob",
+   "nome": "Obadias",
+   "caps": 1,
+   "usfm": "OBA"
+  },
+  {
+   "ab": "Jn",
+   "nome": "Jonas",
+   "caps": 4,
+   "usfm": "JON"
+  },
+  {
+   "ab": "Mq",
+   "nome": "Miqueias",
+   "caps": 7,
+   "usfm": "MIC"
+  },
+  {
+   "ab": "Na",
+   "nome": "Naum",
+   "caps": 3,
+   "usfm": "NAM"
+  },
+  {
+   "ab": "Hc",
+   "nome": "Habacuque",
+   "caps": 3,
+   "usfm": "HAB"
+  },
+  {
+   "ab": "Sf",
+   "nome": "Sofonias",
+   "caps": 3,
+   "usfm": "ZEP"
+  },
+  {
+   "ab": "Ag",
+   "nome": "Ageu",
+   "caps": 2,
+   "usfm": "HAG"
+  },
+  {
+   "ab": "Zc",
+   "nome": "Zacarias",
+   "caps": 14,
+   "usfm": "ZEC"
+  },
+  {
+   "ab": "Ml",
+   "nome": "Malaquias",
+   "caps": 4,
+   "usfm": "MAL"
+  }
+ ],
+ "novo": [
+  {
+   "ab": "Mt",
+   "nome": "Mateus",
+   "caps": 28,
+   "usfm": "MAT"
+  },
+  {
+   "ab": "Mc",
+   "nome": "Marcos",
+   "caps": 16,
+   "usfm": "MRK"
+  },
+  {
+   "ab": "Lc",
+   "nome": "Lucas",
+   "caps": 24,
+   "usfm": "LUK"
+  },
+  {
+   "ab": "Jo",
+   "nome": "João",
+   "caps": 21,
+   "usfm": "JHN"
+  },
+  {
+   "ab": "At",
+   "nome": "Atos",
+   "caps": 28,
+   "usfm": "ACT"
+  },
+  {
+   "ab": "Rm",
+   "nome": "Romanos",
+   "caps": 16,
+   "usfm": "ROM"
+  },
+  {
+   "ab": "1Co",
+   "nome": "1 Coríntios",
+   "caps": 16,
+   "usfm": "1CO"
+  },
+  {
+   "ab": "2Co",
+   "nome": "2 Coríntios",
+   "caps": 13,
+   "usfm": "2CO"
+  },
+  {
+   "ab": "Gl",
+   "nome": "Gálatas",
+   "caps": 6,
+   "usfm": "GAL"
+  },
+  {
+   "ab": "Ef",
+   "nome": "Efésios",
+   "caps": 6,
+   "usfm": "EPH"
+  },
+  {
+   "ab": "Fp",
+   "nome": "Filipenses",
+   "caps": 4,
+   "usfm": "PHP"
+  },
+  {
+   "ab": "Cl",
+   "nome": "Colossenses",
+   "caps": 4,
+   "usfm": "COL"
+  },
+  {
+   "ab": "1Ts",
+   "nome": "1 Tessalonicenses",
+   "caps": 5,
+   "usfm": "1TH"
+  },
+  {
+   "ab": "2Ts",
+   "nome": "2 Tessalonicenses",
+   "caps": 3,
+   "usfm": "2TH"
+  },
+  {
+   "ab": "1Tm",
+   "nome": "1 Timóteo",
+   "caps": 6,
+   "usfm": "1TI"
+  },
+  {
+   "ab": "2Tm",
+   "nome": "2 Timóteo",
+   "caps": 4,
+   "usfm": "2TI"
+  },
+  {
+   "ab": "Tt",
+   "nome": "Tito",
+   "caps": 3,
+   "usfm": "TIT"
+  },
+  {
+   "ab": "Fm",
+   "nome": "Filemom",
+   "caps": 1,
+   "usfm": "PHM"
+  },
+  {
+   "ab": "Hb",
+   "nome": "Hebreus",
+   "caps": 13,
+   "usfm": "HEB"
+  },
+  {
+   "ab": "Tg",
+   "nome": "Tiago",
+   "caps": 5,
+   "usfm": "JAS"
+  },
+  {
+   "ab": "1Pe",
+   "nome": "1 Pedro",
+   "caps": 5,
+   "usfm": "1PE"
+  },
+  {
+   "ab": "2Pe",
+   "nome": "2 Pedro",
+   "caps": 3,
+   "usfm": "2PE"
+  },
+  {
+   "ab": "1Jo",
+   "nome": "1 João",
+   "caps": 5,
+   "usfm": "1JN"
+  },
+  {
+   "ab": "2Jo",
+   "nome": "2 João",
+   "caps": 1,
+   "usfm": "2JN"
+  },
+  {
+   "ab": "3Jo",
+   "nome": "3 João",
+   "caps": 1,
+   "usfm": "3JN"
+  },
+  {
+   "ab": "Jd",
+   "nome": "Judas",
+   "caps": 1,
+   "usfm": "JUD"
+  },
+  {
+   "ab": "Ap",
+   "nome": "Apocalipse",
+   "caps": 22,
+   "usfm": "REV"
+  }
+ ],
+ "secoes": [
+  {
+   "testamento": "at",
+   "titulo": "Antigo Testamento",
+   "grupos": [
+    {
+     "nome": "Pentateuco",
+     "livros": [
+      "Gn",
+      "Êx",
+      "Lv",
+      "Nm",
+      "Dt"
+     ]
+    },
+    {
+     "nome": "Livros históricos",
+     "livros": [
+      "Js",
+      "Jz",
+      "Rt",
+      "1Sm",
+      "2Sm",
+      "1Rs",
+      "2Rs",
+      "1Cr",
+      "2Cr",
+      "Ed",
+      "Ne",
+      "Et"
+     ]
+    },
+    {
+     "nome": "Poéticos e sapienciais",
+     "livros": [
+      "Jó",
+      "Sl",
+      "Pv",
+      "Ec",
+      "Ct"
+     ]
+    },
+    {
+     "nome": "Profetas maiores",
+     "livros": [
+      "Is",
+      "Jr",
+      "Lm",
+      "Ez",
+      "Dn"
+     ]
+    },
+    {
+     "nome": "Profetas menores",
+     "livros": [
+      "Os",
+      "Jl",
+      "Am",
+      "Ob",
+      "Jn",
+      "Mq",
+      "Na",
+      "Hc",
+      "Sf",
+      "Ag",
+      "Zc",
+      "Ml"
+     ]
+    }
+   ]
+  },
+  {
+   "testamento": "nt",
+   "titulo": "Novo Testamento",
+   "grupos": [
+    {
+     "nome": "Evangelhos",
+     "livros": [
+      "Mt",
+      "Mc",
+      "Lc",
+      "Jo"
+     ]
+    },
+    {
+     "nome": "Histórico",
+     "livros": [
+      "At"
+     ]
+    },
+    {
+     "nome": "Cartas de Paulo",
+     "livros": [
+      "Rm",
+      "1Co",
+      "2Co",
+      "Gl",
+      "Ef",
+      "Fp",
+      "Cl",
+      "1Ts",
+      "2Ts",
+      "1Tm",
+      "2Tm",
+      "Tt",
+      "Fm"
+     ]
+    },
+    {
+     "nome": "Cartas gerais",
+     "livros": [
+      "Hb",
+      "Tg",
+      "1Pe",
+      "2Pe",
+      "1Jo",
+      "2Jo",
+      "3Jo",
+      "Jd"
+     ]
+    },
+    {
+     "nome": "Profecia",
+     "livros": [
+      "Ap"
+     ]
+    }
+   ]
+  }
+ ]
+}
