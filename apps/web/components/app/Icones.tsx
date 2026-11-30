@@ -87,3 +87,50 @@ export const IconeBusca = ({ className }: P) =>
     </>,
     className,
   );
+export const IconeTocar = ({ className }: P) => base(<path d="M8 5.5v13l10.5-6.5z" />, className);
+export const IconePausar = ({ className }: P) =>
+  base(
+    <>
+      <path d="M9 5.5v13" />
+      <path d="M15 5.5v13" />
+    </>,
+    className,
+  );
+export const IconeVoltar15 = ({ className }: P) =>
+  base(
+    <>
+      <path d="M4 12a8 8 0 1 0 2.4-5.7" />
+      <path d="M4 4v4h4" />
+      <text
+        x="12"
+        y="15.5"
+        textAnchor="middle"
+        fontSize="7"
+        stroke="none"
+        fill="currentColor"
+        fontFamily="inherit"
+      >
+        15
+      </text>
+    </>,
+    className,
+  );
+export const IconeAvancar30 = ({ className }: P) =>
+  base(
+    <>
+      <path d="M20 12a8 8 0 1 1-2.4-5.7" />
+      <path d="M20 4v4h-4" />
+      <text
+        x="12"
+        y="15.5"
+        textAnchor="middle"
+        fontSize="7"
+        stroke="none"
+        fill="currentColor"
+        fontFamily="inherit"
+      >
+        30
+      </text>
+    </>,
+    className,
+  );

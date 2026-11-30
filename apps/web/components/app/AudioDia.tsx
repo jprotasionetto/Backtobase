@@ -1,9 +1,11 @@
 'use client';
 
+import { leituraDoDia } from '@back-to-base/core';
 import { useEffect, useState } from 'react';
 import { buscarConteudoDia } from '@/lib/estudos';
+import { PlayerAudio } from './PlayerAudio';
 
-/** Áudio do dia (url_audio da tabela estudos). O player completo chega na etapa 6. */
+/** Áudio do dia (url_audio da tabela estudos). */
 export function AudioDia({ dia }: { dia: number }) {
   const [url, setUrl] = useState<string | null | undefined>(undefined);
   useEffect(() => {
@@ -16,9 +18,5 @@ export function AudioDia({ dia }: { dia: number }) {
   }, [dia]);
   if (url === undefined) return null;
   if (!url) return <p className="mt-3 text-ink-muted">O áudio deste dia chega em breve.</p>;
-  return (
-    <audio controls preload="none" src={url} className="mt-4 w-full">
-      Seu navegador não toca este áudio.
-    </audio>
-  );
+  return <PlayerAudio faixa={{ dia, url, titulo: `Dia ${dia} · ${leituraDoDia(dia)}` }} />;
 }

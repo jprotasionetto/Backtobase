@@ -191,7 +191,8 @@ function Biblia() {
       </aside>
 
       <div>
-        <div className="grid gap-3 pt-4 sm:grid-cols-2">
+        <p className="sobrelinha flex min-h-11 items-center pr-28 pt-1 text-ink-muted md:pr-0">Bíblia completa</p>
+        <div className="mt-4 grid gap-3 sm:grid-cols-2">
           <form onSubmit={enviarIrPara} role="search" aria-label="Ir para referência">
             <label htmlFor="ir-para" className="sr-only">
               Ir para

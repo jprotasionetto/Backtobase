@@ -17,3 +17,6 @@ apps/web/tsconfig.tsbuildinfo
 apps/web/e2e/.sessao.json
 scripts/.lote.json
 apps/web/public/estudos/
+
+# áudios gerados (vão para o Storage)
+dados/audios/

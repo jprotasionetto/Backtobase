@@ -4,8 +4,10 @@ import { useRouter } from 'next/navigation';
 import { useEffect } from 'react';
 import { Carregando, ErroComTentar, FaixaOffline } from '@/components/app/Estados';
 import { Navegacao } from '@/components/app/Navegacao';
+import { MiniPlayer } from '@/components/app/PlayerAudio';
 import { Provedores } from '@/components/app/Provedores';
 import { Rodape } from '@/components/app/Rodape';
+import { ProvedorAudio } from '@/lib/audio';
 import { useLeitor } from '@/lib/leitor';
 
 function Guarda({ children }: { children: React.ReactNode }) {
@@ -34,11 +36,14 @@ function Guarda({ children }: { children: React.ReactNode }) {
 export default function LayoutApp({ children }: { children: React.ReactNode }) {
   return (
     <Provedores>
-      <Navegacao />
-      <div className="min-h-[100svh] pb-[calc(76px+env(safe-area-inset-bottom))] md:pb-0 md:pl-60">
-        <Guarda>{children}</Guarda>
-        <Rodape />
-      </div>
+      <ProvedorAudio>
+        <Navegacao />
+        <div className="min-h-[100svh] pb-[calc(76px+env(safe-area-inset-bottom))] md:pb-0 md:pl-60">
+          <Guarda>{children}</Guarda>
+          <Rodape />
+        </div>
+        <MiniPlayer />
+      </ProvedorAudio>
     </Provedores>
   );
 }
