@@ -28,7 +28,7 @@ export function AnelProgresso({
           cy={tamanho / 2}
           r={r}
           fill="none"
-          stroke="var(--accent)"
+          stroke="var(--detalhe)"
           strokeWidth={espessura}
           strokeLinecap="round"
           strokeDasharray={c}

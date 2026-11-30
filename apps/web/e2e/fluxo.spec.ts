@@ -45,8 +45,8 @@ test.describe.serial('fluxo do leitor', () => {
     const v = page.locator('[aria-label^="Versículo 1"]').first();
     await v.focus();
     await page.keyboard.press('Enter');
-    await page.getByRole('button', { name: 'Grifar em Teal' }).click();
-    await expect(page.locator('[aria-label="Versículo 1, grifado em Teal"]').first()).toBeVisible();
+    await page.getByRole('button', { name: 'Grifar em Claro' }).click();
+    await expect(page.locator('[aria-label="Versículo 1, grifado em Claro"]').first()).toBeVisible();
   });
 
   test('buscar "amou o mundo" e achar João 3.16', async ({ page }) => {

@@ -5,6 +5,7 @@ import { useEffect } from 'react';
 import { Carregando, ErroComTentar, FaixaOffline } from '@/components/app/Estados';
 import { Navegacao } from '@/components/app/Navegacao';
 import { Provedores } from '@/components/app/Provedores';
+import { Rodape } from '@/components/app/Rodape';
 import { useLeitor } from '@/lib/leitor';
 
 function Guarda({ children }: { children: React.ReactNode }) {
@@ -38,6 +39,7 @@ export default function LayoutApp({ children }: { children: React.ReactNode }) {
       <Navegacao />
       <div className="min-h-[100svh] pb-[calc(76px+env(safe-area-inset-bottom))] md:pb-0 md:pl-60">
         <Guarda>{children}</Guarda>
+        <Rodape />
       </div>
     </Provedores>
   );

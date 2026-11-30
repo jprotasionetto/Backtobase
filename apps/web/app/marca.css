@@ -1,0 +1,126 @@
+/* Back to Base: tokens da marca (docs/brand/web/brand.css + manual de marca 2026).
+   Preto 70%, off-white 25%, vinho no máximo 5% e só em detalhes (nunca fundo amplo, nunca texto sobre preto).
+   Fontes via next/font: --font-montserrat, --font-cormorant, --font-inter. */
+:root {
+  --btb-black: #0a0a0a;
+  --btb-offwhite: #f2efe8;
+  --btb-wine: #7a1e3a;
+  --btb-font-title: var(--font-montserrat), 'Montserrat', sans-serif;
+  --btb-font-subtitle: var(--font-cormorant), 'Cormorant Garamond', serif;
+  --btb-font-body: var(--font-inter), 'Inter', system-ui, sans-serif;
+
+  /* Escuro (padrão da marca) */
+  --bg: var(--btb-black);
+  --surface: #111110;
+  --surface-2: #171716;
+  --border: rgb(242 239 232 / 0.14);
+  --text: var(--btb-offwhite);
+  --text-muted: rgb(242 239 232 / 0.64);
+  --accent: var(--btb-offwhite);
+  --accent-text: var(--btb-offwhite);
+  --on-accent: var(--btb-black);
+  --detalhe: var(--btb-wine);
+  --success: var(--btb-offwhite);
+  --info: rgb(242 239 232 / 0.64);
+  --focus: var(--btb-offwhite);
+
+  --font-ui: var(--btb-font-body);
+  --font-display: var(--btb-font-title);
+  --font-read: var(--btb-font-subtitle);
+  --font-accent: var(--btb-font-subtitle);
+
+  --fs-read: 1.3125rem; /* 21px; o leitor ajusta de 16 a 24 */
+  --fs-verse: 1.5rem;
+  --fs-body: 1rem;
+  --lh-read: 1.65;
+  --measure: 62ch;
+
+  --radius-sm: 2px;
+  --radius-md: 3px;
+  --radius-lg: 4px;
+  --radius-pill: 3px;
+  --dur-fast: 150ms;
+  --dur-base: 250ms;
+  color-scheme: dark;
+}
+
+/* Claro: escolhido pelo leitor (off-white de fundo, preto no texto, vinho nos detalhes) */
+:root[data-theme='light'] {
+  --bg: var(--btb-offwhite);
+  --surface: #f7f5f0;
+  --surface-2: #e9e5dc;
+  --border: rgb(10 10 10 / 0.14);
+  --text: var(--btb-black);
+  --text-muted: rgb(10 10 10 / 0.64);
+  --accent: var(--btb-black);
+  --accent-text: var(--btb-wine);
+  --on-accent: var(--btb-offwhite);
+  --success: var(--btb-black);
+  --info: var(--btb-wine);
+  --focus: var(--btb-wine);
+  color-scheme: light;
+}
+@media (prefers-color-scheme: light) {
+  :root:not([data-theme]) {
+    --bg: var(--btb-offwhite);
+    --surface: #f7f5f0;
+    --surface-2: #e9e5dc;
+    --border: rgb(10 10 10 / 0.14);
+    --text: var(--btb-black);
+    --text-muted: rgb(10 10 10 / 0.64);
+    --accent: var(--btb-black);
+    --accent-text: var(--btb-wine);
+    --on-accent: var(--btb-offwhite);
+    --success: var(--btb-black);
+    --info: var(--btb-wine);
+    --focus: var(--btb-wine);
+    color-scheme: light;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  :root {
+    --dur-fast: 0ms;
+    --dur-base: 0ms;
+  }
+}
+
+/* Classes do kit */
+.btb-title {
+  font-family: var(--btb-font-title);
+  font-weight: 600;
+  letter-spacing: 0.25em;
+  text-transform: uppercase;
+}
+.btb-subtitle {
+  font-family: var(--btb-font-subtitle);
+  font-weight: 500;
+  font-style: italic;
+}
+.btb-body {
+  font-family: var(--btb-font-body);
+}
+
+/* Logos: versão escura em fundo escuro, clara em fundo claro */
+.logo-claro {
+  display: none;
+}
+:root[data-theme='light'] .logo-escuro {
+  display: none;
+}
+:root[data-theme='light'] .logo-claro {
+  display: inline-block;
+}
+@media (prefers-color-scheme: light) {
+  :root:not([data-theme]) .logo-escuro {
+    display: none;
+  }
+  :root:not([data-theme]) .logo-claro {
+    display: inline-block;
+  }
+}
+.sempre-escuro .logo-escuro {
+  display: inline-block !important;
+}
+.sempre-escuro .logo-claro {
+  display: none !important;
+}

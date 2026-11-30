@@ -123,10 +123,8 @@ export default function Sorteio() {
   return (
     <main className="palco min-h-[100svh] px-4 pb-16 pt-[max(env(safe-area-inset-top),20px)] sm:px-8">
       <div className="mx-auto max-w-2xl">
-        <p className="sobrelinha pt-4 text-[#A49CA6]">Sorteio</p>
-        <h1 className="mt-2 font-ui text-h2 font-extrabold text-[#EDE6DA]">
-          Uma passagem para hoje.
-        </h1>
+        <p className="sobrelinha pt-4 text-ink-muted">Sorteio</p>
+        <h1 className="mt-2 font-ui text-h2 font-extrabold text-ink">Uma passagem para hoje.</h1>
 
         <div
           role="group"
@@ -139,7 +137,7 @@ export default function Sorteio() {
               type="button"
               aria-pressed={categoria === c.id}
               onClick={() => setCategoria(c.id)}
-              className={`min-h-11 shrink-0 rounded-pill px-4 text-[0.9375rem] font-semibold ${categoria === c.id ? 'bg-[#EDE6DA] text-base-noite' : 'text-[#EDE6DA] ring-1 ring-[rgb(237_230_218/0.25)]'}`}
+              className={`min-h-11 shrink-0 rounded-pill px-4 text-[0.9375rem] font-semibold ${categoria === c.id ? 'bg-ink text-bg' : 'text-ink ring-1 ring-line'}`}
             >
               {c.rotulo}
             </button>
@@ -154,29 +152,29 @@ export default function Sorteio() {
           <>
             <div className="mt-8 [perspective:1200px]">
               <div
-                className={`relative min-h-[300px] rounded-lg border border-[rgb(237_230_218/0.14)] bg-[#18151B] p-7 shadow-float transition-transform duration-[600ms] ease-[cubic-bezier(.2,.7,.2,1)] motion-reduce:transition-none sm:p-9 ${girando ? '[transform:rotateY(180deg)]' : ''}`}
+                className={`relative min-h-[300px] rounded-lg border border-line bg-surface p-7 shadow-float transition-transform duration-[600ms] ease-[cubic-bezier(.2,.7,.2,1)] motion-reduce:transition-none sm:p-9 ${girando ? '[transform:rotateY(180deg)]' : ''}`}
                 aria-live="polite"
               >
                 {atual && !girando ? (
                   <figure>
-                    <p className="sobrelinha text-[#A49CA6]">{atual.p.t}</p>
+                    <p className="sobrelinha text-ink-muted">{atual.p.t}</p>
                     <span
                       aria-hidden
-                      className="mt-4 block font-accent text-[4.5rem] leading-[0.5] text-base-laranja-claro"
+                      className="mt-4 block font-accent text-[4.5rem] leading-[0.5] text-ink"
                     >
                       “
                     </span>
-                    <blockquote className="font-read text-[1.375rem] italic leading-[1.55] text-[#EDE6DA]">
+                    <blockquote className="font-read text-[1.375rem] italic leading-[1.55] text-ink">
                       {atual.v.texto}
                     </blockquote>
-                    <figcaption className="mt-5 font-ui text-[1rem] font-semibold text-[#EDE6DA]">
+                    <figcaption className="mt-5 font-ui text-[1rem] font-semibold text-ink">
                       {atual.v.referencia}{' '}
-                      <span className="ml-2 text-[0.75rem] tracking-[0.12em] text-[#A49CA6]">
+                      <span className="ml-2 text-[0.75rem] tracking-[0.12em] text-ink-muted">
                         BLIVRE
                       </span>
                     </figcaption>
                     {atual.p.refs.length > 1 && (
-                      <p className="mt-2 text-[0.8125rem] text-[#A49CA6]">
+                      <p className="mt-2 text-[0.8125rem] text-ink-muted">
                         Também:{' '}
                         {atual.p.refs
                           .slice(1)
@@ -189,7 +187,7 @@ export default function Sorteio() {
                   <div
                     className={`grid min-h-[240px] place-items-center text-center ${girando ? 'opacity-0' : ''}`}
                   >
-                    <p className="max-w-[28ch] font-accent text-xl italic text-[#EDE6DA]">
+                    <p className="max-w-[28ch] font-accent text-xl italic text-ink">
                       Toque em sortear e receba uma palavra para hoje.
                     </p>
                   </div>
@@ -207,7 +205,7 @@ export default function Sorteio() {
                 {girando ? 'Sorteando…' : atual ? 'Sortear outra' : 'Sortear'}
               </button>
               {restantes !== null && (
-                <p className="text-[0.8125rem] text-[#A49CA6]">
+                <p className="text-[0.8125rem] text-ink-muted">
                   {restantes} ainda não vistas nesta categoria
                 </p>
               )}
@@ -216,24 +214,24 @@ export default function Sorteio() {
             {atual && !girando && (
               <div className="mt-10 space-y-8">
                 <section>
-                  <h2 className="sobrelinha text-[#A49CA6]">Em resumo</h2>
-                  <p className="texto-biblico mt-2 text-[#EDE6DA]">{atual.p.ens}</p>
+                  <h2 className="sobrelinha text-ink-muted">Em resumo</h2>
+                  <p className="texto-biblico mt-2 text-ink">{atual.p.ens}</p>
                 </section>
                 <section>
-                  <h2 className="sobrelinha text-[#A49CA6]">Para hoje</h2>
-                  <p className="texto-biblico mt-2 text-[#EDE6DA]">{atual.p.ap}</p>
+                  <h2 className="sobrelinha text-ink-muted">Para hoje</h2>
+                  <p className="texto-biblico mt-2 text-ink">{atual.p.ap}</p>
                 </section>
                 <div className="flex flex-wrap gap-3">
                   <Link
                     href={`/biblia?livro=${encodeURIComponent(atual.v.ab)}&cap=${atual.v.cap}`}
-                    className="botao-secundario text-[#EDE6DA]"
+                    className="botao-secundario text-ink"
                   >
                     Ler capítulo
                   </Link>
                   <button
                     type="button"
                     onClick={() => void compartilhar()}
-                    className="botao-secundario text-[#EDE6DA]"
+                    className="botao-secundario text-ink"
                   >
                     <IconeCompartilhar /> Compartilhar
                   </button>

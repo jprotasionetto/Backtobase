@@ -1,36 +1,24 @@
-import { Anton, Literata, Outfit, Playfair_Display } from 'next/font/google';
+import { Cormorant_Garamond, Inter, Montserrat } from 'next/font/google';
 
-// Baixadas no build e servidas pelo próprio app (funcionam offline).
-export const outfit = Outfit({
-  subsets: ['latin'],
-  weight: ['400', '500', '600', '700', '800'],
-  variable: '--font-outfit',
-  display: 'swap',
-});
-export const anton = Anton({
-  subsets: ['latin'],
-  weight: '400',
-  variable: '--font-anton',
-  display: 'swap',
-});
-export const literata = Literata({
+// Fontes da marca, baixadas no build e servidas pelo próprio app (funcionam offline).
+export const montserrat = Montserrat({
   subsets: ['latin'],
   weight: ['400', '600'],
-  style: ['normal', 'italic'],
-  variable: '--font-literata',
+  variable: '--font-montserrat',
   display: 'swap',
 });
-export const playfair = Playfair_Display({
+export const cormorant = Cormorant_Garamond({
   subsets: ['latin'],
-  weight: '500',
-  style: 'italic',
-  variable: '--font-playfair',
+  weight: ['500', '600'],
+  style: ['normal', 'italic'],
+  variable: '--font-cormorant',
+  display: 'swap',
+});
+export const inter = Inter({
+  subsets: ['latin'],
+  weight: ['400', '500', '600'],
+  variable: '--font-inter',
   display: 'swap',
 });
 
-export const classesFontes = [
-  outfit.variable,
-  anton.variable,
-  literata.variable,
-  playfair.variable,
-].join(' ');
+export const classesFontes = [montserrat.variable, cormorant.variable, inter.variable].join(' ');

@@ -180,4 +180,4 @@ export function secoesEstudo(texto: string): SecaoEstudo[] {
 }
 
 export const CREDITO_ESTUDO =
-  'Escrito a partir do texto da Bíblia Livre, na voz de um pesquisador sênior e pastor com vinte anos de ministério. Fica guardado e não muda até você marcar a leitura.';
+  'Escrito a partir do texto da Bíblia Livre, na voz de um pastor com mais de trinta anos de ministério. Fica guardado e não muda até você marcar a leitura.';

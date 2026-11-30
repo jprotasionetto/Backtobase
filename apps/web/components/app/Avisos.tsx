@@ -36,8 +36,8 @@ export function ProvedorAvisos({ children }: { children: React.ReactNode }) {
             key={a.id}
             className={`entra pointer-events-auto flex max-w-md items-center gap-4 rounded-md px-4 py-3 text-[0.9375rem] shadow-float ${
               a.tipo === 'erro'
-                ? 'bg-base-noite text-[#EDE6DA] ring-1 ring-base-laranja'
-                : 'bg-base-noite text-[#EDE6DA]'
+                ? 'bg-surface-2 text-ink ring-1 ring-detalhe'
+                : 'bg-surface-2 text-ink'
             }`}
           >
             <span>{a.texto}</span>
@@ -45,7 +45,7 @@ export function ProvedorAvisos({ children }: { children: React.ReactNode }) {
               <button
                 type="button"
                 onClick={a.acao.fazer}
-                className="min-h-11 font-semibold text-base-laranja-claro"
+                className="min-h-11 font-semibold text-ink"
               >
                 {a.acao.rotulo}
               </button>

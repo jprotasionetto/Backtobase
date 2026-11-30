@@ -15,15 +15,21 @@ export interface CapituloRef {
   capitulo: number;
 }
 
-const COR: Record<CorGrifo, string> = {
-  laranja: 'rgb(254 85 2 / 0.2)',
-  teal: 'rgb(2 201 155 / 0.2)',
-  petroleo: 'rgb(10 83 125 / 0.2)',
+/** Grifos na paleta da marca: vinho, claro (off-white suave) e sublinhado. Os nomes no banco não mudam. */
+const COR: Record<CorGrifo, React.CSSProperties> = {
+  laranja: { background: 'rgb(122 30 58 / 0.45)' },
+  teal: { background: 'rgb(127 125 120 / 0.22)' },
+  petroleo: {
+    textDecoration: 'underline',
+    textDecorationColor: 'var(--detalhe)',
+    textDecorationThickness: '2px',
+    textUnderlineOffset: '4px',
+  },
 };
 const ROTULO_COR: Record<CorGrifo, string> = {
-  laranja: 'Laranja',
-  teal: 'Teal',
-  petroleo: 'Petróleo',
+  laranja: 'Vinho',
+  teal: 'Claro',
+  petroleo: 'Sublinhado',
 };
 
 function rotuloVersos(ab: string, cap: number, vs: number[]): string {
@@ -110,7 +116,7 @@ function Capitulo({
                 onPointerCancel={cancelar}
                 onContextMenu={(e) => e.preventDefault()}
                 className={`cursor-text rounded-[3px] outline-offset-2 transition-[box-shadow] ${sel ? 'shadow-[0_0_0_2px_var(--focus)]' : ''}`}
-                style={cor ? { background: COR[cor] } : undefined}
+                style={cor ? COR[cor] : undefined}
               >
                 <sup className="mr-1 select-none font-ui text-[0.75rem] font-semibold not-italic text-ink-muted">
                   {v}
@@ -272,7 +278,7 @@ export function Leitor({
         <div
           role="toolbar"
           aria-label="Grifar ou copiar versículos"
-          className="entra fixed inset-x-0 bottom-[calc(76px+env(safe-area-inset-bottom))] z-40 mx-auto flex w-fit items-center gap-2 rounded-pill bg-base-noite p-2 text-[#EDE6DA] shadow-float md:bottom-6"
+          className="entra fixed inset-x-0 bottom-[calc(76px+env(safe-area-inset-bottom))] z-40 mx-auto flex w-fit items-center gap-2 rounded-pill bg-surface-2 p-2 text-ink shadow-float md:bottom-6"
         >
           {(Object.keys(COR) as CorGrifo[]).map((c) => (
             <button
@@ -283,11 +289,11 @@ export function Leitor({
               className="grid h-11 w-11 place-items-center rounded-full"
             >
               <span
-                className="h-7 w-7 rounded-full ring-2 ring-[#EDE6DA]/40"
-                style={{
-                  background: c === 'laranja' ? '#FE5502' : c === 'teal' ? '#02C99B' : '#60ADD8',
-                }}
-              />
+                className="grid h-7 w-7 place-items-center rounded-full ring-1 ring-line font-read text-[0.95rem] text-ink"
+                style={COR[c]}
+              >
+                a
+              </span>
             </button>
           ))}
           <button

@@ -80,20 +80,20 @@ export function TrilhaDoAno({ dias, grupos }: { dias: DiaTrilha[]; grupos: strin
         aria-live="polite"
       >
         <div>
-          <p className="sobrelinha text-[#A49CA6]">Dia</p>
-          <p className="font-display text-[4.5rem] leading-[0.9] tabular-nums text-[#EDE6DA] md:text-[6rem]">
+          <p className="sobrelinha text-ink-muted">Dia</p>
+          <p className="font-display text-[4rem] font-semibold leading-[0.9] tabular-nums text-ink md:text-[5.5rem]">
             {d.dia}
           </p>
         </div>
         <div className="pb-2">
-          <p className="font-ui text-[1.3125rem] font-semibold text-[#EDE6DA]">
-            {d.at} <span className="text-[#A49CA6]">·</span> {d.t2}
+          <p className="font-ui text-[1.3125rem] font-semibold text-ink">
+            {d.at} <span className="text-ink-muted">·</span> {d.t2}
           </p>
-          <p className="mt-1 text-[0.8125rem] text-[#A49CA6]">
+          <p className="mt-1 text-[0.8125rem] text-ink-muted">
             {grupo1}
             {grupo2 && grupo2 !== grupo1 ? ` e ${grupo2}` : ''}
           </p>
-          <p className="mt-2 h-7 font-accent text-xl italic text-base-laranja-claro">
+          <p className="frase mt-2 h-7 text-xl text-ink">
             {d.marco ? `${d.marco[0]?.toUpperCase()}${d.marco.slice(1)}` : ''}
           </p>
         </div>
@@ -129,41 +129,41 @@ export function TrilhaDoAno({ dias, grupos }: { dias: DiaTrilha[]; grupos: strin
                 className="barra block h-9 origin-bottom rounded-[1px] md:h-16"
                 style={{
                   background: sel
-                    ? 'var(--bb-laranja)'
+                    ? 'var(--btb-offwhite)'
                     : x.g1 % 2
-                      ? 'rgb(237 230 218 / 0.38)'
-                      : 'rgb(237 230 218 / 0.78)',
+                      ? 'rgb(242 239 232 / 0.22)'
+                      : 'rgb(242 239 232 / 0.5)',
                 }}
               />
               <span
                 className="barra block h-5 origin-top rounded-[1px] md:h-9"
                 style={{
                   background: sel
-                    ? 'var(--bb-laranja)'
+                    ? 'var(--btb-offwhite)'
                     : x.salmo
-                      ? 'rgb(96 173 216 / 0.55)'
+                      ? 'var(--btb-wine)'
                       : x.g2 % 2
-                        ? 'rgb(237 230 218 / 0.28)'
-                        : 'rgb(237 230 218 / 0.6)',
+                        ? 'rgb(242 239 232 / 0.16)'
+                        : 'rgb(242 239 232 / 0.38)',
                 }}
               />
               <span
-                className={`mx-auto mt-1 block h-1 w-1 rounded-full ${x.marco ? 'bg-[#A49CA6]' : ''}`}
+                className={`mx-auto mt-1 block h-1 w-1 rounded-full ${x.marco ? 'bg-ink-muted' : ''}`}
               />
             </div>
           );
         })}
       </div>
 
-      <dl className="mt-6 grid gap-3 text-[0.8125rem] text-[#A49CA6] sm:grid-cols-2">
+      <dl className="mt-6 grid gap-3 text-[0.8125rem] text-ink-muted sm:grid-cols-2">
         <div className="flex items-center gap-3">
-          <span className="h-2 w-6 rounded-[1px] bg-[rgb(237_230_218/0.78)]" aria-hidden />
+          <span className="h-2 w-6 rounded-[1px] bg-[rgb(242_239_232/0.5)]" aria-hidden />
           <dt className="sr-only">Trilho 1</dt>
           <dd>Trilho 1: Antigo Testamento, todos os dias</dd>
         </div>
         <div className="flex items-center gap-3">
-          <span className="h-2 w-6 rounded-[1px] bg-[rgb(237_230_218/0.6)]" aria-hidden />
-          <span className="-ml-2 h-2 w-3 rounded-[1px] bg-[rgb(96_173_216/0.55)]" aria-hidden />
+          <span className="h-2 w-6 rounded-[1px] bg-[rgb(242_239_232/0.38)]" aria-hidden />
+          <span className="-ml-2 h-2 w-3 rounded-[1px] bg-marca-vinho" aria-hidden />
           <dt className="sr-only">Trilho 2</dt>
           <dd>Trilho 2: Novo Testamento de segunda a sexta, Salmos no fim de semana</dd>
         </div>

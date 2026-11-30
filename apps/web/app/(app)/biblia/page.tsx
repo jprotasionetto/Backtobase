@@ -18,7 +18,7 @@ function Destaque({ r }: { r: ResultadoBusca }) {
   r.destaques.forEach(([a, b], k) => {
     partes.push(
       r.texto.slice(i, a),
-      <mark key={k} className="rounded-[2px] bg-[rgb(254_85_2/0.25)] text-ink">
+      <mark key={k} className="rounded-[2px] bg-[rgb(122_30_58/0.5)] text-ink">
         {r.texto.slice(a, b)}
       </mark>,
     );

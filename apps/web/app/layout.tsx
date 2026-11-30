@@ -12,7 +12,10 @@ export const metadata: Metadata = {
     'A Bíblia inteira em 365 dias, em dois trilhos: Antigo Testamento todo dia, Novo Testamento e Salmos ao lado. Um estudo para cada leitura. Todo dia, de volta à base.',
   applicationName: 'Back to Base',
   appleWebApp: { capable: true, title: 'Back to Base', statusBarStyle: 'black-translucent' },
-  icons: { icon: '/icons/icone-192.png', apple: '/icons/apple-touch-icon.png' },
+  icons: {
+    icon: [{ url: '/brand/favicon/favicon.svg', type: 'image/svg+xml' }, { url: '/favicon.ico' }],
+    apple: '/apple-touch-icon.png',
+  },
   openGraph: {
     title: 'Back to Base: a Bíblia em 1 ano',
     description: 'Todo dia, de volta à base.',
@@ -22,7 +25,7 @@ export const metadata: Metadata = {
 };
 
 export const viewport: Viewport = {
-  themeColor: '#0E0C10',
+  themeColor: '#0A0A0A',
   width: 'device-width',
   initialScale: 1,
   viewportFit: 'cover',

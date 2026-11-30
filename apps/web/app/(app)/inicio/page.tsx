@@ -42,13 +42,13 @@ export default function Inicio() {
       {/* Topo em gradiente palco nos dois modos */}
       <section className="palco px-4 pb-14 pt-[max(env(safe-area-inset-top),20px)] sm:px-8">
         <div className="mx-auto max-w-3xl pt-6">
-          <p className="sobrelinha text-[#A49CA6]">
+          <p className="sobrelinha text-ink-muted">
             {D === null ? 'Back to Base · Bíblia completa' : `Back to Base · Dia ${D} de 365`}
           </p>
-          <p className="mt-2 font-display text-[clamp(5rem,26vw,9rem)] leading-[0.9] tabular-nums text-[#EDE6DA]">
+          <p className="mt-2 font-display text-[clamp(5rem,26vw,9rem)] leading-[0.9] tabular-nums text-ink">
             {D ?? 365}
           </p>
-          <p className="mt-2 font-accent text-xl italic text-[#EDE6DA]">
+          <p className="mt-2 font-accent text-xl italic text-ink">
             {nome ? `${nome}, todo dia, de volta à base.` : 'Todo dia, de volta à base.'}
           </p>
         </div>

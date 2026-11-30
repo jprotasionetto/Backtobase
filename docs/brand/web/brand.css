@@ -1,0 +1,12 @@
+@import url('https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@1,500&family=Inter:wght@400;500;600&family=Montserrat:wght@400;600&display=swap');
+:root {
+  --btb-black: #0A0A0A;
+  --btb-offwhite: #F2EFE8;
+  --btb-wine: #7A1E3A;
+  --btb-font-title: 'Montserrat', sans-serif;
+  --btb-font-subtitle: 'Cormorant Garamond', serif;
+  --btb-font-body: 'Inter', sans-serif;
+}
+.btb-title { font-family: var(--btb-font-title); font-weight: 600; letter-spacing: .25em; text-transform: uppercase; }
+.btb-subtitle { font-family: var(--btb-font-subtitle); font-weight: 500; font-style: italic; }
+.btb-body { font-family: var(--btb-font-body); }

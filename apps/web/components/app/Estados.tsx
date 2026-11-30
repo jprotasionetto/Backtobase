@@ -65,10 +65,7 @@ export function Vazio({
 
 export function FaixaOffline() {
   return (
-    <div
-      role="status"
-      className="bg-base-noite px-4 py-2 text-center text-[0.8125rem] text-[#EDE6DA]"
-    >
+    <div role="status" className="bg-surface-2 px-4 py-2 text-center text-[0.8125rem] text-ink">
       Você está sem internet. O que você marcar será salvo quando a conexão voltar.
     </div>
   );
