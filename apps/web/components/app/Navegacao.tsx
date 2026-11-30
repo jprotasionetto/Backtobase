@@ -17,7 +17,11 @@ function Avatar() {
   const { perfil, sessao, local } = useLeitor();
   if (local)
     return (
-      <Link href="/conta" aria-label="Conta e entrar" className="sobrelinha grid h-11 min-w-11 place-items-center rounded-sm border border-line px-3 text-ink">
+      <Link
+        href="/conta"
+        aria-label="Conta e entrar"
+        className="sobrelinha grid h-11 min-w-11 place-items-center rounded-sm border border-line px-3 text-ink"
+      >
         Entrar
       </Link>
     );
@@ -67,7 +71,11 @@ export function Navegacao() {
         </div>
       </aside>
 
-      <div className="fixed right-4 top-[max(env(safe-area-inset-top),12px)] z-30 md:hidden">
+      <div
+        role="navigation"
+        aria-label="Conta"
+        className="fixed right-4 top-[max(env(safe-area-inset-top),12px)] z-30 md:hidden"
+      >
         <Avatar />
       </div>
 

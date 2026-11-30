@@ -152,55 +152,60 @@ export function ProvedorLeitor({ children }: { children: React.ReactNode }) {
     };
   }, []);
 
-  const carregar = useCallback(async (s: Session | null) => {
-    setSessao(s);
-    if (!s) {
-      const loc = lerLocal();
-      const p = perfilLocal(loc.perfil);
-      setPerfil(p);
-      setLidos(new Map(loc.lidos));
-      aplicarPreferencias(p);
-      setErro(null);
-      setPronto(true);
-      return;
-    }
-    // Entrou na conta: leva o que foi feito no aparelho sem login.
-    const loc = lerLocal();
-    if (loc.lidos.length || loc.perfil.data_inicio) {
-      try {
-        await importarLidos(supabase(), new Map(loc.lidos));
-        const atual = await lerPerfil(supabase());
-        const mudancas: PerfilEditavel = {};
-        if (!atual?.data_inicio && loc.perfil.data_inicio) mudancas.data_inicio = loc.perfil.data_inicio;
-        if (!atual?.nome && loc.perfil.nome) mudancas.nome = loc.perfil.nome;
-        if (Object.keys(mudancas).length) await salvarPerfil(supabase(), mudancas);
-        localStorage.removeItem(CHAVE_LOCAL);
-        if (loc.lidos.length) avisar('Seu progresso deste aparelho foi guardado na sua conta.', 'sucesso');
-      } catch {
-        /* tenta de novo no próximo acesso; os dados locais continuam guardados */
+  const carregar = useCallback(
+    async (s: Session | null) => {
+      setSessao(s);
+      if (!s) {
+        const loc = lerLocal();
+        const p = perfilLocal(loc.perfil);
+        setPerfil(p);
+        setLidos(new Map(loc.lidos));
+        aplicarPreferencias(p);
+        setErro(null);
+        setPronto(true);
+        return;
       }
-    }
-    // Primeiro o que está no aparelho (abre na hora, inclusive offline), depois o servidor.
-    const cache = lerCache(s.user.id);
-    if (cache) {
-      setPerfil(cache.perfil);
-      setLidos(new Map(cache.lidos));
-      aplicarPreferencias(cache.perfil);
-      setPronto(true);
-    }
-    try {
-      const [p, l] = await Promise.all([lerPerfil(supabase()), lerLidos(supabase())]);
-      setPerfil(p);
-      setLidos(l);
-      setErro(null);
-      aplicarPreferencias(p);
-      gravarCache(s.user.id, p, l);
-    } catch (e) {
-      if (!cache) setErro(e instanceof Error ? e.message : 'Não deu para carregar agora.');
-    } finally {
-      setPronto(true);
-    }
-  }, [avisar]);
+      // Entrou na conta: leva o que foi feito no aparelho sem login.
+      const loc = lerLocal();
+      if (loc.lidos.length || loc.perfil.data_inicio) {
+        try {
+          await importarLidos(supabase(), new Map(loc.lidos));
+          const atual = await lerPerfil(supabase());
+          const mudancas: PerfilEditavel = {};
+          if (!atual?.data_inicio && loc.perfil.data_inicio)
+            mudancas.data_inicio = loc.perfil.data_inicio;
+          if (!atual?.nome && loc.perfil.nome) mudancas.nome = loc.perfil.nome;
+          if (Object.keys(mudancas).length) await salvarPerfil(supabase(), mudancas);
+          localStorage.removeItem(CHAVE_LOCAL);
+          if (loc.lidos.length)
+            avisar('Seu progresso deste aparelho foi guardado na sua conta.', 'sucesso');
+        } catch {
+          /* tenta de novo no próximo acesso; os dados locais continuam guardados */
+        }
+      }
+      // Primeiro o que está no aparelho (abre na hora, inclusive offline), depois o servidor.
+      const cache = lerCache(s.user.id);
+      if (cache) {
+        setPerfil(cache.perfil);
+        setLidos(new Map(cache.lidos));
+        aplicarPreferencias(cache.perfil);
+        setPronto(true);
+      }
+      try {
+        const [p, l] = await Promise.all([lerPerfil(supabase()), lerLidos(supabase())]);
+        setPerfil(p);
+        setLidos(l);
+        setErro(null);
+        aplicarPreferencias(p);
+        gravarCache(s.user.id, p, l);
+      } catch (e) {
+        if (!cache) setErro(e instanceof Error ? e.message : 'Não deu para carregar agora.');
+      } finally {
+        setPronto(true);
+      }
+    },
+    [avisar],
+  );
 
   useEffect(() => {
     const sb = supabase();

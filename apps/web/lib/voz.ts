@@ -1,12 +1,15 @@
 'use client';
 
-import { diaDoPlano, secoesEstudo, separarCapId } from '@back-to-base/core';
+import { diaDoPlano, livroPorAb, secoesEstudo, separarCapId } from '@back-to-base/core';
 import { carregarLivro } from './biblia';
 
 /** Um pedaço curto de fala (o Chrome corta falas longas) e a seção a que pertence. */
 export interface Trecho {
+  /** Nome falado da seção (aparece no player e na tela bloqueada). */
   secao: string;
   texto: string;
+  /** Âncora para começar daqui: "Gênesis 1" (como no leitor), "Estudo" ou "Início". */
+  ref: string;
 }
 
 // Nomes como são falados (o mesmo roteiro de dados/audio_dia.py).
@@ -118,32 +121,36 @@ function picotar(texto: string): string[] {
 
 /** Roteiro falado do dia: os capítulos e depois o estudo (mesma ordem do MP3). */
 export async function trechosDoDia(dia: number, estudo: string | null): Promise<Trecho[]> {
-  const t: Trecho[] = [{ secao: 'Leitura', texto: `Dia ${dia}. Leitura bíblica do dia.` }];
+  const t: Trecho[] = [
+    { secao: 'Leitura', texto: `Dia ${dia}. Leitura bíblica do dia.`, ref: 'Início' },
+  ];
   for (const id of diaDoPlano(dia).chs) {
     const { ab, capitulo } = separarCapId(id);
     const nome = NOMES[ab] ?? ab;
     const secao = `${nome} ${capitulo}`;
+    const ref = `${livroPorAb(ab)?.nome ?? ab} ${capitulo}`;
     t.push({
       secao,
+      ref,
       texto: ab === 'Sl' ? `${nome} ${capitulo}.` : `${nome}, capítulo ${capitulo}.`,
     });
     const versos = (await carregarLivro(ab))[capitulo - 1] ?? [];
     let bloco = '';
     for (const v of versos.map(limparVerso)) {
       if (bloco && (bloco + ' ' + v).length > MAX) {
-        picotar(bloco).forEach((p) => t.push({ secao, texto: p }));
+        picotar(bloco).forEach((p) => t.push({ secao, ref, texto: p }));
         bloco = '';
       }
       bloco = bloco ? `${bloco} ${v}` : v;
     }
-    if (bloco) picotar(bloco).forEach((p) => t.push({ secao, texto: p }));
+    if (bloco) picotar(bloco).forEach((p) => t.push({ secao, ref, texto: p }));
   }
   if (estudo) {
-    t.push({ secao: 'Estudo', texto: 'Agora, o estudo do dia.' });
+    t.push({ secao: 'Estudo', ref: 'Estudo', texto: 'Agora, o estudo do dia.' });
     for (const s of secoesEstudo(estudo)) {
       const secao = s.titulo ? `Estudo: ${s.titulo}` : 'Estudo';
-      if (s.titulo) t.push({ secao, texto: `${s.titulo}.` });
-      picotar(limparEstudo(s.corpo)).forEach((p) => t.push({ secao, texto: p }));
+      if (s.titulo) t.push({ secao, ref: 'Estudo', texto: `${s.titulo}.` });
+      picotar(limparEstudo(s.corpo)).forEach((p) => t.push({ secao, ref: 'Estudo', texto: p }));
     }
   }
   return t;
@@ -196,3 +203,12 @@ export function criarAncora(): HTMLAudioElement {
 }
 
 export const vozSuportada = () => typeof window !== 'undefined' && 'speechSynthesis' in window;
+
+/** Onde cada seção começa: [{ ref: "Gênesis 1", indice: 1 }, ..., { ref: "Estudo", indice: 60 }]. */
+export function inicioDasSecoes(ts: Trecho[]): { ref: string; indice: number }[] {
+  const saida: { ref: string; indice: number }[] = [];
+  ts.forEach((t, i) => {
+    if (t.ref !== 'Início' && saida.at(-1)?.ref !== t.ref) saida.push({ ref: t.ref, indice: i });
+  });
+  return saida;
+}

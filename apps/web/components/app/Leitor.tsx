@@ -75,10 +75,19 @@ function Capitulo({
     <section
       id={`cap-${ab}-${capitulo}`}
       data-capitulo={`${livro?.nome ?? ab} ${capitulo}`}
-      className="scroll-mt-28"
+      className="scroll-mt-32"
     >
-      <h2 className="mb-4 font-ui text-h3 font-semibold text-ink">
-        {livro?.nome} {capitulo}
+      <h2 className="mb-8 flex items-end gap-4 text-ink">
+        <span className="sr-only">
+          {livro?.nome} {capitulo}
+        </span>
+        <span aria-hidden className="frase text-[4.5rem] leading-[0.8]">
+          {capitulo}
+        </span>
+        <span aria-hidden className="pb-1.5">
+          <span className="sobrelinha block text-ink-muted">{livro?.nome}</span>
+          <span className="soleira mt-2.5 block w-8" />
+        </span>
       </h2>
       <div className="texto-biblico text-ink">
         {texto.map((bruto, i) => {
@@ -262,7 +271,7 @@ export function Leitor({
 
   return (
     <>
-      <div className="space-y-12">
+      <div className="space-y-20">
         {capitulos.map(({ ab, capitulo }) => {
           const chave = `${ab}.${capitulo}`;
           const texto = livros[ab]?.[capitulo - 1];

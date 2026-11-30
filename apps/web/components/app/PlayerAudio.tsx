@@ -3,6 +3,7 @@
 import Link from 'next/link';
 import { usePathname } from 'next/navigation';
 import { formatarTempo, useAudio, type Faixa } from '@/lib/audio';
+import { inicioDasSecoes } from '@/lib/voz';
 import {
   IconeAvancar,
   IconeAvancar30,
@@ -25,7 +26,7 @@ function Barra({ compacta = false }: { compacta?: boolean }) {
     );
   return (
     <div>
-      <div className="relative h-6">
+      <div className="relative h-6 rounded-sm has-[:focus-visible]:outline has-[:focus-visible]:outline-2 has-[:focus-visible]:outline-offset-4 has-[:focus-visible]:outline-[var(--focus)]">
         <div className="pointer-events-none absolute inset-x-0 top-1/2 h-[2px] -translate-y-1/2 bg-line">
           <div className="h-full bg-detalhe" style={{ width: `${pct}%` }} />
         </div>
@@ -138,6 +139,33 @@ export function PlayerAudio({ faixa, pronta = true }: { faixa: Faixa; pronta?: b
           </div>
         </div>
       )}
+      {voz && pronta && faixa.trechos && (
+        <Secoes faixa={faixa} atual={ativa ? (a.faixa?.trechos?.[a.tempo]?.ref ?? null) : null} />
+      )}
+    </div>
+  );
+}
+
+/** Atalhos: começar (ou pular) direto para um capítulo ou para o estudo. */
+function Secoes({ faixa, atual }: { faixa: Faixa; atual: string | null }) {
+  const a = useAudio();
+  const secoes = inicioDasSecoes(faixa.trechos ?? []);
+  return (
+    <div className="mt-4 border-t border-line pt-4">
+      <p className="sobrelinha text-ink-muted">Ouvir a partir de</p>
+      <div className="mt-3 flex flex-wrap gap-2">
+        {secoes.map((s) => (
+          <button
+            key={s.ref}
+            type="button"
+            aria-pressed={atual === s.ref}
+            onClick={() => a.tocar(faixa, s.indice)}
+            className={`min-h-11 rounded-sm px-3 text-[0.875rem] font-medium transition-colors ${atual === s.ref ? 'bg-ink text-bg' : 'border border-line text-ink-muted hover:text-ink'}`}
+          >
+            {s.ref}
+          </button>
+        ))}
+      </div>
     </div>
   );
 }
@@ -175,9 +203,25 @@ export function MiniPlayer() {
           </Link>
           <button
             type="button"
+            onClick={() => a.pular(-15)}
+            aria-label={a.modo === 'voz' ? 'Trecho anterior' : 'Voltar 15 segundos'}
+            className="grid h-11 w-10 shrink-0 place-items-center text-ink-muted hover:text-ink"
+          >
+            {a.modo === 'voz' ? <IconeVoltar /> : <IconeVoltar15 />}
+          </button>
+          <button
+            type="button"
+            onClick={() => a.pular(30)}
+            aria-label={a.modo === 'voz' ? 'Próximo trecho' : 'Avançar 30 segundos'}
+            className="grid h-11 w-10 shrink-0 place-items-center text-ink-muted hover:text-ink"
+          >
+            {a.modo === 'voz' ? <IconeAvancar /> : <IconeAvancar30 />}
+          </button>
+          <button
+            type="button"
             onClick={a.fechar}
             aria-label="Fechar o áudio"
-            className="grid h-11 w-11 shrink-0 place-items-center text-ink-muted hover:text-ink"
+            className="grid h-11 w-10 shrink-0 place-items-center text-ink-muted hover:text-ink"
           >
             <IconeFechar />
           </button>

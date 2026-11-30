@@ -1,10 +1,17 @@
 'use client';
 
-import { diaDoPlano, formatarNumero, livroPorAb, resumoProgresso, type StatusLivro } from '@back-to-base/core';
+import {
+  diaDoPlano,
+  formatarNumero,
+  livroPorAb,
+  resumoProgresso,
+  type StatusLivro,
+} from '@back-to-base/core';
 import { secoes } from '@back-to-base/data';
 import Link from 'next/link';
 import { useEffect, useMemo, useRef, useState } from 'react';
 import { Carregando } from '@/components/app/Estados';
+import { Porta } from '@/components/app/Porta';
 import { IconeFechar } from '@/components/app/Icones';
 import { useLeitor } from '@/lib/leitor';
 
@@ -41,8 +48,12 @@ function Bloco({
         concluido ? 'bg-ink text-bg' : 'border border-line text-ink hover:border-ink-muted'
       }`}
     >
-      <span className="font-display text-[0.8125rem] font-semibold uppercase tracking-[0.18em]">{ab}</span>
-      <span className={`line-clamp-1 text-[0.75rem] ${concluido ? 'opacity-70' : 'text-ink-muted'}`}>
+      <span className="font-display text-[0.8125rem] font-semibold uppercase tracking-[0.18em]">
+        {ab}
+      </span>
+      <span
+        className={`line-clamp-1 text-[0.75rem] ${concluido ? 'opacity-70' : 'text-ink-muted'}`}
+      >
         {status === 'em-andamento' ? `${lidos}/${total}` : nome}
       </span>
       {status === 'em-andamento' && (
@@ -163,20 +174,47 @@ export default function Progresso() {
 
   return (
     <main className="mx-auto max-w-5xl px-4 pb-10 pt-[max(env(safe-area-inset-top),20px)] sm:px-8">
-      <p className="sobrelinha pt-4 text-ink-muted">Meu progresso</p>
-      <h1 className="titulo-marca mt-3 text-[1.375rem] text-ink">
-        {p.livrosConcluidos} de 66 livros
-      </h1>
-      <p className="frase mt-2 text-[1.25rem] text-ink">
-        {formatarNumero(p.total)} de 1.189 capítulos lidos
-      </p>
-      <div className="mt-4 h-[3px] w-full max-w-md bg-line" aria-hidden>
-        <div className="h-full bg-detalhe" style={{ width: `${p.percentual}%` }} />
+      <header className="pr-28 pt-4 md:pr-0">
+        <p className="sobrelinha text-ink-muted">Meu progresso</p>
+      </header>
+      <div className="entra mt-8 flex items-end gap-6 sm:gap-8">
+        <Porta fracao={p.total / 1189} largura={76} />
+        <div className="pb-8">
+          <h1 className="text-ink">
+            <span className="frase block text-[clamp(4.5rem,20vw,7rem)] leading-[0.9]">
+              {formatarNumero(p.total)}
+            </span>
+            <span className="sobrelinha mt-5 block text-ink-muted">de 1.189 capítulos</span>
+          </h1>
+        </div>
       </div>
+      <dl className="mt-10 grid grid-cols-3 border-y border-line">
+        {[
+          { rotulo: 'Antigo Testamento', valor: p.at, total: 929 },
+          { rotulo: 'Novo Testamento', valor: p.nt, total: 260 },
+          { rotulo: 'Livros concluídos', valor: p.livrosConcluidos, total: 66 },
+        ].map((m) => (
+          <div key={m.rotulo} className="py-5 pr-3 [&+&]:border-l [&+&]:border-line [&+&]:pl-4">
+            <dt className="text-[0.75rem] leading-tight text-ink-muted">{m.rotulo}</dt>
+            <dd className="mt-2 text-ink">
+              <span className="frase text-[1.75rem] leading-none">{formatarNumero(m.valor)}</span>
+              <span className="ml-1 text-[0.8125rem] text-ink-muted">
+                / {formatarNumero(m.total)}
+              </span>
+            </dd>
+            <dd className="mt-3 h-[2px] bg-line" aria-hidden>
+              <span
+                className="block h-full bg-ink"
+                style={{ width: `${(m.valor / m.total) * 100}%` }}
+              />
+            </dd>
+          </div>
+        ))}
+      </dl>
       <div
         role="group"
         aria-label="Filtrar livros"
-        className="-mx-4 mt-6 flex gap-2 overflow-x-auto px-4 pb-2"
+        className="-mx-4 mt-8 flex gap-2 overflow-x-auto px-4 pb-2"
       >
         {FILTROS.map((f) => (
           <button
@@ -201,7 +239,13 @@ export default function Progresso() {
             if (!livros.length) return null;
             return (
               <div key={g.nome} className="mt-5">
-                <h3 className="sobrelinha mb-3 text-ink-muted">{NOME_GRUPO[g.nome] ?? g.nome}</h3>
+                <h3 className="mb-3 flex items-baseline justify-between gap-3">
+                  <span className="sobrelinha text-ink-muted">{NOME_GRUPO[g.nome] ?? g.nome}</span>
+                  <span className="text-[0.75rem] tabular-nums text-ink-muted">
+                    {g.livros.filter((ab) => p.porLivro[ab]?.status === 'concluido').length} de{' '}
+                    {g.livros.length} concluídos
+                  </span>
+                </h3>
                 <div className="grid grid-cols-3 gap-2 sm:grid-cols-5 lg:grid-cols-7">
                   {livros.map((ab) => {
                     const l = p.porLivro[ab];

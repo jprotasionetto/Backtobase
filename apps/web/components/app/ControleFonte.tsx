@@ -15,14 +15,27 @@ export function ControleFonte() {
     document.documentElement.style.setProperty('--fs-read', `${v / 16}rem`);
     void atualizarPerfil({ fonte_leitura: v }).catch(() => undefined);
   };
-  const base = 'grid h-11 w-11 place-items-center font-display font-semibold text-ink-muted hover:text-ink disabled:opacity-30';
+  const base =
+    'grid h-11 w-11 place-items-center font-display font-semibold text-ink-muted hover:text-ink disabled:opacity-30';
   return (
     <div role="group" aria-label="Tamanho da letra" className="flex items-center">
-      <button type="button" onClick={() => mudar(-1)} disabled={atual <= MIN} aria-label="Diminuir letra" className={`${base} text-[0.75rem]`}>
+      <button
+        type="button"
+        onClick={() => mudar(-1)}
+        disabled={atual <= MIN}
+        aria-label="Diminuir letra"
+        className={`${base} text-[0.75rem]`}
+      >
         A
       </button>
       <span className="h-4 w-px bg-line" aria-hidden />
-      <button type="button" onClick={() => mudar(1)} disabled={atual >= MAX} aria-label="Aumentar letra" className={`${base} text-[1.0625rem]`}>
+      <button
+        type="button"
+        onClick={() => mudar(1)}
+        disabled={atual >= MAX}
+        aria-label="Aumentar letra"
+        className={`${base} text-[1.0625rem]`}
+      >
         A
       </button>
     </div>

@@ -14,6 +14,7 @@ import Link from 'next/link';
 import { useRouter, useSearchParams } from 'next/navigation';
 import { Suspense, useCallback, useEffect, useMemo, useState } from 'react';
 import { Anotacoes } from '@/components/app/Anotacoes';
+import { BotaoOuvir } from '@/components/app/BotaoOuvir';
 import { ControleFonte } from '@/components/app/ControleFonte';
 import { Celebracao } from '@/components/app/Celebracao';
 import { Carregando } from '@/components/app/Estados';
@@ -107,10 +108,10 @@ function LeituraDoDia() {
       <header className="sticky top-0 z-20 border-b border-line bg-bg/95 pt-[env(safe-area-inset-top)] backdrop-blur">
         <div className="mx-auto max-w-3xl px-4 sm:px-8">
           <div className="flex items-center justify-between gap-3 py-3 pr-28 md:pr-0">
-            <div>
-              <p className="font-ui text-[1.0625rem] font-semibold text-ink">
+            <div className="min-w-0">
+              <h1 className="truncate font-ui text-[1.0625rem] font-semibold text-ink">
                 {aba === 'leitura' ? titulo : leituraDoDia(dia)}
-              </p>
+              </h1>
               <p className="text-[0.8125rem] text-ink-muted">
                 Dia {dia} · {leituraDoDia(dia)}
                 {!ehAtual && estado.D !== null && (
@@ -126,7 +127,10 @@ function LeituraDoDia() {
                 )}
               </p>
             </div>
-            <ControleFonte />
+            <div className="flex shrink-0 items-center">
+              <BotaoOuvir dia={dia} capitulo={titulo} />
+              <ControleFonte />
+            </div>
           </div>
           <div role="tablist" aria-label="Conteúdo do dia" className="-mb-px flex gap-1">
             {(['leitura', 'estudo', 'anotacoes'] as const)
@@ -138,7 +142,20 @@ function LeituraDoDia() {
                   type="button"
                   aria-selected={aba === a}
                   aria-controls={`painel-${a}`}
+                  tabIndex={aba === a ? 0 : -1}
                   onClick={() => setAba(a)}
+                  onKeyDown={(e) => {
+                    if (e.key !== 'ArrowRight' && e.key !== 'ArrowLeft') return;
+                    const abas = [
+                      ...(e.currentTarget.parentElement?.querySelectorAll<HTMLButtonElement>(
+                        '[role="tab"]',
+                      ) ?? []),
+                    ];
+                    const i = abas.indexOf(e.currentTarget) + (e.key === 'ArrowRight' ? 1 : -1);
+                    const alvo = abas[(i + abas.length) % abas.length];
+                    alvo?.focus();
+                    alvo?.click();
+                  }}
                   className={`min-h-11 border-b-2 px-4 text-[0.9375rem] font-semibold ${aba === a ? 'border-detalhe text-ink' : 'border-transparent text-ink-muted hover:text-ink'}`}
                 >
                   {a === 'leitura' ? 'Leitura' : a === 'estudo' ? 'Estudo' : 'Anotações'}

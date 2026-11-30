@@ -123,8 +123,8 @@ export default function Sorteio() {
       setAtual({ p, v });
       if (!local)
         registrarPassagemVista(supabase(), p.id).catch(() =>
-        avisar('Não deu para guardar este sorteio. Ele pode aparecer de novo.', 'erro'),
-      );
+          avisar('Não deu para guardar este sorteio. Ele pode aparecer de novo.', 'erro'),
+        );
     } catch {
       avisar('Não deu para abrir o texto agora. Tente de novo.', 'erro');
     } finally {
@@ -161,7 +161,11 @@ export default function Sorteio() {
         <h1 className="frase mt-3 text-[2rem] leading-tight text-ink">Uma palavra para hoje.</h1>
       </header>
 
-      <div role="group" aria-label="Tipo de passagem" className="mt-8 grid grid-cols-3 border border-line">
+      <div
+        role="group"
+        aria-label="Tipo de passagem"
+        className="mt-8 grid grid-cols-3 border border-line"
+      >
         {CATEGORIAS.map((c) => (
           <button
             key={c.id}
@@ -171,7 +175,9 @@ export default function Sorteio() {
             className={`flex min-h-14 flex-col items-center justify-center px-1 py-2 text-[0.875rem] font-medium leading-tight transition-colors [&+&]:border-l [&+&]:border-line ${categoria === c.id ? 'bg-ink text-bg' : 'text-ink-muted hover:text-ink'}`}
           >
             <span className="whitespace-nowrap">{c.rotulo}</span>
-            <span className="mt-0.5 text-[0.75rem] tabular-nums opacity-60">{daCategoria(c.id).length}</span>
+            <span className="mt-0.5 text-[0.75rem] tabular-nums opacity-80">
+              {daCategoria(c.id).length}
+            </span>
           </button>
         ))}
       </div>
@@ -183,14 +189,18 @@ export default function Sorteio() {
         </div>
       ) : (
         <>
-          <div className="mt-10 border-t border-line pt-10" aria-live="polite" aria-busy={girando}>
+          <div className="mt-10" aria-live="polite" aria-busy={girando}>
             {atual ? (
-              <figure className={`transition-opacity duration-300 motion-reduce:transition-none ${girando ? 'opacity-0' : 'opacity-100'}`}>
+              <figure
+                className={`papel -mx-4 px-6 pb-10 pt-9 transition-opacity duration-300 motion-reduce:transition-none sm:mx-0 sm:px-10 sm:pb-12 sm:pt-11 ${girando ? 'opacity-0' : 'opacity-100'}`}
+              >
                 <p className="sobrelinha text-ink-muted">
                   {atual.p.set ? `Por tema · ${atual.p.refs.length} textos` : 'Uma passagem'}
                 </p>
-                <h2 className="titulo-marca mt-3 text-[1.0625rem] leading-relaxed text-ink">{atual.p.t}</h2>
-                <blockquote className="texto-biblico frase mt-6 text-[1.5rem] leading-[1.5] text-ink">
+                <h2 className="titulo-marca mt-3 text-[1.0625rem] leading-relaxed text-ink">
+                  {atual.p.t}
+                </h2>
+                <blockquote className="frase mt-7 text-[1.75rem] leading-[1.4] text-ink">
                   “{atual.v.texto}”
                 </blockquote>
                 <figcaption className="mt-5 flex items-center gap-3">
@@ -199,7 +209,9 @@ export default function Sorteio() {
                 </figcaption>
               </figure>
             ) : (
-              <p className={`frase max-w-[26ch] text-[1.5rem] leading-snug text-ink-muted transition-opacity duration-300 ${girando ? 'opacity-0' : ''}`}>
+              <p
+                className={`frase max-w-[26ch] border-l-2 border-detalhe py-1 pl-5 text-[1.5rem] leading-snug text-ink-muted transition-opacity duration-300 ${girando ? 'opacity-0' : ''}`}
+              >
                 Toque em sortear e receba uma passagem para meditar hoje.
               </p>
             )}
@@ -229,8 +241,13 @@ export default function Sorteio() {
                 </h2>
                 <ul className="mt-3 border-t border-line">
                   {trechos.map((t) => (
-                    <li key={t.rotulo} className="flex items-center justify-between gap-4 border-b border-line py-4">
-                      <span className="font-ui text-[1.0625rem] font-medium text-ink">{t.rotulo}</span>
+                    <li
+                      key={t.rotulo}
+                      className="flex items-center justify-between gap-4 border-b border-line py-4"
+                    >
+                      <span className="font-ui text-[1.0625rem] font-medium text-ink">
+                        {t.rotulo}
+                      </span>
                       <Link href={t.href} className="botao-secundario min-h-11 px-4 text-ink">
                         Ler
                       </Link>
@@ -246,7 +263,11 @@ export default function Sorteio() {
                 <h2 className="sobrelinha text-ink-muted">Para hoje</h2>
                 <p className="frase mt-3 text-[1.375rem] leading-snug text-ink">{atual.p.ap}</p>
               </section>
-              <button type="button" onClick={() => void compartilhar()} className="botao-secundario text-ink">
+              <button
+                type="button"
+                onClick={() => void compartilhar()}
+                className="botao-secundario text-ink"
+              >
                 <IconeCompartilhar /> Compartilhar versículo
               </button>
               <section className="border-t border-line pt-10">

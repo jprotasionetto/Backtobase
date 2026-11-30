@@ -134,3 +134,12 @@ export const IconeAvancar30 = ({ className }: P) =>
     </>,
     className,
   );
+export const IconeOuvir = ({ className }: P) =>
+  base(
+    <>
+      <path d="M4 15v-3a8 8 0 0 1 16 0v3" />
+      <rect x="3.5" y="14" width="4" height="6" rx="1" />
+      <rect x="16.5" y="14" width="4" height="6" rx="1" />
+    </>,
+    className,
+  );

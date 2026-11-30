@@ -191,7 +191,9 @@ function Biblia() {
       </aside>
 
       <div>
-        <p className="sobrelinha flex min-h-11 items-center pr-28 pt-1 text-ink-muted md:pr-0">Bíblia completa</p>
+        <h1 className="sobrelinha flex min-h-11 items-center pr-28 pt-1 text-ink-muted md:pr-0">
+          Bíblia completa
+        </h1>
         <div className="mt-4 grid gap-3 sm:grid-cols-2">
           <form onSubmit={enviarIrPara} role="search" aria-label="Ir para referência">
             <label htmlFor="ir-para" className="sr-only">
@@ -290,9 +292,7 @@ function Biblia() {
               </option>
             ))}
           </select>
-          <h1 className="hidden titulo-marca text-[1.375rem] text-ink lg:block">
-            {livro.nome}
-          </h1>
+          <h2 className="hidden titulo-marca text-[1.375rem] text-ink lg:block">{livro.nome}</h2>
           <nav aria-label="Capítulos" className="mt-4 flex flex-wrap gap-1.5">
             {Array.from({ length: livro.caps }, (_, i) => i + 1).map((c) => (
               <button

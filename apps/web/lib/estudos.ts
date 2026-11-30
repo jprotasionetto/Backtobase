@@ -34,7 +34,11 @@ export function buscarConteudoDia(dia: number): Promise<ConteudoDia> {
   if (!p) {
     p = Promise.all([
       arquivo('dia', dia),
-      lerEstudoDia(supabase(), dia).catch(() => null),
+      // O banco tem prioridade, mas não segura a tela: sem resposta em 3 s, vale o texto do app.
+      Promise.race([
+        lerEstudoDia(supabase(), dia).catch(() => null),
+        new Promise<null>((r) => setTimeout(() => r(null), 3000)),
+      ]),
     ]).then(([local, banco]) => ({
       texto: banco?.texto?.trim() || local,
       audio: banco?.url_audio || null,

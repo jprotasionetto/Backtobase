@@ -32,7 +32,8 @@ interface EstadoAudio {
   /** Seção que está sendo lida (voz). */
   secao: string;
   velocidade: number;
-  tocar: (f?: Faixa) => void;
+  /** inicio (voz): índice do trecho de onde começar. */
+  tocar: (f?: Faixa, inicio?: number) => void;
   pausar: () => void;
   alternar: () => void;
   /** mp3: segundos. voz: só o sinal conta (trecho anterior ou seguinte). */
@@ -223,10 +224,11 @@ export function ProvedorAudio({ children }: { children: React.ReactNode }) {
   );
 
   const tocar = useCallback(
-    (f?: Faixa) => {
+    (f?: Faixa, inicio?: number) => {
       if (f) preparar(f);
       const atual = faixaRef.current;
       if (!atual) return;
+      if (inicio !== undefined && !atual.url) indice.current = Math.max(0, inicio);
       setErro(false);
       if (atual.url) {
         const a = audio();

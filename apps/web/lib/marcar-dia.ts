@@ -23,11 +23,33 @@ export function useMarcarDia() {
       const ra = resumoProgresso(antes);
       const rd = resumoProgresso(new Set([...antes, ...ids]));
       const marco = marcoDoDia(dia);
-      const novoLivro = Object.values(rd.porLivro).find((l) => l.status === 'concluido' && ra.porLivro[l.ab]?.status !== 'concluido');
-      if (rd.total === 1189) setFesta({ titulo: 'Bíblia completa.', texto: 'Every day, back to the Word.', duracao: 2500 });
-      else if (marco) setFesta({ titulo: `Marco alcançado: ${marco.descricao}.`, texto: 'A Palavra continua sendo a base.', duracao: 2200 });
-      else if (novoLivro) setFesta({ titulo: `Você terminou ${livroPorAb(novoLivro.ab)?.nome}.`, texto: 'Um livro inteiro, um dia de cada vez.', duracao: 2000 });
-      else setFesta({ titulo: 'Leitura de hoje feita.', texto: 'Amanhã a porta continua aberta.', duracao: 1500 });
+      const novoLivro = Object.values(rd.porLivro).find(
+        (l) => l.status === 'concluido' && ra.porLivro[l.ab]?.status !== 'concluido',
+      );
+      if (rd.total === 1189)
+        setFesta({
+          titulo: 'Bíblia completa.',
+          texto: 'Every day, back to the Word.',
+          duracao: 2500,
+        });
+      else if (marco)
+        setFesta({
+          titulo: `Marco alcançado: ${marco.descricao}.`,
+          texto: 'A Palavra continua sendo a base.',
+          duracao: 2200,
+        });
+      else if (novoLivro)
+        setFesta({
+          titulo: `Você terminou ${livroPorAb(novoLivro.ab)?.nome}.`,
+          texto: 'Um livro inteiro, um dia de cada vez.',
+          duracao: 2000,
+        });
+      else
+        setFesta({
+          titulo: 'Leitura de hoje feita.',
+          texto: 'Amanhã a porta continua aberta.',
+          duracao: 1500,
+        });
       return true;
     },
     [lidos, alternar],
