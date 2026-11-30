@@ -27,7 +27,7 @@ export function Simbolo({
       role="img"
       aria-label="Back to Base"
     >
-      { }
+      {}
       <img
         src="/brand/svg/simbolo-escuro.svg"
         alt=""
@@ -36,7 +36,7 @@ export function Simbolo({
         className="logo-escuro"
         draggable={false}
       />
-      { }
+      {}
       <img
         src="/brand/svg/simbolo-claro.svg"
         alt=""
@@ -67,7 +67,7 @@ export function LogoVertical({
       role="img"
       aria-label="Back to Base. Every day, back to the Word."
     >
-      { }
+      {}
       <img
         src="/brand/svg/logo-vertical-escuro.svg"
         alt=""
@@ -76,7 +76,7 @@ export function LogoVertical({
         className="logo-escuro"
         draggable={false}
       />
-      { }
+      {}
       <img
         src="/brand/svg/logo-vertical-claro.svg"
         alt=""
@@ -103,7 +103,7 @@ export function Assinatura({
       role="img"
       aria-label="Back to Base"
     >
-      { }
+      {}
       <img
         src="/brand/svg/simbolo-escuro.svg"
         alt=""
@@ -112,7 +112,7 @@ export function Assinatura({
         className="logo-escuro"
         draggable={false}
       />
-      { }
+      {}
       <img
         src="/brand/svg/simbolo-claro.svg"
         alt=""
@@ -121,7 +121,7 @@ export function Assinatura({
         className="logo-claro"
         draggable={false}
       />
-      { }
+      {}
       <img
         src="/brand/svg/wordmark-escuro.svg"
         alt=""
@@ -130,7 +130,7 @@ export function Assinatura({
         className="logo-escuro"
         draggable={false}
       />
-      { }
+      {}
       <img
         src="/brand/svg/wordmark-claro.svg"
         alt=""

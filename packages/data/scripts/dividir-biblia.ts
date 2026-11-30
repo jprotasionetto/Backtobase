@@ -3,7 +3,7 @@
  * e copia para apps/web/public/biblia/ (servidos estáticos e cacheados pelo service worker)
  * e para supabase/functions/_shared/biblia/ (usados pela Edge Function).
  */
-import { mkdirSync, readFileSync, writeFileSync } from 'node:fs';
+import { cpSync, existsSync, mkdirSync, readFileSync, writeFileSync } from 'node:fs';
 import { dirname, join } from 'node:path';
 import { fileURLToPath } from 'node:url';
 
@@ -45,3 +45,10 @@ for (const livro of [...livros.antigo, ...livros.novo]) {
 if (capitulos !== 1189) throw new Error(`Esperava 1189 capítulos, achei ${capitulos}`);
 for (const d of destinos) writeFileSync(join(d, 'indice.json'), JSON.stringify(indice));
 console.log(`Bíblia dividida: 66 livros, ${capitulos} capítulos.`);
+
+// Estudos escritos (um por arquivo) vão junto como arquivos estáticos do app: abrem na hora e funcionam offline.
+const estudos = join(pacote, 'estudos');
+if (existsSync(estudos)) {
+  cpSync(estudos, join(raiz, 'apps', 'web', 'public', 'estudos'), { recursive: true });
+  console.log('Estudos copiados para apps/web/public/estudos.');
+}

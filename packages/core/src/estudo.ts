@@ -126,9 +126,11 @@ export function posProcessar(texto: string): string {
 /** Citações da seção 1 que não aparecem literalmente no texto fornecido (só para log). */
 export function citacoesAusentes(estudo: string, textoFonte: string): string[] {
   const secao1 = /1\.\s*Versículos-chave([\s\S]*?)(?:\n\s*2\.\s)/u.exec(estudo)?.[1] ?? '';
-  const fonte = normalizar(textoFonte.replace(/^\d+ /gm, '').replace(/\s+/g, ' '));
-  const citacoes = [...secao1.matchAll(/["“]([^"”]{12,})["”]/gu)].map((m) => m[1] ?? '');
-  return citacoes.filter((c) => !fonte.includes(normalizar(c).replace(/[.;,]$/, '')));
+  // As citações do estudo usam aspas retas; aspas curvas dentro dos versículos (falas) são ignoradas na comparação.
+  const semAspasCurvas = (t: string) => t.replace(/[“”‘’]/g, '');
+  const fonte = normalizar(semAspasCurvas(textoFonte.replace(/^\d+ /gm, '')).replace(/\s+/g, ' '));
+  const citacoes = [...secao1.matchAll(/"([^"]{12,})"/gu)].map((m) => m[1] ?? '');
+  return citacoes.filter((c) => !fonte.includes(normalizar(semAspasCurvas(c)).replace(/[.;,]$/, '')));
 }
 
 export interface SecaoEstudo {

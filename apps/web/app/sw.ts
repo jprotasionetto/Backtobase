@@ -20,7 +20,8 @@ const serwist = new Serwist({
   runtimeCaching: [
     // Texto bíblico por livro: guardado conforme é aberto, e não muda.
     {
-      matcher: ({ url }) => url.pathname.startsWith('/biblia/'),
+      matcher: ({ url }) =>
+        url.pathname.startsWith('/biblia/') || url.pathname.startsWith('/estudos/'),
       handler: new CacheFirst({
         cacheName: CACHE_BIBLIA,
         plugins: [new ExpirationPlugin({ maxEntries: 80 })],

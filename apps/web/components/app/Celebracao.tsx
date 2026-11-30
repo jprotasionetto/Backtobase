@@ -28,7 +28,7 @@ export function Celebracao({
       className="pointer-events-none fixed inset-0 z-50 grid place-items-center bg-[rgb(10_10_10/0.72)] px-6"
     >
       <div className="entra sempre-escuro palco relative w-full max-w-sm border border-line px-8 py-10 text-center">
-        { }
+        {}
         <img
           src="/brand/svg/simbolo-escuro.svg"
           alt=""

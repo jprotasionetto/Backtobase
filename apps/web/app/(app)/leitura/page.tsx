@@ -18,10 +18,9 @@ import { Celebracao } from '@/components/app/Celebracao';
 import { Carregando } from '@/components/app/Estados';
 import { Estudo } from '@/components/app/Estudo';
 import { CREDITO_BLIVRE, Leitor, NOTA_COLCHETES } from '@/components/app/Leitor';
-import { lerEstudo } from '@back-to-base/api';
 import { ESTUDOS_IA } from '@/lib/config';
+import { buscarEstudo } from '@/lib/estudos';
 import { useLeitor } from '@/lib/leitor';
-import { supabase } from '@/lib/supabase';
 
 type Aba = 'leitura' | 'estudo' | 'anotacoes';
 
@@ -50,8 +49,8 @@ function LeituraDoDia() {
   useEffect(() => {
     if (ESTUDOS_IA) return;
     let vivo = true;
-    lerEstudo(supabase(), 'dia', dia)
-      .then((e) => vivo && setTemEstudo(!!e))
+    buscarEstudo('dia', dia)
+      .then((t) => vivo && setTemEstudo(!!t))
       .catch(() => vivo && setTemEstudo(false));
     return () => {
       vivo = false;

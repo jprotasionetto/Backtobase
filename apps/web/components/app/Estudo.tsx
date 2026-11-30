@@ -1,9 +1,10 @@
 'use client';
 
-import { ErroBB, gerarEstudo, lerEstudo, type TipoEstudo } from '@back-to-base/api';
+import { ErroBB, gerarEstudo, type TipoEstudo } from '@back-to-base/api';
 import { CREDITO_ESTUDO, secoesEstudo } from '@back-to-base/core';
 import { useCallback, useEffect, useRef, useState } from 'react';
 import { ESTUDOS_IA } from '@/lib/config';
+import { buscarEstudo } from '@/lib/estudos';
 import { supabase, URL_SUPABASE } from '@/lib/supabase';
 import { ErroComTentar, Esqueleto } from './Estados';
 
@@ -71,19 +72,11 @@ export function Estudo({
 
   const carregar = useCallback(async () => {
     setEstado({ tipo: 'carregando' });
-    try {
-      const e = await lerEstudo(supabase(), tipo, id);
-      if (!ativo.current) return;
-      if (e) setEstado({ tipo: 'pronto', texto: e.texto });
-      else if (ESTUDOS_IA && gerarAoAbrir && navigator.onLine) void preparar();
-      else setEstado({ tipo: 'ausente' });
-    } catch (e) {
-      if (ativo.current)
-        setEstado({
-          tipo: 'erro',
-          mensagem: e instanceof Error ? e.message : 'Não deu para carregar o estudo.',
-        });
-    }
+    const texto = await buscarEstudo(tipo, id);
+    if (!ativo.current) return;
+    if (texto) setEstado({ tipo: 'pronto', texto });
+    else if (ESTUDOS_IA && gerarAoAbrir && navigator.onLine) void preparar();
+    else setEstado({ tipo: 'ausente' });
   }, [tipo, id, gerarAoAbrir, preparar]);
 
   useEffect(() => {
@@ -98,8 +91,7 @@ export function Estudo({
   if (!ESTUDOS_IA && estado.tipo === 'ausente') {
     return (
       <p className="rounded-md bg-surface-2 p-5 text-ink-muted">
-        Este {tipo === 'dia' ? 'dia' : 'trecho'} ainda não tem estudo. A leitura do texto é o
-        principal.
+        O estudo deste {tipo === 'dia' ? 'dia' : 'trecho'} chega em breve.
       </p>
     );
   }

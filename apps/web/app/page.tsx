@@ -135,7 +135,7 @@ export default function Abertura() {
       <Revela as="section" className="papel px-4 py-24 sm:px-8">
         <div className="mx-auto grid max-w-5xl items-center gap-14 md:grid-cols-[auto_1fr]">
           <div className="revela mx-auto">
-            { }
+            {}
             <img src="/brand/svg/simbolo-claro.svg" alt="" width={150} height={180} />
           </div>
           <div>
