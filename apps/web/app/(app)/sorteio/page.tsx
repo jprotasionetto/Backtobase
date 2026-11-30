@@ -291,12 +291,12 @@ export default function Sorteio() {
                 className={`relative -mx-4 flex min-h-[420px] flex-col justify-end overflow-hidden px-6 pb-10 pt-32 transition-opacity duration-300 motion-reduce:transition-none sm:mx-0 sm:rounded-xl sm:px-12 sm:pb-12 ${girando ? 'opacity-0' : 'opacity-100'}`}
               >
                 <Image
-                  src={ARTE[arteDoLivro(atual.v.ab)].arquivo}
-                  alt={ARTE[arteDoLivro(atual.v.ab)].alt}
+                  src={ARTE[arteDoLivro(atual.v.ab, atual.v.cap)].arquivo}
+                  alt={ARTE[arteDoLivro(atual.v.ab, atual.v.cap)].alt}
                   fill
                   sizes="(min-width: 768px) 700px, 100vw"
                   className="object-cover"
-                  style={{ objectPosition: ARTE[arteDoLivro(atual.v.ab)].foco }}
+                  style={{ objectPosition: ARTE[arteDoLivro(atual.v.ab, atual.v.cap)].foco }}
                 />
                 <div
                   aria-hidden
