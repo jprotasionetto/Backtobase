@@ -5,21 +5,25 @@
   --btb-black: #0a0a0a;
   --btb-offwhite: #f2efe8;
   --btb-wine: #7a1e3a;
+  /* Dourado aprovado no redesign: só em rótulos pequenos, anel de progresso, ícone ativo e chama. */
+  --btb-gold: #d4a857;
   --btb-font-title: var(--font-montserrat), 'Montserrat', sans-serif;
   --btb-font-subtitle: var(--font-cormorant), 'Cormorant Garamond', serif;
   --btb-font-body: var(--font-inter), 'Inter', system-ui, sans-serif;
 
   /* Escuro (padrão da marca) */
   --bg: var(--btb-black);
-  --surface: #111110;
-  --surface-2: #171716;
-  --border: rgb(242 239 232 / 0.14);
+  --surface: #141414;
+  --surface-2: #1a1416;
+  --border: #262626;
   --text: var(--btb-offwhite);
-  --text-muted: rgb(242 239 232 / 0.64);
+  --text-muted: #b9b4aa;
+  --text-soft: #d9d4ca;
   --accent: var(--btb-offwhite);
   --accent-text: var(--btb-offwhite);
   --on-accent: var(--btb-black);
   --detalhe: var(--btb-wine);
+  --ouro: var(--btb-gold);
   --success: var(--btb-offwhite);
   --info: rgb(242 239 232 / 0.64);
   --focus: var(--btb-offwhite);
@@ -35,10 +39,10 @@
   --lh-read: 1.65;
   --measure: 62ch;
 
-  --radius-sm: 2px;
-  --radius-md: 3px;
-  --radius-lg: 4px;
-  --radius-pill: 3px;
+  --radius-sm: 12px;
+  --radius-md: 20px;
+  --radius-lg: 24px;
+  --radius-pill: 999px;
   --dur-fast: 150ms;
   --dur-base: 250ms;
   color-scheme: dark;
@@ -58,6 +62,8 @@
   --success: var(--btb-black);
   --info: var(--btb-wine);
   --focus: var(--btb-wine);
+  --text-soft: rgb(10 10 10 / 0.78);
+  --ouro: var(--btb-wine);
   color-scheme: light;
 }
 @media (prefers-color-scheme: light) {

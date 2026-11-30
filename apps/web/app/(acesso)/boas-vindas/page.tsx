@@ -42,13 +42,13 @@ export default function BoasVindas() {
     }
   }
 
-  const campo = 'min-h-12 w-full rounded-md border border-line bg-surface px-4 text-ink';
+  const campo = 'min-h-12 w-full rounded-sm border border-line bg-surface px-4 text-ink';
   return (
     <main className="mx-auto flex min-h-[100svh] max-w-md flex-col px-4 pb-10 pt-[max(env(safe-area-inset-top),24px)]">
       <Assinatura className="text-ink" />
       <form onSubmit={comecar} className="mt-12 flex flex-1 flex-col gap-6">
         <div>
-          <p className="sobrelinha text-ink-muted">Primeiro passo</p>
+          <p className="rotulo-ouro">Primeiro passo</p>
           <h1 className="mt-3 frase text-[2rem] leading-tight text-ink">
             Vamos montar o seu plano.
           </h1>

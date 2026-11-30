@@ -13,6 +13,7 @@ import {
   separarTituloSalmo,
 } from '@back-to-base/core';
 import { passagens } from '@back-to-base/data';
+import Image from 'next/image';
 import Link from 'next/link';
 import { useEffect, useState } from 'react';
 import { useAviso } from '@/components/app/Avisos';
@@ -21,6 +22,7 @@ import { EstudoPrevia } from '@/components/app/EstudoPrevia';
 import { Ilustracao } from '@/components/app/Ilustracao';
 import { TextoComReferencias } from '@/components/app/TextoComReferencias';
 import { IconeCompartilhar } from '@/components/app/Icones';
+import { ARTE, arteDoLivro } from '@/lib/arte';
 import { carregarLivro } from '@/lib/biblia';
 import { buscarEstudo } from '@/lib/estudos';
 import { compartilharImagem, gerarImagemVersiculo } from '@/lib/imagem-compartilhar';
@@ -251,7 +253,7 @@ export default function Sorteio() {
   return (
     <main className="mx-auto max-w-2xl px-4 pb-16 pt-[max(env(safe-area-inset-top),28px)] sm:px-8">
       <header className="pr-28 md:pr-0">
-        <p className="sobrelinha text-ink-muted">Passagem aleatória</p>
+        <p className="rotulo-ouro">Passagem aleatória</p>
         <h1 className="frase mt-3 text-[2rem] leading-tight text-ink">Uma palavra para hoje.</h1>
       </header>
 
@@ -286,24 +288,36 @@ export default function Sorteio() {
           <div className="mt-10" aria-live="polite" aria-busy={girando}>
             {atual ? (
               <figure
-                className={`papel -mx-4 px-6 pb-10 pt-9 transition-opacity duration-300 motion-reduce:transition-none sm:mx-0 sm:px-10 sm:pb-12 sm:pt-11 ${girando ? 'opacity-0' : 'opacity-100'}`}
+                className={`relative -mx-4 flex min-h-[420px] flex-col justify-end overflow-hidden px-6 pb-10 pt-32 transition-opacity duration-300 motion-reduce:transition-none sm:mx-0 sm:rounded-xl sm:px-12 sm:pb-12 ${girando ? 'opacity-0' : 'opacity-100'}`}
               >
-                <p className="sobrelinha text-ink-muted">
+                <Image
+                  src={ARTE[arteDoLivro(atual.v.ab)].arquivo}
+                  alt={ARTE[arteDoLivro(atual.v.ab)].alt}
+                  fill
+                  sizes="(min-width: 768px) 700px, 100vw"
+                  className="object-cover"
+                  style={{ objectPosition: ARTE[arteDoLivro(atual.v.ab)].foco }}
+                />
+                <div
+                  aria-hidden
+                  className="absolute inset-0 bg-[linear-gradient(0deg,#0a0a0a_0%,rgb(10_10_10/0.88)_50%,rgb(10_10_10/0.35)_100%)]"
+                />
+                <p className="rotulo-ouro relative">
                   {atual.p.dia
                     ? `Do estudo do dia ${atual.p.dia} · ${leituraDoDia(atual.p.dia)}`
                     : atual.p.set
                       ? `Por tema · ${atual.p.refs.length} textos`
                       : 'Uma passagem'}
                 </p>
-                <h2 className="titulo-marca mt-3 text-[1.0625rem] leading-relaxed text-ink">
+                <h2 className="titulo-marca relative mt-3 text-[1.0625rem] leading-relaxed text-[#F2EFE8]">
                   {atual.p.t}
                 </h2>
-                <blockquote className="frase mt-7 text-[1.75rem] leading-[1.4] text-ink">
+                <blockquote className="frase relative mt-6 text-[clamp(1.75rem,5vw,2.5rem)] leading-[1.25] text-[#F2EFE8]">
                   “{atual.v.texto}”
                 </blockquote>
-                <figcaption className="mt-5 flex items-center gap-3">
+                <figcaption className="relative mt-5 flex items-center gap-3">
                   <span className="soleira w-8" aria-hidden />
-                  <span className="font-ui font-medium text-ink">{atual.v.referencia}</span>
+                  <span className="font-ui font-medium text-[#D9D4CA]">{atual.v.referencia}</span>
                 </figcaption>
               </figure>
             ) : (
@@ -407,9 +421,9 @@ export default function Sorteio() {
               >
                 <IconeCompartilhar /> Compartilhar versículo
               </button>
-              <section className="papel -mx-4 px-6 pb-10 pt-9 sm:mx-0 sm:px-10 sm:pb-12 sm:pt-11">
+              <section className="cartao px-6 pb-10 pt-9 sm:px-10 sm:pb-12 sm:pt-11">
                 <div className="flex items-baseline justify-between gap-4 border-b border-line pb-5">
-                  <h2 className="sobrelinha text-ink">
+                  <h2 className="rotulo-ouro">
                     {atual.p.dia ? `Estudo do dia ${atual.p.dia}` : 'Estudo'}
                   </h2>
                   {atual.p.dia && (

@@ -59,14 +59,14 @@ function Entrar() {
         </Link>
       </header>
       <div className="mx-auto flex w-full max-w-sm flex-1 flex-col justify-center">
-        <p className="sobrelinha text-ink-muted">Entrar</p>
+        <p className="rotulo-ouro">Entrar</p>
         <h1 className="mt-3 frase text-[2rem] leading-tight text-ink">Bem-vindo de volta à base.</h1>
         <p className="mt-2 font-accent text-lg italic text-ink">Todo dia, de volta à base.</p>
 
         {estado === 'enviado' ? (
           <div
             role="status"
-            className="mt-10 rounded-md border border-line bg-surface p-5 text-ink"
+            className="mt-10 rounded-sm border border-line bg-surface p-5 text-ink"
           >
             <p className="font-semibold">Link enviado para {email}.</p>
             <p className="mt-1 text-[0.9375rem] text-ink-muted">
@@ -95,7 +95,7 @@ function Entrar() {
                 value={email}
                 onChange={(e) => setEmail(e.target.value)}
                 placeholder="voce@email.com"
-                className="min-h-12 rounded-md border border-line bg-surface px-4 text-ink placeholder:text-ink-muted"
+                className="min-h-12 rounded-sm border border-line bg-surface px-4 text-ink placeholder:text-ink-muted"
               />
               <button
                 type="submit"
