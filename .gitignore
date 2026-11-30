@@ -11,3 +11,4 @@ apps/web/public/sw.js*
 playwright-report/
 test-results/
 supabase/.temp/
+supabase/.temp
