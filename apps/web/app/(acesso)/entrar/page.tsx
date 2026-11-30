@@ -5,6 +5,7 @@ import { useRouter, useSearchParams } from 'next/navigation';
 import { Suspense, useEffect, useState } from 'react';
 import { Assinatura } from '@/components/marca/Logo';
 import { useLeitor } from '@/lib/leitor';
+import { LOGIN_GOOGLE } from '@/lib/config';
 import { supabase } from '@/lib/supabase';
 
 function Entrar() {
@@ -104,14 +105,18 @@ function Entrar() {
                 {estado === 'enviando' ? 'Enviando…' : 'Receber link de acesso'}
               </button>
             </form>
-            <div className="my-6 flex items-center gap-3 text-[0.8125rem] text-ink-muted">
-              <span className="h-px flex-1 bg-line" />
-              ou
-              <span className="h-px flex-1 bg-line" />
-            </div>
-            <button type="button" onClick={entrarGoogle} className="botao-secundario text-ink">
-              Continuar com Google
-            </button>
+            {LOGIN_GOOGLE && (
+              <>
+                <div className="my-6 flex items-center gap-3 text-[0.8125rem] text-ink-muted">
+                  <span className="h-px flex-1 bg-line" />
+                  ou
+                  <span className="h-px flex-1 bg-line" />
+                </div>
+                <button type="button" onClick={entrarGoogle} className="botao-secundario text-ink">
+                  Continuar com Google
+                </button>
+              </>
+            )}
             {estado === 'erro' && (
               <p role="alert" className="mt-4 text-[0.9375rem] text-ink">
                 {mensagem}

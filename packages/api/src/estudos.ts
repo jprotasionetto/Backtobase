@@ -137,3 +137,34 @@ export async function gerarEstudo(
   }
   throw new ErroBB('A conexão caiu no meio do estudo. Tente de novo.', 'interrompido');
 }
+
+/** Linha da tabela estudos (um por dia): texto revisado e áudio do dia. Leitura pública. */
+export interface EstudoDia {
+  texto: string | null;
+  url_audio: string | null;
+}
+
+export async function lerEstudoDia(c: ClienteBB, dia: number): Promise<EstudoDia | null> {
+  const { data, error } = await c
+    .from('estudos')
+    .select('texto, url_audio')
+    .eq('dia', dia)
+    .maybeSingle();
+  if (error) falhar('carregar o estudo', error);
+  return data;
+}
+
+/** Grava texto e/ou áudio do dia. Só funciona para administradores (RLS). */
+export async function salvarEstudoDia(c: ClienteBB, dia: number, e: EstudoDia): Promise<void> {
+  const { error } = await c
+    .from('estudos')
+    .upsert({ dia, texto: e.texto?.trim() || null, url_audio: e.url_audio?.trim() || null });
+  if (error) falhar('salvar o estudo', error);
+}
+
+/** true quando o usuário logado é administrador. */
+export async function souAdmin(c: ClienteBB): Promise<boolean> {
+  const { data, error } = await c.rpc('eh_admin');
+  if (error) return false;
+  return data === true;
+}

@@ -3,6 +3,38 @@ export type Json = string | number | boolean | null | { [key: string]: Json | un
 export type Database = {
   public: {
     Tables: {
+      admins: {
+        Row: { criado_em: string; user_id: string };
+        ComputedFields: never;
+        Insert: { criado_em?: string; user_id: string };
+        Update: { criado_em?: string; user_id?: string };
+        Relationships: [];
+      };
+      estudos: {
+        Row: {
+          atualizado_em: string;
+          atualizado_por: string | null;
+          dia: number;
+          texto: string | null;
+          url_audio: string | null;
+        };
+        ComputedFields: never;
+        Insert: {
+          atualizado_em?: string;
+          atualizado_por?: string | null;
+          dia: number;
+          texto?: string | null;
+          url_audio?: string | null;
+        };
+        Update: {
+          atualizado_em?: string;
+          atualizado_por?: string | null;
+          dia?: number;
+          texto?: string | null;
+          url_audio?: string | null;
+        };
+        Relationships: [];
+      };
       anotacoes: {
         Row: {
           atualizado_em: string;
@@ -311,6 +343,7 @@ export type Database = {
         Args: { p_data: string; p_limite: number; p_user: string };
         Returns: boolean;
       };
+      eh_admin: { Args: Record<PropertyKey, never>; Returns: boolean };
       resumo_progresso: { Args: Record<PropertyKey, never>; Returns: Json };
     };
     Enums: {

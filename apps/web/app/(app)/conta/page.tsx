@@ -1,6 +1,6 @@
 'use client';
 
-import { exportarMeusDados } from '@back-to-base/api';
+import { exportarMeusDados, souAdmin } from '@back-to-base/api';
 import { formatarDataExtenso } from '@back-to-base/core';
 import Link from 'next/link';
 import { useRouter } from 'next/navigation';
@@ -25,6 +25,10 @@ export default function Conta() {
   const [fonte, setFonte] = useState(19);
   const [download, setDownload] = useState<{ feitos: number; total: number } | null>(null);
   const [baixados, setBaixados] = useState(0);
+  const [admin, setAdmin] = useState(false);
+  useEffect(() => {
+    if (!local) void souAdmin(supabase()).then(setAdmin);
+  }, [local]);
 
   useEffect(() => {
     if (perfil) {
@@ -232,6 +236,11 @@ export default function Conta() {
           <Link href="/sobre" className="botao-secundario text-ink">
             Sobre o Back to Base
           </Link>
+          {admin && (
+            <Link href="/admin" className="botao-secundario text-ink">
+              Editar estudos e áudios
+            </Link>
+          )}
         </div>
         {!local && (
         <button

@@ -3,6 +3,7 @@
 import { dataPrevista, diaCompleto, diaDoPlano, formatarDataCurta, formatarDataExtenso, formatarNumero, FRASE_SEQUENCIA_QUEBRADA, livroPorAb, plural, separarCapId } from '@back-to-base/core';
 import Link from 'next/link';
 import { useState } from 'react';
+import { AudioDia } from '@/components/app/AudioDia';
 import { Celebracao } from '@/components/app/Celebracao';
 import { Carregando } from '@/components/app/Estados';
 import { EstudoPrevia } from '@/components/app/EstudoPrevia';
@@ -100,10 +101,10 @@ export default function Hoje() {
         </Link>
       </section>
 
-      {/* Áudio (etapa 6: player do url_audio) */}
+      {/* Áudio do dia (url_audio) */}
       <section aria-labelledby="t-ouvir" className="mt-12">
         <h2 id="t-ouvir" className="sobrelinha text-ink-muted">Ouvir</h2>
-        <p className="mt-3 text-ink-muted">O áudio deste dia chega em breve.</p>
+        <AudioDia dia={dia} />
       </section>
 
       {/* Estudo do dia */}
