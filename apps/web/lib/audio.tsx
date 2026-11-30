@@ -35,7 +35,7 @@ interface EstadoAudio {
   fechar: () => void;
 }
 
-export const VELOCIDADES = [0.75, 1, 1.25, 1.5, 2] as const;
+export const VELOCIDADES = [1, 1.5, 2] as const;
 const CHAVE_VEL = 'bb-audio-vel';
 const chavePos = (dia: number) => `bb-audio-pos-${dia}`;
 
