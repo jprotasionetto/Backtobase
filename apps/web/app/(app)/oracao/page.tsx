@@ -6,6 +6,7 @@ import { useRouter, useSearchParams } from 'next/navigation';
 import { Suspense, useCallback, useEffect, useRef, useState } from 'react';
 import { Carregando } from '@/components/app/Estados';
 import { Ilustracao } from '@/components/app/Ilustracao';
+import { TextoComReferencias } from '@/components/app/TextoComReferencias';
 import {
   IconeAvancar,
   IconeFechar,
@@ -190,7 +191,7 @@ function Oracao() {
             {passo.texto && (
               <div className="papel -mx-4 mt-8 px-6 py-8 sm:mx-0 sm:px-8">
                 <p className="frase whitespace-pre-line text-[1.5rem] leading-[1.45] text-ink">
-                  {passo.texto}
+                  <TextoComReferencias texto={passo.texto} />
                 </p>
                 {passo.rodape && (
                   <p className="mt-5 flex items-center gap-3 text-ink">

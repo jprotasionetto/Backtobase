@@ -19,6 +19,7 @@ import { useAviso } from '@/components/app/Avisos';
 import { ErroComTentar } from '@/components/app/Estados';
 import { EstudoPrevia } from '@/components/app/EstudoPrevia';
 import { Ilustracao } from '@/components/app/Ilustracao';
+import { TextoComReferencias } from '@/components/app/TextoComReferencias';
 import { IconeCompartilhar } from '@/components/app/Icones';
 import { carregarLivro } from '@/lib/biblia';
 import { buscarEstudo } from '@/lib/estudos';
@@ -358,18 +359,31 @@ export default function Sorteio() {
               {atual.p.ens && (
                 <section>
                   <h2 className="sobrelinha text-ink-muted">Em resumo</h2>
-                  <p className="texto-biblico mt-3 text-ink">{atual.p.ens}</p>
+                  <p className="texto-biblico mt-3 text-ink">
+                    <TextoComReferencias
+                      texto={atual.p.ens}
+                      contexto={{ ab: atual.v.ab, capitulo: atual.v.cap }}
+                    />
+                  </p>
                 </section>
               )}
               {(atual.p.ap ?? atual.paraHoje) && (
                 <section>
                   <h2 className="sobrelinha text-ink-muted">Para hoje</h2>
                   {atual.p.ap ? (
-                    <p className="frase mt-3 text-[1.375rem] leading-snug text-ink">{atual.p.ap}</p>
+                    <p className="frase mt-3 text-[1.375rem] leading-snug text-ink">
+                      <TextoComReferencias
+                        texto={atual.p.ap}
+                        contexto={{ ab: atual.v.ab, capitulo: atual.v.cap }}
+                      />
+                    </p>
                   ) : (
                     (atual.paraHoje ?? '').split(/\n{2,}/).map((par, i) => (
                       <p key={i} className="texto-biblico mt-3 text-ink">
-                        {par}
+                        <TextoComReferencias
+                          texto={par}
+                          contexto={{ ab: atual.v.ab, capitulo: atual.v.cap }}
+                        />
                       </p>
                     ))
                   )}
@@ -379,7 +393,10 @@ export default function Sorteio() {
                 <section>
                   <h2 className="sobrelinha text-ink-muted">Para pensar</h2>
                   <p className="frase mt-3 border-l-2 border-detalhe pl-5 text-[1.375rem] leading-snug text-ink">
-                    {atual.pergunta}
+                    <TextoComReferencias
+                      texto={atual.pergunta}
+                      contexto={{ ab: atual.v.ab, capitulo: atual.v.cap }}
+                    />
                   </p>
                 </section>
               )}

@@ -81,6 +81,18 @@ function Biblia() {
       /* ok */
     }
     window.scrollTo({ top: 0 });
+    // Aberta por uma referência (?v=): leva ao versículo depois que o texto carrega.
+    const v = Number(params.get('v'));
+    if (v > 0) {
+      const t = setTimeout(
+        () =>
+          document
+            .querySelector(`#cap-${pos.ab}-${pos.cap} [aria-label^="Versículo ${v}"]`)
+            ?.scrollIntoView({ block: 'center', behavior: 'smooth' }),
+        700,
+      );
+      return () => clearTimeout(t);
+    }
   }, [pos]);
 
   useEffect(() => () => worker.current?.terminate(), []);

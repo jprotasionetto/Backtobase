@@ -5,6 +5,7 @@ import { CREDITO_ESTUDO, secoesEstudo, type SecaoEstudo } from '@back-to-base/co
 import { useEffect, useState } from 'react';
 import { buscarEstudo } from '@/lib/estudos';
 import { Esqueleto } from './Estados';
+import { TextoComReferencias } from './TextoComReferencias';
 
 function Secao({ s }: { s: SecaoEstudo }) {
   return (
@@ -12,7 +13,7 @@ function Secao({ s }: { s: SecaoEstudo }) {
       {s.sobrelinha && <h3 className="sobrelinha mb-3 text-ink-muted">{s.sobrelinha}</h3>}
       {s.corpo.split(/\n{2,}/).map((p, j) => (
         <p key={j} className="texto-biblico mb-3 whitespace-pre-line text-ink last:mb-0">
-          {p}
+          <TextoComReferencias texto={p} />
         </p>
       ))}
     </section>

@@ -7,6 +7,7 @@ import { ESTUDOS_IA } from '@/lib/config';
 import { buscarEstudo } from '@/lib/estudos';
 import { supabase, URL_SUPABASE } from '@/lib/supabase';
 import { ErroComTentar, Esqueleto } from './Estados';
+import { TextoComReferencias } from './TextoComReferencias';
 
 type Estado =
   | { tipo: 'carregando' }
@@ -25,7 +26,7 @@ export function TextoEstudo({ texto }: { texto: string }) {
           {s.sobrelinha && <h3 className="sobrelinha mb-3 text-ink-muted">{s.sobrelinha}</h3>}
           {s.corpo.split(/\n{2,}/).map((p, j) => (
             <p key={j} className="texto-biblico mb-3 whitespace-pre-line text-ink last:mb-0">
-              {p}
+              <TextoComReferencias texto={p} />
             </p>
           ))}
         </section>
