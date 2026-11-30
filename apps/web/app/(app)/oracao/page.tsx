@@ -5,6 +5,7 @@ import Link from 'next/link';
 import { useRouter, useSearchParams } from 'next/navigation';
 import { Suspense, useCallback, useEffect, useRef, useState } from 'react';
 import { Carregando } from '@/components/app/Estados';
+import { Ilustracao } from '@/components/app/Ilustracao';
 import {
   IconeAvancar,
   IconeFechar,
@@ -136,6 +137,9 @@ function Oracao() {
           </Link>
         </header>
 
+        {(i === 0 || fim) && (
+          <Ilustracao cena="noite" className="mt-6 max-w-sm text-ink" legenda={false} />
+        )}
         <ol className="mt-6 grid grid-cols-4 gap-2" aria-label="Passos da oração">
           {passos.map((p, k) => (
             <li key={p.nome} aria-current={k === i ? 'step' : undefined}>

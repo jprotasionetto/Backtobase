@@ -1,6 +1,7 @@
 'use client';
 
 import { useEffect } from 'react';
+import { Ilustracao } from './Ilustracao';
 
 /**
  * Celebração da marca: a luz acende na soleira ("alguém esperando você voltar").
@@ -28,14 +29,7 @@ export function Celebracao({
       className="pointer-events-none fixed inset-0 z-50 grid place-items-center bg-[rgb(10_10_10/0.72)] px-6"
     >
       <div className="entra sempre-escuro palco relative w-full max-w-sm border border-line px-8 py-10 text-center">
-        {}
-        <img
-          src="/brand/svg/simbolo-escuro.svg"
-          alt=""
-          width={50}
-          height={60}
-          className="mx-auto"
-        />
+        <Ilustracao cena="porta" className="mx-auto max-w-[240px] text-ink" legenda={false} />
         <div
           className="soleira soleira-acende mx-auto mt-5 w-16"
           style={{ animationDuration: `${duracao}ms` }}

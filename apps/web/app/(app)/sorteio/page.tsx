@@ -18,6 +18,7 @@ import { useEffect, useState } from 'react';
 import { useAviso } from '@/components/app/Avisos';
 import { ErroComTentar } from '@/components/app/Estados';
 import { EstudoPrevia } from '@/components/app/EstudoPrevia';
+import { Ilustracao } from '@/components/app/Ilustracao';
 import { IconeCompartilhar } from '@/components/app/Icones';
 import { carregarLivro } from '@/lib/biblia';
 import { buscarEstudo } from '@/lib/estudos';
@@ -267,7 +268,7 @@ export default function Sorteio() {
             className={`flex min-h-14 flex-col items-center justify-center px-1 py-2 text-[0.875rem] font-medium leading-tight transition-colors [&+&]:border-l [&+&]:border-line ${categoria === c.id ? 'bg-ink text-bg' : 'text-ink-muted hover:text-ink'}`}
           >
             <span className="whitespace-nowrap">{c.rotulo}</span>
-            <span className="mt-0.5 text-[0.75rem] tabular-nums opacity-80">
+            <span className="mt-0.5 text-[0.75rem] tabular-nums">
               {chaves ? daCategoria(c.id, chaves).length : '…'}
             </span>
           </button>
@@ -305,11 +306,14 @@ export default function Sorteio() {
                 </figcaption>
               </figure>
             ) : (
-              <p
-                className={`frase max-w-[26ch] border-l-2 border-detalhe py-1 pl-5 text-[1.5rem] leading-snug text-ink-muted transition-opacity duration-300 ${girando ? 'opacity-0' : ''}`}
-              >
-                Toque em sortear e receba uma passagem para meditar hoje.
-              </p>
+              <div>
+                <Ilustracao cena="porta" className="mb-8 max-w-sm text-ink" legenda={false} />
+                <p
+                  className={`frase max-w-[26ch] border-l-2 border-detalhe py-1 pl-5 text-[1.5rem] leading-snug text-ink-muted transition-opacity duration-300 ${girando ? 'opacity-0' : ''}`}
+                >
+                  Toque em sortear e receba uma passagem para meditar hoje.
+                </p>
+              </div>
             )}
           </div>
 

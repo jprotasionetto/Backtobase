@@ -18,6 +18,7 @@ import { AudioDia } from '@/components/app/AudioDia';
 import { Celebracao } from '@/components/app/Celebracao';
 import { Carregando } from '@/components/app/Estados';
 import { EstudoPrevia } from '@/components/app/EstudoPrevia';
+import { cenaDoDia, Ilustracao } from '@/components/app/Ilustracao';
 import { IconeAvancar, IconeCheck, IconeVoltar } from '@/components/app/Icones';
 import { Porta } from '@/components/app/Porta';
 import { VersiculoParaLevar } from '@/components/app/VersiculoParaLevar';
@@ -96,34 +97,47 @@ export default function Hoje() {
           {atual ? `Hoje · ${DIA_SEMANA.format(new Date())}` : 'Outro dia do plano'}
         </p>
       </header>
-      <div className="entra mt-8 flex items-end gap-6 sm:gap-8">
-        <figure className="shrink-0">
-          <Porta fracao={p.total / 1189} largura={76} />
-          <figcaption className="mt-3 text-center text-[0.75rem] tabular-nums text-ink-muted">
-            {p.percentualTexto}
-          </figcaption>
-        </figure>
-        <div className="min-w-0 pb-8">
-          <h1 className="text-ink">
-            <span className="sr-only">Dia {dia} de 365</span>
-            <span
-              aria-hidden
-              className="frase block text-[clamp(5.5rem,26vw,8.5rem)] leading-[0.9]"
-            >
-              {dia}
-            </span>
-            <span aria-hidden className="sobrelinha mt-5 block text-ink-muted">
-              de 365 dias
-            </span>
-          </h1>
+      {/* A faixa escura da abertura: a cena da leitura do dia, a porta e o número do dia */}
+      <section
+        aria-labelledby="t-dia"
+        className="palco relative -mx-4 mt-6 overflow-hidden px-6 pb-9 pt-8 sm:mx-0 sm:px-10 sm:pb-11 sm:pt-14"
+      >
+        <div className="grid gap-8 sm:grid-cols-[auto_1fr] sm:items-end sm:gap-10">
+          <Ilustracao
+            key={cenaDoDia(dia)}
+            cena={cenaDoDia(dia)}
+            className="text-ink sm:order-2 sm:max-w-sm sm:justify-self-end"
+          />
+          <div className="entra flex items-end gap-6 sm:order-1">
+            <figure className="shrink-0">
+              <Porta fracao={p.total / 1189} largura={70} />
+              <figcaption className="mt-3 text-center text-[0.75rem] tabular-nums text-ink-muted">
+                {p.percentualTexto}
+              </figcaption>
+            </figure>
+            <div className="min-w-0 pb-8">
+              <h1 id="t-dia" className="text-ink">
+                <span className="sr-only">Dia {dia} de 365</span>
+                <span
+                  aria-hidden
+                  className="frase block text-[clamp(5rem,24vw,7.5rem)] leading-[0.9]"
+                >
+                  {dia}
+                </span>
+                <span aria-hidden className="sobrelinha mt-5 block text-ink-muted">
+                  de 365 dias
+                </span>
+              </h1>
+            </div>
+          </div>
         </div>
-      </div>
-      <p className="frase mt-8 text-[1.625rem] leading-snug text-ink">
-        {feito ? 'Leitura feita. A porta continua aberta.' : 'Sua leitura de hoje.'}
-      </p>
+        <p className="frase mt-8 text-[1.625rem] leading-snug text-ink">
+          {feito ? 'Leitura feita. A porta continua aberta.' : 'Sua leitura de hoje.'}
+        </p>
+      </section>
 
       <nav
-        className="mt-6 flex items-center border-y border-line"
+        className="mt-8 flex items-center border-y border-line"
         aria-label="Outros dias do plano"
       >
         <button

@@ -103,7 +103,7 @@ function perfilLocal(p: Partial<Perfil>): Perfil {
     fuso: Intl.DateTimeFormat().resolvedOptions().timeZone || FUSO_PADRAO,
     hora_lembrete: '05:24:00',
     lembrete_ativo: false,
-    tema: 'escuro',
+    tema: 'claro',
     fonte_leitura: 21,
     criado_em: agora,
     atualizado_em: agora,
@@ -113,7 +113,7 @@ function perfilLocal(p: Partial<Perfil>): Perfil {
 
 export function aplicarPreferencias(p: Perfil | null) {
   if (!p) return;
-  const tema: Tema = p.tema === 'claro' ? 'claro' : p.tema === 'auto' ? 'auto' : 'escuro';
+  const tema: Tema = p.tema === 'escuro' ? 'escuro' : p.tema === 'auto' ? 'auto' : 'claro';
   aplicarTema(tema);
   document.documentElement.style.setProperty('--fs-read', `${p.fonte_leitura / 16}rem`);
   try {

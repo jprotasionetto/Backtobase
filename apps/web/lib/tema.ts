@@ -1,5 +1,5 @@
 export type Tema = 'claro' | 'escuro' | 'auto';
-export const CHAVE_TEMA = 'bb-tema';
+export const CHAVE_TEMA = 'bb-tema-v2';
 
 /** Aplica no <html>: claro -> data-theme="light", escuro -> "dark", auto -> sem atributo (segue o sistema). */
 export function aplicarTema(tema: Tema): void {
@@ -13,5 +13,5 @@ export function aplicarTema(tema: Tema): void {
   }
 }
 
-/** Roda antes da pintura (inline no <head>) para não piscar. Escuro é o padrão da marca. */
-export const SCRIPT_TEMA = `(function(){try{var t=localStorage.getItem('${CHAVE_TEMA}')||'escuro';var f=localStorage.getItem('bb-fonte');var h=document.documentElement;if(t==='escuro')h.setAttribute('data-theme','dark');else if(t==='claro')h.setAttribute('data-theme','light');if(f)h.style.setProperty('--fs-read',(Number(f)/16)+'rem');}catch(e){}})();`;
+/** Roda antes da pintura (inline no <head>) para não piscar. Claro (papel) é o padrão; escuro é opção. */
+export const SCRIPT_TEMA = `(function(){try{var t=localStorage.getItem('${CHAVE_TEMA}')||'claro';var f=localStorage.getItem('bb-fonte');var h=document.documentElement;if(t==='escuro')h.setAttribute('data-theme','dark');else if(t==='claro')h.setAttribute('data-theme','light');if(f)h.style.setProperty('--fs-read',(Number(f)/16)+'rem');}catch(e){}})();`;
