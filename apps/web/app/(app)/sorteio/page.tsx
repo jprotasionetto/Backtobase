@@ -239,8 +239,13 @@ export default function Sorteio() {
                   </button>
                 </div>
                 <section className="rounded-md">
-                  <h2 className="sobrelinha mb-3 text-[#A49CA6]">Estudo</h2>
-                  <Estudo key={atual.p.id} tipo="passagem" id={atual.p.id} gerarAoAbrir />
+                  <Estudo
+                    key={atual.p.id}
+                    tipo="passagem"
+                    id={atual.p.id}
+                    gerarAoAbrir
+                    titulo="Estudo"
+                  />
                 </section>
               </div>
             )}

@@ -12,13 +12,16 @@ import {
 } from '@back-to-base/core';
 import Link from 'next/link';
 import { useRouter, useSearchParams } from 'next/navigation';
-import { Suspense, useCallback, useMemo, useState } from 'react';
+import { Suspense, useCallback, useEffect, useMemo, useState } from 'react';
 import { Anotacoes } from '@/components/app/Anotacoes';
 import { Celebracao } from '@/components/app/Celebracao';
 import { Carregando } from '@/components/app/Estados';
 import { Estudo } from '@/components/app/Estudo';
 import { CREDITO_BLIVRE, Leitor, NOTA_COLCHETES } from '@/components/app/Leitor';
+import { lerEstudo } from '@back-to-base/api';
+import { ESTUDOS_IA } from '@/lib/config';
 import { useLeitor } from '@/lib/leitor';
+import { supabase } from '@/lib/supabase';
 
 type Aba = 'leitura' | 'estudo' | 'anotacoes';
 
@@ -32,6 +35,7 @@ function LeituraDoDia() {
     null,
   );
   const aoMudarCapitulo = useCallback((r: string) => setCapAtual(r), []);
+  const [temEstudo, setTemEstudo] = useState(ESTUDOS_IA);
 
   const D = estado?.D ?? 365;
   const dia = Math.min(365, Math.max(1, Number(params.get('dia')) || D));
@@ -43,6 +47,16 @@ function LeituraDoDia() {
       }),
     [dia],
   );
+  useEffect(() => {
+    if (ESTUDOS_IA) return;
+    let vivo = true;
+    lerEstudo(supabase(), 'dia', dia)
+      .then((e) => vivo && setTemEstudo(!!e))
+      .catch(() => vivo && setTemEstudo(false));
+    return () => {
+      vivo = false;
+    };
+  }, [dia]);
   if (!estado) return <Carregando />;
 
   const lidosSet = new Set(lidos.keys());
@@ -117,19 +131,21 @@ function LeituraDoDia() {
             </span>
           </div>
           <div role="tablist" aria-label="Conteúdo do dia" className="-mb-px flex gap-1">
-            {(['leitura', 'estudo', 'anotacoes'] as const).map((a) => (
-              <button
-                key={a}
-                role="tab"
-                type="button"
-                aria-selected={aba === a}
-                aria-controls={`painel-${a}`}
-                onClick={() => setAba(a)}
-                className={`min-h-11 border-b-2 px-4 text-[0.9375rem] font-semibold ${aba === a ? 'border-accent text-ink' : 'border-transparent text-ink-muted hover:text-ink'}`}
-              >
-                {a === 'leitura' ? 'Leitura' : a === 'estudo' ? 'Estudo' : 'Anotações'}
-              </button>
-            ))}
+            {(['leitura', 'estudo', 'anotacoes'] as const)
+              .filter((a) => a !== 'estudo' || temEstudo)
+              .map((a) => (
+                <button
+                  key={a}
+                  role="tab"
+                  type="button"
+                  aria-selected={aba === a}
+                  aria-controls={`painel-${a}`}
+                  onClick={() => setAba(a)}
+                  className={`min-h-11 border-b-2 px-4 text-[0.9375rem] font-semibold ${aba === a ? 'border-accent text-ink' : 'border-transparent text-ink-muted hover:text-ink'}`}
+                >
+                  {a === 'leitura' ? 'Leitura' : a === 'estudo' ? 'Estudo' : 'Anotações'}
+                </button>
+              ))}
           </div>
         </div>
       </header>
@@ -204,7 +220,7 @@ function LeituraDoDia() {
         )}
         {aba === 'estudo' && (
           <div id="painel-estudo" role="tabpanel">
-            <Estudo tipo="dia" id={dia} gerarAoAbrir={ehAtual} />
+            <Estudo tipo="dia" id={dia} gerarAoAbrir={ehAtual} mostrarAusente />
           </div>
         )}
         {aba === 'anotacoes' && (
