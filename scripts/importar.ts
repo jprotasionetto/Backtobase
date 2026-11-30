@@ -16,11 +16,14 @@ interface Exportacao {
   sorteios: { id: string; refs: string[]; texto: string; criado: string }[];
 }
 
-const email = process.argv[2]?.trim().toLowerCase();
+const soEstudos = process.argv.includes('--so-estudos');
+const email = soEstudos ? undefined : process.argv[2]?.trim().toLowerCase();
 const url = process.env.SUPABASE_URL;
 const chave = process.env.SUPABASE_SERVICE_ROLE_KEY;
-if (!email || !url || !chave) {
-  console.error('Uso: SUPABASE_URL=... SUPABASE_SERVICE_ROLE_KEY=... pnpm importar seu@email.com');
+if ((!email && !soEstudos) || !url || !chave) {
+  console.error(
+    'Uso: SUPABASE_URL=... SUPABASE_SERVICE_ROLE_KEY=... pnpm importar seu@email.com   (ou --so-estudos)',
+  );
   process.exit(1);
 }
 
@@ -37,7 +40,10 @@ async function acharOuCriarUsuario(): Promise<string> {
     if (u) return u.id;
     if (data.users.length < 1000) break;
   }
-  const { data, error } = await db.auth.admin.createUser({ email, email_confirm: true });
+  const { data, error } = await db.auth.admin.createUser({
+    email: email ?? '',
+    email_confirm: true,
+  });
   if (error) throw error;
   console.log(`Conta criada para ${email} (entre pelo link mágico ou Google).`);
   return data.user.id;
@@ -150,7 +156,7 @@ async function principal() {
   console.log(
     `  estudos de dia novos: ${estudosNovos} de ${dados.estudos.length}; de passagem novos: ${sorteiosNovos} de ${dados.sorteios.length}`,
   );
-  console.log('  data de início: 2026-10-15');
+  if (userId) console.log('  data de início: 2026-10-15');
 }
 
 principal().catch((e) => {

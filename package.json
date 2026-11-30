@@ -8,7 +8,9 @@
     "lint": "turbo run lint",
     "typecheck": "turbo run typecheck",
     "format": "prettier --write .",
-    "importar": "tsx scripts/importar.ts"
+    "importar": "tsx scripts/importar.ts",
+    "estudos:enviar": "tsx scripts/gerar-estudos-lote.ts enviar",
+    "estudos:coletar": "tsx scripts/gerar-estudos-lote.ts coletar"
   },
   "devDependencies": {
     "@eslint/js": "10.0.1",
@@ -18,6 +20,8 @@
     "turbo": "2.11.13",
     "typescript": "6.0.3",
     "typescript-eslint": "8.74.0",
-    "@supabase/supabase-js": "2.119.2"
+    "@supabase/supabase-js": "2.119.2",
+    "@anthropic-ai/sdk": "1.14.0",
+    "@types/node": "22.19.1"
   }
 }
