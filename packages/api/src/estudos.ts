@@ -29,6 +29,8 @@ export async function lerEstudo(
 export type EventoEstudo =
   | { tipo: 'texto'; delta: string }
   | { tipo: 'aguardando' }
+  /** Outro modelo assumiu: apagar o texto parcial mostrado. */
+  | { tipo: 'reinicio' }
   | { tipo: 'pronto'; texto: string; modelo: string | null }
   | { tipo: 'erro'; mensagem: string; codigo: string };
 
@@ -123,6 +125,9 @@ export async function gerarEstudo(
   for await (const ev of lerEventosSSE(resp.body)) {
     if (ev.tipo === 'texto') {
       acumulado += ev.delta;
+      o.aoEscrever?.(acumulado);
+    } else if (ev.tipo === 'reinicio') {
+      acumulado = '';
       o.aoEscrever?.(acumulado);
     } else if (ev.tipo === 'pronto') {
       return { texto: ev.texto, modelo: ev.modelo, criado_em: new Date().toISOString() };
