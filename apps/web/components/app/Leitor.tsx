@@ -18,6 +18,7 @@ import {
 import { supabase } from '@/lib/supabase';
 import { useAviso } from './Avisos';
 import { JanelaImagem, type TrechoImagem } from './CriarImagem';
+import { DosPastoresVersiculo } from './DosPastores';
 import { ErroComTentar, Esqueleto } from './Estados';
 import { IconeCopiar, IconeFechar } from './Icones';
 import { Relacionadas } from './Relacionadas';
@@ -266,6 +267,13 @@ export function Leitor({
   const [relacionadas, setRelacionadas] = useState<{ ab: string; cap: number; v: number } | null>(
     null,
   );
+  // Etapa 5: publicações de pastores ligadas ao versículo tocado.
+  const [dosPastores, setDosPastores] = useState<{
+    ab: string;
+    cap: number;
+    v: number;
+    rotulo: string;
+  } | null>(null);
   const chaveCaps = capitulos
     .map((c) => `${c.ab}.${c.capitulo}${c.de ? `.${c.de}-${c.ate ?? ''}` : ''}`)
     .join('|');
@@ -502,6 +510,21 @@ export function Leitor({
           </button>
           <button
             type="button"
+            onClick={() => {
+              setDosPastores({
+                ab: iSel.ab,
+                cap: iSel.cap,
+                v: iSel.vs[0] ?? 1,
+                rotulo: iSel.rotulo,
+              });
+              setSel(null);
+            }}
+            className={acao}
+          >
+            Dos pastores
+          </button>
+          <button
+            type="button"
             onClick={() => void copiar()}
             aria-label="Copiar com referência"
             className="grid h-11 w-11 place-items-center rounded-full hover:bg-surface"
@@ -520,6 +543,15 @@ export function Leitor({
       )}
 
       {imagem && <JanelaImagem trecho={imagem} aoFechar={() => setImagem(null)} />}
+      {dosPastores && (
+        <DosPastoresVersiculo
+          ab={dosPastores.ab}
+          capitulo={dosPastores.cap}
+          versiculo={dosPastores.v}
+          rotulo={dosPastores.rotulo}
+          aoFechar={() => setDosPastores(null)}
+        />
+      )}
 
       {nota && (
         <JanelaNota

@@ -87,6 +87,25 @@ export default function Jornadas() {
           ))}
         </div>
       </section>
+
+      {/* Etapa 5: pastores na plataforma */}
+      <section id="pastores" aria-labelledby="t-pastores" className="flex flex-col gap-[18px]">
+        <h2 id="t-pastores" className="frase m-0 text-[2.5rem] leading-none text-ink">
+          Pastores
+        </h2>
+        <p className="m-0 max-w-[52ch] text-ink-suave">
+          Siga pastores verificados, entre nos planos de leitura deles e receba devocionais,
+          reflexões e pregações no seu Hoje.
+        </p>
+        <div className="flex flex-wrap gap-3">
+          <Link href="/explorar" className="botao-principal">
+            Explorar pastores
+          </Link>
+          <Link href="/seguindo" className="botao-secundario">
+            Seguindo
+          </Link>
+        </div>
+      </section>
     </main>
   );
 }

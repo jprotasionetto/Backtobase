@@ -27,6 +27,7 @@ import { useFaixaDoDia } from '@/lib/faixa-dia';
 import { compartilharImagem, gerarImagemVersiculo } from '@/lib/imagem-compartilhar';
 import { useLeitor } from '@/lib/leitor';
 import { DevocionalDoDia } from '@/components/app/DevocionalDoDia';
+import { DosPastoresHoje } from '@/components/app/DosPastores';
 import { JornadasAtivas } from '@/components/app/JornadasAtivas';
 import { SalmoEProverbioDoDia } from '@/components/app/SalmoEProverbio';
 import { useMarcarDia } from '@/lib/marcar-dia';
@@ -441,6 +442,11 @@ export default function Hoje() {
         {/* ===== Jornadas em andamento: o dia de cada uma, sem substituir o plano */}
         <div className="mt-14 empty:hidden">
           <JornadasAtivas titulo="Sua jornada de hoje" />
+        </div>
+
+        {/* ===== Etapa 5: plano do pastor escolhido e publicações de quem a pessoa segue */}
+        <div className="mt-14 empty:hidden">
+          <DosPastoresHoje />
         </div>
 
         {/* ===== Ouvir */}
