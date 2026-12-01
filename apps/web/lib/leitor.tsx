@@ -31,6 +31,7 @@ import {
 } from 'react';
 import { useAviso } from '@/components/app/Avisos';
 import { supabase } from './supabase';
+import { lerOrigem } from './eventos';
 import { aplicarTema, type Tema } from './tema';
 import {
   definirConta,
@@ -176,6 +177,15 @@ export function ProvedorLeitor({ children }: { children: React.ReactNode }) {
       // Entrou na conta: leva o que foi feito no aparelho sem login.
       const loc = lerLocal();
       definirConta(true);
+      // Campanha de onde a pessoa veio (só uma vez, sem travar a abertura).
+      const origem = lerOrigem();
+      if (origem && !localStorage.getItem('bb-origem-salva'))
+        void lerPerfil(supabase())
+          .then((a) => (a?.origem ? null : salvarPerfil(supabase(), { origem })))
+          .then(() => localStorage.setItem('bb-origem-salva', '1'))
+          .catch(() => {
+            /* tenta de novo no próximo acesso */
+          });
       // Anotações, memorizar e diário: junta aparelho e conta (sem travar a abertura).
       void sincronizarPessoal().catch(() => {
         /* tenta de novo no próximo acesso */

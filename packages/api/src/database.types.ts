@@ -11,17 +11,65 @@ export type Database = {
         Relationships: [];
       };
       memorizar: {
-        Row: { chave: string; criado_em: string; nivel: number; proxima: string; referencia: string; texto: string; user_id: string };
+        Row: {
+          chave: string;
+          criado_em: string;
+          nivel: number;
+          proxima: string;
+          referencia: string;
+          texto: string;
+          user_id: string;
+        };
         ComputedFields: never;
-        Insert: { chave: string; criado_em?: string; nivel?: number; proxima?: string; referencia: string; texto: string; user_id?: string };
-        Update: { chave?: string; criado_em?: string; nivel?: number; proxima?: string; referencia?: string; texto?: string; user_id?: string };
+        Insert: {
+          chave: string;
+          criado_em?: string;
+          nivel?: number;
+          proxima?: string;
+          referencia: string;
+          texto: string;
+          user_id?: string;
+        };
+        Update: {
+          chave?: string;
+          criado_em?: string;
+          nivel?: number;
+          proxima?: string;
+          referencia?: string;
+          texto?: string;
+          user_id?: string;
+        };
         Relationships: [];
       };
       diario_oracao: {
-        Row: { criado_em: string; id: string; ref: string | null; respondido_em: string | null; texto: string; tipo: string; user_id: string };
+        Row: {
+          criado_em: string;
+          id: string;
+          ref: string | null;
+          respondido_em: string | null;
+          texto: string;
+          tipo: string;
+          user_id: string;
+        };
         ComputedFields: never;
-        Insert: { criado_em?: string; id: string; ref?: string | null; respondido_em?: string | null; texto: string; tipo?: string; user_id?: string };
-        Update: { criado_em?: string; id?: string; ref?: string | null; respondido_em?: string | null; texto?: string; tipo?: string; user_id?: string };
+        Insert: {
+          criado_em?: string;
+          id: string;
+          ref?: string | null;
+          respondido_em?: string | null;
+          texto: string;
+          tipo?: string;
+          user_id?: string;
+        };
+        Update: {
+          criado_em?: string;
+          id?: string;
+          ref?: string | null;
+          respondido_em?: string | null;
+          texto?: string;
+          tipo?: string;
+          user_id?: string;
+        };
         Relationships: [];
       };
       admins: {
@@ -293,6 +341,42 @@ export type Database = {
         };
         Relationships: [];
       };
+      interesse_pastores: {
+        Row: {
+          cidade: string;
+          consentimento: boolean;
+          criado_em: string;
+          id: string;
+          igreja: string;
+          nome: string;
+          origem: Json | null;
+          uf: string;
+          whatsapp: string;
+        };
+        Insert: {
+          cidade: string;
+          consentimento: boolean;
+          criado_em?: string;
+          id?: string;
+          igreja: string;
+          nome: string;
+          origem?: Json | null;
+          uf: string;
+          whatsapp: string;
+        };
+        Update: {
+          cidade?: string;
+          consentimento?: boolean;
+          criado_em?: string;
+          id?: string;
+          igreja?: string;
+          nome?: string;
+          origem?: Json | null;
+          uf?: string;
+          whatsapp?: string;
+        };
+        Relationships: [];
+      };
       perfis: {
         Row: {
           atualizado_em: string;
@@ -304,6 +388,7 @@ export type Database = {
           id: string;
           lembrete_ativo: boolean;
           nome: string | null;
+          origem: Json | null;
           tema: string;
         };
         ComputedFields: never;
@@ -317,6 +402,7 @@ export type Database = {
           id: string;
           lembrete_ativo?: boolean;
           nome?: string | null;
+          origem?: Json | null;
           tema?: string;
         };
         Update: {
@@ -329,6 +415,7 @@ export type Database = {
           id?: string;
           lembrete_ativo?: boolean;
           nome?: string | null;
+          origem?: Json | null;
           tema?: string;
         };
         Relationships: [];
