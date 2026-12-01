@@ -143,3 +143,29 @@ export const IconeOuvir = ({ className }: P) =>
     </>,
     className,
   );
+export const IconeJornadas = ({ className }: P) =>
+  base(
+    <>
+      <path d="M4 19c3-1 4-4 7-4s4 3 9 3" />
+      <path d="M4 13c3-1 4-4 7-4s4 3 9 3" />
+      <circle cx="17" cy="5.5" r="1.6" />
+    </>,
+    className,
+  );
+export const IconeIgreja = ({ className }: P) =>
+  base(
+    <>
+      <path d="M12 3v4M10 5h4" />
+      <path d="M5 21V12l7-5 7 5v9" />
+      <path d="M10 21v-5h4v5" />
+    </>,
+    className,
+  );
+export const IconeEu = ({ className }: P) =>
+  base(
+    <>
+      <circle cx="12" cy="8" r="4" />
+      <path d="M4.5 20.5c1.5-3.8 4.3-5.5 7.5-5.5s6 1.7 7.5 5.5" />
+    </>,
+    className,
+  );

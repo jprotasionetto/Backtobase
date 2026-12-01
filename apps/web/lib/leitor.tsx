@@ -1,6 +1,7 @@
 'use client';
 
 import {
+  grifar,
   importarLidos,
   desmarcarCapitulos,
   lerLidos,
@@ -31,6 +32,7 @@ import {
 import { useAviso } from '@/components/app/Avisos';
 import { supabase } from './supabase';
 import { aplicarTema, type Tema } from './tema';
+import { lerDestaquesLocais, limparDestaquesLocais } from './pessoal';
 
 interface ContextoLeitor {
   pronto: boolean;
@@ -167,6 +169,24 @@ export function ProvedorLeitor({ children }: { children: React.ReactNode }) {
       }
       // Entrou na conta: leva o que foi feito no aparelho sem login.
       const loc = lerLocal();
+      // Destaques feitos sem conta sobem como grifos (anotações, memorizar e diário continuam no aparelho).
+      const destaquesLocais = lerDestaquesLocais();
+      if (destaquesLocais.length) {
+        try {
+          const porCapitulo = new Map<string, number[]>();
+          for (const k of destaquesLocais) {
+            const [ab = '', cap = '', v = ''] = k.split('.');
+            porCapitulo.set(`${ab}.${cap}`, [...(porCapitulo.get(`${ab}.${cap}`) ?? []), Number(v)]);
+          }
+          for (const [c, vs] of porCapitulo) {
+            const [ab = '', cap = ''] = c.split('.');
+            await grifar(supabase(), ab, Number(cap), vs, 'laranja');
+          }
+          limparDestaquesLocais();
+        } catch {
+          /* tenta de novo no próximo acesso */
+        }
+      }
       if (loc.lidos.length || loc.perfil.data_inicio) {
         try {
           await importarLidos(supabase(), new Map(loc.lidos));

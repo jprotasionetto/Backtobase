@@ -21,7 +21,7 @@ import { Celebracao } from '@/components/app/Celebracao';
 import { Carregando } from '@/components/app/Estados';
 import { EstudoPrevia } from '@/components/app/EstudoPrevia';
 import { IconeAvancar, IconeCheck, IconeTocar, IconeVoltar } from '@/components/app/Icones';
-import { ARTE, arteDoLivro, arteDoTopo, ehNovoTestamento, LIVROS, MARCOS } from '@/lib/arte';
+import { arte, ARTE, arteDoLivro, arteDoTopo, ehNovoTestamento, LIVROS, MARCOS } from '@/lib/arte';
 import { useAudio } from '@/lib/audio';
 import { buscarEstudo, partesDoEstudo } from '@/lib/estudos';
 import { useFaixaDoDia } from '@/lib/faixa-dia';
@@ -116,7 +116,7 @@ function VersiculoDoDia({ dia }: { dia: number }) {
     };
   }, [dia]);
   if (!v) return null;
-  const arte = ARTE.tumulo;
+  const fundo = ARTE.tumulo;
 
   async function compartilhar() {
     if (!v) return;
@@ -159,12 +159,12 @@ function VersiculoDoDia({ dia }: { dia: number }) {
       className="relative mt-14 flex min-h-[380px] items-center overflow-hidden rounded-xl md:mx-0"
     >
       <Image
-        src={arte.arquivo}
-        alt={arte.alt}
+        src={fundo.arquivo}
+        alt={fundo.alt}
         fill
         sizes="(min-width: 1024px) 900px, 100vw"
         className="object-cover"
-        style={{ objectPosition: arte.foco }}
+        style={{ objectPosition: fundo.foco }}
       />
       <div
         aria-hidden
@@ -217,7 +217,7 @@ export default function Hoje() {
   const atual = deslocamento === 0;
   const livrosDia = trechos.map((t) => t.ab);
   const idArte = arteDoTopo(livrosDia, chs);
-  const arte = ARTE[idArte];
+  const arteTopo = arte(idArte);
   const titulo = LIVROS[livrosDia[0] ?? '']?.titulo ?? 'Volte à base.';
   const frase = `${maiuscula(trechos.map((t) => `${LIVROS[t.ab]?.tema ?? 'a leitura'} em ${t.livro}`).join(' e '))}. ${dia === 1 ? 'O começo de tudo, no primeiro dia do seu ano na Palavra.' : `Dia ${dia} do seu ano na Palavra.`}`;
   const caracteresFala = faixa?.trechos?.reduce((s, t) => s + t.texto.length, 0) ?? 0;
@@ -249,13 +249,13 @@ export default function Hoje() {
       >
         <Image
           key={idArte}
-          src={arte.arquivo}
-          alt={arte.alt}
+          src={arteTopo.arquivo}
+          alt={arteTopo.alt}
           fill
           priority
           sizes="(min-width: 768px) calc(100vw - 260px), 100vw"
           className="object-cover"
-          style={{ objectPosition: arte.foco }}
+          style={{ objectPosition: arteTopo.foco }}
         />
         <div
           aria-hidden
@@ -371,7 +371,7 @@ export default function Hoje() {
           </div>
           <div className="grid gap-6 lg:grid-cols-2">
             {trechos.map((t) => {
-              const a = ARTE[arteDoLivro(t.ab, t.primeiro)];
+              const a = arte(arteDoLivro(t.ab, t.primeiro));
               const nt = ehNovoTestamento(t.ab);
               return (
                 <Link
@@ -502,7 +502,7 @@ export default function Hoje() {
           </h2>
           <ul className="grid grid-cols-2 gap-4 sm:gap-5 lg:grid-cols-4">
             {MARCOS.map((m) => {
-              const a = ARTE[m.arte];
+              const a = arte(m.arte);
               const liberado = lidos.has(m.id);
               const nome = `${livroPorAb(m.ab)?.nome ?? m.ab} ${m.cap}`;
               const diaM = diaDoCapitulo(m.id);

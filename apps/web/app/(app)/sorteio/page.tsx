@@ -6,6 +6,7 @@ import {
   registrarPassagemVista,
 } from '@back-to-base/api';
 import {
+  formatarNumero,
   leituraDoDia,
   parseReferencia,
   rotuloReferencia,
@@ -15,18 +16,18 @@ import {
 import { passagens } from '@back-to-base/data';
 import Image from 'next/image';
 import Link from 'next/link';
-import { useEffect, useState } from 'react';
+import { useCallback, useEffect, useMemo, useState } from 'react';
 import { useAviso } from '@/components/app/Avisos';
 import { ErroComTentar } from '@/components/app/Estados';
 import { EstudoPrevia } from '@/components/app/EstudoPrevia';
-import { Ilustracao } from '@/components/app/Ilustracao';
 import { TextoComReferencias } from '@/components/app/TextoComReferencias';
-import { IconeCompartilhar } from '@/components/app/Icones';
-import { ARTE, arteDoLivro } from '@/lib/arte';
+import { arte, arteDoLivro } from '@/lib/arte';
 import { carregarLivro } from '@/lib/biblia';
 import { buscarEstudo } from '@/lib/estudos';
 import { compartilharImagem, gerarImagemVersiculo } from '@/lib/imagem-compartilhar';
 import { useLeitor } from '@/lib/leitor';
+import { aoMudarPessoal, guardarOracao, lerRecentes, registrarRecente } from '@/lib/pessoal';
+import { salvarVersiculo } from '@/lib/salvar';
 import { supabase } from '@/lib/supabase';
 
 const CHAVE_VISTAS = 'bb-vistas';
@@ -45,22 +46,7 @@ function gravarVistas(v: Set<string>) {
   }
 }
 
-type Categoria = 'todas' | 'uma' | 'tema';
-const CATEGORIAS: { id: Categoria; rotulo: string; descricao: string }[] = [
-  {
-    id: 'todas',
-    rotulo: 'Todas',
-    descricao: 'Versículos de toda a Bíblia e passagens por tema, cada um com a sua análise.',
-  },
-  {
-    id: 'uma',
-    rotulo: 'Uma passagem',
-    descricao: 'Um texto só, com a análise do estudo de onde ele vem.',
-  },
-  { id: 'tema', rotulo: 'Por tema', descricao: 'Vários textos que falam do mesmo assunto.' },
-];
-
-/** O que pode ser sorteado: uma das 72 passagens ou um versículo-chave de um dos 365 estudos. */
+/** O que pode ser sorteado: uma das 72 passagens (12 são temas) ou um versículo-chave dos 365 estudos. */
 interface Item {
   id: string;
   t: string;
@@ -81,6 +67,7 @@ const PASSAGENS: Item[] = passagens.map((p) => ({
   ens: p.ens,
   ap: p.ap,
 }));
+const TEMAS = PASSAGENS.filter((p) => p.set);
 
 let cacheChaves: Promise<Item[]> | null = null;
 /** Versículos-chave dos estudos (gerados na preparação dos dados: public/versiculos-chave.json). */
@@ -113,27 +100,22 @@ function carregarChaves(): Promise<Item[]> {
   return cacheChaves;
 }
 
-const daCategoria = (c: Categoria, chaves: Item[]) =>
-  c === 'tema'
-    ? PASSAGENS.filter((p) => p.set)
-    : [...chaves, ...PASSAGENS.filter((p) => c === 'todas' || !p.set)];
+/** "todas" = Toda a Bíblia; senão, o id do tema. */
+type Filtro = 'todas' | string;
+const daToda = (chaves: Item[]) => [...chaves, ...PASSAGENS.filter((p) => !p.set)];
 
-/** "Fp 4.6-7" -> rótulo por extenso e destino no leitor. */
-function trechoDaRef(rotulo: string) {
-  const ref = parseReferencia(rotulo);
-  if (!ref) return null;
-  return {
-    rotulo: rotuloReferencia(ref, true),
-    href: `/biblia?livro=${encodeURIComponent(ref.livro.ab)}&cap=${ref.capitulo}`,
-  };
+interface Versiculo {
+  texto: string;
+  referencia: string;
+  ab: string;
+  cap: number;
+  v: number;
 }
 
-async function versiculoPrincipal(
-  p: Item,
-): Promise<{ texto: string; referencia: string; ab: string; cap: number; v: number }> {
-  const ref = parseReferencia(p.refs[0] ?? '');
+async function versiculoDe(p: Item, indiceRef = 0): Promise<Versiculo> {
+  const ref = parseReferencia(p.refs[indiceRef] ?? p.refs[0] ?? '');
   if (!ref) throw new Error('Referência inválida');
-  if (p.texto)
+  if (p.texto && indiceRef === 0)
     return {
       texto: p.texto,
       referencia: rotuloReferencia(ref, true),
@@ -147,35 +129,68 @@ async function versiculoPrincipal(
   const ate = Math.min(ref.versiculoFim ?? cap.length, de + 2, cap.length);
   const texto = cap
     .slice(de - 1, ate)
-    .map((v) => separarTituloSalmo(v).texto)
+    .map((v) => separarTituloSalmo(v).texto.replace(/\[([^\]]+)\]/g, '$1'))
     .join(' ');
-  const referencia = rotuloReferencia({ ...ref, versiculoInicio: de, versiculoFim: ate }, true);
   return {
     texto: ate < (ref.versiculoFim ?? cap.length) ? `${texto} …` : texto,
-    referencia,
+    referencia: rotuloReferencia({ ...ref, versiculoInicio: de, versiculoFim: ate }, true),
     ab: ref.livro.ab,
     cap: ref.capitulo,
     v: de,
   };
 }
 
-export default function Sorteio() {
+/** A análise em três blocos, tirada do estudo da passagem (ou do estudo do dia). */
+interface Analise {
+  contexto?: string | undefined;
+  diz?: string | undefined;
+  hoje?: string | undefined;
+}
+async function analiseDe(p: Item): Promise<Analise> {
+  const estudo = p.dia ? await buscarEstudo('dia', p.dia) : await buscarEstudo('passagem', p.id);
+  const secoes = estudo ? secoesEstudo(estudo) : [];
+  const primeiro = (re: RegExp) =>
+    secoes
+      .find((s) => re.test(s.titulo))
+      ?.corpo.trim()
+      .split(/\n{2,}/)[0]
+      ?.trim();
+  const a: Analise = {
+    contexto: primeiro(/contexto/i),
+    diz: primeiro(/texto diz/i),
+    hoje: primeiro(/aplica/i),
+  };
+  if (!a.diz && p.ens) a.diz = p.ens;
+  if (!a.hoje && p.ap) a.hoje = p.ap;
+  return a;
+}
+
+const BOTAO_CONTORNO =
+  'inline-flex min-h-[52px] items-center justify-center rounded-full border border-[#3A3A3A] px-[22px] text-[0.875rem] font-semibold text-ink transition-colors hover:border-ink-muted';
+
+export default function PassagemDoDia() {
   const avisar = useAviso();
   const { local, pronto } = useLeitor();
-  const [categoria, setCategoria] = useState<Categoria>('todas');
+  const [filtro, setFiltro] = useState<Filtro>('todas');
   const [vistas, setVistas] = useState<Set<string> | null>(null);
   const [erro, setErro] = useState<string | null>(null);
   const [girando, setGirando] = useState(false);
   const [chaves, setChaves] = useState<Item[] | null>(null);
   const [atual, setAtual] = useState<{
     p: Item;
-    v: Awaited<ReturnType<typeof versiculoPrincipal>>;
-    /** Versículo-chave: trechos do estudo do dia. */
-    paraHoje?: string | undefined;
-    pergunta?: string | undefined;
+    v: Versiculo;
+    indiceRef: number;
+    analise: Analise;
   } | null>(null);
+  const [estudoAberto, setEstudoAberto] = useState(false);
+  const [oracao, setOracao] = useState('');
+  const [recentes, setRecentes] = useState<string[]>([]);
+
   useEffect(() => {
     void carregarChaves().then(setChaves);
+    const ler = () => setRecentes(lerRecentes());
+    ler();
+    return aoMudarPessoal(ler);
   }, []);
 
   const carregarVistas = () => {
@@ -188,36 +203,36 @@ export default function Sorteio() {
   };
   useEffect(carregarVistas, [local, pronto]);
 
-  async function sortear() {
-    if (!vistas || !chaves || girando) return;
-    setGirando(true);
-    const todas = daCategoria(categoria, chaves);
-    let pool = todas.filter((p) => !vistas.has(p.id));
-    let vistasNovas = new Set(vistas);
-    if (!pool.length) {
-      pool = todas;
-      const ids = todas.map((p) => p.id);
-      ids.forEach((id) => vistasNovas.delete(id));
-      if (!local) void limparPassagensVistas(supabase(), ids).catch(() => undefined);
-      avisar('Você já viu todas desta categoria. O ciclo recomeçou.');
-    }
-    const p = pool[Math.floor(Math.random() * pool.length)] as Item;
-    vistasNovas = new Set(vistasNovas).add(p.id);
-    setVistas(vistasNovas);
-    if (local) gravarVistas(vistasNovas);
-    try {
-      const [v, estudo] = await Promise.all([
-        versiculoPrincipal(p),
-        p.dia ? buscarEstudo('dia', p.dia) : Promise.resolve(null),
-        new Promise((r) => setTimeout(r, 650)),
-      ]);
-      const secoes = estudo ? secoesEstudo(estudo) : [];
-      const corpo = (re: RegExp) => secoes.find((s) => re.test(s.titulo))?.corpo.trim();
-      setAtual({ p, v, paraHoje: corpo(/aplica/i), pergunta: corpo(/pergunta|reflex/i) });
+  const todos = useMemo(() => (chaves ? [...chaves, ...PASSAGENS] : []), [chaves]);
+  const porId = useMemo(() => new Map(todos.map((i) => [i.id, i])), [todos]);
+
+  const marcarVista = useCallback(
+    (id: string) => {
+      setVistas((vs) => {
+        const n = new Set(vs ?? []).add(id);
+        if (local) gravarVistas(n);
+        return n;
+      });
+      registrarRecente(id);
       if (!local)
-        registrarPassagemVista(supabase(), p.id).catch(() =>
+        registrarPassagemVista(supabase(), id).catch(() =>
           avisar('Não deu para guardar este sorteio. Ele pode aparecer de novo.', 'erro'),
         );
+    },
+    [local, avisar],
+  );
+
+  async function abrir(p: Item, indiceRef = 0, esperar = 0) {
+    setGirando(true);
+    setEstudoAberto(false);
+    try {
+      const [v, analise] = await Promise.all([
+        versiculoDe(p, indiceRef),
+        analiseDe(p),
+        new Promise((r) => setTimeout(r, esperar)),
+      ]);
+      setAtual({ p, v, indiceRef, analise });
+      marcarVista(p.id);
     } catch {
       avisar('Não deu para abrir o texto agora. Tente de novo.', 'erro');
     } finally {
@@ -225,7 +240,38 @@ export default function Sorteio() {
     }
   }
 
-  async function compartilhar() {
+  function sortear(f: Filtro = filtro) {
+    if (!vistas || !chaves || girando) return;
+    if (f !== 'todas') {
+      // Tema: sorteia entre as referências do tema, sem repetir a que está na tela.
+      const tema = TEMAS.find((t) => t.id === f);
+      if (!tema) return;
+      const opcoes = tema.refs
+        .map((_, i) => i)
+        .filter((i) => !(atual?.p.id === tema.id && atual.indiceRef === i));
+      return void abrir(tema, opcoes[Math.floor(Math.random() * opcoes.length)] ?? 0, 500);
+    }
+    const pool0 = daToda(chaves);
+    let pool = pool0.filter((p) => !vistas.has(p.id));
+    if (!pool.length) {
+      pool = pool0;
+      const ids = pool0.map((p) => p.id);
+      const n = new Set(vistas);
+      ids.forEach((id) => n.delete(id));
+      setVistas(n);
+      if (local) gravarVistas(n);
+      else void limparPassagensVistas(supabase(), ids).catch(() => undefined);
+      avisar('Você já viu todas. O ciclo recomeçou.');
+    }
+    void abrir(pool[Math.floor(Math.random() * pool.length)] as Item, 0, 650);
+  }
+
+  function escolherFiltro(f: Filtro) {
+    setFiltro(f);
+    if (f !== 'todas') sortear(f);
+  }
+
+  async function story() {
     if (!atual) return;
     try {
       const blob = await gerarImagemVersiculo({
@@ -243,209 +289,254 @@ export default function Sorteio() {
     }
   }
 
-  const restantes =
-    vistas && chaves
-      ? daCategoria(categoria, chaves).filter((p) => !vistas.has(p.id)).length
-      : null;
-  const descricao = CATEGORIAS.find((c) => c.id === categoria)?.descricao;
-  const trechos = atual ? atual.p.refs.map((r) => trechoDaRef(r)).filter((t) => t !== null) : [];
+  const naoVistas = vistas && chaves ? todos.filter((p) => !vistas.has(p.id)).length : null;
+  const img = atual ? arte(arteDoLivro(atual.v.ab, atual.v.cap)) : arte(arteDoLivro('Sl', 23));
+  const rotulo = atual
+    ? atual.p.set
+      ? `Tema · ${atual.p.t}`
+      : atual.p.dia
+        ? `Do estudo do dia ${atual.p.dia} · ${leituraDoDia(atual.p.dia)}`
+        : 'Uma passagem'
+    : 'Passagem do dia';
+  const blocos = atual
+    ? ([
+        ['Contexto', atual.analise.contexto],
+        ['O que o texto diz', atual.analise.diz],
+        ['Para hoje', atual.analise.hoje],
+      ].filter(([, t]) => t) as [string, string][])
+    : [];
+  const ctx = atual ? { ab: atual.v.ab, capitulo: atual.v.cap } : undefined;
 
   return (
-    <main className="mx-auto max-w-2xl px-4 pb-16 pt-[max(env(safe-area-inset-top),28px)] sm:px-8">
-      <header className="pr-28 md:pr-0">
-        <p className="rotulo-ouro">Passagem aleatória</p>
-        <h1 className="frase mt-3 text-[2rem] leading-tight text-ink">Uma palavra para hoje.</h1>
+    <main className="flex flex-col gap-7 px-5 pb-16 pt-[max(env(safe-area-inset-top),24px)] sm:px-10 md:px-14 md:pt-10">
+      <header className="flex flex-wrap items-end justify-between gap-5 pr-28 md:pr-0">
+        <div className="flex flex-col gap-2.5">
+          <span className="rotulo-ouro text-[0.6875rem]">Passagem do dia</span>
+          <h1 className="frase m-0 text-[clamp(2.75rem,7vw,3.5rem)] leading-[1.05] text-ink">
+            Uma palavra para hoje.
+          </h1>
+        </div>
+        {naoVistas !== null && (
+          <span className="text-[0.875rem] text-ink-muted">
+            {formatarNumero(naoVistas)} de {formatarNumero(todos.length)} ainda não vistas
+          </span>
+        )}
       </header>
 
       <div
         role="group"
-        aria-label="Tipo de passagem"
-        className="mt-8 grid grid-cols-3 border border-line"
+        aria-label="Escolha de onde sortear"
+        className="-mx-5 flex gap-2.5 overflow-x-auto px-5 pb-1 sm:mx-0 sm:flex-wrap sm:px-0"
       >
-        {CATEGORIAS.map((c) => (
+        {[{ id: 'todas', t: 'Toda a Bíblia' }, ...TEMAS].map((c) => (
           <button
             key={c.id}
             type="button"
-            aria-pressed={categoria === c.id}
-            onClick={() => setCategoria(c.id)}
-            className={`flex min-h-14 flex-col items-center justify-center px-1 py-2 text-[0.875rem] font-medium leading-tight transition-colors [&+&]:border-l [&+&]:border-line ${categoria === c.id ? 'bg-ink text-bg' : 'text-ink-muted hover:text-ink'}`}
+            aria-pressed={filtro === c.id}
+            onClick={() => escolherFiltro(c.id)}
+            className={`min-h-11 shrink-0 rounded-full border px-[18px] text-[0.875rem] font-medium transition-colors ${filtro === c.id ? 'border-[#F2EFE8] bg-[#F2EFE8] text-[#0A0A0A]' : 'border-[#333] text-ink-suave hover:border-ink-muted'}`}
           >
-            <span className="whitespace-nowrap">{c.rotulo}</span>
-            <span className="mt-0.5 text-[0.75rem] tabular-nums">
-              {chaves ? daCategoria(c.id, chaves).length : '…'}
-            </span>
+            {c.t}
           </button>
         ))}
       </div>
-      <p className="mt-3 text-[0.875rem] text-ink-muted">{descricao}</p>
 
       {erro ? (
-        <div className="mt-8">
-          <ErroComTentar mensagem={erro} aoTentar={carregarVistas} />
-        </div>
+        <ErroComTentar mensagem={erro} aoTentar={carregarVistas} />
       ) : (
-        <>
-          <div className="mt-10" aria-live="polite" aria-busy={girando}>
-            {atual ? (
-              <figure
-                className={`relative -mx-4 flex min-h-[420px] flex-col justify-end overflow-hidden px-6 pb-10 pt-32 transition-opacity duration-300 motion-reduce:transition-none sm:mx-0 sm:rounded-xl sm:px-12 sm:pb-12 ${girando ? 'opacity-0' : 'opacity-100'}`}
+        <div className="flex flex-wrap items-start gap-7">
+          <article
+            className="min-w-0 flex-[2_1_560px] overflow-hidden rounded-lg border border-line bg-surface"
+            aria-live="polite"
+            aria-busy={girando}
+          >
+            <div className="relative flex min-h-[420px] items-end">
+              <Image
+                key={img.arquivo}
+                src={img.arquivo}
+                alt={img.alt}
+                fill
+                priority
+                sizes="(min-width: 1024px) 60vw, 100vw"
+                className="object-cover"
+                style={{ objectPosition: img.foco }}
+              />
+              <div
+                aria-hidden
+                className="absolute inset-0 bg-[linear-gradient(0deg,#141414_4%,rgb(20_20_20/0.7)_45%,rgb(20_20_20/0.1)_80%)]"
+              />
+              <div
+                className={`relative flex flex-col gap-3.5 p-6 pt-28 transition-opacity duration-300 motion-reduce:transition-none sm:p-9 ${girando ? 'opacity-0' : 'opacity-100'}`}
               >
-                <Image
-                  src={ARTE[arteDoLivro(atual.v.ab, atual.v.cap)].arquivo}
-                  alt={ARTE[arteDoLivro(atual.v.ab, atual.v.cap)].alt}
-                  fill
-                  sizes="(min-width: 768px) 700px, 100vw"
-                  className="object-cover"
-                  style={{ objectPosition: ARTE[arteDoLivro(atual.v.ab, atual.v.cap)].foco }}
-                />
-                <div
-                  aria-hidden
-                  className="absolute inset-0 bg-[linear-gradient(0deg,#0a0a0a_0%,rgb(10_10_10/0.88)_50%,rgb(10_10_10/0.35)_100%)]"
-                />
-                <p className="rotulo-ouro relative">
-                  {atual.p.dia
-                    ? `Do estudo do dia ${atual.p.dia} · ${leituraDoDia(atual.p.dia)}`
-                    : atual.p.set
-                      ? `Por tema · ${atual.p.refs.length} textos`
-                      : 'Uma passagem'}
-                </p>
-                <h2 className="titulo-marca relative mt-3 text-[1.0625rem] leading-relaxed text-[#F2EFE8]">
-                  {atual.p.t}
-                </h2>
-                <blockquote className="frase relative mt-6 text-[clamp(1.75rem,5vw,2.5rem)] leading-[1.25] text-[#F2EFE8]">
-                  “{atual.v.texto}”
-                </blockquote>
-                <figcaption className="relative mt-5 flex items-center gap-3">
-                  <span className="soleira w-8" aria-hidden />
-                  <span className="font-ui font-medium text-[#D9D4CA]">{atual.v.referencia}</span>
-                </figcaption>
-              </figure>
-            ) : (
-              <div>
-                <Ilustracao cena="porta" className="mb-8 max-w-sm text-ink" legenda={false} />
-                <p
-                  className={`frase max-w-[26ch] border-l-2 border-detalhe py-1 pl-5 text-[1.5rem] leading-snug text-ink-muted transition-opacity duration-300 ${girando ? 'opacity-0' : ''}`}
-                >
-                  Toque em sortear e receba uma passagem para meditar hoje.
-                </p>
+                {atual ? (
+                  <>
+                    <span className="sobrelinha self-start rounded-full bg-vinho px-3 py-1.5 text-[0.625rem] text-[#F2EFE8]">
+                      {rotulo}
+                    </span>
+                    <p className="frase m-0 max-w-[720px] text-[clamp(2rem,5vw,2.875rem)] leading-[1.15] text-[#F2EFE8]">
+                      “{atual.v.texto}”
+                    </p>
+                    <span className="text-[0.9375rem] text-[#D9D4CA]">{atual.v.referencia}</span>
+                  </>
+                ) : (
+                  <p className="frase m-0 max-w-[24ch] text-[clamp(2rem,5vw,2.5rem)] leading-[1.15] text-[#F2EFE8]">
+                    Toque em sortear e receba uma passagem para meditar hoje.
+                  </p>
+                )}
+              </div>
+            </div>
+
+            {atual && !girando && blocos.length > 0 && (
+              <div className="grid gap-6 px-6 pb-2 pt-3 sm:px-9 lg:grid-cols-3">
+                {blocos.map(([titulo, texto]) => (
+                  <section key={titulo}>
+                    <h2 className="rotulo-ouro mb-2 text-[0.6875rem]">{titulo}</h2>
+                    <p className="m-0 line-clamp-[8] text-[0.9375rem] leading-[1.6] text-ink-suave">
+                      <TextoComReferencias texto={texto} {...(ctx ? { contexto: ctx } : {})} />
+                    </p>
+                  </section>
+                ))}
               </div>
             )}
-          </div>
 
-          <div className="mt-10 flex flex-wrap items-center gap-4">
-            <button
-              type="button"
-              onClick={() => void sortear()}
-              disabled={!vistas || !chaves || girando}
-              className="botao-principal disabled:opacity-60"
-            >
-              {girando ? 'Sorteando…' : atual ? 'Sortear outra' : 'Sortear'}
-            </button>
-            {restantes !== null && (
-              <p className="text-[0.8125rem] text-ink-muted">
-                {restantes} {restantes === 1 ? 'ainda não vista' : 'ainda não vistas'} nesta escolha
-              </p>
-            )}
-          </div>
-
-          {atual && !girando && (
-            <div className="mt-14 space-y-12">
-              <section aria-labelledby="t-textos">
-                <h2 id="t-textos" className="sobrelinha text-ink-muted">
-                  {trechos.length > 1 ? 'Os textos' : 'O texto'}
-                </h2>
-                <ul className="mt-3 border-t border-line">
-                  {trechos.map((t) => (
-                    <li
-                      key={t.rotulo}
-                      className="flex items-center justify-between gap-4 border-b border-line py-4"
-                    >
-                      <span className="font-ui text-[1.0625rem] font-medium text-ink">
-                        {t.rotulo}
-                      </span>
-                      <Link href={t.href} className="botao-secundario min-h-11 px-4 text-ink">
-                        Ler
-                      </Link>
-                    </li>
-                  ))}
-                </ul>
-              </section>
-              {atual.p.ens && (
-                <section>
-                  <h2 className="sobrelinha text-ink-muted">Em resumo</h2>
-                  <p className="texto-biblico mt-3 text-ink">
-                    <TextoComReferencias
-                      texto={atual.p.ens}
-                      contexto={{ ab: atual.v.ab, capitulo: atual.v.cap }}
-                    />
-                  </p>
-                </section>
-              )}
-              {(atual.p.ap ?? atual.paraHoje) && (
-                <section>
-                  <h2 className="sobrelinha text-ink-muted">Para hoje</h2>
-                  {atual.p.ap ? (
-                    <p className="frase mt-3 text-[1.375rem] leading-snug text-ink">
-                      <TextoComReferencias
-                        texto={atual.p.ap}
-                        contexto={{ ab: atual.v.ab, capitulo: atual.v.cap }}
-                      />
-                    </p>
-                  ) : (
-                    (atual.paraHoje ?? '').split(/\n{2,}/).map((par, i) => (
-                      <p key={i} className="texto-biblico mt-3 text-ink">
-                        <TextoComReferencias
-                          texto={par}
-                          contexto={{ ab: atual.v.ab, capitulo: atual.v.cap }}
-                        />
-                      </p>
-                    ))
-                  )}
-                </section>
-              )}
-              {atual.pergunta && (
-                <section>
-                  <h2 className="sobrelinha text-ink-muted">Para pensar</h2>
-                  <p className="frase mt-3 border-l-2 border-detalhe pl-5 text-[1.375rem] leading-snug text-ink">
-                    <TextoComReferencias
-                      texto={atual.pergunta}
-                      contexto={{ ab: atual.v.ab, capitulo: atual.v.cap }}
-                    />
-                  </p>
-                </section>
-              )}
+            <div className="flex flex-wrap gap-2.5 px-6 pb-8 pt-6 sm:px-9">
               <button
                 type="button"
-                onClick={() => void compartilhar()}
-                className="botao-secundario text-ink"
+                onClick={() => sortear()}
+                disabled={!vistas || !chaves || girando}
+                className="botao-principal min-h-[52px] disabled:opacity-60"
               >
-                <IconeCompartilhar /> Compartilhar versículo
+                {girando ? 'Sorteando…' : atual ? 'Sortear outra' : 'Sortear'}
               </button>
-              <section className="cartao px-6 pb-10 pt-9 sm:px-10 sm:pb-12 sm:pt-11">
-                <div className="flex items-baseline justify-between gap-4 border-b border-line pb-5">
-                  <h2 className="rotulo-ouro">
-                    {atual.p.dia ? `Estudo do dia ${atual.p.dia}` : 'Estudo'}
-                  </h2>
-                  {atual.p.dia && (
-                    <Link
-                      href={`/leitura?dia=${atual.p.dia}`}
-                      className="frase min-h-11 content-center text-[1.0625rem] text-ink underline-offset-4 hover:underline"
-                    >
-                      Abrir a leitura do dia
-                    </Link>
-                  )}
-                </div>
-                <div className="mt-8">
-                  {atual.p.dia ? (
-                    <EstudoPrevia key={atual.p.id} dia={atual.p.dia} />
-                  ) : (
-                    <EstudoPrevia key={atual.p.id} tipo="passagem" id={atual.p.id} />
-                  )}
-                </div>
-              </section>
+              {atual && (
+                <>
+                  <Link
+                    href={`/biblia?livro=${encodeURIComponent(atual.v.ab)}&cap=${atual.v.cap}&v=${atual.v.v}`}
+                    className={BOTAO_CONTORNO}
+                  >
+                    Ler {atual.v.referencia.replace(/\.\d.*$/, '')} inteiro
+                  </Link>
+                  <button
+                    type="button"
+                    onClick={() =>
+                      void salvarVersiculo(atual.v, local).then((r) =>
+                        avisar(r.mensagem, r.ok ? 'sucesso' : 'erro'),
+                      )
+                    }
+                    className={BOTAO_CONTORNO}
+                  >
+                    Salvar
+                  </button>
+                  <button type="button" onClick={() => void story()} className={BOTAO_CONTORNO}>
+                    Criar imagem para story
+                  </button>
+                  <button
+                    type="button"
+                    onClick={() => setEstudoAberto((a) => !a)}
+                    aria-expanded={estudoAberto}
+                    className={BOTAO_CONTORNO}
+                  >
+                    {estudoAberto ? 'Fechar o estudo' : 'Ler o estudo completo'}
+                  </button>
+                </>
+              )}
             </div>
-          )}
-        </>
+            {atual && estudoAberto && (
+              <div className="border-t border-line px-6 pb-9 pt-8 sm:px-9">
+                {atual.p.dia ? (
+                  <EstudoPrevia key={atual.p.id} dia={atual.p.dia} />
+                ) : (
+                  <EstudoPrevia key={atual.p.id} tipo="passagem" id={atual.p.id} />
+                )}
+              </div>
+            )}
+          </article>
+
+          <aside className="flex min-w-0 flex-[1_1_280px] flex-col gap-5">
+            <form
+              className="cartao flex flex-col gap-3.5 rounded-[20px] p-6"
+              onSubmit={(e) => {
+                e.preventDefault();
+                if (!oracao.trim()) return;
+                guardarOracao(oracao, atual?.v.referencia);
+                setOracao('');
+                avisar('Oração guardada no seu diário.', 'sucesso');
+              }}
+            >
+              <h2 className="sobrelinha m-0 text-ink-muted">Sua oração de hoje</h2>
+              <label htmlFor="oracao" className="text-[0.875rem] text-ink-suave">
+                Uma frase, só para você.
+              </label>
+              <textarea
+                id="oracao"
+                rows={4}
+                value={oracao}
+                onChange={(e) => setOracao(e.target.value)}
+                placeholder="Senhor, hoje eu entrego..."
+                className="resize-none rounded-sm border border-[#333] bg-bg p-3.5 text-[0.9375rem] text-ink placeholder:text-ink-muted"
+              />
+              <button
+                type="submit"
+                className="min-h-11 rounded-full bg-[#F2EFE8] px-5 font-semibold text-[#0A0A0A]"
+              >
+                Guardar no diário
+              </button>
+              <Link
+                href="/eu/diario"
+                className="text-center text-[0.8125rem] text-ink-muted underline-offset-4 hover:text-ink hover:underline"
+              >
+                Ver o diário de oração
+              </Link>
+            </form>
+
+            <div className="cartao flex flex-col gap-3.5 rounded-[20px] p-6">
+              <h2 className="sobrelinha m-0 text-ink-muted">Vistas recentemente</h2>
+              {recentes.filter((id) => porId.has(id)).length === 0 ? (
+                <p className="m-0 text-[0.875rem] text-ink-muted">
+                  As passagens que você sortear aparecem aqui.
+                </p>
+              ) : (
+                <ul className="m-0 flex list-none flex-col gap-3 p-0">
+                  {recentes
+                    .map((id) => porId.get(id))
+                    .filter((i): i is Item => !!i)
+                    .slice(0, 5)
+                    .map((i) => {
+                      const ref = parseReferencia(i.refs[0] ?? '');
+                      const a = arte(arteDoLivro(ref?.livro.ab ?? 'Sl', ref?.capitulo ?? 1));
+                      return (
+                        <li key={i.id}>
+                          <button
+                            type="button"
+                            onClick={() => void abrir(i)}
+                            className="flex w-full items-center gap-3 text-left"
+                          >
+                            <span className="relative h-14 w-14 shrink-0 overflow-hidden rounded-sm">
+                              <Image
+                                src={a.arquivo}
+                                alt=""
+                                fill
+                                sizes="56px"
+                                className="object-cover"
+                              />
+                            </span>
+                            <span className="flex min-w-0 flex-col">
+                              <span className="truncate text-[0.875rem] font-semibold text-ink">
+                                {ref ? rotuloReferencia(ref, true) : i.refs[0]}
+                              </span>
+                              <span className="truncate text-[0.8125rem] text-ink-muted">
+                                {i.set ? i.t : i.dia ? `Estudo do dia ${i.dia}` : i.t}
+                              </span>
+                            </span>
+                          </button>
+                        </li>
+                      );
+                    })}
+                </ul>
+              )}
+            </div>
+          </aside>
+        </div>
       )}
     </main>
   );
