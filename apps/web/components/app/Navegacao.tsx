@@ -128,6 +128,14 @@ export function Navegacao() {
   const ativoLateral = (href: string) => {
     const [caminho = '', ancora] = href.split('#');
     if (rota !== caminho && !rota.startsWith(`${caminho}/`)) return false;
+    // Um item mais específico (Mapa da Bíblia, dentro da Enciclopédia) fica com a marca sozinho.
+    const maisEspecifico = GRUPOS.some((g) =>
+      g.itens.some(
+        (i) =>
+          i.href.startsWith(`${caminho}/`) && (rota === i.href || rota.startsWith(`${i.href}/`)),
+      ),
+    );
+    if (maisEspecifico) return false;
     if (caminho === '/jornadas')
       return ancora === 'trilhas' ? hash === '#trilhas' : hash !== '#trilhas';
     return true;
@@ -136,7 +144,10 @@ export function Navegacao() {
 
   return (
     <>
-      <aside aria-label="Menu" className="fixed inset-y-0 left-0 z-30 hidden w-[264px] flex-col gap-[26px] overflow-y-auto border-r border-[#1E1E1E] bg-bg px-[18px] py-8 md:flex">
+      <aside
+        aria-label="Menu"
+        className="fixed inset-y-0 left-0 z-30 hidden w-[264px] flex-col gap-[26px] overflow-y-auto border-r border-[#1E1E1E] bg-bg px-[18px] py-8 md:flex"
+      >
         <Link href="/hoje" className="px-2.5 text-ink">
           <Assinatura />
         </Link>

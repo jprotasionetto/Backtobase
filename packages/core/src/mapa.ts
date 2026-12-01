@@ -159,6 +159,34 @@ export function arrastar(v: Vista, tela: Tamanho, mundo: Tamanho, dx: number, dy
   return limitarVista({ k: v.k, cx: v.cx - dx / e, cy: v.cy - dy / e }, tela, mundo);
 }
 
+/**
+ * Vista que mostra todos os pontos de uma vez, com folga (em pixels) nas bordas para os
+ * nomes e os botões. Com um ponto só, ou pontos muito juntos, para em `kMax`.
+ */
+export function enquadrar(
+  pontos: readonly PontoNoMapa[],
+  tela: Tamanho,
+  mundo: Tamanho,
+  folgaX = 64,
+  folgaY = 48,
+  kMax = 12,
+): Vista {
+  if (pontos.length === 0)
+    return limitarVista({ cx: mundo.largura / 2, cy: mundo.altura / 2, k: 1 }, tela, mundo);
+  const xs = pontos.map((p) => p.x);
+  const ys = pontos.map((p) => p.y);
+  const [x0, x1, y0, y1] = [Math.min(...xs), Math.max(...xs), Math.min(...ys), Math.max(...ys)];
+  const e = Math.min(
+    Math.max(1, tela.largura - 2 * folgaX) / Math.max(x1 - x0, 1e-6),
+    Math.max(1, tela.altura - 2 * folgaY) / Math.max(y1 - y0, 1e-6),
+  );
+  return limitarVista(
+    { cx: (x0 + x1) / 2, cy: (y0 + y1) / 2, k: Math.min(kMax, e / escalaBase(tela, mundo)) },
+    tela,
+    mundo,
+  );
+}
+
 /** Caixa do desenho que aparece na tela: [x0, y0, x1, y1]. */
 export function areaVisivel(t: Transformacao, tela: Tamanho): [number, number, number, number] {
   return [-t.tx / t.e, -t.ty / t.e, (tela.largura - t.tx) / t.e, (tela.altura - t.ty) / t.e];

@@ -5,6 +5,7 @@ import {
   caminhoSvg,
   criarProjecao,
   dentroDaCaixa,
+  enquadrar,
   escalaBase,
   limitarVista,
   pontoMaisProximo,
@@ -162,6 +163,26 @@ describe('pontos por zoom', () => {
     expect(escolhidos).not.toContain(3);
     expect(escolhidos).not.toContain(4);
     expect(escolhidos).toContain(0);
+  });
+
+  it('enquadra todos os pontos com folga nas bordas', () => {
+    // Do Sinai ao Ararate, como na página dos montes.
+    const montes = [p.projetar(33.97333, 28.53972), p.projetar(44.30038, 39.70276)].map(
+      ([x, y]) => ({ x, y }),
+    );
+    for (const medida of [tela, desk]) {
+      const t = transformacao(enquadrar(montes, medida, mundo), medida, mundo);
+      for (const m of montes) {
+        const sx = m.x * t.e + t.tx;
+        const sy = m.y * t.e + t.ty;
+        expect(sx).toBeGreaterThanOrEqual(64 - 1e-6);
+        expect(sx).toBeLessThanOrEqual(medida.largura - 64 + 1e-6);
+        expect(sy).toBeGreaterThanOrEqual(48 - 1e-6);
+        expect(sy).toBeLessThanOrEqual(medida.altura - 48 + 1e-6);
+      }
+    }
+    expect(enquadrar([montes[0] ?? { x: 0, y: 0 }], tela, mundo).k).toBe(12);
+    expect(enquadrar([], tela, mundo).k).toBe(1);
   });
 
   it('acha o ponto mais perto do toque, dentro do raio', () => {

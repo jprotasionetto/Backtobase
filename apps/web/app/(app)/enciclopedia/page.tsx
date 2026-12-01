@@ -1,5 +1,6 @@
 'use client';
 
+import { dentroDaCaixa, REGIAO_BIBLICA } from '@back-to-base/core';
 import Link from 'next/link';
 import { useRouter, useSearchParams } from 'next/navigation';
 import { Suspense, useMemo, useState } from 'react';
@@ -17,6 +18,7 @@ import {
   useDados,
 } from '@/components/app/Ferramentas';
 import { CabecalhoPagina } from '@/components/app/Hub';
+import { LegendaConfianca, MapaBiblico, type PontoMapa } from '@/components/mapa/MapaBiblico';
 import {
   hrefBiblia,
   letraDe,
@@ -44,6 +46,7 @@ const TIPO_VERBETE = { pessoa: 'Pessoa', lugar: 'Lugar', tema: 'Tema' } as const
 const CREDITO_STEP =
   'Pessoas e lugares: STEPBible.org, com base em trabalho da Tyndale House, Cambridge, CC BY 4.0.';
 const CREDITO_GEO = 'Coordenadas: OpenBible.info (Bible Geocoding Data), CC BY 4.0.';
+const CREDITO_MAPA = 'Mapa: Made with Natural Earth (domínio público).';
 
 const href = (chave: string, valor: string) =>
   `/enciclopedia?${chave}=${encodeURIComponent(valor)}`;
@@ -76,31 +79,68 @@ function Local({
   lon,
   confianca,
   moderno,
+  mapa,
 }: {
   lat: number;
   lon: number;
   confianca: 'provavel' | 'incerto' | null | undefined;
   moderno?: string | undefined;
+  /** Com isto, mostra o mapa centrado no ponto (só para lugares dentro da região desenhada). */
+  mapa?: { id: string; nome: string } | undefined;
 }) {
+  const pontos = useMemo<PontoMapa[]>(
+    () => (mapa ? [{ id: mapa.id, nome: mapa.nome, lat, lon, confianca }] : []),
+    [mapa, lat, lon, confianca],
+  );
+  const centro = useMemo(() => ({ lat, lon }), [lat, lon]);
+  const cabe = dentroDaCaixa(lon, lat, REGIAO_BIBLICA);
   return (
     <div className="flex flex-col gap-2 rounded-md border border-line p-4">
+      {mapa && cabe && (
+        <>
+          <MapaBiblico
+            rotulo={`Mapa com a localização de ${mapa.nome}`}
+            pontos={pontos}
+            centro={centro}
+            escala={3.4}
+            selecionado={mapa.id}
+            className="h-[260px] sm:h-[320px]"
+          />
+          <LegendaConfianca />
+        </>
+      )}
       <div className="flex flex-wrap items-center gap-2">
         <Selo>{ROTULO_CONFIANCA[confianca ?? 'incerto']}</Selo>
         <span className="text-[0.9375rem] tabular-nums text-ink">{coordenada(lat, lon)}</span>
       </div>
+      {mapa && !cabe && (
+        <p className="text-[0.875rem] text-ink-suave">
+          Este lugar fica fora da área do mapa do app (da Itália à Pérsia).
+        </p>
+      )}
       {moderno && (
         <p className="text-[0.875rem] text-ink-suave">
           Identificação mais aceita hoje: <span lang="en">{moderno}</span>
         </p>
       )}
-      <a
-        href={`https://www.openstreetmap.org/?mlat=${lat}&mlon=${lon}#map=10/${lat}/${lon}`}
-        target="_blank"
-        rel="noreferrer"
-        className="inline-flex min-h-11 items-center self-start text-[0.875rem] font-semibold text-ink underline underline-offset-4"
-      >
-        Ver no mapa (OpenStreetMap, precisa de internet)
-      </a>
+      <div className="flex flex-wrap gap-x-6">
+        {mapa && cabe && (
+          <Link
+            href={`/enciclopedia/mapa?l=${encodeURIComponent(mapa.id)}`}
+            className="inline-flex min-h-11 items-center text-[0.875rem] font-semibold text-ink underline underline-offset-4"
+          >
+            Ver entre os outros lugares (Mapa da Bíblia)
+          </Link>
+        )}
+        <a
+          href={`https://www.openstreetmap.org/?mlat=${lat}&mlon=${lon}#map=10/${lat}/${lon}`}
+          target="_blank"
+          rel="noreferrer"
+          className="inline-flex min-h-11 items-center text-[0.875rem] font-semibold text-ink underline underline-offset-4"
+        >
+          Ver no OpenStreetMap (precisa de internet)
+        </a>
+      </div>
     </div>
   );
 }
@@ -243,7 +283,13 @@ function DetalheLugar({ id }: { id: string }) {
         </p>
       </header>
       {l.lat !== undefined && l.lon !== undefined ? (
-        <Local lat={l.lat} lon={l.lon} confianca={l.conf} moderno={l.mod} />
+        <Local
+          lat={l.lat}
+          lon={l.lon}
+          confianca={l.conf}
+          moderno={l.mod}
+          mapa={{ id, nome: l.pt ?? l.n }}
+        />
       ) : (
         <p className="text-[0.9375rem] text-ink-suave">
           Este lugar não tem localização conhecida nos dados.
@@ -270,7 +316,7 @@ function DetalheLugar({ id }: { id: string }) {
         <ListaRefs refs={l.refs} />
       </section>
       <CreditoFonte>
-        {CREDITO_STEP} {CREDITO_GEO}
+        {CREDITO_STEP} {CREDITO_GEO} {CREDITO_MAPA}
       </CreditoFonte>
     </article>
   );
@@ -420,6 +466,82 @@ function PaginaNumeros() {
   );
 }
 
+const idDoItem = (titulo: string) => `item-${semAcento(titulo).replace(/[^a-z0-9]+/g, '-')}`;
+
+interface ItemNoMapa extends PontoMapa {
+  lugar?: string | undefined;
+}
+
+/** Os itens de uma página especial (os montes) no mapa; o toque abre o cartão do item. */
+function MapaDosItens({ titulo, itens }: { titulo: string; itens: ItemNoMapa[] }) {
+  const [aberto, setAberto] = useState<string | null>(null);
+  const pontos = useMemo(() => itens.map((i) => ({ ...i, forma: 'monte' as const })), [itens]);
+  const escolhido = itens.find((i) => i.id === aberto);
+  return (
+    <section aria-labelledby="t-mapa-itens" className="flex flex-col gap-3">
+      <h2 id="t-mapa-itens" className="sobrelinha text-ink-muted">
+        No mapa
+      </h2>
+      <MapaBiblico
+        rotulo={`Mapa: ${titulo}`}
+        pontos={pontos}
+        enquadrado
+        selecionado={aberto}
+        aoSelecionar={setAberto}
+        className="h-[340px] sm:h-[420px]"
+      >
+        {escolhido && (
+          <div
+            role="region"
+            aria-label="Monte escolhido"
+            className="absolute inset-x-2 bottom-2 flex items-start gap-3 rounded-md border border-line bg-surface p-4 shadow-[0_4px_18px_rgb(0_0_0/0.35)] sm:left-auto sm:w-[320px]"
+          >
+            <div className="min-w-0 flex-1">
+              <p className="frase text-[1.5rem] leading-tight text-ink">{escolhido.nome}</p>
+              <p className="mt-1 text-[0.8125rem] text-ink-suave">
+                {ROTULO_CONFIANCA[escolhido.confianca ?? 'incerto']}
+              </p>
+              <a
+                href={`#${idDoItem(escolhido.nome)}`}
+                className="mt-1 inline-flex min-h-11 items-center text-[0.9375rem] font-semibold text-ink underline underline-offset-4"
+              >
+                Ler sobre este monte
+              </a>
+            </div>
+            <button
+              type="button"
+              aria-label="Fechar o cartão do monte"
+              onClick={() => setAberto(null)}
+              className="-mr-2 -mt-2 grid h-11 w-11 shrink-0 place-items-center rounded-full text-[1.25rem] text-ink-suave hover:text-ink"
+            >
+              ×
+            </button>
+          </div>
+        )}
+      </MapaBiblico>
+      <LegendaConfianca forma="monte" />
+      <ul aria-label="Montes no mapa" className="flex flex-wrap gap-2">
+        {itens.map((i) => (
+          <li key={i.id}>
+            <button
+              type="button"
+              aria-pressed={i.id === aberto}
+              onClick={() => setAberto(i.id === aberto ? null : i.id)}
+              className={`min-h-11 rounded-full border px-3.5 text-[0.8125rem] font-semibold ${
+                i.id === aberto
+                  ? 'border-ink bg-ink text-bg'
+                  : 'border-line bg-surface text-ink hover:border-ink-muted'
+              }`}
+            >
+              {i.nome}
+            </button>
+          </li>
+        ))}
+      </ul>
+    </section>
+  );
+}
+
 function PaginaEscrita({ id }: { id: string }) {
   const { dados, erro, tentar } = useDados<PaginaEspecial[]>('enciclopedia/paginas.json');
   if (erro) return <ErroComTentar mensagem={erro} aoTentar={tentar} />;
@@ -427,6 +549,20 @@ function PaginaEscrita({ id }: { id: string }) {
   const p = dados.find((x) => x.id === id);
   if (!p) return <p className="text-ink-suave">Não encontrei essa página.</p>;
   const linhaDoTempo = p.itens.some((i) => i.quando);
+  const comLocal = p.itens.flatMap((i) =>
+    typeof i.lat === 'number' && typeof i.lon === 'number'
+      ? [
+          {
+            id: i.titulo,
+            nome: i.titulo,
+            lat: i.lat,
+            lon: i.lon,
+            confianca: i.confianca,
+            lugar: i.lugar,
+          },
+        ]
+      : [],
+  );
   return (
     <article aria-labelledby="t-detalhe" className="flex flex-col gap-6">
       <Voltar />
@@ -441,11 +577,13 @@ function PaginaEscrita({ id }: { id: string }) {
         <p className="mt-4 max-w-[60ch] text-ink-suave">{p.introducao}</p>
       </header>
       {!p.revisado && <AvisoRevisao />}
+      {comLocal.length > 1 && <MapaDosItens titulo={p.titulo} itens={comLocal} />}
       <ol className={linhaDoTempo ? 'flex flex-col gap-0 border-l border-line pl-5' : 'grid gap-4'}>
         {p.itens.map((i) => (
           <li
             key={i.titulo}
-            className={linhaDoTempo ? 'relative pb-8 last:pb-0' : 'cartao flex flex-col gap-3 p-5'}
+            id={idDoItem(i.titulo)}
+            className={`scroll-mt-4 ${linhaDoTempo ? 'relative pb-8 last:pb-0' : 'cartao flex flex-col gap-3 p-5'}`}
           >
             {linhaDoTempo && (
               <span
@@ -483,7 +621,12 @@ function PaginaEscrita({ id }: { id: string }) {
           </li>
         ))}
       </ol>
-      {p.itens.some((i) => typeof i.lat === 'number') && <CreditoFonte>{CREDITO_GEO}</CreditoFonte>}
+      {comLocal.length > 0 && (
+        <CreditoFonte>
+          {CREDITO_GEO}
+          {comLocal.length > 1 ? ` ${CREDITO_MAPA}` : ''}
+        </CreditoFonte>
+      )}
     </article>
   );
 }
@@ -614,6 +757,12 @@ function ListaLugares({ filtro }: { filtro: string }) {
 
 const ESPECIAIS = [
   {
+    id: 'mapa',
+    titulo: 'Mapa da Bíblia',
+    texto: 'Os lugares com localização conhecida, num mapa que funciona sem internet.',
+    revisao: false,
+  },
+  {
     id: 'templos',
     titulo: 'Templos de Jerusalém',
     texto: 'Do Tabernáculo ao templo de Herodes, em linha do tempo.',
@@ -647,11 +796,11 @@ function Inicio({ aba }: { aba: Aba }) {
         <h2 id="t-especiais" className="sobrelinha text-ink-muted">
           Páginas especiais
         </h2>
-        <ul className="grid gap-3 sm:grid-cols-3">
+        <ul className="grid gap-3 sm:grid-cols-2">
           {ESPECIAIS.map((e) => (
             <li key={e.id}>
               <Link
-                href={href('pg', e.id)}
+                href={e.id === 'mapa' ? '/enciclopedia/mapa' : href('pg', e.id)}
                 className="cartao flex h-full min-h-[120px] flex-col gap-1.5 p-5 hover:border-ink-muted"
               >
                 <span className="frase text-[1.5rem] leading-tight text-ink">{e.titulo}</span>

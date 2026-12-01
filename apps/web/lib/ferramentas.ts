@@ -26,6 +26,11 @@ export const FERRAMENTAS: readonly Ferramenta[] = [
     texto: 'Pessoas, lugares e temas, com as passagens.',
   },
   {
+    href: '/enciclopedia/mapa',
+    rotulo: 'Mapa da Bíblia',
+    texto: 'Os lugares da Bíblia no mapa, mesmo sem internet.',
+  },
+  {
     href: '/ferramentas/calculadora',
     rotulo: 'Calculadora bíblica',
     texto: 'Côvados, talentos e denários em metros, quilos e reais.',
