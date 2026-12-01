@@ -21,7 +21,16 @@ export default function Eu() {
             rotulo: 'Destaques e anotações',
             texto: 'O que você marcou, anotou e quer memorizar.',
           },
-          { href: '/eu/diario', rotulo: 'Diário de oração', texto: 'As orações que você guardou.' },
+          {
+            href: '/eu/memorizar',
+            rotulo: 'Memorizar',
+            texto: 'Cartões de revisão dos versículos que você quer guardar no coração.',
+          },
+          {
+            href: '/eu/diario',
+            rotulo: 'Diário de oração',
+            texto: 'Pedidos, agradecimentos e o que Deus já respondeu.',
+          },
           { href: '/conta', rotulo: 'Conta', texto: 'Entrar, tema e letra, Bíblia sem internet.' },
         ]}
       />

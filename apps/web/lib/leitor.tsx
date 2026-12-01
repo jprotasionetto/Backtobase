@@ -32,7 +32,12 @@ import {
 import { useAviso } from '@/components/app/Avisos';
 import { supabase } from './supabase';
 import { aplicarTema, type Tema } from './tema';
-import { lerDestaquesLocais, limparDestaquesLocais } from './pessoal';
+import {
+  definirConta,
+  lerDestaquesLocais,
+  limparDestaquesLocais,
+  sincronizarPessoal,
+} from './pessoal';
 
 interface ContextoLeitor {
   pronto: boolean;
@@ -158,6 +163,7 @@ export function ProvedorLeitor({ children }: { children: React.ReactNode }) {
     async (s: Session | null) => {
       setSessao(s);
       if (!s) {
+        definirConta(false);
         const loc = lerLocal();
         const p = perfilLocal(loc.perfil);
         setPerfil(p);
@@ -169,14 +175,22 @@ export function ProvedorLeitor({ children }: { children: React.ReactNode }) {
       }
       // Entrou na conta: leva o que foi feito no aparelho sem login.
       const loc = lerLocal();
-      // Destaques feitos sem conta sobem como grifos (anotações, memorizar e diário continuam no aparelho).
+      definirConta(true);
+      // Anotações, memorizar e diário: junta aparelho e conta (sem travar a abertura).
+      void sincronizarPessoal().catch(() => {
+        /* tenta de novo no próximo acesso */
+      });
+      // Destaques feitos sem conta sobem como grifos.
       const destaquesLocais = lerDestaquesLocais();
       if (destaquesLocais.length) {
         try {
           const porCapitulo = new Map<string, number[]>();
           for (const k of destaquesLocais) {
             const [ab = '', cap = '', v = ''] = k.split('.');
-            porCapitulo.set(`${ab}.${cap}`, [...(porCapitulo.get(`${ab}.${cap}`) ?? []), Number(v)]);
+            porCapitulo.set(`${ab}.${cap}`, [
+              ...(porCapitulo.get(`${ab}.${cap}`) ?? []),
+              Number(v),
+            ]);
           }
           for (const [c, vs] of porCapitulo) {
             const [ab = '', cap = ''] = c.split('.');
