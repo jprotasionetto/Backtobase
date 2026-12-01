@@ -134,7 +134,7 @@ export async function trechosDoDia(
 }
 
 /* ---------- escolha de voz
- * Dois motores: a voz natural (modelo neural baixado uma vez, lib/voz-natural) e a voz do
+ * Dois motores: a voz natural (modelo neural preparado sozinho no aparelho, lib/voz-natural) e a voz do
  * aparelho (Web Speech; as vozes mudam de celular para celular). A escolha fica no aparelho. */
 const CHAVE_VOZ = 'bb-voz';
 const EVENTO_VOZ = 'bb-voz';
@@ -177,7 +177,7 @@ export function usePreferenciaVoz(): PreferenciaVoz {
 
 /**
  * A voz natural que a pessoa quer ouvir neste idioma, ou null quando ela escolheu a voz do
- * aparelho ou o navegador não roda a voz natural. Não diz se o modelo já foi baixado.
+ * aparelho ou o navegador não roda a voz natural. Não diz se o modelo já está no aparelho.
  */
 export function vozNaturalDesejada(idioma: Idioma, p = lerPreferenciaVoz()): VozNatural | null {
   if (motorDaPreferencia(p) !== 'natural' || !naturalSuportada()) return null;
