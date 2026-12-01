@@ -1,7 +1,7 @@
 'use client';
 
 import Link from 'next/link';
-import { useState } from 'react';
+import { useEffect, useState } from 'react';
 import { useAviso } from '@/components/app/Avisos';
 import { Carregando } from '@/components/app/Estados';
 import { CabecalhoPagina } from '@/components/app/Hub';
@@ -43,6 +43,11 @@ function Entrada({ aoEntrar }: { aoEntrar: () => Promise<void> }) {
   const [modo, setModo] = useState<'codigo' | 'nova'>('codigo');
   const [nome, setNome] = useState(perfil?.nome ?? '');
   const [codigo, setCodigo] = useState('');
+  // Link de convite: /igreja?codigo=ABC234 já traz o código preenchido.
+  useEffect(() => {
+    const c = new URLSearchParams(location.search).get('codigo');
+    if (c) setCodigo(c.toUpperCase().slice(0, 8));
+  }, []);
   const [compartilha, setCompartilha] = useState(false);
   const [ocupado, setOcupado] = useState(false);
 
