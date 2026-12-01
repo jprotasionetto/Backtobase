@@ -1,0 +1,43 @@
+'use client';
+
+import { livroPorAb, separarTituloSalmo } from '@back-to-base/core';
+import type { TextoLivro } from '@back-to-base/data';
+import { useEffect, useState } from 'react';
+import { carregarLivro } from './biblia';
+
+/** Texto corrido de um trecho, sem o título do salmo e sem os colchetes dos tradutores. */
+export function textoDosVersos(livro: TextoLivro, capitulo: number, de: number, ate: number) {
+  return (livro[capitulo - 1] ?? [])
+    .slice(de - 1, ate)
+    .map((v) =>
+      separarTituloSalmo(v)
+        .texto.replace(/\[([^\]]+)\]/g, '$1')
+        .trim(),
+    )
+    .join(' ');
+}
+
+/** "Salmos 23.1-2", "Provérbios 1.7". */
+export function rotuloTrecho(ab: string, capitulo: number, de: number, ate: number) {
+  return `${livroPorAb(ab)?.nome ?? ab} ${capitulo}.${de === ate ? de : `${de}-${ate}`}`;
+}
+
+/** Carrega o texto de um trecho. `null` enquanto carrega; `erro` quando não deu. */
+export function useTrecho(ab: string, capitulo: number, de: number, ate: number) {
+  const [estado, setEstado] = useState<{ chave: string; texto: string; erro: boolean } | null>(
+    null,
+  );
+  const chave = `${ab}.${capitulo}.${de}-${ate}`;
+  useEffect(() => {
+    let vivo = true;
+    carregarLivro(ab)
+      .then((l) => {
+        if (vivo) setEstado({ chave, texto: textoDosVersos(l, capitulo, de, ate), erro: false });
+      })
+      .catch(() => vivo && setEstado({ chave, texto: '', erro: true }));
+    return () => {
+      vivo = false;
+    };
+  }, [ab, capitulo, de, ate, chave]);
+  return estado?.chave === chave ? estado : null;
+}

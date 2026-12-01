@@ -1,76 +1,214 @@
 'use client';
 
-/** Imagem 9:16 (1080x1920) no padrão da marca: fundo preto, versículo em Cormorant, referência, símbolo e wordmark. */
-export async function gerarImagemVersiculo(o: {
+import { ARTE, arteDoCapitulo, type IdArte } from './arte';
+import { IMAGENS_LIVROS } from './arte-livros';
+import { rpc } from './rpc';
+
+/**
+ * Imagem com versículo, gerada no navegador (canvas), no padrão da marca: versículo em
+ * Cormorant Garamond itálico, referência em Montserrat e um rodapé pequeno e fixo com a
+ * referência, a tradução e a marca do app. A imagem nunca sai do aparelho.
+ */
+export const FORMATOS_IMAGEM = [
+  { id: 'stories', nome: 'Stories e Status', largura: 1080, altura: 1920 },
+  { id: 'feed', nome: 'Feed', largura: 1080, altura: 1350 },
+  { id: 'quadrado', nome: 'Quadrado', largura: 1080, altura: 1080 },
+] as const;
+export type FormatoImagem = (typeof FORMATOS_IMAGEM)[number]['id'];
+
+export type FundoImagem =
+  | { tipo: 'cor'; cor: string; nome: string }
+  | { tipo: 'imagem'; src: string; nome: string; foco?: string };
+
+/** Cores sólidas da marca. */
+export const FUNDOS_COR: readonly FundoImagem[] = [
+  { tipo: 'cor', cor: '#0A0A0A', nome: 'Preto' },
+  { tipo: 'cor', cor: '#7A1E3A', nome: 'Vinho' },
+  { tipo: 'cor', cor: '#F2EFE8', nome: 'Claro' },
+];
+
+const GERAIS: IdArte[] = ['criacao', 'tumulo', 'ressurreicao', 'pentecostes', 'batista', 'pedro'];
+
+/**
+ * Fundos com as imagens que já estão no projeto: primeiro as do livro do versículo
+ * (a do capítulo na frente), depois as fotografias realistas.
+ */
+export function fundosDeImagem(ab?: string, capitulo = 1): FundoImagem[] {
+  const ids: IdArte[] = [];
+  if (ab) {
+    ids.push(arteDoCapitulo(ab, capitulo));
+    ids.push(...IMAGENS_LIVROS.filter((l) => l.ab === ab).map((l) => l.id));
+  }
+  ids.push(...GERAIS);
+  return [...new Set(ids)].slice(0, 8).flatMap((id) => {
+    const a = ARTE[id];
+    return a ? [{ tipo: 'imagem' as const, src: a.arquivo, nome: a.cena, foco: a.foco }] : [];
+  });
+}
+
+const CLARO = '#F2EFE8';
+const PRETO = '#0A0A0A';
+const VINHO = '#7A1E3A';
+
+function carregarImagem(src: string): Promise<HTMLImageElement | null> {
+  return new Promise((ok) => {
+    const img = new Image();
+    img.onload = () => ok(img.naturalWidth ? img : null);
+    img.onerror = () => ok(null);
+    img.src = src;
+  });
+}
+
+/** Desenha a imagem cobrindo a tela inteira, respeitando o ponto de foco ("30% 50%"). */
+function cobrir(
+  g: CanvasRenderingContext2D,
+  img: HTMLImageElement,
+  W: number,
+  H: number,
+  foco = '50% 50%',
+) {
+  const [fx = 50, fy = 50] = foco.split(/\s+/).map((v) => Number.parseFloat(v));
+  const escala = Math.max(W / img.naturalWidth, H / img.naturalHeight);
+  const w = img.naturalWidth * escala;
+  const h = img.naturalHeight * escala;
+  g.drawImage(img, (W - w) * (fx / 100), (H - h) * (fy / 100), w, h);
+}
+
+function quebrar(g: CanvasRenderingContext2D, texto: string, largura: number): string[] {
+  const linhas: string[] = [];
+  let linha = '';
+  for (const p of texto.split(/\s+/)) {
+    const teste = linha ? `${linha} ${p}` : p;
+    if (g.measureText(teste).width > largura && linha) {
+      linhas.push(linha);
+      linha = p;
+    } else linha = teste;
+  }
+  if (linha) linhas.push(linha);
+  return linhas;
+}
+
+export interface OpcoesImagem {
   texto: string;
   referencia: string;
-}): Promise<Blob> {
-  const W = 1080;
-  const H = 1920;
+  formato?: FormatoImagem;
+  fundo?: FundoImagem;
+}
+
+export async function gerarImagemVersiculo(o: OpcoesImagem): Promise<Blob> {
+  const formato =
+    FORMATOS_IMAGEM.find((f) => f.id === (o.formato ?? 'stories')) ?? FORMATOS_IMAGEM[0];
+  const fundo = o.fundo ?? FUNDOS_COR[0] ?? { tipo: 'cor', cor: PRETO, nome: 'Preto' };
+  const W = formato.largura;
+  const H = formato.altura;
   const c = document.createElement('canvas');
   c.width = W;
   c.height = H;
   const g = c.getContext('2d');
   if (!g) throw new Error('Canvas indisponível');
   const css = getComputedStyle(document.documentElement);
-  const fam = (v: string, reserva: string) => css.getPropertyValue(v).trim() || reserva;
-  const fFrase = fam('--font-cormorant', 'Georgia, serif');
-  const fUi = fam('--font-inter', 'system-ui, sans-serif');
-  const fTitulo = fam('--font-montserrat', 'system-ui, sans-serif');
-  await document.fonts.ready;
-
-  const carregar = async (src: string) => {
-    const img = new Image();
-    img.src = src;
-    await img.decode().catch(() => undefined);
-    return img.naturalWidth ? img : null;
+  const fam = (v: string, reserva: string) => {
+    const f = css.getPropertyValue(v).trim();
+    return f ? `${f}, ${reserva}` : reserva;
   };
+  const fFrase = fam('--font-cormorant', 'Georgia, serif');
+  const fTitulo = fam('--font-montserrat', 'system-ui, sans-serif');
+  const frase = `“${o.texto.trim()}”`;
+  // Garante as fontes da marca antes de desenhar (o canvas não espera por elas).
+  await Promise.all([
+    document.fonts.load(`italic 500 60px ${fFrase}`, frase),
+    document.fonts.load(`600 30px ${fTitulo}`, o.referencia),
+    document.fonts.load(`400 22px ${fTitulo}`, 'backtobase'),
+  ]).catch(() => undefined);
 
-  // Fundo preto da marca (sem gradiente).
-  g.fillStyle = '#0A0A0A';
+  // Fundo: cor sólida da marca ou imagem do projeto com véu escuro (sem gradiente).
+  let tinta = CLARO;
+  let acento = VINHO;
+  g.fillStyle = PRETO;
   g.fillRect(0, 0, W, H);
-
-  // Versículo em Cormorant Garamond itálico, centralizado (padrão de post da marca).
-  const tamanho = o.texto.length > 260 ? 58 : o.texto.length > 160 ? 66 : 78;
-  g.font = `italic 500 ${tamanho}px ${fFrase}`;
-  g.fillStyle = '#F2EFE8';
-  g.textAlign = 'center';
-  const linhas: string[] = [];
-  let linha = '';
-  for (const p of `“${o.texto.trim()}”`.split(/\s+/)) {
-    const teste = linha ? `${linha} ${p}` : p;
-    if (g.measureText(teste).width > W - 200 && linha) {
-      linhas.push(linha);
-      linha = p;
-    } else linha = teste;
+  if (fundo.tipo === 'cor') {
+    g.fillStyle = fundo.cor;
+    g.fillRect(0, 0, W, H);
+    if (fundo.cor.toUpperCase() === CLARO) tinta = PRETO;
+    if (fundo.cor.toUpperCase() === VINHO) acento = CLARO;
+  } else {
+    const img = await carregarImagem(fundo.src);
+    if (img) {
+      cobrir(g, img, W, H, fundo.foco);
+      g.fillStyle = 'rgb(10 10 10 / 0.62)';
+      g.fillRect(0, 0, W, H);
+    }
+    acento = CLARO;
   }
-  if (linha) linhas.push(linha);
-  const alturaLinha = tamanho * 1.35;
-  let y = H / 2 - (linhas.length * alturaLinha) / 2;
+
+  // Áreas: o rodapé fica fixo embaixo (mais alto nos Stories, por causa dos botões do app).
+  const margem = 110;
+  const yRodape = formato.id === 'stories' ? H - 170 : H - 64;
+  const topo = formato.id === 'stories' ? 250 : 110;
+  const base = yRodape - 90;
+  const larguraTexto = W - margem * 2;
+  const alturaReferencia = 150;
+
+  // Versículo: a maior letra que cabe na área.
+  let tamanho = formato.id === 'stories' ? 86 : formato.id === 'feed' ? 78 : 70;
+  let linhas: string[] = [];
+  for (; tamanho >= 30; tamanho -= 2) {
+    g.font = `italic 500 ${tamanho}px ${fFrase}`;
+    linhas = quebrar(g, frase, larguraTexto);
+    if (linhas.length * tamanho * 1.32 + alturaReferencia <= base - topo) break;
+  }
+  const alturaLinha = tamanho * 1.32;
+  const bloco = linhas.length * alturaLinha + alturaReferencia;
+  let y = topo + (base - topo - bloco) / 2 + tamanho;
+  g.fillStyle = tinta;
+  g.textAlign = 'center';
+  g.textBaseline = 'alphabetic';
   for (const l of linhas) {
     g.fillText(l, W / 2, y);
     y += alturaLinha;
   }
 
-  // Referência em Inter e a sigla, com a soleira vinho como único acento.
-  g.font = `500 38px ${fUi}`;
-  g.fillStyle = '#F2EFE8';
-  g.fillText(o.referencia, W / 2, y + 50);
-  g.font = `600 22px ${fTitulo}`;
-  g.fillStyle = 'rgba(242,239,232,0.64)';
-  g.fillText('B  L  I  V  R  E', W / 2, y + 100);
-  g.fillStyle = '#7A1E3A';
-  g.fillRect(W / 2 - 40, y + 140, 80, 4);
+  // Soleira e referência em Montserrat.
+  g.fillStyle = acento;
+  g.fillRect(W / 2 - 40, y - alturaLinha + 46, 80, 4);
+  g.fillStyle = tinta;
+  let tamanhoRef = 34;
+  do g.font = `600 ${tamanhoRef}px ${fTitulo}`;
+  while (g.measureText(o.referencia).width > larguraTexto && (tamanhoRef -= 2) > 20);
+  g.fillText(o.referencia, W / 2, y - alturaLinha + 118);
 
-  // Rodapé: símbolo e wordmark oficiais.
-  const simbolo = await carregar('/brand/svg/simbolo-escuro.svg');
-  if (simbolo) g.drawImage(simbolo, W / 2 - 50, H - 330, 100, 120);
-  const wordmark = await carregar('/brand/svg/wordmark-escuro.svg');
-  if (wordmark) g.drawImage(wordmark, W / 2 - 180, H - 170, 360, 25);
+  // Rodapé fixo e pequeno: referência, tradução e a marca do app.
+  const rodape = `${o.referencia}  ·  Bíblia Livre (BLIVRE)  ·  backtobase`;
+  let tamanhoRodape = 22;
+  do g.font = `400 ${tamanhoRodape}px ${fTitulo}`;
+  while (g.measureText(rodape).width > W - 120 && (tamanhoRodape -= 1) > 14);
+  g.globalAlpha = 0.78;
+  g.fillStyle = tinta;
+  g.fillText(rodape, W / 2, yRodape);
+  g.globalAlpha = 1;
 
   return new Promise((ok, falha) =>
     c.toBlob((b) => (b ? ok(b) : falha(new Error('Falha ao gerar a imagem'))), 'image/png'),
   );
+}
+
+/** O aparelho consegue compartilhar um arquivo de imagem (celular)? */
+export function podeCompartilharArquivo(): boolean {
+  try {
+    const teste = new File([new Blob()], 'teste.png', { type: 'image/png' });
+    return !!navigator.canShare?.({ files: [teste] });
+  } catch {
+    return false;
+  }
+}
+
+export function baixarImagem(blob: Blob, nome: string) {
+  const url = URL.createObjectURL(blob);
+  const a = document.createElement('a');
+  a.href = url;
+  a.download = nome;
+  a.click();
+  setTimeout(() => URL.revokeObjectURL(url), 2000);
 }
 
 /** Web Share com arquivo; se não houver, baixa a imagem. */
@@ -88,11 +226,16 @@ export async function compartilharImagem(
       if ((e as Error).name === 'AbortError') return 'cancelado';
     }
   }
-  const url = URL.createObjectURL(blob);
-  const a = document.createElement('a');
-  a.href = url;
-  a.download = nome;
-  a.click();
-  setTimeout(() => URL.revokeObjectURL(url), 2000);
+  baixarImagem(blob, nome);
   return 'baixado';
+}
+
+/** Guarda só o evento (formato e referência) para as métricas. A imagem não é guardada. */
+export function registrarImagemGerada(formato: FormatoImagem, referencia: string) {
+  void rpc<null>('imagem_versiculo_registrar', {
+    p_formato: formato,
+    p_referencia: referencia,
+  }).catch(() => {
+    /* métrica nunca atrapalha o uso */
+  });
 }

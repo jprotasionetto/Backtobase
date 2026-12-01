@@ -5,7 +5,6 @@ import { livroPorAb, separarTituloSalmo, textoParaCopiar } from '@back-to-base/c
 import type { TextoLivro } from '@back-to-base/data';
 import { useCallback, useEffect, useRef, useState } from 'react';
 import { carregarLivro } from '@/lib/biblia';
-import { compartilharImagem, gerarImagemVersiculo } from '@/lib/imagem-compartilhar';
 import { useLeitor } from '@/lib/leitor';
 import {
   alternarDestaquesLocais,
@@ -18,12 +17,16 @@ import {
 } from '@/lib/pessoal';
 import { supabase } from '@/lib/supabase';
 import { useAviso } from './Avisos';
+import { JanelaImagem, type TrechoImagem } from './CriarImagem';
 import { ErroComTentar, Esqueleto } from './Estados';
 import { IconeCopiar, IconeFechar } from './Icones';
 
 export interface CapituloRef {
   ab: string;
   capitulo: number;
+  /** Só um trecho do capítulo (ex.: uma parte do Salmo 119). */
+  de?: number;
+  ate?: number;
 }
 
 /** Destaque da marca: fundo dourado translúcido com sublinhado dourado. */
@@ -55,7 +58,7 @@ function IconeNota({ className = '' }: { className?: string }) {
       height="14"
       viewBox="0 0 24 24"
       fill="none"
-      stroke="var(--btb-gold)"
+      stroke="var(--ouro)"
       strokeWidth="2"
       className={className}
     >
@@ -69,6 +72,8 @@ function Capitulo({
   ab,
   capitulo,
   texto,
+  de = 1,
+  ate = Infinity,
   destaques,
   notas,
   selecionados,
@@ -78,6 +83,8 @@ function Capitulo({
   ab: string;
   capitulo: number;
   texto: string[];
+  de?: number;
+  ate?: number;
   destaques: Set<number>;
   notas: Set<number>;
   selecionados: Set<number>;
@@ -91,7 +98,7 @@ function Capitulo({
       data-capitulo={`${livro?.nome ?? ab} ${capitulo}`}
       className="scroll-mt-32"
     >
-      <h2 className="mb-6 flex items-end gap-[18px] border-b border-[#222] pb-[18px] text-ink">
+      <h2 className="mb-6 flex items-end gap-[18px] border-b border-line pb-[18px] text-ink">
         <span className="sr-only">
           {livro?.nome} {capitulo}
         </span>
@@ -103,9 +110,10 @@ function Capitulo({
           <span className="soleira block w-8" />
         </span>
       </h2>
-      <div className="texto-biblico max-w-[720px] text-[#ECE8E0]">
+      <div className="texto-biblico max-w-[720px] text-ink">
         {texto.map((bruto, i) => {
           const v = i + 1;
+          if (v < de || v > ate) return null;
           const { titulo, texto: corpo } = separarTituloSalmo(bruto);
           const destacado = destaques.has(v);
           const sel = selecionados.has(v);
@@ -125,7 +133,7 @@ function Capitulo({
                 className={`cursor-pointer rounded-[3px] outline-offset-2 transition-[box-shadow] ${sel ? 'shadow-[0_0_0_2px_var(--focus)]' : ''}`}
                 style={destacado ? ESTILO_DESTAQUE : undefined}
               >
-                <sup className="mr-1 select-none font-ui text-[0.6875rem] font-semibold not-italic text-[var(--btb-gold)]">
+                <sup className="mr-1 select-none font-ui text-[0.6875rem] font-semibold not-italic text-ouro">
                   {v}
                 </sup>
                 {corpo.split(/(\[[^\]]+\])/g).map((p, k) =>
@@ -143,7 +151,7 @@ function Capitulo({
                   type="button"
                   onClick={() => aoAbrirNota(v)}
                   aria-label={`Abrir anotação do versículo ${v}`}
-                  className="mx-1 inline-grid h-7 w-7 place-items-center rounded-full align-middle hover:bg-[#1E1E1E]"
+                  className="mx-1 inline-grid h-7 w-7 place-items-center rounded-full align-middle hover:bg-surface"
                 >
                   <IconeNota />
                 </button>
@@ -252,7 +260,10 @@ export function Leitor({
   const [notas, setNotas] = useState<Record<string, { texto: string }>>({});
   const [sel, setSel] = useState<{ chave: string; versos: Set<number> } | null>(null);
   const [nota, setNota] = useState<{ ab: string; cap: number; v: number } | null>(null);
-  const chaveCaps = capitulos.map((c) => `${c.ab}.${c.capitulo}`).join('|');
+  const [imagem, setImagem] = useState<TrechoImagem | null>(null);
+  const chaveCaps = capitulos
+    .map((c) => `${c.ab}.${c.capitulo}${c.de ? `.${c.de}-${c.ate ?? ''}` : ''}`)
+    .join('|');
 
   const lerDestaques = useCallback(async () => {
     if (local) {
@@ -377,20 +388,11 @@ export function Leitor({
     setSel(null);
   }
 
-  async function compartilhar() {
+  function criarImagem() {
     const i = selInfo();
     if (!i) return;
     setSel(null);
-    try {
-      const r = await compartilharImagem(
-        await gerarImagemVersiculo({ texto: i.conteudo, referencia: i.rotulo }),
-        'back-to-base-versiculo.png',
-        `${i.rotulo} (BLIVRE)`,
-      );
-      if (r === 'baixado') avisar('Imagem salva no aparelho.', 'sucesso');
-    } catch {
-      avisar('Não deu para gerar a imagem agora.', 'erro');
-    }
+    setImagem({ texto: i.conteudo, referencia: i.rotulo, ab: i.ab, capitulo: i.cap });
   }
 
   async function copiar() {
@@ -421,12 +423,12 @@ export function Leitor({
           (iSel.vs.length > 1 ? `-${iSel.vs.at(-1)}` : ''),
       )
     : false;
-  const acao = 'min-h-11 rounded-full px-3.5 text-[0.875rem] font-semibold hover:bg-[#1E1E1E]';
+  const acao = 'min-h-11 rounded-full px-3.5 text-[0.875rem] font-semibold hover:bg-surface';
 
   return (
     <>
       <div className="space-y-20">
-        {capitulos.map(({ ab, capitulo }) => {
+        {capitulos.map(({ ab, capitulo, de, ate }) => {
           const chave = `${ab}.${capitulo}`;
           const texto = livros[ab]?.[capitulo - 1];
           if (!texto) return null;
@@ -441,6 +443,8 @@ export function Leitor({
               ab={ab}
               capitulo={capitulo}
               texto={texto}
+              {...(de ? { de } : {})}
+              {...(ate ? { ate } : {})}
               destaques={destaques[chave] ?? new Set()}
               notas={comNota}
               selecionados={sel?.chave === chave ? sel.versos : new Set()}
@@ -461,7 +465,7 @@ export function Leitor({
           <button
             type="button"
             onClick={() => void destacar()}
-            className={`${acao} ${todosDestacados ? '' : 'text-[var(--btb-gold)]'}`}
+            className={`${acao} ${todosDestacados ? '' : 'text-ouro'}`}
           >
             {todosDestacados ? 'Tirar destaque' : 'Destacar'}
           </button>
@@ -475,8 +479,8 @@ export function Leitor({
           >
             Anotar
           </button>
-          <button type="button" onClick={() => void compartilhar()} className={acao}>
-            Compartilhar
+          <button type="button" onClick={criarImagem} className={acao}>
+            Criar imagem
           </button>
           <button type="button" onClick={memorizar} className={acao}>
             {selMemorizado ? 'Não memorizar' : 'Memorizar'}
@@ -485,7 +489,7 @@ export function Leitor({
             type="button"
             onClick={() => void copiar()}
             aria-label="Copiar com referência"
-            className="grid h-11 w-11 place-items-center rounded-full hover:bg-[#1E1E1E]"
+            className="grid h-11 w-11 place-items-center rounded-full hover:bg-surface"
           >
             <IconeCopiar />
           </button>
@@ -493,12 +497,14 @@ export function Leitor({
             type="button"
             onClick={() => setSel(null)}
             aria-label="Fechar"
-            className="grid h-11 w-11 place-items-center rounded-full hover:bg-[#1E1E1E]"
+            className="grid h-11 w-11 place-items-center rounded-full hover:bg-surface"
           >
             <IconeFechar />
           </button>
         </div>
       )}
+
+      {imagem && <JanelaImagem trecho={imagem} aoFechar={() => setImagem(null)} />}
 
       {nota && (
         <JanelaNota
