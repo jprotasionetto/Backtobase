@@ -20,7 +20,7 @@ export const hoje = definirArea({
     fraseDiaN: 'Dia {dia} do seu ano na Palavra.',
     leuTudoTitulo: 'Você leu a Bíblia inteira.',
     leuTudoTexto:
-      'Um ano voltando à base, um dia de cada vez. Para a próxima volta, que tal um plano cronológico ou o M’Cheyne?',
+      'Um ano voltando à Base, um dia de cada vez. Para a próxima volta, que tal um plano cronológico ou o M’Cheyne?',
     hojeData: 'Hoje · {data}',
     diaDoPlano: 'Dia {dia} do plano',
     lerDeNovo: 'Ler de novo',
