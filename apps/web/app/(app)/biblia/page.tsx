@@ -97,20 +97,26 @@ function NesteCapitulo({ ab, cap }: { ab: string; cap: number }) {
   );
 }
 
-/** Ouvir o capítulo na voz do aparelho. */
+/** Ouvir o capítulo: abre o painel de áudio (tocar ou pausar, velocidade e voz). */
 function BotaoOuvirCapitulo({ ab, cap }: { ab: string; cap: number }) {
   const a = useAudio();
-  const { t } = useIdioma();
+  const { idioma, t } = useIdioma();
   const idDia = -(livros.findIndex((l) => l.ab === ab) * 1000 + cap);
   const ativa = a.faixa?.dia === idDia;
   return (
     <button
       type="button"
-      aria-label={ativa && a.tocando ? t('biblia.pausarCapitulo') : t('biblia.ouvirCapitulo')}
+      aria-haspopup="dialog"
+      aria-label={ativa && a.tocando ? t('leitura.controlesDoAudio') : t('biblia.ouvirCapitulo')}
       onClick={() => {
-        if (ativa) return a.alternar();
-        void trechosDoCapitulo(ab, cap).then((trechos) =>
-          a.tocar({ dia: idDia, titulo: `${livroPorAb(ab)?.nome} ${cap}`, trechos }),
+        if (ativa && (a.faixa?.idioma ?? 'pt') === idioma) return a.abrirPainel();
+        void trechosDoCapitulo(ab, cap, idioma).then((trechos) =>
+          a.abrirPainel({
+            dia: idDia,
+            titulo: `${nomeDoLivro(ab, idioma)} ${cap}`,
+            trechos,
+            idioma,
+          }),
         );
       }}
       className="grid h-[50px] w-[50px] shrink-0 place-items-center rounded-full bg-vinho text-[#F2EFE8]"

@@ -9,14 +9,48 @@ import {
   useRef,
   useState,
 } from 'react';
-import { criarAncora, escolherVoz, tomDaVoz, type Trecho } from './voz';
+import type { Idioma } from './i18n';
+import {
+  aoMudarVoz,
+  criarAncora,
+  escolherVoz,
+  tomDaVoz,
+  vozNaturalDesejada,
+  type Trecho,
+} from './voz';
+import type { VozNatural } from './voz-natural/catalogo';
+import {
+  avaliarDesempenho,
+  chaveDoTrecho,
+  planoDeSintese,
+  trechosADescartar,
+  type Medida,
+} from './voz-natural/fila';
+import {
+  aoMudarVozesNaturais,
+  conferirVozes,
+  sintetizar,
+  vozesConferidas,
+  vozNaturalPronta,
+} from './voz-natural/motor';
 
-/** Uma faixa: MP3 publicado (url) ou leitura pela voz do aparelho (trechos). */
+/**
+ * Uma faixa: MP3 publicado (url) ou leitura falada (trechos), pela voz natural quando a pessoa
+ * já baixou uma, ou pela voz do aparelho.
+ */
 export interface Faixa {
   dia: number;
   titulo: string;
   url?: string;
   trechos?: Trecho[];
+  /** Idioma dos trechos (o MP3 é sempre em português). */
+  idioma?: Idioma;
+}
+
+/** O que a pessoa pediu ao tocar em "Ouvir": a faixa e, se for o caso, de onde começar. */
+export interface PedidoDeAudio {
+  faixa: Faixa;
+  inicio?: number;
 }
 
 interface EstadoAudio {
@@ -32,6 +66,15 @@ interface EstadoAudio {
   /** Seção que está sendo lida (voz). */
   secao: string;
   velocidade: number;
+  /** Quem está falando no modo voz: a voz natural ou a do aparelho. */
+  motor: 'natural' | 'aparelho' | null;
+  /** lento: a voz natural está mais lenta que a fala; falhou: ela parou de funcionar aqui. */
+  aviso: 'lento' | 'falhou' | null;
+  dispensarAviso: () => void;
+  /** Painel de áudio (tocar, velocidade e voz), aberto pelo mesmo botão que inicia o áudio. */
+  painel: PedidoDeAudio | null;
+  abrirPainel: (faixa?: Faixa, inicio?: number) => void;
+  fecharPainel: () => void;
   /** inicio (voz): índice do trecho de onde começar. */
   tocar: (f?: Faixa, inicio?: number) => void;
   pausar: () => void;
@@ -39,11 +82,11 @@ interface EstadoAudio {
   /** mp3: segundos. voz: só o sinal conta (trecho anterior ou seguinte). */
   pular: (n: number) => void;
   irPara: (posicao: number) => void;
-  trocarVelocidade: () => void;
+  definirVelocidade: (v: number) => void;
   fechar: () => void;
 }
 
-export const VELOCIDADES = [1, 1.5, 2] as const;
+export const VELOCIDADES = [0.75, 1, 1.25, 1.5, 2] as const;
 const CHAVE_VEL = 'bb-audio-vel';
 const chavePos = (f: Faixa) => `bb-audio-pos-${f.url ? '' : 'voz-'}${f.dia}`;
 const idFaixa = (f: Faixa) => f.url ?? `voz-${f.dia}`;
@@ -81,7 +124,22 @@ export function ProvedorAudio({ children }: { children: React.ReactNode }) {
   const [tempo, setTempo] = useState(0);
   const [duracao, setDuracao] = useState(0);
   const [velocidade, setVelocidade] = useState(1);
+  const [motor, setMotor] = useState<'natural' | 'aparelho' | null>(null);
+  const [aviso, setAviso] = useState<'lento' | 'falhou' | null>(null);
+  const [painel, setPainel] = useState<PedidoDeAudio | null>(null);
   const modo = faixa ? (faixa.url ? 'mp3' : 'voz') : null;
+  // ---------- voz natural: um <audio> próprio, que toca um WAV por trecho
+  const natural = useRef<HTMLAudioElement | null>(null);
+  /** Áudios prontos ou a caminho, por chave (faixa, voz e trecho). */
+  const guardados = useRef(new Map<string, Promise<{ url: string; segundos: number }>>());
+  const urls = useRef(new Map<string, string>());
+  /** Trecho que está no <audio> da voz natural. */
+  const chaveNoAr = useRef('');
+  const geracao = useRef(0);
+  const medidas = useRef<Medida[]>([]);
+  const julgado = useRef(false);
+  /** A voz natural falhou nesta sessão: daqui em diante, voz do aparelho. */
+  const desistiu = useRef(false);
 
   const audio = useCallback(() => {
     if (!ref.current) {
@@ -92,47 +150,81 @@ export function ProvedorAudio({ children }: { children: React.ReactNode }) {
     return ref.current;
   }, []);
 
-  // ---------- voz do aparelho
-  const pararVoz = useCallback(() => {
-    falando.current = false;
+  // ---------- voz falada (natural ou do aparelho)
+  /** Silencia o que estiver falando, sem mexer na âncora nem no estado de "tocando". */
+  const calar = useCallback(() => {
     if (typeof speechSynthesis !== 'undefined') speechSynthesis.cancel();
-    ancora.current?.pause();
+    natural.current?.pause();
   }, []);
 
-  const falarDe = useCallback((i: number) => {
-    const f = faixaRef.current;
-    const ts = f?.trechos;
-    if (!f || !ts?.length) return;
-    speechSynthesis.cancel();
-    if (i >= ts.length) {
-      falando.current = false;
-      ancora.current?.pause();
-      setTocando(false);
-      indice.current = 0;
-      setTempo(0);
-      gravar(chavePos(f), null);
-      return;
+  const pararVoz = useCallback(() => {
+    falando.current = false;
+    geracao.current++;
+    calar();
+    ancora.current?.pause();
+  }, [calar]);
+
+  /** A voz natural que vai falar agora: a escolhida, se já estiver baixada e funcionando. */
+  const vozNaturalEmUso = useCallback((f: Faixa): VozNatural | null => {
+    if (desistiu.current) return null;
+    const v = vozNaturalDesejada(f.idioma ?? 'pt');
+    return v && vozNaturalPronta(v.id) ? v : null;
+  }, []);
+
+  const descartar = useCallback((chaves: string[]) => {
+    for (const c of chaves) {
+      if (c === chaveNoAr.current) continue;
+      guardados.current.delete(c);
+      const u = urls.current.get(c);
+      if (u) URL.revokeObjectURL(u);
+      urls.current.delete(c);
     }
-    indice.current = i;
-    setTempo(i);
-    gravar(chavePos(f), String(i));
-    falando.current = true;
-    const t = ts[i];
-    const u = new SpeechSynthesisUtterance(t?.texto ?? '');
-    u.lang = 'pt-BR';
-    u.voice = escolherVoz();
-    u.pitch = tomDaVoz();
-    u.rate = velRef.current;
-    u.onend = () => {
-      if (falando.current && faixaRef.current === f && indice.current === i) falarDe(i + 1);
-    };
-    u.onerror = (e) => {
-      if (e.error === 'interrupted' || e.error === 'canceled') return;
-      setErro(true);
-      falando.current = false;
-      setTocando(false);
-    };
-    speechSynthesis.speak(u);
+  }, []);
+
+  /** O áudio de um trecho com uma voz natural (sintetiza uma vez e guarda). */
+  const obter = useCallback((f: Faixa, i: number, v: VozNatural) => {
+    const chave = chaveDoTrecho(idFaixa(f), v.id, i);
+    let p = guardados.current.get(chave);
+    if (!p) {
+      p = sintetizar(f.trechos?.[i]?.texto ?? '', v).then((fala) => {
+        // Aparelho fraco: mede os primeiros segundos e avisa uma vez.
+        if (!julgado.current) {
+          medidas.current.push({ ms: fala.ms, segundos: fala.segundos });
+          const r = avaliarDesempenho(medidas.current);
+          if (r) julgado.current = true;
+          if (r === 'lento') setAviso('lento');
+        }
+        const url = URL.createObjectURL(fala.wav);
+        urls.current.set(chave, url);
+        return { url, segundos: fala.segundos };
+      });
+      guardados.current.set(chave, p);
+      p.catch(() => guardados.current.delete(chave));
+    }
+    return p;
+  }, []);
+
+  /** Deixa os próximos trechos prontos enquanto o atual toca, para não haver silêncio. */
+  const adiantar = useCallback(() => {
+    const f = faixaRef.current;
+    if (!f?.trechos || !falando.current) return;
+    const v = vozNaturalEmUso(f);
+    if (!v) return;
+    const i = indice.current;
+    descartar(
+      trechosADescartar(
+        [...new Set([...guardados.current.keys(), ...urls.current.keys()])],
+        idFaixa(f),
+        v.id,
+        i,
+      ),
+    );
+    planoDeSintese(i + 1, f.trechos.length, 1).forEach((n) => {
+      void obter(f, n, v).catch(() => undefined);
+    });
+  }, [vozNaturalEmUso, descartar, obter]);
+
+  const anunciar = useCallback((f: Faixa, t: Trecho | undefined) => {
     if ('mediaSession' in navigator && t)
       navigator.mediaSession.metadata = new MediaMetadata({
         title: f.titulo,
@@ -141,6 +233,127 @@ export function ProvedorAudio({ children }: { children: React.ReactNode }) {
         artwork: [{ src: '/icons/icone-512.png', sizes: '512x512', type: 'image/png' }],
       });
   }, []);
+
+  const falarDe = useCallback(
+    (i: number) => {
+      const f = faixaRef.current;
+      const ts = f?.trechos;
+      if (!f || !ts?.length) return;
+      calar();
+      const ger = ++geracao.current;
+      if (i >= ts.length) {
+        falando.current = false;
+        ancora.current?.pause();
+        setTocando(false);
+        setCarregando(false);
+        indice.current = 0;
+        setTempo(0);
+        gravar(chavePos(f), null);
+        return;
+      }
+      indice.current = i;
+      setTempo(i);
+      gravar(chavePos(f), String(i));
+      falando.current = true;
+      const t = ts[i];
+      anunciar(f, t);
+
+      const pelaVozDoAparelho = () => {
+        setMotor('aparelho');
+        setCarregando(false);
+        if (typeof speechSynthesis === 'undefined') {
+          setErro(true);
+          falando.current = false;
+          setTocando(false);
+          return;
+        }
+        const idioma = f.idioma ?? 'pt';
+        const u = new SpeechSynthesisUtterance(t?.texto ?? '');
+        u.lang = idioma === 'en' ? 'en-US' : 'pt-BR';
+        u.voice = escolherVoz(idioma);
+        u.pitch = tomDaVoz();
+        u.rate = velRef.current;
+        u.onend = () => {
+          if (
+            falando.current &&
+            faixaRef.current &&
+            idFaixa(faixaRef.current) === idFaixa(f) &&
+            indice.current === i &&
+            ger === geracao.current
+          )
+            falarDe(i + 1);
+        };
+        u.onerror = (e) => {
+          if (e.error === 'interrupted' || e.error === 'canceled') return;
+          setErro(true);
+          falando.current = false;
+          setTocando(false);
+        };
+        speechSynthesis.speak(u);
+        adiantar();
+      };
+
+      const v = vozNaturalEmUso(f);
+      if (!v) return pelaVozDoAparelho();
+      setMotor('natural');
+      const chave = chaveDoTrecho(idFaixa(f), v.id, i);
+      if (!urls.current.has(chave)) setCarregando(true);
+      obter(f, i, v).then(
+        ({ url }) => {
+          if (ger !== geracao.current || !falando.current) return;
+          const a = natural.current;
+          if (!a) return pelaVozDoAparelho();
+          setCarregando(false);
+          chaveNoAr.current = chave;
+          a.src = url;
+          a.playbackRate = velRef.current;
+          void a.play().catch(() => undefined);
+          adiantar();
+        },
+        () => {
+          // Motor ou modelo falhou: segue pela voz do aparelho, com aviso, sem travar o áudio.
+          desistiu.current = true;
+          setAviso('falhou');
+          if (ger === geracao.current && falando.current) pelaVozDoAparelho();
+        },
+      );
+    },
+    [calar, anunciar, vozNaturalEmUso, obter, adiantar],
+  );
+
+  // O <audio> da voz natural: quando um trecho acaba, vem o próximo.
+  useEffect(() => {
+    const a = new Audio();
+    a.preload = 'auto';
+    a.preservesPitch = true;
+    natural.current = a;
+    const aoFim = () => {
+      if (!falando.current || !chaveNoAr.current) return;
+      falarDe(indice.current + 1);
+    };
+    const aoErro = () => {
+      if (!falando.current || !chaveNoAr.current || !a.src) return;
+      desistiu.current = true;
+      setAviso('falhou');
+      falarDe(indice.current);
+    };
+    a.addEventListener('ended', aoFim);
+    a.addEventListener('error', aoErro);
+    // Só olha o que já está guardado no aparelho; não baixa nada.
+    void conferirVozes();
+    // Voz trocada ou download concluído no meio da leitura: vale a partir do próximo trecho.
+    const fimVoz = aoMudarVoz(adiantar);
+    const fimVozes = aoMudarVozesNaturais(adiantar);
+    const guardadosAgora = urls.current;
+    return () => {
+      a.removeEventListener('ended', aoFim);
+      a.removeEventListener('error', aoErro);
+      a.pause();
+      fimVoz();
+      fimVozes();
+      guardadosAgora.forEach((u) => URL.revokeObjectURL(u));
+    };
+  }, [falarDe, adiantar]);
 
   // ---------- eventos do MP3 e velocidade guardada
   useEffect(() => {
@@ -151,6 +364,7 @@ export function ProvedorAudio({ children }: { children: React.ReactNode }) {
       velRef.current = v;
       setVelocidade(v);
     }
+    a.preservesPitch = true;
     let ultimo = 0;
     const guardar = () => {
       const f = faixaRef.current;
@@ -198,14 +412,25 @@ export function ProvedorAudio({ children }: { children: React.ReactNode }) {
     (f: Faixa) => {
       const atual = faixaRef.current;
       if (atual && idFaixa(atual) === idFaixa(f)) {
-        if (f.trechos) faixaRef.current = { ...atual, trechos: f.trechos };
+        if (f.trechos && f.trechos !== atual.trechos) {
+          // Mesma faixa com outro roteiro (o idioma do app mudou): os áudios prontos não servem.
+          faixaRef.current = { ...atual, ...f };
+          if ((f.idioma ?? 'pt') !== (atual.idioma ?? 'pt')) {
+            chaveNoAr.current = '';
+            setFaixa(faixaRef.current);
+          }
+          indice.current = Math.min(indice.current, Math.max(0, f.trechos.length - 1));
+          setDuracao(f.trechos.length);
+        }
         return;
       }
       const a = audio();
       a.pause();
       pararVoz();
+      chaveNoAr.current = '';
       faixaRef.current = f;
       setFaixa(f);
+      setMotor(null);
       setErro(false);
       setTocando(false);
       const salvo = Number(ler(chavePos(f))) || 0;
@@ -241,9 +466,39 @@ export function ProvedorAudio({ children }: { children: React.ReactNode }) {
       ancora.current ??= criarAncora();
       void ancora.current.play().catch(() => undefined);
       setTocando(true);
-      falarDe(indice.current);
+      const n = natural.current;
+      const v = vozNaturalEmUso(atual);
+      // Pausado no meio de um trecho da voz natural: continua do ponto em que parou.
+      if (
+        n &&
+        v &&
+        inicio === undefined &&
+        chaveNoAr.current === chaveDoTrecho(idFaixa(atual), v.id, indice.current) &&
+        n.paused &&
+        !n.ended &&
+        n.currentTime > 0
+      ) {
+        falando.current = true;
+        geracao.current++;
+        n.playbackRate = velRef.current;
+        void n.play().catch(() => undefined);
+        adiantar();
+        return;
+      }
+      // O <audio> da voz natural também precisa começar dentro do toque (iOS): toca um instante
+      // de silêncio agora e recebe o trecho quando a síntese terminar.
+      if (n && v && n.paused) {
+        chaveNoAr.current = '';
+        n.src = ancora.current.src;
+        void n.play().catch(() => undefined);
+      }
+      if (vozesConferidas()) falarDe(indice.current);
+      else {
+        const ger = geracao.current;
+        void conferirVozes().then(() => ger === geracao.current && falarDe(indice.current));
+      }
     },
-    [audio, preparar, falarDe],
+    [audio, preparar, falarDe, vozNaturalEmUso, adiantar],
   );
 
   const pausar = useCallback(() => {
@@ -288,27 +543,51 @@ export function ProvedorAudio({ children }: { children: React.ReactNode }) {
     [audio, irPara],
   );
 
-  const trocarVelocidade = useCallback(() => {
-    const i = VELOCIDADES.indexOf(velRef.current as (typeof VELOCIDADES)[number]);
-    const v = VELOCIDADES[(i + 1) % VELOCIDADES.length] ?? 1;
-    velRef.current = v;
-    audio().playbackRate = v;
-    setVelocidade(v);
-    gravar(CHAVE_VEL, String(v));
-    if (!faixaRef.current?.url && falando.current) falarDe(indice.current);
-  }, [audio, falarDe]);
+  const definirVelocidade = useCallback(
+    (v: number) => {
+      if (!(VELOCIDADES as readonly number[]).includes(v)) return;
+      velRef.current = v;
+      audio().playbackRate = v;
+      // Voz natural: muda na hora, sem mudar o tom (preservesPitch).
+      if (natural.current) natural.current.playbackRate = v;
+      setVelocidade(v);
+      gravar(CHAVE_VEL, String(v));
+      // Voz do aparelho: a velocidade só vale para uma fala nova, então repete o trecho.
+      if (
+        !faixaRef.current?.url &&
+        falando.current &&
+        typeof speechSynthesis !== 'undefined' &&
+        (speechSynthesis.speaking || speechSynthesis.pending)
+      )
+        falarDe(indice.current);
+    },
+    [audio, falarDe],
+  );
 
   const fechar = useCallback(() => {
     const a = audio();
     a.pause();
     a.removeAttribute('src');
     pararVoz();
+    chaveNoAr.current = '';
+    natural.current?.removeAttribute('src');
+    descartar([...guardados.current.keys()]);
     faixaRef.current = null;
     setFaixa(null);
+    setMotor(null);
     setTocando(false);
+    setCarregando(false);
     setTempo(0);
     setDuracao(0);
-  }, [audio, pararVoz]);
+  }, [audio, pararVoz, descartar]);
+
+  const abrirPainel = useCallback((f?: Faixa, inicio?: number) => {
+    const alvo = f ?? faixaRef.current;
+    if (!alvo) return;
+    setPainel(inicio === undefined ? { faixa: alvo } : { faixa: alvo, inicio });
+  }, []);
+  const fecharPainel = useCallback(() => setPainel(null), []);
+  const dispensarAviso = useCallback(() => setAviso(null), []);
 
   // Tela de bloqueio e fones (Media Session).
   useEffect(() => {
@@ -364,12 +643,18 @@ export function ProvedorAudio({ children }: { children: React.ReactNode }) {
       duracao,
       secao,
       velocidade,
+      motor,
+      aviso,
+      dispensarAviso,
+      painel,
+      abrirPainel,
+      fecharPainel,
       tocar,
       pausar,
       alternar,
       pular,
       irPara,
-      trocarVelocidade,
+      definirVelocidade,
       fechar,
     }),
     [
@@ -382,12 +667,18 @@ export function ProvedorAudio({ children }: { children: React.ReactNode }) {
       duracao,
       secao,
       velocidade,
+      motor,
+      aviso,
+      dispensarAviso,
+      painel,
+      abrirPainel,
+      fecharPainel,
       tocar,
       pausar,
       alternar,
       pular,
       irPara,
-      trocarVelocidade,
+      definirVelocidade,
       fechar,
     ],
   );

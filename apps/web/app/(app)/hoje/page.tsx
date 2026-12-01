@@ -333,12 +333,13 @@ export default function Hoje() {
                 <button
                   type="button"
                   disabled={!pronta}
-                  onClick={() => (ativa ? audio.alternar() : audio.tocar(faixa))}
+                  onClick={() => audio.abrirPainel(faixa)}
+                  aria-haspopup="dialog"
                   className="botao-secundario text-[#F2EFE8] disabled:opacity-60"
                 >
                   <IconeTocar className="h-4 w-4" />
                   {ativa && audio.tocando
-                    ? t('comum.pausar')
+                    ? t('leitura.ouvindo')
                     : caracteresFala
                       ? `${t('comum.ouvir')} · ${t('comum.minutos', { n: minutosDeFala(caracteresFala) })}`
                       : t('comum.ouvir')}

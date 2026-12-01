@@ -5,6 +5,7 @@ import { useEffect } from 'react';
 import { AvisoDaRota } from '@/components/app/AvisoSoPortugues';
 import { Carregando, ErroComTentar, FaixaOffline } from '@/components/app/Estados';
 import { Navegacao } from '@/components/app/Navegacao';
+import { PainelAudio } from '@/components/app/PainelAudio';
 import { MiniPlayer } from '@/components/app/PlayerAudio';
 import { Provedores } from '@/components/app/Provedores';
 import { Rodape } from '@/components/app/Rodape';
@@ -45,6 +46,7 @@ export default function LayoutApp({ children }: { children: React.ReactNode }) {
           <Rodape />
         </div>
         <MiniPlayer />
+        <PainelAudio />
       </ProvedorAudio>
     </Provedores>
   );
