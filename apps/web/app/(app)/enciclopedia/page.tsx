@@ -3,7 +3,7 @@
 import { dentroDaCaixa, REGIAO_BIBLICA } from '@back-to-base/core';
 import Link from 'next/link';
 import { useRouter, useSearchParams } from 'next/navigation';
-import { Suspense, useMemo, useState } from 'react';
+import { Suspense, useMemo, useRef, useState } from 'react';
 import { Carregando, ErroComTentar } from '@/components/app/Estados';
 import {
   Abas,
@@ -18,7 +18,12 @@ import {
   useDados,
 } from '@/components/app/Ferramentas';
 import { CabecalhoPagina } from '@/components/app/Hub';
-import { LegendaConfianca, MapaBiblico, type PontoMapa } from '@/components/mapa/MapaBiblico';
+import {
+  LegendaConfianca,
+  MapaBiblico,
+  type ControleMapa,
+  type PontoMapa,
+} from '@/components/mapa/MapaBiblico';
 import {
   hrefBiblia,
   letraDe,
@@ -477,6 +482,7 @@ function MapaDosItens({ titulo, itens }: { titulo: string; itens: ItemNoMapa[] }
   const [aberto, setAberto] = useState<string | null>(null);
   const pontos = useMemo(() => itens.map((i) => ({ ...i, forma: 'monte' as const })), [itens]);
   const escolhido = itens.find((i) => i.id === aberto);
+  const controle = useRef<ControleMapa>(null);
   return (
     <section aria-labelledby="t-mapa-itens" className="flex flex-col gap-3">
       <h2 id="t-mapa-itens" className="sobrelinha text-ink-muted">
@@ -486,6 +492,8 @@ function MapaDosItens({ titulo, itens }: { titulo: string; itens: ItemNoMapa[] }
         rotulo={`Mapa: ${titulo}`}
         pontos={pontos}
         enquadrado
+        distancia={14}
+        controle={controle}
         selecionado={aberto}
         aoSelecionar={setAberto}
         className="h-[340px] sm:h-[420px]"
@@ -520,13 +528,21 @@ function MapaDosItens({ titulo, itens }: { titulo: string; itens: ItemNoMapa[] }
         )}
       </MapaBiblico>
       <LegendaConfianca forma="monte" />
+      <p className="text-[0.8125rem] text-ink-muted">
+        Montes muito próximos (Moriá, Sião e Oliveiras, em Jerusalém) dividem o mesmo marcador até
+        você aproximar. Toque num nome abaixo para ir até ele.
+      </p>
       <ul aria-label="Montes no mapa" className="flex flex-wrap gap-2">
         {itens.map((i) => (
           <li key={i.id}>
             <button
               type="button"
               aria-pressed={i.id === aberto}
-              onClick={() => setAberto(i.id === aberto ? null : i.id)}
+              onClick={() => {
+                setAberto(i.id === aberto ? null : i.id);
+                // Leva o mapa até o monte (o Ararate fica fora da vista inicial).
+                if (i.id !== aberto) controle.current?.irPara(i.lat, i.lon, 1);
+              }}
               className={`min-h-11 rounded-full border px-3.5 text-[0.8125rem] font-semibold ${
                 i.id === aberto
                   ? 'border-ink bg-ink text-bg'

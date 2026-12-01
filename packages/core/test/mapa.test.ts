@@ -11,6 +11,7 @@ import {
   pontoMaisProximo,
   REGIAO_BIBLICA,
   selecionarPontos,
+  semIsolados,
   transformacao,
   zoomEm,
   ZOOM_MAXIMO,
@@ -183,6 +184,32 @@ describe('pontos por zoom', () => {
     }
     expect(enquadrar([montes[0] ?? { x: 0, y: 0 }], tela, mundo).k).toBe(12);
     expect(enquadrar([], tela, mundo).k).toBe(1);
+  });
+
+  it('tira o ponto isolado antes de enquadrar', () => {
+    // Montes: sete em Israel e arredores, o Sinai ao sul e o Ararate muito longe.
+    const montes = (
+      [
+        [35.23556, 31.77778],
+        [35.75, 31.76667],
+        [35.27278, 32.19944],
+        [35.39292, 32.68625],
+        [35.41444, 32.43389],
+        [35.02333, 32.6725],
+        [35.85, 33.4],
+        [33.97333, 28.53972],
+        [44.30038, 39.70276],
+      ] as const
+    ).map(([lon, lat]) => {
+      const [x, y] = p.projetar(lon, lat);
+      return { x, y };
+    });
+    const grupo = semIsolados(montes);
+    expect(grupo).toHaveLength(8);
+    expect(grupo).not.toContain(montes[8]);
+    expect(grupo).toContain(montes[7]);
+    expect(semIsolados(montes.slice(0, 3))).toHaveLength(3);
+    expect(enquadrar(grupo, tela, mundo).k).toBeGreaterThan(enquadrar(montes, tela, mundo).k * 2);
   });
 
   it('acha o ponto mais perto do toque, dentro do raio', () => {

@@ -11,6 +11,7 @@ import {
   pontoMaisProximo,
   REGIAO_BIBLICA,
   selecionarPontos,
+  semIsolados,
   transformacao,
   ZOOM_MAXIMO,
   zoomEm,
@@ -239,6 +240,7 @@ export function MapaBiblico({
   selecionado = null,
   aoSelecionar,
   rotularPontos = true,
+  distancia = 26,
   className = 'h-[min(62vh,560px)] min-h-[300px]',
   controle,
   children,
@@ -253,12 +255,14 @@ export function MapaBiblico({
   zoom?: number;
   /** Ou a escala inicial em pixels por unidade do desenho (igual em qualquer tela). */
   escala?: number;
-  /** Ou a vista que mostra todos os pontos de uma vez. */
+  /** Ou a vista que mostra os pontos de uma vez (menos algum isolado, muito longe do grupo). */
   enquadrado?: boolean;
   selecionado?: string | null;
   /** Toque num ponto (id) ou fora de todos (null). Sem isso, os pontos não são clicáveis. */
   aoSelecionar?: ((id: string | null) => void) | undefined;
   rotularPontos?: boolean;
+  /** Distância mínima, em pixels, entre dois pontos mostrados ao mesmo tempo. */
+  distancia?: number;
   /** Classes de altura da moldura. */
   className?: string;
   controle?: Ref<ControleMapa>;
@@ -270,7 +274,7 @@ export function MapaBiblico({
   const levante = useDados<DadosMapa>('mapa/levante.json');
   const cGeral = useMemo(() => (geral.dados ? caminhos(geral.dados) : null), [geral.dados]);
   const cLevante = useMemo(() => (levante.dados ? caminhos(levante.dados) : null), [levante.dados]);
-  const idRecorte = useId();
+  const idRecorte = `mapa${useId().replace(/[^a-zA-Z0-9_-]/g, '')}`;
 
   // ----- tamanho da moldura -----
   const area = useRef<HTMLDivElement>(null);
@@ -302,7 +306,7 @@ export function MapaBiblico({
     [pontos],
   );
   const inicial = useMemo<Vista>(() => {
-    if (enquadrado) return enquadrar(projetados, medida, MUNDO);
+    if (enquadrado) return enquadrar(semIsolados(projetados), medida, MUNDO);
     const [cx, cy] = centro
       ? PROJ.projetar(centro.lon, centro.lat)
       : [MUNDO.largura / 2, MUNDO.altura / 2];
@@ -367,7 +371,7 @@ export function MapaBiblico({
   const iAberto = selecionado ? projetados.findIndex((p) => p.id === selecionado) : -1;
   const sempre = iAberto >= 0 ? [iAberto] : [];
   const visiveis = tela
-    ? selecionarPontos(projetados, t, tela, { distancia: 26, maximo: 260, folga: 14, sempre })
+    ? selecionarPontos(projetados, t, tela, { distancia, maximo: 260, folga: 14, sempre })
     : [];
   const comNome = rotularPontos
     ? new Set(
@@ -379,6 +383,31 @@ export function MapaBiblico({
         ).map((j) => visiveis[j]),
       )
     : new Set<number>();
+
+  // ----- rótulos fixos (mares, rios, regiões) -----
+  const rotulos = ROTULOS.flatMap(([texto, lat, lon, tipo, min, max, giro]) => {
+    if (!tela || t.e < min || t.e >= max) return [];
+    const [mx, my] = PROJ.projetar(lon, lat);
+    const x = mx * t.e + t.tx;
+    const y = my * t.e + t.ty;
+    if (x < -80 || y < -20 || x > tela.largura + 80 || y > tela.altura + 20) return [];
+    return [{ texto, tipo, giro, x, y, meia: texto.length * (tipo === 'regiao' ? 4.8 : 3.8) }];
+  });
+  /** O nome do ponto `i` cairia em cima de um rótulo fixo? (os girados não entram na conta) */
+  const sobreRotulo = (i: number, r: (typeof rotulos)[number]) => {
+    const p = projetados[i];
+    if (!p || r.giro) return false;
+    const nx = p.x * t.e + t.tx;
+    const ny = p.y * t.e + t.ty - 9;
+    return Math.abs(ny - r.y) < 18 && Math.abs(nx - r.x) < p.nome.length * 3.4 + 4 + r.meia;
+  };
+  // Mar, rio e região ficam; o nome do ponto que cairia em cima some (o ponto continua lá).
+  // A exceção é o ponto aberto: o nome dele fica e o rótulo fixo é que cede o lugar.
+  const rotulosNaTela = rotulos.filter((r) => iAberto < 0 || !sobreRotulo(iAberto, r));
+  for (const i of [...comNome]) {
+    if (i !== undefined && i !== iAberto && rotulos.some((r) => sobreRotulo(i, r)))
+      comNome.delete(i);
+  }
 
   // ----- gestos -----
   const dedos = useRef(new Map<number, { x: number; y: number }>());
@@ -470,6 +499,8 @@ export function MapaBiblico({
   };
 
   const detalhe = cLevante && t.e >= ESCALA_DETALHE ? cLevante : null;
+  /** Sobra de dois pixels (em unidades do desenho) do recorte fino sobre o geral. */
+  const sobra = 2 / t.e;
   const noInicio =
     Math.abs(vista.k - inicial.k) < 0.01 &&
     Math.abs(vista.cx - inicial.cx) < 0.5 &&
@@ -507,74 +538,74 @@ export function MapaBiblico({
               <g
                 transform={`translate(${t.tx.toFixed(2)} ${t.ty.toFixed(2)}) scale(${t.e.toFixed(5)})`}
               >
-                {cGeral && <Camada c={cGeral} fino={false} />}
+                {/* Com o detalhe do Levante na tela, o desenho geral é recortado FORA da caixa do
+                    Levante e o fino DENTRO dela (com dois pixels de sobra, para não ficar emenda). */}
                 {detalhe && (
-                  <>
-                    <clipPath id={idRecorte}>
-                      <rect
-                        x={detalhe.caixa.x}
-                        y={detalhe.caixa.y}
-                        width={detalhe.caixa.largura}
-                        height={detalhe.caixa.altura}
+                  <defs>
+                    <clipPath id={`${idRecorte}-fora`}>
+                      <path
+                        clipRule="evenodd"
+                        d={`M-200 -200H${MUNDO.largura + 200}V${MUNDO.altura + 200}H-200ZM${detalhe.caixa.x} ${detalhe.caixa.y}h${detalhe.caixa.largura}v${detalhe.caixa.altura}h${-detalhe.caixa.largura}Z`}
                       />
                     </clipPath>
-                    <g clipPath={`url(#${idRecorte})`}>
+                    <clipPath id={`${idRecorte}-dentro`}>
                       <rect
-                        x={detalhe.caixa.x}
-                        y={detalhe.caixa.y}
-                        width={detalhe.caixa.largura}
-                        height={detalhe.caixa.altura}
-                        fill="var(--mapa-mar)"
+                        x={detalhe.caixa.x - sobra}
+                        y={detalhe.caixa.y - sobra}
+                        width={detalhe.caixa.largura + 2 * sobra}
+                        height={detalhe.caixa.altura + 2 * sobra}
                       />
-                      <Camada c={detalhe} fino />
-                    </g>
-                  </>
+                    </clipPath>
+                  </defs>
+                )}
+                {cGeral && (
+                  <g {...(detalhe ? { clipPath: `url(#${idRecorte}-fora)` } : {})}>
+                    <Camada c={cGeral} fino={false} />
+                  </g>
+                )}
+                {detalhe && (
+                  <g clipPath={`url(#${idRecorte}-dentro)`}>
+                    <Camada c={detalhe} fino />
+                  </g>
                 )}
               </g>
               <g>
-                {ROTULOS.filter(([, , , , min, max]) => t.e >= min && t.e < max).map(
-                  ([texto, lat, lon, tipo, , , giro]) => {
-                    const [mx, my] = PROJ.projetar(lon, lat);
-                    const x = mx * t.e + t.tx;
-                    const y = my * t.e + t.ty;
-                    if (x < -80 || y < -20 || x > tela.largura + 80 || y > tela.altura + 20)
-                      return null;
-                    const agua = tipo !== 'regiao';
-                    return (
-                      <text
-                        key={`${texto}${lat}`}
-                        x={x}
-                        y={y}
-                        textAnchor="middle"
-                        {...(giro
-                          ? { transform: `rotate(${giro} ${x.toFixed(1)} ${y.toFixed(1)})` }
-                          : {})}
-                        className={agua ? 'mapa-rotulo-mar' : 'mapa-rotulo-terra'}
-                        fill={agua ? 'var(--mapa-rotulo-mar)' : 'var(--mapa-rotulo-terra)'}
-                        style={
-                          agua
-                            ? {
-                                fontFamily: 'var(--font-accent)',
-                                fontStyle: 'italic',
-                                fontSize: tipo === 'rio' ? 14 : 16,
-                                strokeWidth: tipo === 'rio' ? 3 : 0,
-                                stroke: tipo === 'rio' ? 'var(--mapa-terra)' : undefined,
-                              }
-                            : {
-                                fontFamily: 'var(--font-ui)',
-                                fontSize: 10.5,
-                                fontWeight: 600,
-                                letterSpacing: '0.16em',
-                                textTransform: 'uppercase',
-                                strokeWidth: 0,
-                              }
-                        }
-                      >
-                        {texto}
-                      </text>
-                    );
-                  },
-                )}
+                {rotulosNaTela.map(({ texto, tipo, giro, x, y }) => {
+                  const agua = tipo !== 'regiao';
+                  return (
+                    <text
+                      key={`${texto}${giro}${tipo}`}
+                      x={x}
+                      y={y}
+                      textAnchor="middle"
+                      {...(giro
+                        ? { transform: `rotate(${giro} ${x.toFixed(1)} ${y.toFixed(1)})` }
+                        : {})}
+                      className={agua ? 'mapa-rotulo-mar' : 'mapa-rotulo-terra'}
+                      fill={agua ? 'var(--mapa-rotulo-mar)' : 'var(--mapa-rotulo-terra)'}
+                      style={
+                        agua
+                          ? {
+                              fontFamily: 'var(--font-accent)',
+                              fontStyle: 'italic',
+                              fontSize: tipo === 'rio' ? 14 : 16,
+                              strokeWidth: tipo === 'rio' ? 3 : 0,
+                              stroke: tipo === 'rio' ? 'var(--mapa-terra)' : undefined,
+                            }
+                          : {
+                              fontFamily: 'var(--font-ui)',
+                              fontSize: 10.5,
+                              fontWeight: 600,
+                              letterSpacing: '0.16em',
+                              textTransform: 'uppercase',
+                              strokeWidth: 0,
+                            }
+                      }
+                    >
+                      {texto}
+                    </text>
+                  );
+                })}
               </g>
               <g>
                 {[...visiveis].reverse().map((i) => {
@@ -678,8 +709,8 @@ export function MapaBiblico({
         {children}
       </div>
       <p id={idAjuda} className="text-[0.75rem] leading-relaxed text-ink-muted">
-        Arraste para mover. Para aproximar, use a pinça, os botões ou a roda do mouse (depois de
-        clicar no mapa). No teclado: setas movem, + e - aproximam e afastam, 0 volta ao início.
+        Arraste para mover. Para aproximar: pinça, botões ou roda do mouse (depois de clicar no
+        mapa). No teclado: setas, + e -, e 0 para voltar ao início.
       </p>
     </div>
   );

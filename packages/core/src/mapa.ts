@@ -159,6 +159,26 @@ export function arrastar(v: Vista, tela: Tamanho, mundo: Tamanho, dx: number, dy
   return limitarVista({ k: v.k, cx: v.cx - dx / e, cy: v.cy - dy / e }, tela, mundo);
 }
 
+const mediana = (v: number[]) => {
+  const o = [...v].sort((a, b) => a - b);
+  const m = Math.floor(o.length / 2);
+  return o.length % 2 ? (o[m] ?? 0) : ((o[m - 1] ?? 0) + (o[m] ?? 0)) / 2;
+};
+
+/**
+ * Tira os pontos isolados, muito longe do grupo principal (o Ararate entre os montes de
+ * Israel): ficam os que estão a até `fator` vezes a distância mediana do centro do grupo.
+ * Serve para a vista inicial não encolher o grupo inteiro por causa de um ponto distante.
+ */
+export function semIsolados<P extends PontoNoMapa>(pontos: readonly P[], fator = 8): P[] {
+  if (pontos.length < 4) return [...pontos];
+  const cx = mediana(pontos.map((p) => p.x));
+  const cy = mediana(pontos.map((p) => p.y));
+  const d = pontos.map((p) => Math.hypot(p.x - cx, p.y - cy));
+  const limite = Math.max(mediana(d), 1e-6) * fator;
+  return pontos.filter((_, i) => (d[i] ?? 0) <= limite);
+}
+
 /**
  * Vista que mostra todos os pontos de uma vez, com folga (em pixels) nas bordas para os
  * nomes e os botões. Com um ponto só, ou pontos muito juntos, para em `kMax`.
