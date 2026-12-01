@@ -11,7 +11,16 @@
     "format": "prettier --write .",
     "importar": "tsx scripts/importar.ts",
     "estudos:enviar": "tsx scripts/gerar-estudos-lote.ts enviar",
-    "estudos:coletar": "tsx scripts/gerar-estudos-lote.ts coletar"
+    "estudos:coletar": "tsx scripts/gerar-estudos-lote.ts coletar",
+    "import:cruzadas": "tsx scripts/import/referencias-cruzadas.ts",
+    "import:lexico": "tsx scripts/import/lexico.ts",
+    "import:pessoas": "tsx scripts/import/pessoas-lugares.ts",
+    "import:easton": "tsx scripts/import/easton.ts",
+    "import:numeros": "tsx scripts/import/numeros-livros.ts",
+    "import:conteudo": "tsx scripts/import/conteudo.ts",
+    "import:fontes": "tsx scripts/import/fontes-migracao.ts",
+    "import:traduzir": "tsx scripts/import/traduzir-lexico.ts",
+    "import:tudo": "pnpm import:numeros && pnpm import:cruzadas && pnpm import:lexico && pnpm import:pessoas && pnpm import:easton && pnpm import:conteudo && pnpm import:fontes"
   },
   "devDependencies": {
     "@eslint/js": "10.0.1",
