@@ -57,11 +57,15 @@ export function AvisoTraducao({ oQue = 'Este texto' }: { oQue?: string }) {
 }
 
 /** Aviso para conteúdo escrito para o app que ainda não foi revisado. */
-export function AvisoRevisao() {
+export function AvisoRevisao({ traducao = false }: { traducao?: boolean }) {
   return (
     <p className="flex flex-wrap items-center gap-2 text-[0.875rem] text-ink-muted">
-      <Selo>Em revisão</Selo>
-      <span>Conteúdo preparado para o app, ainda em revisão.</span>
+      <Selo>{traducao ? 'Tradução em revisão' : 'Em revisão'}</Selo>
+      <span>
+        {traducao
+          ? 'Tradução feita para o app a partir do original em inglês, ainda em revisão.'
+          : 'Conteúdo preparado para o app, ainda em revisão.'}
+      </span>
     </p>
   );
 }

@@ -33,10 +33,11 @@ export default function Creditos() {
         <section className="mt-10 space-y-3">
           <h2 className="font-ui text-h3 font-semibold text-ink">O que está em revisão</h2>
           <p className="text-ink-muted">
-            As definições do léxico, os resumos de pessoas e lugares e os verbetes do Easton
-            aparecem no original em inglês, com o aviso “Tradução em revisão”. Os verbetes do
-            Dicionário, as coleções e as páginas especiais foram escritos para o app e levam o selo
-            “Em revisão” até serem conferidos.
+            Os verbetes do Easton e as palavras mais usadas do léxico foram traduzidos para o app e
+            levam o aviso “Tradução em revisão”. As demais definições do léxico e os resumos de
+            pessoas e lugares aparecem no original em inglês. Os verbetes do Dicionário, as coleções
+            e as páginas especiais foram escritos para o app e levam o selo “Em revisão” até serem
+            conferidos.
           </p>
         </section>
         <p className="mt-10">

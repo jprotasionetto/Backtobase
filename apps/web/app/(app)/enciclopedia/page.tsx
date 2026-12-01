@@ -314,7 +314,7 @@ function DetalheVerbete({ id }: { id: string }) {
       {v.texto_pt ? (
         <>
           <Paragrafos texto={v.texto_pt} />
-          {!v.revisado && <AvisoRevisao />}
+          {!v.revisado && <AvisoRevisao traducao />}
         </>
       ) : (
         <>
