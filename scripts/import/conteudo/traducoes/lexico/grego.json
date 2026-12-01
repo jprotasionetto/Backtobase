@@ -1,4 +1,16 @@
 {
+  "G0001G": {
+    "glosa_pt": "Alfa",
+    "definicao_pt": "Α, α, ἄλφα (ver esse verbete), τό, indecl.,\n alfa, a primeira letra do alfabeto grego. Como numeral, ά = 1, α = 1000. Como prefixo, parece ter pelo menos dois e talvez três sentidos distintos:\n  1. ἀ- (antes de vogal, ἀν-) negativo, como em ἄ-γνωστος, ἄ-δικος.\n   2. ἀ-, ἁ- copulativo, indicando comunhão e companheirismo, como em ἁ-πλοῦς, ἀ-κολουθέω, ἀ-δελφός.\n   3. Às vezes se supõe uma força intensiva (LS, s. α), como em ἀ-τενίζω (mas ver Boisacq, s.v.).\n (AS)"
+  },
+  "G0001H": {
+    "glosa_pt": "ah!",
+    "definicao_pt": "ἔα,\ninterj.,\nque expressa surpresa, indignação, medo (no cl. principalmente na poesia), ah! ha!: Lc 4.34.†\n (AS)"
+  },
+  "G0005": {
+    "glosa_pt": "Aba",
+    "definicao_pt": "Ἀββά (T, -ᾶ), indecl. (aram. אַבָּא, forma enfática de אַב = hebr. אָב, pai),\n usado na expressão Ἀ. ὁ παήρ, Aba, Pai (ver Swete sobre Mc, l.c.): Mc 14.36; Rm 8.15; Gl 4.6.†\n (AS)"
+  },
   "G0011": {
     "glosa_pt": "Abraão",
     "definicao_pt": "Ἀβραάμ (hebr. אַבְרָהָם), ὁ, indecl. (em FlJ, Ἄβραμος, -ου; MM, VGT, s.v.),\n Abraão (Gn 17.5 al.): Mt 1.1,2 al.\n (AS)"
@@ -27,6 +39,10 @@
     "glosa_pt": "santificar",
     "definicao_pt": "ἁγιάζω, forma helenística de ἁγίζω\n (ἅγιος),\ntornar santo, consagrar, santificar; [na LXX principalmente para קדשׁ pi., hi. ;]\n  1. dedicar, separar,  pôr à parte para Deus; de coisas: Mt 23.17,19; 2Tm 2.21; de pessoas: Cristo, Jo 10.36; 17.19.\n   2. purificar, tornar conforme em caráter a tal dedicação: forensicamente, livrar da culpa, 1Co 6.11; Ef 5.26; Hb 2.11; 10.10,14,29; 13.12; interiormente, pela santificação efetiva da vida, Jo 17.17,19; At 20.32; 26.18; Rm 15.16; 1Co 1.2; 7.14; 1Ts 5.23; Ap 22.11; de um não crente influenciado pelo casamento com um cristão, 1Co 7.14.\n   3. No sentido intermediário de purificação cerimonial ou levítica:\n  (a) de coisas, 2Tm 2.21;\n   (b) de pessoas, Hb 9.13.\n   4. tratar como santo: Mt 6.9; Lc 11.2; 1Pe 3.16 (Cremer, 53, 602; MM, VGT, s.v.).\n † (AS)"
   },
+  "G0038": {
+    "glosa_pt": "santificação",
+    "definicao_pt": "ἁγιασμός, -οῦ, ὁ\n (ἁγιάζω), [na LXX: Ez 45.4 (מִקְדָּשׁ), Eclo 7.31, etc. ;]\ncomo substantivo verbal ativo em -μός, significa propriamente o processo τὸ ἁγιάζειν, mais do que o estado resultante, ἁγιωσύνη, daí,\n  1. consagração;\n   2. santificação: assim estritamente em Rm 6.19,22 (mas ver Meyer), 1Co 1.30; 1Ts 4.3,7; 2Ts 2.13; Hb 12.14; 1Pe 1.2. Em outros lugares talvez (Ellic.; mas ver Milligan, Th., 48) se incline para o estado resultante: 1Ts 4.4; 1Tm 2.15 (Cremer, 55, 602).\n † (AS)"
+  },
   "G0040G": {
     "glosa_pt": "santo",
     "definicao_pt": "ἅγιος, -α, ον\n (τό ἅγός, temor religioso; ἅζω, venerar), [na LXX principalmente para קֹ֫דֶשׁ ;]\nprimariamente, dedicado aos deuses, sagrado (Hdt.; raro no ático, nunca em Homero, Hesíodo e nos trágicos, que usam ἁγνός), daí, santo, característico de Deus, separado para Deus, digno de veneração.\n  1.  A sua aplicação mais elevada é ao próprio Deus, em sua pureza, majestade e glória: Lc 1.49; Jo 17.11; Ap 4.8. Daí\n  (a) de coisas e lugares que têm direito a reverência por serem sagrados para Deus, p. ex. o Templo: Mt 24.15; Hb 9.1;\n   (b) de pessoas empregadas por ele, como anjos: 1Ts 3.13; profetas, Lc 1.70; apóstolos, Ef 3.5.\n   2. Aplicado a pessoas como separadas para o serviço de Deus:\n  (a) de Cristo, Mc 1.24; Jo 6.69; At 4.30;\n   (b) dos cristãos, At 9.13; Rm 1.7; Hb 6.10; Ap 5.8.\n   3. No sentido moral de participar da pureza de Deus: Mc 6.20; Jo 17.11; At 3.14; Ap 3.7.\n   4. De sacrifícios e ofertas puros, limpos: 1Co 7.14; Ef 1.4.\n SIN.: ἁγνός, puro, tanto em sentido cerimonial como espiritual; ἱερός (sacer), sagrado, aquilo que é inviolável por causa da sua relação (exterior) com Deus; ὅσιος (sanctus em oposição a nefas), aquilo que se baseia em ordenanças eternas do direito. (Cf. Tr., Syn., §lxxxviii; DB, ii, 399 s.; Cremer, 34, 594-601; MM, VGT, s.v.) (AS)"
@@ -54,6 +70,10 @@
   "G0080": {
     "glosa_pt": "irmão",
     "definicao_pt": "ἀδελφός, -οῦ, ὁ\n (ἀ- copul., δελφύς, ventre),\nno cl., um irmão, nascido do mesmo pai ou dos mesmos pais. [Na LXX (Hort, Ja., 102s.), para אָח ;]\n  1. lit., de um irmão (Gn 4.2, al.).\n   2. De um próximo (Lv 19.17).\n   3. De um membro da mesma nação (Êx 2.14; Dt 15.3). No NT, em cada um destes sentidos (1. Mt 1.2, al.; 2. Mt 7.3; 3. Rm 9.3) e também,\n   4. de um irmão na fé cristã: 1Co 1.1; At 9.30. Este uso encontra ilustração em π., onde ἀ. é usado para membros de uma comunidade religiosa pagã (M, Th., I, 1.4; MM, VGT, s.v.). Os ἀδελφοὶ τ. Κυρίου (Mt 12.46-49; 13.55; 28.10; Mc 3.31-34; Lc 8.19-21; Jo 2.12; 7.3,5 10; 20.17; At 1.14; 1Co 9.5) podem ter sido filhos de José e Maria (Mayor, Ja., Intr. viss.; DB, i, 320ss.) ou de José, de um casamento anterior (Lft., Gal., 252ss.; DCG, i, 232ss.), mas a opinião de Jerônimo, que faz ἀ. equivalente a ἀνεψιός, é incompatível com o uso grego. (Cremer, 66.)\n (AS)"
+  },
+  "G0086": {
+    "glosa_pt": "inferno: Hades",
+    "definicao_pt": "ᾅδης, -ου, ὁ\n [na LXX principalmente para שְׁאוֹל, também para דּוּמָה, מָוֶת, etc. ;]\n   1. em Homero, Hades (Plutão), o deus do mundo inferior.\n   2. a morada de Hades, o mundo inferior; no NT, a morada dos espíritos dos que partiram, Hades: ἐν τ. ᾅ., Lc 16.23; εἰς ᾅ., At 2.27,31; πύλαι ᾅδου, Mt 16.18; κλεῖς τοῦ ᾅ., Ap 1.18; metaforicamente, ἕως ᾅ., Mt 11.23; Lc 10.15; personificado, Ap 6.8; 20.13,14 (Cremer, 67, 610; MM, VGT, s.v.).\n † (AS)"
   },
   "G0091": {
     "glosa_pt": "fazer injustiça, prejudicar",
@@ -123,6 +143,10 @@
     "glosa_pt": "mas",
     "definicao_pt": "ἀλλά (ἀλλ᾽ geralmente antes de α e υ, muitas vezes antes de ε e η, raramente antes de ο e ω, nunca antes de ι; Tdf., Pr., 93 s.; WH, App., 146),\n partícula adversativa,\nmais forte do que δέ; propriamente neutro pl. de ἄλλος, usado adverbialmente, com mudança de acento; daí, propriamente, de outro modo, por outro lado (cf. Rm 3.31);\n  1. opondo-se a uma negação anterior, mas: οὐ (μὴ) . . . ἀ., Mt 5.15,17 Mc 5.39; Jo 7.16, al.; subordinando retoricamente, mas sem negar por completo, o que precede, οὐ . . . ἀ., não tanto . . . quanto, Mc 9.37; Mt 10.20; Jo 12.44, al.; com elipse da negação, Mt 11.7-9; At 19.2; 1Co 3.6; 6.11; 7.7; 2Co 7.1; Gl 2.3, al.; em oposição a uma oração afirmativa anterior, ἀ. οὐ, Mt 24.6; 1Co 10.23; οὐ μόνον . . . ἀ. καί, Jo 5.18; Rm 1.32, al.; elipticamente, depois de uma negação, ἀ. ἵνα, Mc 14.49; Jo 1.8; 9.3, al.; = εἰ μή (Bl., §77, 13; M, Pr., 241; mas cf. WM, §iii, 10), Mt 20.23; Mc 4.22.\n   2. Sem negação anterior, para expressar oposição, interrupção, transição, etc., mas: Jo 16.20; 12.27; Gl 2.14; antes de ordens ou pedidos, At 10.20; 26.16; Mt 9.18; Mc 9.22, al.; para introduzir uma ideia acessória, 2Co 7.11; na apódose depois de uma condição ou concessão com εἰ, ἐάν, εἴπερ, contudo, ainda assim, ao menos, Mc 14.29; 1Co 9.2; 2Co 4.16; Cl 2.5, al.; depois de μέν, At 4.17; Rm 14.20; 1Co 14.17; dando ênfase à oração seguinte, ἀλλ᾽ ἔρχεται ὥρα, sim, etc., Jo 16.2; assim com neg., ἀλλ᾽ οὐδέ, não, nem ainda, Lc 23.15.\n   3. Unida a outras partículas (prática que aumenta nos escritores tardios; Simcox, LNT, 166), ἀ. γε, contudo ao menos, Lc 24.21; 1Co 9.2; ἄ ἤ., somente, exceto, Lc 12.51; 2Co 1.13; ἀ. μὲν οὖν, Fp 3.8 (sobre este uso, ver MM, VGT, s.v.).\n (AS)"
   },
+  "G0239": {
+    "glosa_pt": "aleluia",
+    "definicao_pt": "ἁλληλουιά\n (Rec. ἀλληλούϊα; hebr. הָלַל יָהּ, louvai ao Senhor), [na LXX nos títulos de certos Salmos (104 (105), al.) e no fim de Sl 150.1-6; também Tb 13.18; 3Mc 7.13 ;]\naleluia: Ap 19.1,3-4; 19.6.†\n (AS)"
+  },
   "G0240": {
     "glosa_pt": "uns aos outros",
     "definicao_pt": "ἀλλήλων (genitivo pl.), dativo -οις, -αις, acusativo -ους, -ας, -α (sem nom.), pron. recíproco\n (ἄλλος),\nuns dos outros, mutuamente: Mt 25.32; Mc 4.41; Jo 13.22, al.\n (AS)"
@@ -163,6 +187,10 @@
     "glosa_pt": "olhar para cima, recuperar a vista",
     "definicao_pt": "ἀνα-βλέπω\n [na LXX principalmente para נָשָׂא ;]\n  1. olhar para cima: Mc 8.24, al.; antes de εἰς, Mt 14.19, al. (Xen., Plat.).\n   2. recuperar a vista (Plat., Aristóf.; cf. MM, VGT, s.v.): Mt 11.5; Jo 9.11, al\n (AS)"
   },
+  "G0313": {
+    "glosa_pt": "regenerar, gerar de novo",
+    "definicao_pt": "ἀνα-γεννάω, -ῶ\n [na LXX: Eclo pról.17 א* (ΑΒאc παρα-)* ;]\ngerar de novo: metaforicamente, do nascimento espiritual, 1Pe 1.3; 1.23 (cf. Cremer, 147; MM, VGT, s.v.).†\n (AS)"
+  },
   "G0314": {
     "glosa_pt": "ler",
     "definicao_pt": "ἀνα-γινώσκω\n (ático ἀναγιγν-), [na LXX principalmente para קָרָא ;]\n  1. conhecer com certeza, conhecer de novo, reconhecer.\n   2. De caracteres escritos, ler: Mt 24.15; Mc 13.14; At 15.31; 23.34; Ef 3.4; com acusativo de coisa, Mt 22.31; Mc 12.10 Lc 6.3; Jo 19.20; At 8.30,32; 2Co 1.13; Ap 1.3; com acusativo de pessoa, Ἠσαίαν τ. προφήτην, At 8.28,30; antes de ἐν, Mt 12.5; 21.42; Mc 12.26 (sc. ἐν τ. νόμῳ), Lc 10.26; antes de ὅτι, Mt 19.4; 21.16; τί ἐποίησε, Mt 12.3; Mc 2.25; pass. 2Co 3.2; de ler em voz alta (MM, VGT, s.v.), Lc 4.16; At 13.27; 15.21; 2Co 3.15; Cl 4.16; 1Ts 5.27 (M, Th., in l).†\n (AS)"
@@ -170,6 +198,10 @@
   "G0321": {
     "glosa_pt": "conduzir, fazer subir",
     "definicao_pt": "ἀν-άγω\n [na LXX principalmente para עָלָה hi. ;]\nconduzir ou trazer para cima: antes de είς, com acusativo de lugar, Mt 4.1; Lc 2.22; 4.5 (WH om. είς, κ.τ.λ.), At 9.39; 16.34; de ressuscitar os mortos (cl.), ἐκ νεκρῶν, Rm 10.7; Hb 13.20; apresentar, trazer diante de, τ. λαῷ, At 12.4 (MM, VGT, s.v.); em sentido sacrificial (MM, l.c.), oferecer, θυσίαν, At 7.41. Méd., em sentido náutico (Hom., Hdt., Tuc., al.), fazer-se ao mar, zarpar: Lc 8.22; At 13.13; 16.11; 18.21; 20.3,13; 21.1-2; 27.2,4; 27.12,21; 28.10-11 (cf.ἐπ-ανάγω).†\n (AS)"
+  },
+  "G0331": {
+    "glosa_pt": "anátema, maldito",
+    "definicao_pt": "ἀνάθεμα, -τος, τό\n (ἀνατίθημι),\nhelenístico pelo ático ἀνάθημα (Bl., § 27, 2);\n   1. propriamente = τὸ ἀνατιθέμένον, aquilo que é posto de parte para ser guardado, uma oferta votiva (como ἀνάθημα em 2Mc 2.13; Lc 21.5, onde LT leem -θεμα, ver M, Pr., 46).\n   2. [Como equivalente na LXX para חֵרֶם,] consagrado, uma coisa devotada a Deus (ver Driver, De., 98 s., e cf. Lv 27.28-29), daí;\n   (a) da sentença pronunciada (Dt 13.15), uma maldição: At 23.14;\n   (b) do objeto sobre o qual a maldição é posta, maldito (Dt 7.26): Rm 9.3; 1Co 12.3; 16.22; Gl 1.8-9 (ver ICC sobre Rm; Lft., Ga., ll. cc.; Cremer, 547; Tr., Syn., § v; MM, VGT, s.v.).†\n (AS)"
   },
   "G0337": {
     "glosa_pt": "matar, tirar",
@@ -211,6 +243,10 @@
     "glosa_pt": "anunciar",
     "definicao_pt": "ἀπ-αγγέλλω\n [na LXX principalmente para נָגַד hi. ;]\nde um mensageiro, orador ou escritor, relatar, anunciar, declarar: com acusativo de coisa, At 4.23, al.; com dativo de pessoa, Mt 2.8, al.; antes de ὃτι, Lc 18.37; πῶς, Lc 8.36; περί, Lc 7.18; 13.1; At 28.21; 1Ts 1.9; λέγων, At 22.26; com acusativo e inf., At 12.14; antes de εἰς, Mc 5.14; Lc 8.34 (MM, VGT, s.v.; Cremer, 25)\n (AS)"
   },
+  "G0536": {
+    "glosa_pt": "primícias",
+    "definicao_pt": "ἀπ-αρχή, -ῆς, ἡ\n (ἀπάρχομαι, dar início a um sacrifício, oferecer primícias) [na LXX principalmente para תְּרוּמָה, רֵאשִׁית ;]\n  1. o começo de um sacrifício.\n   2. primícias: τοῦ φυράματος (cf. Nm 15.20), Rm 11.16. Metafórico, ἀ. τοῦ πνεύματος: Rm 8.23; dos cristãos: Rm 16.5,1; 1Co 16.15; 2Ts 2.13 (WH, mg., R, mg., txt., ἀπ᾽ ἀρχῆς; ver Lft., Notes, 119 s.), Tg 1.18; Ap 14.4; de Cristo: 1Co 15.20; 15.23 (Cremer, 117; MM, VGT, s.v.).†\n (AS)"
+  },
   "G0537": {
     "glosa_pt": "todo, inteiro",
     "definicao_pt": "ἅπας, -ασα, -αν\n (forma reforçada de πᾶς, ver: ἅ-),\ntodo, o todo, inteiramente: antes de subst. com art., como Lc 3.21; ou depois, como Mc 16.15]; absol., no masc., como Lc 5.26; no neutro, como At 2.44; ἅ. οὗτοι, At 2.7 (LT); ἅ. ὑμεῖς, Gl 3.28 (TTr.). Mais frequente em Lc, At (ver MM, VGT, s.v.)\n (AS)"
@@ -250,6 +286,10 @@
   "G0622": {
     "glosa_pt": "destruir, perder",
     "definicao_pt": "ἀπ-όλλυμι e ἀπολλύω\n [na LXX para אָבַד, etc. (38 palavras ao todo)].\n  1. At.,\n   1 destruir por completo, destruir, matar: Mc 1.24; 9.22, al.; τ. ψνχήν, Mt 10.28, al.;\n   2 perder por completo: Mt 10.42, al.; metaforicamente, de deixar de salvar, Jo 6.39; 18.9.\n   2. Méd.,\n   1 perecer;\n   (a) de coisas: Mt 5.29; Jo 6.12; Hb 1.11 (LXX, al.;\n   (b) de pessoas: Mt 8.26, al. Metafórico, da perda da vida eterna, Jo 3.15-16; 10.28; 17.12; Rm 2.12; 1Co 8.11; 15.18; 2Pe 3.9. Em οἱ ἀπολλὺμενοι, os que perecem, contrastados em 1Co 1.18, al., com οἱ σωζόμενοι, ilustra-se a força \"perfectiva\" do verbo, que \"implica a conclusão do processo de destruição\" (ver M, Pr., 114 s.; M, Th., ii, 2.10);\n   2 estar perdido: Lc 15.4; 21.18. Metafórico, com base na relação entre pastor e rebanho, de destituição espiritual e alienação de Deus: Mt 10.6; 15.24; Lc 19.10 (MM, s.v.; DCG, i, 191 s., ii, 76, 554; Cremer, 451)\n (AS)"
+  },
+  "G0629": {
+    "glosa_pt": "redenção",
+    "definicao_pt": "ἀπο-λύτρωσις, -εως, ἡ\n (ἀπολυτρόω, soltar mediante pagamento de  resgate, cf. λύτρον), [na LXX: Dn (LXX) Dn 4.30 c * ;]\nlibertação efetuada pelo paga­mento de resgate, redenção, livramento; metaforicamente, Hb 11.35; do livramento, por meio de Cristo, do mal e das consequências do pecado: Lc 21.28; Rm 3.24 (Vau., in l) 8.23, 1Co 1.30; Ef 1.7,14; 4.30; Cl 1.14; Hb 9.15. (Sobre até que ponto a palavra conserva o sentido de resgate, ver ICC, Rm 3.24, Westc., He., 297 ss.; ver também ICC, Eph., 11; DCG, ii, 605; Cremer, 410; Deiss., LAE, 331; Lft., Notes, 271, 316; Tr., Syn., § 77.)†\n (AS)"
   },
   "G0630G": {
     "glosa_pt": "soltar: libertar",
@@ -319,6 +359,10 @@
     "glosa_pt": "ele/ela/isso; mesmo",
     "definicao_pt": "αὐτός, -ή, -ό,\n pron. determinativo, no grego tardio muito mais frequente do que no cl. (WM, 178s.; Jannaris, HGG, §1399).\n   1. Enfático (assim sempre no nom., exceto quando precedido do art., ver abaixo, iii);\n  (1) mesmo, próprio (ipse), expressando oposição, distinção, exclusão, etc., αὐ. ἐκχυθήσεται, Lc 5.37; αὐ. ἐγινώσκεν, Jo 2.25; αὐ.ὑμεῖς, Jo 3.28; καὶ αὐ. ἐγώ, Rm 15.14; αὐ. Ἰησοῦς, Jo 2.24; αὐ. καὶ οἱ μετ᾽ αὐτοῦ, Mc 2.25; ὑμεῖς αὐ., Mc 6.31; esp. (como freq. no cl.) αὐ. ὁ, Mt 3.4; Mc 6.17; Jo 16.27; 1Ts 3.11, al.; no grego tardio, às vezes enfraquecido, ἐν αὐτῇ τ. ὥρᾳ, naquela hora, Lc 10.21 (M, Pr., 91; MM, s.v.);\n   (2) enfático, ele, ela, isso (M, Pr., 86; Bl., §48, 1, 2, 7), Mt 1.21; 12.50; Lc 6.35, al.; apontando para alguém como mestre (cl.), Mt 8.24; Mc 4.38, al.; αὐ., καὶ αὐ. = οὗτος, ὁ δε (BL, §48, 1), Mt 14.2; Mc 14.15,44; Lc 1.22; 2.28, al.\n   2. Nos casos oblíquos (cl.), em lugar do simples pron. de 3ª pess., ele, ela, isso, Mt 7.9; 10.12; 26.44, al.; com part. no genitivo absol., Mt 9.18; Mc 13.1, al. (para construções irreg., V. Bl., §74, 5); pleonasticamente depois do relativo (cf. hebr. אֲשֶׁר לוֹ; WM, 184ss.; Bl., §50, 4; MM, s.v.), Mc 7.25; Ap 3.8; 7.2, al.; em constr. ad sensum, sem sujeito próprio expressamente indicado, Mt 4.23; At 8.5; 2Co 2.13, al.; genitivo αὐτοῦ = ἐκείνου, Rm 11.11; 1Ts 2.19; Tt 3.5; Hb 2.4.\n   3. ὁ, ἡ, τὸ αὐ., o mesmo: Hb 1.12; 13.8; τὸ αὐ., ποιεῖν, Mt 5.46,47, al.; φρονεῖν, Rm 12.16; 15.5; Fp 2.2, al.; τὰ αὐ., At 15.27; Rm 2.1, al.; κατὰ τὸ (τὰ) αὐ. (MM, s.v.), At 14.1; Lc 6.23, al.; ἐπὶ τὸ αὐ., juntos (MM, s.v.), Mt 22.34; At 1.15, al.; ἓν κ. τὸ αὐ., 1Co 11.5; 12.11; com dativo (cl.), 1Co 11.5; com um substantivo, λόγος, Mc 14.39; μέτρος, Fp 1.30; πνεῦμα, 1Co 12.4.\n (AS)"
   },
+  "G0859": {
+    "glosa_pt": "perdão, remissão",
+    "definicao_pt": "ἄφεσις, -εως, ἡ\n (ἀφίημι), [na LXX para יוֹבֵל, דְּרוֹר, etc. (ver Deiss., BS, 98 ss.; MM, s.v.) ;]\n  1. despedida, soltura, libertação: Lc 4.18.\n   2. Metafórico, de pecados (nunca na LXX), perdão, remissão da pena: ἁμαρτιῶν, Mt 26.28; Mc 1.4; Lc 1.77; 3.3; 24.47; At 2.38; 5.31; 10.43; 13.38; 26.18; Cl 1.14; παραπτωμάτων, Ef 1.7; absol., Mc 3.29; Hb 9.22; 10.18 (cf. DB, ii, 56; DCG, i, 437, ii, 605; Cremer, 297 s.).†\n SIN.: πάρεσις, ver esse verbete (e cf. Tr., § xxxiii)  (AS)"
+  },
   "G0863G": {
     "glosa_pt": "soltar, perdoar: deixar",
     "definicao_pt": "ἀφ-ίημι,\n [na LXX para נשׂא, נוח hi., נתן, סלח ni., עזב, etc. ;]\n   1. enviar, mandar embora, deixar ir: de divórcio (DB, iii, 274a), τ. γυναῖκα (Hdt.), 1Co 7.11-13; da morte, τ. πνεῦμα (Gn 35.18, Hdt., al.), Mt 27.50; (φωνήν, soltar um grito, Mc 15.37; de dívidas, remitir, perdoar (cl.), τ. δανεῖον, Mt 18.27; τ. ὀφειλήν, Mt 18.32; esp. de pecados (Cremer 296s.), τ. ἁμαρτίας, ἁμαρτήματα, ἀνομίας, Mt 9.2; Rm 4.7\" (LXX), 1Jo 1.9, al.; presente pontual e iterativo (M, Pr., 119), Mc 2.5; Lc 11.4; perf. jôn., ἀφέωνται (M, Pr., 38), Lc 5.23.\n   2. deixar em paz, deixar, negligenciar: Mt 4.11; 5.24; 15.14; Mc 1.20,31 Jo 4.3,28 al.; τ. ἐντολὴν τ. θεοῦ, Mc 7.8; τον̀ τ. ἀρχῆς τ. Χριστοῦ λόγον, Hb 6.1; τ. ἀγάπην τ. πρώτην, Ap 2.4; part., ἀφείς, pleonástico (como em aram.; M, Pr., 14; Dalman, Words, 21s.), Mt 13.36; 22.22; Mc 8.13, al.\n   3. deixar, consentir, permitir: Mt 3.15; com acusativo, Mt 3.15; 19.14, al.; com acusativo de coisa e dativo de pessoa, Mt 5.40; com inf. pres., Mt 23.14, al.; aor., Mc 5.37, al.; no grego tardio (M, Pr., 175s.), antes de ἵνα, Mc 11.16; Jo 12.7; com subjuntivo (M, Pr., l.c.; Bl., §64, 2), Mt 7.4; 27.49; Mc 15.36; Lc 6.42 (ver mais em MM, s.v.).\n (AS)"
@@ -346,6 +390,10 @@
   "G0907": {
     "glosa_pt": "batizar",
     "definicao_pt": "βαπτίζω\n (βάπτω), [na LXX: 4Rs 5.14 (טבל), Is 21.4; Jt 12.7, Eclo 31 (34)30 * ;]\nmergulhar, imergir, afundar;\n  1. em geral (em Políb., iii, 72, de soldados que vadeiam com água até o peito; em i, 51, do afundamento de navios); metaforicamente, submergir, esmagar (Is, l.c.; cf. MM, Exp., x); com acusativo cognato, βάπτισμα β., Mc 10.38,39 Lc 12.50. Méd.,\n   2. fazer abluções, lavar-se, banhar-se (Rs, Jt, Eclo, ll. cc.): Mc 7.4; aor. pass. no mesmo sentido, Lc 11.38.\n   3 De ablução, imersão, como rito religioso, batizar;\n  (a) (a) absol.; Mc 1.4; Jo 1.25,26 28; 3.22,23,26; 4.2; 10.40; 1Co 1.17; ὁ βαπτίζων (= ὁ βαπτιστής, M, Pr., 127), Mc 6.14,24; com acusativo, Jo 4.1; At 8.38, 1Co 1.14, 16; com acusativo cognato, τὸ βάπτισμα, At 19.4 (cf. Mc 10.38, acima); pass., ser batizado, receber o batismo: Mt 3.13,14,16; Mc 16.16; Lc 3.7,12 21; 7.29 (τ. βάπτισμα) ib. 30, At 2.41; 8.12,13 36; 9.18; 10.47; 16.15,33; 18.8; méd., 22.16 (M, Pr., 163);\n   (b) com preposições: ἐν, do elemento, Mt 3.6,11 Mc 1.4,5 8; Lc 3.16; Jo 1.26,31 33; 3.23; At 1.5; 2.38; 10.48; 11.16; 1Co 10.2; εἰς, do elemento, propósito ou resultado (Lft., Notes, 155), Mt 3.1; 28.19; Mc 1.9; At 8.16; 19.3,5 Rm 6.3; 1Co 1.13,15; 10.2; 12.13; Gl 3.27; com dativo, ὕδατι, Lc 3.16; At 1.5; 11.16; ὑπὲρ τῶν νεκρῶν, talvez para cumprir o desejo de um amigo falecido, 1Co 15.29 (ver ICC, in l.; cf. DB, i, 238ss.; DCG, i, 169a; ii, 605b; Cremer, 126).\n † (AS)"
+  },
+  "G0908": {
+    "glosa_pt": "batismo",
+    "definicao_pt": "βάπτισμα, -τος, τό (βαπτίζω), propriamente o resultado do ato, τὸ βαπτίζειν, em distinção a βαπτισμός, o próprio ato,\n imersão, batismo;\n  1. metaforicamente, de aflição: Mc 10.38,39 Lc 12.50.\n   2. Do rito religioso do batismo;\n  (a) do batismo de João: Mt 3.7; 21.25; Mc 11.30; Lc 7.29; 20.4; At 1.22; 10.37; 18.25; 19.3; β. μετανοίας, Mc 1.4; Lc 3.3; At 13.24; 19.4;\n   (b) do batismo cristão; Rm 6.4; Ef 4.5; Cl 2.12 (Tr., -μῷ, ver esse verbete), 1Pe 3.21 (cf. Cremer, 130; Tr., Syn. §xcix).\n † (AS)"
   },
   "G0921G": {
     "glosa_pt": "Barnabé",
@@ -394,6 +442,10 @@
   "G1065": {
     "glosa_pt": "de fato, ao menos",
     "definicao_pt": "γε, partícula enclítica pospositiva, mais rara em κοινή do que no cl., que dá destaque especial à palavra a que se liga, distinguindo-a como a menos ou a mais importante (Thayer, s.v.),\n de fato, ao menos, até (mas nem sempre traduzível);\n  1. usada sozinha: Lc 11.8; 18.5 Rm 8.32.\n   2. Mais frequentemente com outras partículas: αλλά γε, Lc 24.21; 1Co 9.2; ἄρα γε, Mt 7.20; 17.26; At 17.27; ἆρά γε, At 8.30; εἴ γε (Rec. εἴγε), 2Co 5.3; Gl 3.4; Ef 3.2; 4.21; Cl 1.23 (ver Meyer, Ellic., sobre Gl, Ef, ll. cc.; Lft., sobre Gl, Cl, ll. cc.); εἰ δὲ μήγε, depois de uma afirmação, Mt 6.1; Lc 10.6; 13.9; de uma negação, Mt 9.17; Lc 5.36,37; 14.32; 2Co 11.16; καί γε (Rec. καίγε, cl. καὶ . . . γε), Lc 19.42 (WH om.), At 2.18; 17.27; καίτοιγε (L καίτοι γε, Tr. καί τοι γε), Jo 4.2; μενοῦνγε (ver esse verbete); μήτι γε, ver: μήτι; ὄφελόν, 1Co 4.8.\n† (AS)"
+  },
+  "G1067": {
+    "glosa_pt": "inferno: Geena",
+    "definicao_pt": "γέεννα (γέενα, Mc 9.45, Rec.), -ης, ἡ (talvez por meio do aram. גֵּיהִנָּם, do hebr. גֵּי הִנֹּם, Ne 11.30; גֵּי בֶּן־הִנֹּם, Jo 18.16; גֵּי בּנֵי־הִנֹּם, 4Rs 23.10; vale (do filho, dos filhos) de lamentação);\n [na LXX o que mais se aproxima de γ. é γαίεννα, Js 18.16 (Γαὶ Ὀννόμ, A), em outros lugares φάραγξ Ὀνόμ (Js 15.8, al.), V. Swete sobre Mc 9.43 ;]\nGeena, um vale a oeste e ao sul de Jerusalém, que, por ter sido local de culto ao fogo desde o tempo de Acaz, foi profanado por Josias e tornou-se depósito dos restos da cidade. Mais tarde, o nome foi usado como símbolo do lugar de castigo futuro, como no NT: Mt 5.29, ; 10:28; Mc 9.43,45 47; Lc 12.5; Tg 3.6; γ. τ. πυρός, Mt 5.22; 18.19, provavelmente com ref. aos fogos de Moloque (DB, ii, 119b); υἱὸς γεέννης, Mt 23.15; κρίσις γεέννης, 23:33.†\n (AS)"
   },
   "G1074": {
     "glosa_pt": "geração",
@@ -475,6 +527,10 @@
     "glosa_pt": "mostrar",
     "definicao_pt": "δείκνυμι, δεικνύω (ver Bl., § 23, 1; Veitch, s.v.),\n [na LXX principalmente para רָאָה hi. ;]\nmostrar, com acusativo de coisa (de pessoa), dativo de pessoa;\n   (a) mostrar, exibir: Mt 4.8; 8.4; Mc 1.44; 14.15; Lc 4.5; 5.14; 20.24; 22.12; 24.40; Jo 2.18; 5.20; 10.32; 20.20 At 7.3\" (LXX), 1Tm 6.15; Ap 17.1; 21.9,10; 22.1,8, pass., Hb 8.5 (LXX);\n   (b) dar a conhecer: Mt 16.21; Jo 14.8,9; At 10.28; 1Co 12.31; Ap 1.1; 4.1; 22.6;\n   (c) provar: Tg 2.18; 3.13.†\n (AS)"
   },
+  "G1173": {
+    "glosa_pt": "ceia, jantar",
+    "definicao_pt": "δεῖπνον, -ου, τό\n [na LXX principalmente para פַּת־בַּג (Dn) ;]\na principal refeição do dia, jantar, ceia: Mt 23.6; Mc 12.39; Lc 14.17,24; 20.46; Jo 13.2,4; 21.20; 1Co 11.21; δ. ποιεῖν, Mc 6.21; Lc 14.12,16; Jo 12.2; κυριακὸν (ver esse verbete) δ., 1Co 11.20; metaforicamente (Dalman, Words, 118), δ. τ. γάμου τ. ἀρνίου, Ap 19.9; δ. τ. μέγα τ. Θεοῦ, Ap 19.17.†\n (AS)"
+  },
   "G1176": {
     "glosa_pt": "dez",
     "definicao_pt": "δέκα, οἱ, αἱ, τά,\n dez: Mt 20.24, al.; θλίψις ἡμερῶν δ., isto é, de curta duração: Ap 2.10.†\n δεκα-οκτώ, T por δέκα ὀκτώ,\n dezoito: Lc 13.4.†\n (AS)"
@@ -527,6 +583,10 @@
     "glosa_pt": "servo, diácono",
     "definicao_pt": "διάκονος, -ου, ὁ, ἡ\n (derivação desconhecida), [na LXX para נַעַר, שָׁרַת pi.: Et 6.3,5, א B Et 1.10; 2.2; Pv 10.4; 4Mc 9.17 * ;]\n  1. em geral, um servo, assistente, ministro: Mt 20.26; 22.13; 23.11; Mc 9.35; 10.43; Jo 2.5,9; 1Co 3.5; Gl 2.17; Ef 6.21; Cl 4.7; δ. θεοῦ, Rm 13.4; 2Co 6.4; 1Ts 3.2; δ. Χριστοῦ, 2Co 11.23; Cl 1.7; 1Tm 4.6; cf. ὁ δ. ὁ ἐμός, Jo 12.26; δ. περιτομῆς, Rm 15.8; δ. καινῆς διαθήκης, 2Co 3.6; δ. δικαιοσύνης, 2Co 11.15; δ. [εὐαγγελίου], Ef 3.7; Cl 1.23; δ. [ἐκκλησίας], Cl 1.25.\n   2. Como termo técnico para oficial da Igreja (assim em tempos pré-cristãos, ver M, Th., I, 32), um diácono: Fp 1.1; 1Tm 3.8,12; fem. (cf. Ecl. διακονίσσα), Rm 16.1 (cf. 1Tm 3.11, e CGT, in l., também M, Th., l.c.).†\n SIN.: δοῦλος, escravo; θεράπων, servo que age voluntariamente; ὑπηρέτης, servo, assistente, que pela etimologia sugere subordinação. Todos estes implicam relação com uma pessoa, em distinção ao que δ. representa antes o servo em relação ao seu trabalho. Cf. também λειτουργός, um servidor público, em que a ideia de serviço à comunidade é proeminente; οἰκέτης, um servo da casa. (AS)"
   },
+  "G1290": {
+    "glosa_pt": "dispersão",
+    "definicao_pt": "δια-σπορά, -ᾶς, ἡ\n (διασπείρω), [na LXX, dos israelitas dispersos e exilados em terras estrangeiras, como Dt 28.25 (זַעֲוָה) Dt 30.4 (נָדַח ni.), Is 49.6 (נער); por meton., dos próprios exilados (como Sl 147.2; 2Mc 1.27) ;]\numa dispersão: δ. τῶν Ἑλλήνων, Jo 7.35; metaforicamente, dos cristãos (DB, iii, 782 s.), Tg 1.1; 1Pe 1.1 (ver Hort, in ll).†\n (AS)"
+  },
   "G1320": {
     "glosa_pt": "mestre",
     "definicao_pt": "διδάσκαλος, -ου, ὁ\n (διδάσκω), [na LXX: Et 6.1; 2Mc 1.10 * ;]\ndado como tradução do hebr. רַבִּי ,רַבּוֺן (NT, Ῥαββεί, Ῥαββουνεί ver esse verbete);\n um mestre, professor: Jo 1.39; 20.16; de mestres judeus, Lc 2.46; Jo 3.10, cf. Rm 2.20-21; de João Batista, Lc 3.12; de Jesus, Jo 3.2,10; 8.4; 11.28; 13.13-14, e muitas vezes nos Sinóticos, mais frequentemente no voc., como forma de tratamento, como Mt 8.19; Mc 4.38; de Jesus por ele mesmo, Mt 23.8; de um apóstolo, 1Tm 2.7; 2Tm 1.11; de cristãos, 1Co 12.28-29; Ef 4.11; At 13.1; Tg 3.1; de falsos mestres, 2Tm 4.3 (Cremer, 181; DB, i, 609, iii, 294, iv, 691)\n SIN.: παιδευτής, ver esse verbete  (AS)"
@@ -558,6 +618,10 @@
   "G1344": {
     "glosa_pt": "justificar",
     "definicao_pt": "δικαιόω, -ῶ\n (δίκαιος), [na LXX principalmente para צָדַק pi., hi., (1) como Ez 16.51; Jr 3.11 (cf. uso do NT); (2) como Dt 25.1; Êx 23.7; Is 50.8 ;]\n  1. no cl.,\n   (a) com acusativo de coisa, considerar justo;\n   (b) com acusativo de pessoa, fazer justiça a alguém; pass., δικαιοῦσθαι, ser tratado com justiça, oposto a ἀδικεῖσθαι.\n   2. No NT, como na LXX, e como é usual com verbos em -όω derivados de adjetivos de sentido moral;\n   (1) mostrar ser justo: Mt 11.19; Lc 7.35; Rm 3.4\" (LXX), 1Tm 3.16;\n   (2) declarar, pronunciar justo: Lc 7.29; 10.29; 16.15; 18.14; Rm 2.13; 3.24,26; 3.28; 4.5; 8.30,33; Tt 3.7; antes de ἀπό, Mt 11.19; Lc 7.35; At 13.39; Rm 6.7; ἐκ πίστεως, Rm 3.30; 5.1; Gl 2.16; 3.8,24; ἐξ ἔργων, Rm 3.20 (LXX) Rm 4.2; Gl 2.16; Tg 2.21,24-25; ἐκ τ. λόγων, Mt 12.37; διὰ τ. πίστεως, Rm 3.30; com dativo, Rm 3.24,28; Tt 3.7; antes de ἐν, At 13.39; Rm 3.4; 5.9; 1Co 4.4; 6.11; Gl 2.17; 3.11; 5.4; 1Tm 3.16 (ver Cremer, 193, 693; DB, ii, 826 ss.).†\n (AS)"
+  },
+  "G1347": {
+    "glosa_pt": "justificação",
+    "definicao_pt": "δικαίωσις, -εως, ἡ\n (δικαιόω), [na LXX para מִשְׁפָּט, Lv 24.22 * ;]\no ato de declarar justo, justificação, absolvição: Rm 4.25; 5.18 (Cremer, 199).†\n (AS)"
   },
   "G1352": {
     "glosa_pt": "por isso, portanto",
@@ -618,6 +682,10 @@
   "G1438": {
     "glosa_pt": "a si mesmo",
     "definicao_pt": "ἑαυτοῦ, -ῆς, -οῦ, dativo -ῷ, etc., acusativo -όν, etc., pl. -ῶν, etc. (át. contr. αὑτοῦ, etc.);\n pron. reflexivo;\n   1. propriamente da 3ª pessoa (lat. sui, sibi, se), de si mesmo, de si mesma, etc.: Mt 27.42; Mc 15.31; Lc 23.35, al.; acrescentado a um verbo na voz média, διεμερίσαντο ἑαυτοῖς, Jo 19.24; a um verbo ativo, At 14.14 (M, Pr., 157); ἀφ᾽ ἑαυτοῦ, Lc 12.57; 21.30; Jo 5.19, al. (ver: ἀπό); δι᾽ ἑαυτοῦ, Rm 14.14; ἐν ἑ., Mt 3.9; Mc 5.30, al.; εἰς ἑ., Lc 15.17; καθ᾽ ἑαυτόν, At 28.16; Tg 2.17; παρ᾽ ἑαυτῷ, em sua própria casa, 1Co 16.2; πρὸς ἑ., com, para si mesmo, Lc 18.11; como pron. poss. (com ênfase enfraquecida; ver M, Pr., 87s.), τ. ἑαυτῶν νεκρούς, Lc 9.60.\n   2. Como reflexivo de 1ª e 2ª pess. (assim também frequentemente no cl., principalmente na poesia), Mt 23.31; Mc 9.50; Rm 8.23; 1Ts 2.8, al.\n   3. No pl., em lugar do pron. recíproco, ἀλλήλων, -οις, -ους, uns dos outros, etc.: Mt 21.38; Mc 16.3; Ef 5.19, al.\n (AS)"
+  },
+  "G1445": {
+    "glosa_pt": "hebreu",
+    "definicao_pt": "Ἑβραῖος (WH, Ἐβ-), -α, -ον (aram. עִבְרַי), como subst., ὁ Ἑ.,\n [na LXX para עֵבֶר, עִבְרִי ;]\num hebreu.\n  1. No AT, dos israelitas em contraste com os de outra raça (Gn 14.13; Êx 1.15; Dt 15.12, al.).\n   2. No NT, como correlativo de Ἑλληνιστής, um judeu que havia adotado, em maior ou menor grau, a cultura e a língua gregas. A distinção não era meramente linguística (DB, ii, 325); na medida em que o era, Συριστής seria um termo grego mais correto para o judeu de fala semítica (ver: Ἑβραΐς, e cf. Dalman, Words, 7): At 6.1; 2Co 11.22; Fp 3.5.\n† (AS)"
   },
   "G1448": {
     "glosa_pt": "aproximar-se",
@@ -695,6 +763,10 @@
     "glosa_pt": "cada",
     "definicao_pt": "1. todo, cada um, cada, cada qual , lat. quisque, (Homero), etc.; o singular muitas vezes se junta a um verbo no pl., ἔβαν οἴκονδε ἕκαστος foram para casa cada um deles , (Ilíada de Homero); ἕκαστος ἐπίστασθε (Xenofonte, historiador): - ;o singular também é posto em aposição a um substantivo no pl., Τρῶας ἕκαστον ὑπήλυθε τρόμος (por Τρώων ἕκαστον)) o medo se apoderou de cada um deles , (Ilíada de Homero)\n2. no plural, todos e cada um , (Homero)\n3. mais definidamente, εἷς ἕκαστος, lat. unusquisque, cada um individualmente, (Heródoto, historiador), etc.: - ; καθ᾽ ἕκαστον individualmente, por si , lat. singulatim, (Platão, filósofo), etc.\n4. ὡς ἕκαστοι cada um por si , (Heródoto, historiador), etc. (ML)"
   },
+  "G1543": {
+    "glosa_pt": "centurião",
+    "definicao_pt": "ἑκατοντάρχης (-άρχος, Mt 8.5,8; 27.54; Lc 7.2; At 22.25; 28.16; cf. M, Pr., 48); -ου\n (ἑκατόν, ἄρχω,), [na LXX para מֵאָה שַׂר ;]\num centurião: Mt 8.13; Lc 7.6; 23.47; At 10.1,22; 21.32; 22.26; 23.17,23; 24.23; 27.1,6; 27.11,31; 27.43 (cf. κεντυρίως).†\n (AS)"
+  },
   "G1544": {
     "glosa_pt": "expulsar",
     "definicao_pt": "ἐκ-βάλλω\n [na LXX principalmente para גָּרַשׁ pi., também para שָׁלַךְ hi., יָצָא hi., יָרַשׁ hi., etc. ;]\n  1. lançar, pôr ou mandar para fora, expulsar: com acusativo de coisa, méd. (σῖτον), antes de εἰς, At 27.38; pass., Mt 15.17; com acusativo de pessoa, Mt 21.12; Mc 11.15, al.; δαιμόνια, Mt 7.22; Mc 1.34, al.; id. antes de ἐκ, Mc 7.26; παρά, Mc 16.9; ἐν, Mc 3.22; (ἐν) τ. ὀνόματι, Mt 7.22; Mc 9.38; λόγῳ, Mt 8.16; antes de ἔξω, Jo 6.37; id. com genitivo, Mc 12.8, al.; de expulsão de casa, Gl 4.30; da Igreja, 3Jo 10.\n   2. Na LXX e no NT (como hebr. יָצָא e aram. הַנְפֵּק), ordenar ou fazer partir: Mt 9.38; Mc 1.12 (ver Swete, in l.), ib. Mc 1.43; 5.40; Lc 10.2; Tg 2.25; τ. κρίσιν εἰς νῖκος (fazer avançar até o seu alvo), Mt 12.20 (LXX).\n   3. rejeitar (cl.): τ. ὄνομα ὑμῶς ὡς πονηρόν (cf. Dt 25.14), Lc 6.22; deixar de fora, Ap 11.2.\n   4. tirar, extrair ou arrancar;\n   (a) com violência: Mt 7.5; Mc 9.47; Lc 6.42;\n   (b) tirar de, trazer para fora: Mt 12.35; Lc 10.35.\n (AS)"
@@ -718,6 +790,10 @@
   "G1586": {
     "glosa_pt": "escolher",
     "definicao_pt": "ἐκ-λέγω\n [na LXX principalmente para בָּחַר ;]\nselecionar, escolher. No NT sempre méd. (exceto Lc 9.35, ἐκλελεγμένος, WH, ἀγαπητός, R, mg.), selecionar para si, escolher (cf. M, Pr., 157 s.): com acusativo de coisa, Lc 10.42; 14.7; com acusativo de pessoa, At 6.5; 15.22,25; de Cristo (ver acima), Lc 9.35; da escolha dos discípulos por Cristo, Lc 6.13; Jo 6.70; 13.18; 15.16,19 At 1.2; da escolha divina: de pessoas, Mc 13.20; At 1.24; 13.17; 15.7; Ef 1.4; Tg 2.5; de coisas, 1Co 1.27-28 (Cremer, 402, 773).†\n (AS)"
+  },
+  "G1589": {
+    "glosa_pt": "eleição, escolha",
+    "definicao_pt": "ἐκλογή, ῆς ἡ\n (ἐκλέγω), [em Áq.: Is 22.7; Sm., Teod.: Is 37.24 * ;]\numa escolha, seleção; no NT, sempre da escolha divina (EV, eleição): σκεῦος ἐκλογῆς, genitivo de qualidade, um vaso escolhido; κατ ἐ., Rm 9.11; 11.5,28; com genitivo de pessoa, 1Ts 1.4; 2Pe 1.10; por meton., ἡ ἐ. = οἱ ἐκλεκτοί, Rm 11.7.†\n (AS)"
   },
   "G1607": {
     "glosa_pt": "sair, proceder",
@@ -743,6 +819,10 @@
     "glosa_pt": "grego, gentio",
     "definicao_pt": "Ἕλλην, -ηνος, ὁ\n [na LXX: Jl 3.6; Zc 9.13 (יָוָן), etc.; 1Mc 1.19, al. * ;]\num grego; oposto a βάρβαρος, Rm 1.14; geralmente em ΝΤ de gentios gregos, oposto a Ἰουδαῖοι: Jo 7.35; At 11.29; 14.1; 16.1,3; 18.4; 19.19,17; 20.21; 21.28 Rm 1.16; 2.9-10; 3.9; 10.12; 1Co 1.22; 1.24; 10.32; 12.13; Gl 2.3; 3.28; Cl 3.11; de prosélitos, Jo 12.29; At 17.4.†\n (AS)"
   },
+  "G1675": {
+    "glosa_pt": "helenista",
+    "definicao_pt": "Ἑλληνιστής, -οῦ, ὁ\n (Ἑλληνίζω, helenizar, adotar cos­tumes gregos),\num helenista (RV, judeu de fala grega): At 6.1; 9.29; 11.20.†\n (AS)"
+  },
   "G1679": {
     "glosa_pt": "esperar",
     "definicao_pt": "ἐλπίζω\n [na LXX principalmente para בָּטַח, também para חָסָה, יָחַל pi., hi., etc. ;]\naguardar, esperar, ter esperança (de): com acusativo de coisa, Rm 8.24-25; 1Co 13.7; Hb 11.1; com dativo de coisa (τ. τύχῃ, Tuc., iii, 97, 2), Mt 12.21; antes de καθώς, 2Co 8.5; com inf., Lc 6.34; 23.8; At 26.7; Rm 15.24; 1Co 16.7; 2Co 5.11; Fp 2.19,23; 1Tm 3.14, 2Jo 12, 3Jo 14; antes de ὅτι, com pres., Lc 24.21; com fut., At 24.26; 2Co 1.13; 13.6, Fm 22. Como na LXX (WM, § xxxiii, d; e esp. no perf., Ellic. sobre 1Tm 4.10; Bl., § 59, 2), com prep.; εἰς, Jo 5.45 (ver Ellic., l.c.), 1Pe 3.5; antes de ὅτι, 2Co 1.10; ἐπί, com dativo, Rm 15.12 (LXX 1Tm 4.10; 6.17; ἐν, 1Co 15.19; com acusativo, 1Pe 1.13 (aor. imper. ver Bl., § 58, 2); τ. θεόν, 1Tm 5.5 (cf. ἀπ-, προ-ελπίζω, ver Cremer, 255).†\n (AS)"
@@ -750,6 +830,10 @@
   "G1680": {
     "glosa_pt": "esperança",
     "definicao_pt": "ἐλπίς\n (ἑλ-, Rm 8.20, WH, ver Bl., § 4, 3; M, Pr., 44), -ίδος, ἡ [na LXX para בָּטַח e seus derivados, תִּקְוָה (frequentemente em Jó), etc. ;]\nexpectativa (no cl., raramente de mal, na maioria das vezes de bem, e assim sempre no NT), esperança;\n   1. de esperança em geral: 2Co 1.6; com genitivo obj., At 16.19; inf. articular, At 27.20; 1Co 9.10; παρ᾽ ἐλπίδα, Rm 4.18; ἐπ᾽ ἐλπίδι, 1Co 9.10.\n   2. De esperança religiosa: ἐπ᾽ ἐλπίδι, At 2.26; 26.6; Rm 4.18; 8.20; Tt 1.2; τῇ ἐ. ἐσώθημεν, Rm 8.24; κατ᾽ ἐλπίδα ζωῆς αἰωνίου, Tt 3.7; da esperança messiânica de Israel, At 23.6; 26.6-7; 28.20; da esperança cristã, Rm 5.2-5; 12.12; 15.4,13; 1Co 13.13; 2Ts 2.16; Hb 3.6; 6.11; 7.19; 10.23; 1Pe 1.3; 1.21; 3.15; com genitivo obj., Rm 5.2; Cl 1.27; 1Ts 1.3; 5.8; Tt 1.2; com genitivo daquilo em que a esperança se baseia, At 26.6; Ef 1.18; 4.4; Cl 1.23; ὁ θεὸς τῆς ἐ., Rm 15.13; ἔχειν ἐ. (= cl. ἐλπίζειν), At 24.15; Rm 15.4; 2Co 3.12; 10.15; Ef 2.12; 1Ts 4.13; antes de ἐπί, com dativo, 1Jo 3.3; εἰς, At 24.15; ὅτι, Rm 8.20; Fp 1.20-21. Meton.,\n   (a) do autor ou fundamento da esperança (cl.): 1Ts 2.19; 1Tm 1.1; com genitivo obj., Cl 1.27;\n   (b) da coisa esperada: Gl 5.5; Cl 1.5; Tt 2.13; Hb 6.18 (Cremer, 252, 712).†\n (AS)"
+  },
+  "G1694": {
+    "glosa_pt": "Emanuel",
+    "definicao_pt": "Ἐμμανουήλ, ὁ (hebr. עִמָּנוּאֵל, Is 7.14),\n Emanuel: Mt 1.23 (LXX).†\n (AS)"
   },
   "G1715": {
     "glosa_pt": "diante de",
@@ -822,6 +906,10 @@
   "G1941": {
     "glosa_pt": "invocar/chamar",
     "definicao_pt": "ἐπι-καλέω, -ῶ\n [na LXX principalmente para קָרָא ;]\n  1. chamar, dar nome, dar sobrenome: com acusativo (cl.), Mt 10.25; pass., At 1.23; 4.36; 10.5,18; 10.22; 11.13; 12.12,25; Hb 11.16; τ. ὄνομα, antes de ἐπί (denotando posse, como hebr. עַל. . שֻׁם קָרָא), At 15.17 (LXX), Tg 2.7 (ver CB sobre Am 9.12).\n   2. Méd. (assim também a at.; cl., LXX), invocar, apelar para (θεόν, θεούς, Hdt., Xen., al.; cf. Deiss., LAE, 426): Καίσαρα (Σεβαστόν, At 25.25), At 25.11-12,21; 26.32; 28.19; sc. τ. Κύριον Ἰησοῦν, At 7.59; μάρτυρα (cl.) τ. θεόν, 2Co 1.23; πατέρα, 1Pe 1.17; τ. κύριον, Rm 10.12; 2Tm 2.22; τ. ὄνομα κυρίου (μου, σου; como hebr. יְהוָֹה שֻׁם קָרָא), At 2.21 (LXX) At 9.14,21; 22.16; Rm 10.13-14\" (LXX) 1Co 1.2 (Cremer, 335, 742).†\n (AS)"
+  },
+  "G1985": {
+    "glosa_pt": "bispo, supervisor",
+    "definicao_pt": "ἐπί-σκοπος, -ου, ὁ\n (σκοπός, um vigia), [na LXX para פָּקַד, suas partes e derivados, Nm 4.16; 31.14; Jz 9.28; 4Rs 11.15; 11.18; 2Cr 34.12; 34.17; Ne 11.9,14; 11.22; אֵל, Jó 20.29; נָגַשׂ:, Is 60.17; Sb 1.6; 1Mc 1.51 * ;]\num superintendente, guardião, supervisor (cl.; para exemplos ver LS, s.v.): At 20.28; 1Pe 2.25 (ICC, in l); como termo técnico para um ofício religioso (Deiss., BS, 230 s.), nas epístolas paulinas posteriores, do dirigente de uma igreja (Vg. episcopus), um bispo: Fp 1.1; 1Tm 3.2; Tt 1.7 (ver refs. s.v. ἐπισκοπή).†\n (AS)"
   },
   "G1992": {
     "glosa_pt": "carta, epístola",
@@ -911,6 +999,10 @@
     "glosa_pt": "louvar/abençoar",
     "definicao_pt": "εὐλογέω, -ῶ\n [na LXX principalmente para בָּרַךְ pi. ;]\n  1. falar bem de, louvar (cl.; LXX Dt 8.10, al.): τ. θεόν, Lc 1.64; 2.28; 24.51,53 (αἰνοῦντες, T, WH, mg.), Tg 3.9; absol., dar louvor, Mt 14.19; 26.26 (ver Swete sobre Mc 14.22), Mc 6.41; 14.22 (ver Swete, in l), Lc 24.30; 1Co 14.16.\n   2. Como na LXX (= בָּרַךְ pi.);\n   (a) abençoar, invocar bênçãos sobre (Gn 24.60; Nm 23.20, al.): absol., 1Co 4.12; 1Pe 3.9; com acusativo de pessoa, Lc 2.34; 6.28; 24.50-51; Rm 12.14; Hb 7.1,6-7; 11.20-21; εὐλογημένος (= בָּרַךְ; ver Lft., Notes, 310; DCG, i, 189), bendito, Mt 21.9; 23.39\" (LXX), Mc 11.9-10; Lc 13.35; 19.38\" (LXX), Jo 12.13; com acusativo de coisa, Mc 8.7; Lc 9.16; 1Co 10.16;\n   (b) tendo Deus como sujeito (Sl 44.3, al.), abençoar, fazer prosperar, conceder bênçãos a: com acusativo de pessoa, At 3.26; Gl 3.9; Ef 1.3 (Lft., Notes, 311), Hb 6.14; εὐλογημένος, Lc 1.28 (WH, tit., R, tit., omitem) Lc 1.42; εὐλογημένοι τ. πατρός (cf. Is 61.9), Mt 25.34; pass. At 3.25 (cf. ἐν-, κατ-ευλογέω).†\n SIN.: ver: αἰνέω, e cf. DCG, i, 189, 211; Cremer, 766  (AS)"
   },
+  "G2129": {
+    "glosa_pt": "bênção, louvor",
+    "definicao_pt": "εὐλογία, -ας, ἡ\n [na LXX principalmente para בְּרָכָה ;]\n  1. o falar bonito, discurso lisonjeiro: χρηστολογίας καὶ εὐ., Rm 16.18.\n   2. louvor: a Deus (como em inscrições tardias; LS, s.v.) e a Cristo, Ap 5.12-13; 7.12\n   3. Na LXX e no NT: bênção;\n   (a) o ato de abençoar: 1Co 10.16; Hb 12.17; Tg 3.10;\n   (b) concreto, uma bênção: Rm 15.29; 2Co 9.5-6; Gl 3.14; Ef 1.3; Hb 6.7; 1Pe 3.9 (cf. Dt 11.26; Eclo 7.32, al.).†\n (AS)"
+  },
   "G2147": {
     "glosa_pt": "achar/encontrar",
     "definicao_pt": "εὑρίσκω,\n [na LXX principalmente para מצא, também para נשׂג hi., etc. ;]\nachar, encontrar, com ou sem busca prévia: absol., oposto a ζητέω, Mt 7.7,8 Lc 11.9,10; com acusativo, Mt 2.8; Mc 1.37; At 13.22; 2Tm 1.17, al.; pass., οὐχ εὑ., de desaparecimento, Hb 11.5; Ap 16.20, al.; γῆ κ. τὰ ἐν αὐτῇ ἔργα εὑρεθήσεται (para conjecturas quanto ao sentido desta leitura, ver Mayor, ICC, in l.),  2Pe 3.10, WH, R, mg. Metafórico, achar, descobrir por investigação, ficar sabendo, verificar: Lc 19.48; At 4.21; αἰτίαν, Jo 18.38; At 13.28, al.; pass., Mt 1.18; Lc 17.18; Rm 7.10; 1Co 4.2; Gl 2.17; 1Pe 1.7; Ap 5.4, al.; de chegar ao conhecimento de Deus, εὑ. θεόν, At 17.27; pass., Rm 10.20 (LXX). Méd., achar para si, ganhar, conseguir, obter: com acusativo de coisa, λύτρωσιν, Hb 9.12; at. no mesmo sentido (assim os poetas cl., mas não na prosa ática), Mt 10.39; 11.29; Lc 1.30; At 7.46; 2Tm 1.18, al. (cf. ἀν-ευρίσκω).\n (AS)"
@@ -918,6 +1010,10 @@
   "G2168": {
     "glosa_pt": "dar graças",
     "definicao_pt": "εὐχαριστέω, -ῶ\n [na LXX: Jt 8.25 Sb 18.2; 2Mc 1.11 2Mac 10.7 A 2Mc 12.31 R, 3Mc 7.16 * ;]\nser grato, dar graças (principalmente em escritores tardios e inscrições; cf. Milligan, Th., 5; Ellic. sobre Cl 1.12; Lft., Notes, 9): Rm 1.21; 1Co 14.17; 1Ts 5.18; de dar graças antes da refeição, Mt 15.36; 26.27; Mc 8.6; 14.23; Lc 22.17,19; Jo 6.11,23; 1Co 11.24; com dativo de pessoa, τ. θεῷ, Lc 17.16; At 27.35; 28.15; Rm 14.6; 16.4; 1Co 14.18; Fp 1.3; Cl 1.3,12, Fm 4; antes de διὰ Ἰ. Χριστοῦ, Rm 1.8; 7.25 R, WH, mg., Cl 3.17; ἐν ὀνόματι Χρ., Ef 5.20; antes de περί, 1Ts 1.2; 2Ts 1.3; ὅτι, Rm 1.8; 2Ts 2.13; ἐπι, com dativo de coisa, 1Co 1.4; ὐπέρ, 1Co 10.30; Ef 1.16; 5.20; ὅτι, Lc 18.11; Jo 11.41; 1Co 1.14; 1Ts 2.13; Ap 11.17; pass. (Deiss., BS, 122 s.), 2Co 1.11.†\n SIN.: ver: αἰνέω; e cf. Cremer, 903 s  (AS)"
+  },
+  "G2188": {
+    "glosa_pt": "abre-te!",
+    "definicao_pt": "ἐφφαθά (aram. אֶתְפְּתח, ver Abbott, Essays, 142 ss.; DCG, i, 522)\n efatá, abre-te: Mc 7.34.†\n (AS)"
   },
   "G2190": {
     "glosa_pt": "inimigo",
@@ -934,6 +1030,10 @@
   "G2198": {
     "glosa_pt": "viver",
     "definicao_pt": "ζάω, -ῶ,\n [na LXX principalmente para חיה (mais frequentemente part., ζῶν, inf., ζῆν, para חַי ;]\n   1. propriamente, viver, estar vivo (ver Sin., s.v. βίος; no cl. geralmente da vida animal, mas às vezes de plantas, como Arist., Eth. N, i, 7, 12): At 20.12; Rm 7.1-3; 1Co 7.39; Ap 19.20, al.; ἐν αὐτῷ ζῶμεν, At 17.28; ἐμοὶ τὸ ζῆν Χριστός, Fp 1.21; διὰ παντὸς τοῦ ζῆν (M, Pr., 215, 249), Hb 2.15; ὃ δὲ νῦν ζῶ ἐν σαρκί, Gl 2.20; ζῇ ἐν ἐμοὶ Χριστός, Gl 2.20; (ὁ) ζῶν, de Deus (אֵל חַי e expressões cognatas, Js 3.10; Os 2.1 (1.10), Is 37.4, al.; ver DCG, ii, 39a), Mt 16.16; Jo 6.57; Rm 9.26; 1Ts 1.9; Hb 3.12; Ap 7.2, al.; em expressão jurídica, ζῶ ἐγώ (חַי־אָנִי, Nm 14.21, al.), tão certo como eu vivo, Rm 14.11; ζῆν ἐπ᾽ ἄρτῳ, Mt 4.4, al.; ἐκ, 1Co 9.14; de voltar à vida, Mc 16.[11], Rm 6.10; 14.9; 2Co 13.4; oposto a νεκρός, Ap 1.18; 2.8; metaforicamente, Lc 15.32; ζῆν ἐκ νεκρῶν, Rm 6.13; da vida espiritual dos cristãos, Lc 10.28; Jo 5.25; Rm 1.17; 8.13; εἰς τ. αἰῶνα, Jo 6.51,58; σὺν Χριστῷ, 1Ts 5.10; ὄνομα ἔχεις ὅτι ζῇς, Ap 3.1.\n   2. Como às vezes no cl., = βιόω, viver, passar a vida: Lc 2.36; At 26.5; Rm 7.9; Cl 2.20; ἐν πίστει, Gl 2.20; ἐν τ. ἁμαρτίᾳ, Rm 6.2; εὐσεβῶς, 2Tm 3.12; ἀσώτως, Lc 15.13; com dativo (cl.), ἑαυτῳ (Field, Notes, 164), Rm 14.7; 2Co 5.15; τ. δικαιοσύνῃ, Lc 20.38; Rm 6.10,11 Gl 2.19; τ. Χριστῷ, 2Co 5.15; τ. θεῷ, 1Pe 2.24; πνεύματι, Gl 5.25; κατὰ σάρκα, Rm 8.12,13;\n   3. De coisas inanimadas, metaforicamente: ὕδωρ ζῶν (isto é, água de fonte, em oposição a água parada), em sentido espiritual, Jo 4.10,11; 7.38 (DCG, ii, 39s.): ἐλπὶς ζῶσα, 1Pe 1.3; ὁδὸς ζῶσα, Hb 10.20 (cf. ἀνα-, συν-ζάω; Cremer, 270, 721).\n (AS)"
+  },
+  "G2208": {
+    "glosa_pt": "zelote",
+    "definicao_pt": "Ζηλωτής\n Em FlJ, NT,\n um zelote, membro do partido judaico assim chamado: como sobrenome do apóstolo Simão, Lc 6.15; At 1.13.†\n (AS)"
   },
   "G2212": {
     "glosa_pt": "buscar, procurar",
@@ -963,6 +1063,10 @@
     "glosa_pt": "ter vindo, estar presente",
     "definicao_pt": "ἥκω\n [na LXX principalmente para בּוֹא ;]\nperf. com sentido de presente (daí imperfeito = mais-que-perf.), ter vindo, estar presente: Mt 24.50; Mc 8.3 (perf. tardio, ἧκα, ver Swete, in l; WH, App., 169), Lc 12.46; 15.27; Jo 8.42; Hb 10.7,9; 10.37, 1Jo  5.20, Ap 2.25; 3.3,9; 15.4; antes de ἀπό, com genitivo de lugar, Mt 8.11; Lc 13.29; ἐκ, Rm 11.26; id. antes de εἰς, Jo 4.47; μακρόθεν, Mc 8.3; ἐπί, com acusativo, Ap 3.3. Metafórico, do discipulado: Jo 6.37; de tempo e acontecimentos: absol., Mt 24.14; Jo 2.4; 2Pe 3.10; Ap 18.8; antes de ἐπί com acusativo de pessoa, Mt 23.36; Lc 19.43 (cf. ἀν-, καθ-ήκω).†\n (AS)"
   },
+  "G2241": {
+    "glosa_pt": "Eli",
+    "definicao_pt": "ἡλεί (Rec. ἠλί L, ἠλί; hebr. אֵל),\n Eli, meu Deus: Mt 27.46 (cf. ἐλωΐ).†\n (AS)"
+  },
   "G2243": {
     "glosa_pt": "Elias",
     "definicao_pt": "Ἡλείας (Rec. Ἡλίας; L Tr., Ἡίας; T, Ἡλείας; cf. WH, App., 155, Intr., § 408), -ου (-α, Lc 1.17, WH), ὁ (hebr. אֵלִיָּה,),\n Elias (3Rs 17.1-24, al.): Mt 11.14; 16.14; 17.3-4,10-12; 27.47,49; Mc 6.15; 8.28; 9.4-5,11-13; 15.35-36 Lc 1.17; 4.25-26; 9.8,19; 9.30,33; 9.54; Jo 1.21,25; Tg 5.17; ἐν Ἠ., na passagem a respeito de Elias, Rm 11.2.†\n (AS)"
@@ -978,6 +1082,10 @@
   "G2264H": {
     "glosa_pt": "Herodes",
     "definicao_pt": "Ἡρῴδης (Rec. -ώδης), -ου, ὁ\n Herodes;\n  1. Herodes, o Grande: Mt 2.1-23; At 23.35.\n   2. Herodes Antipas (ὁ τετραάρχης, Mt 14.1): Mt 14.1,3; 14.6; Mc 6.1-56; Mc 8.15; Lc 1.5; 3.1,19; 8.3; 9.7,9; 13.31,23; At 4.27; 13.1.\n   3. Herodes Agripa I: At 12.1,6; 12.11,19; 12.21 (cf. Ἀγρίππας (II)).†\n (AS)"
+  },
+  "G2265": {
+    "glosa_pt": "herodiano",
+    "definicao_pt": "Ἡρῳδιανοί (Rec. Ἡρω-), -ῶν, οἱ,\n herodianos, partidários de Herodes (cf. τὸυς τὰ Ἡρῴδου φρονοῦνιτας, FlJ, Ant., xiv, 15, 10): Mt 22.16; Mc 3.6; 12.13.†\n (AS)"
   },
   "G2268": {
     "glosa_pt": "Isaías",
@@ -1091,6 +1199,14 @@
     "glosa_pt": "suficiente",
     "definicao_pt": "ἱκανός, -ή, -όν\n (ἵκω, ἱκάνω, alcançar, atingir), [na LXX para דַּי, etc. ;]\n  1. de pessoas, suficiente, competente, apto: com inf., Mt 3.11; Mc 1.7; Lc 3.16; 1Co 15.9; 2Co 3.6; 2Tm 2.2; antes de πρός, 2Co 2.16; antes de ἵνα, Mt 8.8; Lc 7.6.\n   2. De coisas, em número, quantidade ou tamanho, suficiente, bastante, muito, muitos: absol., ἱκανοί, Lc 7.11 (WH, R, omitem) Lc 8.32; At 12.12; 14.21; 19.19; 1Co 11.30; ὄχλος ἱ., Mc 10.46; Lc 7.12; At 11.24,26; 19.26; κλαυθμός, At 20.37; ἀργύρια, Mt 28.12; λαμπάδες, At 20.8; λόγοι, Lc 23.9; φῶς, At 22.6; ἱ, ἐστιν (cf. לָכֶם רַב, LXX ἱκανούσθω, Dt 3.26), Lc 22.38; τὸ ἱ. ποιεῖν (lat. satisfacere; cf. Jr 48.30), Mc 15.15; τὸ ἱ. λαμβάνειν (lat. satis accipere; ver M, Pv 20.1-30 s.), At 17.9; de tempo, ἡμέραι ἱ., At 9.23,43; 18.18; 27.7; ἱ. χρόνος, Lc 8.27; At 8.11; 14.3; 27.9; pl., Lc 20.9; ἐκ χρόνων ἱ., Lc 23.8; ἀπὸ ἱ. ἐτῶν, Rm 15.23 (WH); ἐφ ̓ ἱκανόν (cf. 2Mc 8.25), At 20.11.†\n (AS)"
   },
+  "G2434": {
+    "glosa_pt": "propiciação",
+    "definicao_pt": "ἱλασμός, -οῦ\n (ἱλάσκομαι), [na LXX: Lv 25.9; Nm 5.8 (כִּפֻּר), Sl 130.4, Dn TH Dn 9.9 (סְלִיחָה), Am 8.14 (אַשְׁמָה), Ez 44.27 (חַטָּאָה), 1Cr 28.20; Eclo 18.20 A, 2Mc 3.33 * ;]\n  1. um apaziguamento (Plut.).\n   2. um meio de apaziguar, propiciação (Fílon; Nm, Ez, ll.cc.): 1Jo 2.2 Jo 4.10.\n   3. Na LXX também perdão (Sl, Dn TH, ll.cc.).†\n (AS)"
+  },
+  "G2435": {
+    "glosa_pt": "propiciatório, propiciação",
+    "definicao_pt": "ἱλαστήριος, -α, -ον\n (ἱλάσκομαι), [na LXX: 4Mc 17.22; neutro, Êx 25.16 (17) ss. Êx 31.7; 35.12; 37.6 ss., Lv 16.2,13 ss. Nm 7.89 (כַּפֹּרֶת), Ez 43.14,17; 43.20 (עֲזָרָה) Am 9.1 (sobre o original aqui, ver Deiss., BS, 127)* ;]\npropiciatório (μνῆμα, FlJ, Ant., xvi, 7, 1; θάνατος, 2Mac, l.c.): de Cristo, Rm 3.25; como subst., το ἱ. (sc. ἐπίθεμα, Êx 25.16-17, onde a palavra ocorre pela primeira vez na LXX e onde ἱ. ἐ. = כַּפֹּרֶת (ver em BDB, s.v.), em outros lugares traduzido simplesmente por τὸ ἱ; cf. Deiss., 124 ss.; Westc., He., in l), Hb 9.5.†\n (AS)"
+  },
   "G2440": {
     "glosa_pt": "veste, manto",
     "definicao_pt": "ἱμάτιον, -ου, τό\n (dim. de εἷμα, uma veste), [na LXX principalmente para בֶּגֶד também para שִׂמְלָה, שַׂלְמָה, etc. ;]\numa veste, mas no uso sempre (exceto no pl., ver abaixo) uma veste exterior, um manto, capa (lançada sobre o χιτών; ver Rutherford, NPhr., 22; DCG, i, 499a): Mt 9.16,20-21 Mc 2.21; 5.27-28,30 Jo 19.2; At 12.8, al.; oposto a χιτών, Mt 5.40; Lc 6.29; At 9.39; pl., vestes, roupas (isto é, a capa e a túnica), Mt 17.2; 26.65; 27.31,35; Mc 5.30; 15.20,24; Jo 19.23-24; Tg 5.2, al\n (AS)"
@@ -1203,6 +1319,14 @@
     "glosa_pt": "deixar para trás",
     "definicao_pt": "κατα-λείπω\n [na LXX principalmente para שָׁאַר, ni., hi., também para עָזַב, יָתַר, etc. ;]\n  1 1, deixar para trás, deixar: com acusativo de pessoa (de coisa), Mt 4.13; Mc 12.19,21; Lc 20.31; At 24.27; 25.14; Hb 11.27; de passar navegando por um lugar, At 21.3; part., καταλιπών, redundante (Dalman, Words, 21 s.), Mt 16.4; 21.17; pass., Jo 8.9; 1Ts 3.1; metaforicamente, εὐθεῖαν ὁδόν, 2Pe 2.15.\n   2. abandonar, desamparar: Mt 19.5; Mc 10.7\" (LXX) Mc 14.52; Lc 5.28; 15.4; At 6.2; Ef 5.31\" (LXX) .\n   3. deixar restar, reservar: com acusativo e inf., Lc 10.40; ἐμαυτῷ, Rm 11.4 (LXX); pass., Hb 4.1 (cf. ἐν-κατα-λείπω).†\n (AS)"
   },
+  "G2643": {
+    "glosa_pt": "reconciliação",
+    "definicao_pt": "κατ-αλλαγή, -ῆς, ἡ\n (καταλλάσσω), [na LXX: Is 9.5(4), 2Mc 5.20 * ;]\n  1. troca.\n   2. reconciliação: Rm 5.11; κ. κόσμου, Rm 11.15; διακονία τῆς κ., 2Co 5.18; λόγος τῆς κ., 2Co 5.19.†\n (AS)"
+  },
+  "G2665": {
+    "glosa_pt": "véu",
+    "definicao_pt": "κατα-πέτασμα, -τος, τό\n (= cl. παραπέτασμα) [na LXX principalmente para פֹּרֶכֶת (o véu do Santo dos Santos), Êx 26.31; Lv 21.23, al.; também para מָסָךְ (o véu exterior), Êx 35.12, Nm 3.26, al. (em outros lugares κάλυμμα) ;]\nno NT sempre o véu ou cortina interior do Templo (ou Tabernáculo): Mt 27.51; Mc 15.38; Lc 23.45; Hb 6.19; 9.3; figuradamente, ἡ σὰρξ αὐτοῦ Hb 10.20.†\n (AS)"
+  },
   "G2673": {
     "glosa_pt": "anular, tornar sem efeito",
     "definicao_pt": "κατ-αργέω, -ῶ\n (κατά, causativo, ἀργός = ἀ-εργός), [na LXX: 2Ed 4.21; 2Ed 4.23; 2Ed 5.5; 2Ed 6.8 (בְּטֵל)* ;]\ntornar ocioso ou inativo (χέρας, Eur., Phœn., 753): do solo ocupado por uma árvore infrutífera, Lc 13.7. Metafórico (inscrições), tornar inoperante ou inválido, ab-rogar, abolir: Rm 3.3,31; 1Co 1.28; 6.13; 13.11; 15.24; Gl 3.17; Ef 2.15; 2Ts 2.8; 2Tm 1.10; Hb 2.14; pass., Rm 4.14; 6.6; 1Co 2.6; 13.8; 13.10; 15.26; 2Co 3.7; 3.11-14 Gl 5.11; antes de ἀπό (de pessoas), ser separado, desobrigado ou desligado de, Rm 7.2,6; Gl 5.4.†\n (AS)"
@@ -1243,9 +1367,21 @@
     "glosa_pt": "ventre",
     "definicao_pt": "κοιλία, -ας, ἡ\n (κοῖλος, oco), [na LXX principalmente para בֶּטֶן, מֵעֶה, קֶרֶב, Dt 7.13; 2Rs 7.12; Gn 41.21, al.; também (Jó 3.11; 10.18; 31.15; 38.8) para רֶחֶם ;]\n  1. o ventre, a barriga (estômago ou intestinos, ou ambos): Mt 12.40; 15.17; Mc 7.19; Lc 15.16; Rm 16.18; 1Co 6.13; Fp 3.19; Ap 10.9-10.\n   2. (Como muitas vezes na LXX) o ventre materno: Lc 1.41-42,44; 2.21; 11.27; 23.29; Jo 3.4; ἐκ κ. μητρός (cf. Sl 22.11; Jó 1.21, al.), Mt 19.12; Lc 1.15; At 3.2; 14.8; Gl 1.15.\n   3. Metafórico (como hebr. בֶּטֶן, cf. Jó 15.35; Pv 20.27; Eclo 19.12), do coração: Jo 7.38.†\n (AS)"
   },
+  "G2842": {
+    "glosa_pt": "comunhão",
+    "definicao_pt": "κοινωνία, -ας, ἡ\n (κοινωνός), [na LXX: Lv 6.2 (יָד תְּשׂוּמֶת), Sb 8.18; 3Mc 4.6 * ;]\n  1. comunhão, participação em comum: At 2.42; 2Co 6.14; Fp 1.5; τ. υἱοῦ, 1Co 1.9; τ. αἵματος, σώματος Χρ., 1Co 10.10 : παθημάτων αὐτσῦ, Fp 3.10; τ. πνεύματος, 2Co 13.13; Fp 2.1; δεξιὰς κοινωνίας, Gl 2.9; τ. πίστεώς σου, Fm 6; antes de μετὰ: τ. πατρός, 1Jo 1.3 Jo 1.6; ἡμῶν, ἀλλήλων, 1Jo 1.3 Jo 1.7.\n   2. contribuição (como resultado da comunhão): Rm 15.26; 2Co 8.4; 9.13; Hb 13.6 (cf. art. Communion, DB, i, 460 ss.; MM, Exp., xv).†\n (AS)"
+  },
+  "G2878": {
+    "glosa_pt": "Corbã",
+    "definicao_pt": "κορβάν (Rec., T, -βᾶν), indecl. (hebr. קׇרְבָּן),\n uma oferta, uma dádiva oferecida a Deus: Mc 7.11 (cf. κορβανᾶς).†\n (AS)"
+  },
   "G2889": {
     "glosa_pt": "mundo",
     "definicao_pt": "κόσμος, -ου, ὁ\n [na LXX: Gn 2.1; Dt 4.19; 17.3; Is 24.21; 40.26 (צבא), Êx 33.5,6 Jr 2.32; 4.30; Ez 7.20; 16.11; 23.40 (עֲדִי), Is 61.10 (כְּלִי), al., Sb 2.24 e freq., Eclo 6.30, al ;]\n   1. ordem (Hom., Plat., al.).\n   2. ornamento, adorno, esp. de mulheres (Hom., al.): 1Pe 3.3.\n   3. Mais tarde, o mundo ou universo, como sistema ordenado (Plat., al.): At 17.24; Rm 4.13; 1Co 3.22; Fp 2.15; Hb 4.3, al.\n   4. Somente em escritores tardios, o mundo, isto é, a terra (= ἡ οἰκουμένη, cf. Mt 4.8 com Lc 4.5): Mt 4.8, Mc 16.[15], Cl 2.20; 1Tm 6.7, al.; daí, por meton.,\n  (a) dos habitantes humanos do mundo: Mt 5.14; 15.38; Mc 14.9; Jo 1.10; 4.42; 12.47; Rm 3.6; 1Co 4.13; 2Co 5.19; 2Pe 2.5, al.;\n   (b) de assuntos ou bens mundanos: Mt 16.26; Mc 8.36; Lc 9.25; 1Co 7.31; 1Jo 2.16, al.;\n   (c) em sentido ético, dos ímpios: Jo 7.7; 14.17,27 1Co 1.21; Tg 1.27; 1Jo 4.4, al.;\n   (d) metaforicamente: ὁ κ. τῆς ἀδικίας, Tg 3.6.\n SIN.: αἰών, ver esse verbete (cf . também Dalman, Words, 162ss.; Tr., Syn., §lix; Westc., nota adicional sobre Jo 1.10; DB, iv, 938ss.). (AS)"
+  },
+  "G2891": {
+    "glosa_pt": "levanta-te!",
+    "definicao_pt": "κούμ (Tr., txt., κοῦμ, Rec. κοῦμι) (imperat. masc. hebr., usado como interjeição, קוּם),\n cumi (levanta-te): Mc 5.41.†\n (AS)"
   },
   "G2896": {
     "glosa_pt": "clamar, gritar",
@@ -1266,6 +1402,10 @@
   "G2920": {
     "glosa_pt": "juízo, julgamento",
     "definicao_pt": "κρίσις, -εως, ἡ\n (κρίνω), [na LXX principalmente para מִשְׁפָּט, também para רִיב, etc. ;]\n  1. uma separação, seleção (Arist., al.)\n   2. uma decisão, juízo (cl.): Jo 8.16; 1Tm 5.24; 2Pe 2.11, Jd 9; κ. κρίνειν, Jo 7.24; em sentido forense, At 8.33 (LXX) (ver Page, in l); esp. do juízo divino, Jo 3.19; 5.24,27; 5.29-30; 12.31; 16.8,11; 2Ts 1.5; Hb 10.27; Tg 2.13; 5.12; 2Pe 2.4; Ap 18.10; pl., Ap 16.7; 19.2; do juízo final, Mt 10.15; 11.22,24; 12.36,41-42 Lc 10.14; 11.31-32; Hb 9.27; 2Pe 2.9; 3.7; 1Jo 4.17, Jd 6, 15; τῆς γεέννης, Mt 23.33.\n   3. Por meton. (como na LXX para מִשְׁפָּט, Is 5.7, al.; דִּישׁוֹן, Dn 7.10), do padrão do juízo, direito, justiça: Mt 12.18,20 (LXX, Is 42.43) Is 23.23, Lc 11.42; do tribunal (uma corte local), Mt 5.21-22†\n (AS)"
+  },
+  "G2960": {
+    "glosa_pt": "do Senhor",
+    "definicao_pt": "κυριακός, -ή, -όν\n (κύριος), [na LXX: κ. φωνη (Συριακή φ., R), 2Mc 15.36 A * ;]\n  1. como frequentemente em inscrições (LS, s.v.; Deiss., BS, 217 s.), do senhor ou amo, imperial.\n   2. do Senhor (isto é, Cristo): δεῖπνον, 1Co 11.20; ἡμέρα, Ap 1.10. (cf. λόγια κ., Papias, Eus., HE, iii, 39, 1; γραφαὶ κ., Clem. Alex., etc.; para o uso ecles., cf. Soph., Lex., s.v.)†\n (AS)"
   },
   "G2962G": {
     "glosa_pt": "senhor: Deus",
@@ -1331,6 +1471,10 @@
     "glosa_pt": "soltar, desatar",
     "definicao_pt": "λύω\n [na LXX para פָּתַח, נָתַר hi., etc. ;]\n  1. soltar, desatar, libertar: de coisas, Mc 1.7; Lc 3.16, al.; de animais, Mt 21.2; Lc 13.15, al.; de pessoas, Jo 11.44; At 22.30; de Satanás, Ap 20.3,7; metaforicamente, do laço matrimonial, 1Co 7.27; de um enfermo, Lc 13.16; de libertação do pecado, Ap 1.5, WH, R, txt. (ver: λούω).\n   2. Resolver um todo em suas partes, afrouxar, dissolver, desfazer, destruir: Jo 2.19; At 27.41; Ap 5.2; metaforicamente, 2Pe 3.11; de uma assembleia, despedir: At 13.43; τ. μεσότοιχον τ. φραγμοῦ, Ef 2.14; τ. στοιχεῖα, 2Pe 3.10; οὐρανοί, 2Pe 3.12; τ. ἔργα τ. διαβόλου, 1Jo 3.8; τ. ὠδῖνας τ. θανάτου, At 2.24; de leis, etc., quebrar, anular, cancelar (MM, xvi): ἐντολήν, Mt 5.19; τ. νόμον, Jo 7.23; τ. σάββατον, Jo 5.18; τ. γραφήν, Jo 10.35.\n (cf. ἀνα-, ἀπο-, δια-, ἐκ-, ἐπι-, κατα-, παρα-λύω.)\n (AS)"
   },
+  "G3097": {
+    "glosa_pt": "mago",
+    "definicao_pt": "μάγος, -ου, ὁ\n [na LXX para אַשָּׁף, Dn LXX TH Dn 2.2,10, al. (cf. chefe dos magos, Jr 39.3,13) ;]\n  1. um dos Μάγοι, uma tribo meda (Hdt.).\n   2. um mago, membro de uma casta sagrada, originalmente meda, que parece ter-se conformado à religião persa, embora conservando algumas de suas antigas crenças (ver DB, I vol., 565 s.; DB, iii, 203 ss.): Mt 2.1,7; 2.16\n   3. um feiticeiro, mago: At 13.6,8 (cf. Sb 17.7; At 8.9; ?At 8.1).†\n (AS)"
+  },
   "G3101": {
     "glosa_pt": "discípulo",
     "definicao_pt": "μαθητής, -οῦ, ὁ (μανθάνω),\n [na LXX somente como leitura secundária (A) em Jr 13.21; 20.11 26(46).9 * ;]\num discípulo: oposto a διδάσκαλος, Mt 10.24; Lc 6.40; Ἰωάννου, Mt 9.14; Lc 7.18; Jo 3.25; τ. Φαρισσίων, Mt 22.16; Mc 2.18; Lc 5.33; Μωυσέως, Jo 9.28; Ἰησοῦ, Lc 6.17; 7.11; 19.37; Jo 6.66; 7.3; 19.38; esp. os doze, Mt 10.1; 11.1; Mc 7.17; Lc 8.9, Jo 2.2, al.; mais tarde, dos cristãos em geral, At 6.1,2 7; 9.19, al.; τ. κυρίου, At 9.1.\n (AS)"
@@ -1347,9 +1491,21 @@
     "glosa_pt": "mais: antes, de preferência",
     "definicao_pt": "μάλα\n adv., [na LXX para אֲבָל, 3Rs 1.43, Dn LXX 10.21, al.; compar. para מ, Nm 13.32 (31), al.; μᾶλλον ἠ (מ), Gn 19.9, al.; superlat., 2Mc 8.7; 4Mc 4.22; 12.9; 15.4 ;]\n  I. Pos., muito, muitíssimo, extremamente (cl.; LXX como acima; no NT o seu lugar é ocupado por λίαν, σφόδρα, etc.).\n   II. Compar., μᾶλλον.\n   1. De aumento, mais; com palavras qualificativas: πολλῷ, Mc 10.48; Lc 18.39; Rm 5.15,17; Fp 2.12, al.; πόσῳ, Lc 12.24; Rm 11.12, al.; τοσούτῳ . . . ὅσῳ, Hb 10.25.\n   2. De comparação, tanto mais: Lc 5.15; Jo 5.18; At 5.14; 1Ts 4.1,10; 2Pe 1.10; ἔτι μ. καὶ μ., Fp 1.9; com compar., Mc 7.36; 2Co 7.13; πολλῴ μ. κρεῖσον, Fp 1.23; μ. διαφέρειν, com genitivo, Mt 6.26; μ. ἤ, Mt 18.13; com genitivo, 1Co 14.18; como perífrase do compar., At 20.35; 1Co 9.15; Gl 4.27; μ. δέ (EV, sim, antes), Rm 8.34.\n   3. De preferência, antes, de preferência, mais depressa: com palavras qualificativas, πολλῷ, Mt 6.30, al.; πολύ, Hb 12.25; πόσῳ, Mt 7.11, al.; em pergunta, οὐ μ., 1Co 9.12; depois de neg., Mt 10.6, al.; θέλω (εὐδοκῶ) μ., 1Co 14.5; 2Co 5.8; ζηλῶ, 1Co 14.1; com subst., τ. σκότος ἢ τ. φῶς, Jo 3.19; μ. δέ, Gl 4.9.\n   III. Superl., μάλιστα\n, o mais, mais que tudo, acima de tudo: At 20.38; 25.26; Gl 6.10; Fp 4.22; 1Tm 4.10; 5.8,17; 2Tm 4.13; Tt 1.10, Fm 16, 2Pe 2.10; μ. γνώστης, At 26.3\n (AS)"
   },
+  "G3126": {
+    "glosa_pt": "riqueza, Mamom",
+    "definicao_pt": "μαμωνᾶς (Rec. μαμμ-), -ᾶ (Bl., § 7, 4), ό (aram. מָמוֺנָא),\n mamom, riquezas: Mt 6.24; Lc 16.9,11; 16.13.†\n (AS)"
+  },
   "G3129": {
     "glosa_pt": "aprender",
     "definicao_pt": "μανθάνω\n [na LXX principalmente para לָמַד ;]\n  1. aprender, esp. por indagação: absol., 1Co 14.31; 1Tm 2.11; 2Tm 3.7; com acusativo de coisa, Jo 7.15 (sc. αὐτά), Rm 16.17; 1Co 14.35; Fp 4.9; 2Tm 3.14; Ap 14.3; antes de pergunta indireta, Mt 9.13; Χριστόν, Ef 4.20 (ICC, in l); antes de ἀπό, com genitivo de coisa, Mt 24.32; Mc 13.28; ἀπό, com genitivo de pessoa, Mt 11.29; Cl 1.7; παρά, com genitivo de pessoa, 2Tm 3.14; ἐν, com dativo de pessoa, 1Co 4.6; aoristo \"pontual\" (M, Pr., 117), averiguar, antes de ὅτι, At 23.27; com acusativo antes de ἀπό, Gl 3.2.\n   2. aprender pelo uso e pela prática, adquirir o hábito de, acostumar-se a: com inf. (Bl., § 69, 4), 1Tm 5.4; Tt 3.14; id. com nom. no pred. (Bl., § 72, 1), Fp 4.11; com acusativo de coisa antes de ἀπό, Hb 5.8; ἀργαὶ μανθάνουσιν (EV, aprendem a ser ociosas; Bl., § 73, 5; Field, Notes, 210), 1Tm 5.13.†\n (AS)"
+  },
+  "G3131": {
+    "glosa_pt": "maná",
+    "definicao_pt": "μάννα, τό ,\n (em FlJ, também ἡ),\nindecl.\n [na LXX: τὸ μάν, Êx 16.31 ss., em outros lugares τ. μάννα, Nm 11.6 ss., al. (מָן, aram. מַנָּא) ;]\nmaná: Jo 6.31,49; Hb 9.4; simb., Ap 2.17.†\n (AS)"
+  },
+  "G3134": {
+    "glosa_pt": "Vem, Senhor!",
+    "definicao_pt": "μαρὰν ἀθά (Rec. μαραναθά; aram.: sobre a forma original ver Dalman, Gr., § 41, 1; 74, 3; Words, 328),\n Maranata, isto é, o Senhor vem (mas ver Dalman, ll. cc.; Field, Notes, 180; ICC, in l): 1Co 16.22.†\n (AS)"
   },
   "G3137G": {
     "glosa_pt": "Maria",
@@ -1402,6 +1558,10 @@
   "G3319": {
     "glosa_pt": "meio",
     "definicao_pt": "μέσος, -η, -ον\n [na LXX principalmente para תָּוֶךְ ;]\ndo meio, no meio;\n   1. propriamente, como adj.: Lc 23.45; Jo 19.18; At 1.18; com genitivo pl., Lc 22.55; Jo 1.26; genitivo temp. (Bl., § 36, 13), μέσης νυκτός, Mt 25.6; μ. ἡμέρας, At 26.13.\n   2. Em locuções adverbiais, neutro, μέσον, τὸ μ., como subst.: ἀνὰ μέσον, com genitivo, entre (cl.; na LXX: Gn 1.4, al.), elipticamente (mas ver M, Pr., 99), 1Co 6.5; = ἐν μ., entre, no meio de (Bl., § 39, 2; 40, 8; cf. na LXX: Js 19.1; Eclo 27.2), Mt 13.25; Mc 7.31; Ap 7.17; διὰ μέσου, com genitivo, Lc 4.30; διὰ μέσον (Rec. -ου, ver Bl., § 42, 1), entre, Lc 17.11 (ICC, in l); εἰς τὸ μ. (ver: εἰς), Mc 3.3; Lc 4.35; 5.19; 6.8; Jo 20.19,26; εἰς μ., Mc 14.60; ἐν τῷ μ., Mt 14.6; ἐν μ., Js 8.3,9; At 4.7; com genitivo de lugar, Mc 6.47; Lc 21.21; 22.55; At 17.22; Hb 2.12\" (LXX), Ap 4.6; 5.6; 22.2. com genitivo pl., Mt 10.16; 18.2,20; Mc 9.36; Lc 2.46; 8.7; 10.3; 22.27; 24.36; At 1.15; 2.22; 27.21; 1Ts 2.7; Ap 1.13; 2.1; 5.6; 6.6; κατὰ μέσον τ. νυκτός, At 27.27 (Bl., § 47, 6); ἐκ τοῦ μ. (Lft., in l; Deiss., BS, 252 s.), Cl 2.14; ἐκ μ.., 2Ts 2.7; ἐκ τοῦ μ., com genitivo, Mt 13.49; At 17.33; 23.10; 1Co 5.2; 2Co 6.17.\n   3. Neutro, μέσον, adverbialmente, com genitivo, no meio de, Mt 14.24 (WH, txt., R, mg., de outro modo), Fp 2.15 (διὰ μέσου­ver acima-também Jo 8.50, R, mg.).†\n (AS)"
+  },
+  "G3323": {
+    "glosa_pt": "Messias",
+    "definicao_pt": "Μεσσίας, -ου, ὁ (aram. מְשִׁיחָא = hebr. מָשִׁיחַ = Χριστός, ver esse verbete),\n Messias: Jo 1.42; 4.22.†\n (AS)"
   },
   "G3326": {
     "glosa_pt": "com/depois de",
@@ -1491,9 +1651,17 @@
     "glosa_pt": "nuvem",
     "definicao_pt": "νεφέλη, -ης, ἡ\n (νέφος), [na LXX principalmente para עָנָן, também para עָב, etc. ;]\numa nuvem (única e específica, em oposição a νεφος, uma grande massa indefinida de vapor): Mt 17.5; 24.30; 26.64; Mc 9.7; 13.26; 14.62; Lc 9.34-35; 12.54; 21.37; At 1.9; 1Ts 4.17, Jd 12, Ap 1.7; 10.1; 11.12; 14.14-16; da coluna de nuvem no deserto (Êx 14.19-20; Sl 105.39, al.): 1Co 10.1-2.†\n (AS)"
   },
+  "G3521": {
+    "glosa_pt": "jejum",
+    "definicao_pt": "νηστεία, -ας, ἡ\n (νηστεύω), [na LXX para צוֹם ;]\no jejuar, um jejum;\n   (a) de abstinência voluntária de alimento: Mt 17.21 (WH, R, txt., om.), Mc 9.29 (WH, txt., R, txt., om.), Lc 2.37; At 14.23; do Dia da Expiação, At 27.9;\n   (b) de abstinência involuntária: 2Co 6.5; 11.27.†\n SIN.: ἀσιτία, ver esse verbete  (AS)"
+  },
   "G3528": {
     "glosa_pt": "vencer",
     "definicao_pt": "νικἀω, -ῶ\n (νίκη), [na LXX: Sl 51.4 (זָכָה), Pv 6.25 frequentemente (חָמַד); em 4Mac ;]\nvencer, prevalecer: absol., de Cristo, Ap 3.21; 6.2; com inf., Ap 5.5; dos cristãos, Ap 2.7,11; 2.17,26; 3.5,12; 3.21; 21.7; antes de ἐκ (RV, sair vitorioso de), Ap 15.2; como termo jurídico (cl.), Rm 3.4 (LXX); com acusativo de pessoa, Lc 11.22; Ap 11.7; 13.7 ([WH], R, mg., om.); de Cristo, Jo 16.33 (τ. κόσμον), Ap 17.14; dos cristãos, 1Jo 4.4; τ. πονηρόν, 1Jo 2.13-14; αὐτόν (ref. a ὁ κατήγωρ, 1Jo 2.10), Ap 12.11; com acusativo de coisa, τὸν κόσμον, Jo 16.33; 1Jo 5.4-5; τὸ κακόν, Rm 12.21; pass., μὴ νικῶ ὑπὸ τ. κακοῦ, ib. (cf. ὑπερ-νικάω).†\n (AS)"
+  },
+  "G3531": {
+    "glosa_pt": "nicolaíta",
+    "definicao_pt": "Νικολαΐτης, -αυ, ὁ\n um nicolaíta: pl., Ap 2.6, 15.†\n (AS)"
   },
   "G3551": {
     "glosa_pt": "lei",
@@ -1695,6 +1863,10 @@
     "glosa_pt": "criança, servo",
     "definicao_pt": "παῖς, genitivo, παιδός, ὁ, ἡ\n [na LXX principalmente para עֶבֶד, também para נַעַר, נַעֲרָה, etc. ;]\n  1. uma criança, menino, jovem, donzela: ὁ π., Mt 17.18; Lc 2.43; 9.42; At 20.12; ἡ π. Lc 8.51,54 (sobre o fem. com artigo em interpelação, ver M, Pr., 70 s., 235; Bl., § 33, 4); pl., Mt 2.16; 21.15; de filiação, com genitivo, Jo 4.51\n   2. Como hebr. עֶבֶד, lat. puer, fr. garçon, ingl. boy (Ésquilo, Aristóf., Xen., al.), servo, escravo, criado: Mt 8.6,8; 8.13 Lc 7.7; 12.45; 15.26; em escritores tardios (Diod., LXX: Gn 41.37, al.), do assistente ou ministro de um rei : Mt 14.2; assim (= hebr. יְהוָֹה עֶבֶד) π. τ. θεοῦ (Sl 69.18; Is 41.8; Sb 2.13, al.), de Israel, Lc 1.54; de Davi, Lc 1.69; At 4.25; de Jesus (mas ver Dalman, Words, 277 s.), Mt 12.18 (LXX), At 3.13,26; 4.27, 30.†\n SIN.:\n  1. τέκνον, filho, com ênfase na filiação e na consequente comunhão de natureza; υἱός, filho, com ênfase na posição privilegiada de herdeiro; π. refere-se tanto à idade como à filiação, mas com ênfase na primeira. Cf. também (παιδάριον), (παιδίον), (παιδίσκη), e ver Westc. sobre 1Jo 3.1.\n   2. ver: θεράπων, e cf. Thackeray, Gr., 7 s\n (AS)"
   },
+  "G3824": {
+    "glosa_pt": "regeneração",
+    "definicao_pt": "παλινγενεσία (Rec. παλιγγ-), -ας, ἡ\n (πάλιν, γενεσις),\nnovo nascimento, renovação, restauração, regeneração;\n   (a) de pessoas (Plut., Fílon, al.), da regeneração espiritual, διὰ λουτροῦ παλινγενεστίας (genitivo atrib., ver Ellic., in l), Tt 3.5;\n   (b) do mundo, como nos estoicos, no Apocalipse judaico, al. (ver Dalman, Words, 177 ss.), Mt 19.28.†\n (AS)"
+  },
   "G3825": {
     "glosa_pt": "de novo",
     "definicao_pt": "πάλιν, adv.,\n [na LXX para שׁוּב, etc. ;]\n   1. de lugar, de volta, para trás (LS, s.v.).\n   2. De tempo, de novo, outra vez, mais uma vez: Mt 4.8; Mc 2.13; Lc 23.20; Jo 1.35 (e freq.), At 17.32; Rm 11.23; Gl 1.9; Hb 1.6, al; pleonasticamente, π. ἀνακάμπτειν, At 18.21; ὑποστρέφειν, Gl 1.17; εἰς τὸ π., 2Co 13.2; π. ἐκ τρίτου (Bl., §81, 4), Mt 26.44; ἐκ δευτέρου, Mt 26.42; At 10.15; π. δεῦτερον, Jo 4.54; 21.16; π. ἄνωθεν ( Sb 19.6), Gl 4.9.\n   3. Retoricamente, de novo;\n  (a) além disso, ademais: Mt 5.33; Lc 13.20; Jo 12.39, al.;\n   (b) por sua vez, por outro lado (Sóf.; LXX: Sb 13.8; 16.23, al.): Lc 6.43; 1Co 12.21; 2Co 10.7; 1Jo 2.8.\n (AS)"
@@ -1730,6 +1902,10 @@
   "G3874": {
     "glosa_pt": "consolação, exortação",
     "definicao_pt": "παρά-κλησις, -εως, ἡ\n (παρακαλέω), [na LXX : Jó 21.2; Sl 94.19; Os 13.14; Na 3.7; Is 57.18; 66.11; Jr 16.7 (נָחַם, suas partes e derivados), Jr 38.9 (תַּחֲנוּן), Is 28.29; 30.7; 1Mc 10.24 1Mac 12.9, 2Mc 7.24 2Mac 15.11 * ;]\n  1. um chamar em auxílio, convocação (Tuc.), daí, apelo, súplica (Estrab., Plut., al., 1Mc 10.24; cf. Lft., Notes, 20) : 2Co 8.4.\n   2. exortação, encorajamento: At 15.31; Rm 12.8; 1Co 14.3; 2Co 8.17; Fp 2.1; 1Ts 2.3; 1Tm 4.13; Hb 12.5; λόγος (τῆς) π., At 13.15; Hb 13.22; υἱὸς π., At 4.36.\n   3. consolação, conforto (Fálaris, LXX) : Lc 6.24; At 9.31; 2Co 1.4-7; 7.4; 7.7; 7.13; 2Ts 2.16, Fm 7; τ. γραφῶν, Rm 15.4; θεὸς τῆς π., Rm 15.5; 2Co 1.3; π. τοῦ Ἰσραήλ (ver Dalman, Words, 109 s.), Lc\n (AS)"
+  },
+  "G3875": {
+    "glosa_pt": "consolador, advogado",
+    "definicao_pt": "παρά-κλητος, -ον\n (παρακαλεω), [em Áq., Teod.: Jó 16.2 * ;]\nchamado em auxílio de alguém em uma causa judicial (Dião Cássio); daí, mais frequentemente como subst., ὁ π., um advogado, defensor, intercessor (Dem., al.; assim na literatura rabínica, פְּרַקְלִיטָא), \"um amigo do acusado, chamado para falar do seu caráter ou, de outro modo, despertar simpatia em seu favor\" (Field, Notes, 102). No NT, especificamente, ὁ π.,\n   (a) de Cristo, 1Jo 2.1 (ver ICC, Jo. Epp., 23 ss.);\n   (b) do Espírito Santo (AV, consolador; mas ver op. cit.), Jo 14.16,26; 15.26; 16.7 (cf. também Abbott, Essays, 86, 97; Deiss., LAE, 339 s.; MM, xviii; Westc., Jo., ii, 188)\n (AS)"
   },
   "G3880": {
     "glosa_pt": "tomar, receber",
@@ -1783,6 +1959,14 @@
     "glosa_pt": "ter fome",
     "definicao_pt": "πεινάω, -ῶ\n [na LXX principalmente para = רָעֵב ;]\nter fome, estar faminto: Mt 4.2; 12.1,3; 21.18; 25.35,37; 25.42,44; Mc 2.25; 11.12; Lc 1.53; 4.2; 6.3; Rm 12.20\" (LXX), 1Co 4.11; 11.21; 11.34 Fp 4.12; Ap 7.16; metaforicamente, Mt 5.6; Lc 6.21,25; Jo 6.35.†\n (AS)"
   },
+  "G3986G": {
+    "glosa_pt": "tentação/provação: tentação",
+    "definicao_pt": "πειρασμός, -οῦ, ὁ\n (πειράζω), [na LXX para מַסָּה, עִנְיָן ;]\n  1. = πεῖρα, uma experiência (Diosc.).\n   2. uma prova, de propósito e efeito éticos, seja bom, seja mau (ver Hort sobre Tg 1.13)\n   (a) em sentido bom ou neutro: Gl 4.14; Tg 1.12; 1Pe 4.12; esp. de aflições enviadas por Deus  (Dt 7.19; Eclo 21.1-28, al.): 2Pe 2.9; Ap 3.10; pl., Lc 22.28; At 20.19; Tg 1.2; 1Pe 1.6;\n   (b) de prova considerada como algo que leva ao pecado, tentação: Lc 8.13; 1Co 10.13; 1Tm 6.9; da tentação de Jesus pelo diabo, Lc 4.13; εἰσφέρειν (ἔρχεσθαι, εἰσέρχ-) εἰς π., Mt 6.13; 26.41; Mc 14.38; Lc 11.4; 22.40,46;\n   (c) do pôr Deus à prova ou do desafio a Deus por parte do homem (ver: πειράζω, 3, c) : Hb 3.8 (LXX: Sl 95.9, onde κατα τ. ἡμέραν πειρασμοῦ = מַסָּה o dia de Massá).†\n SIN.: δοκίμιον  (AS)"
+  },
+  "G3986H": {
+    "glosa_pt": "tentação/provação: provação",
+    "definicao_pt": "πειρασμός, -οῦ, ὁ\n (πειράζω), [na LXX para מַסָּה, עִנְיָן ;]\n  1. = πεῖρα, uma experiência (Diosc.).\n   2. uma prova, de propósito e efeito éticos, seja bom, seja mau (ver Hort sobre Tg 1.13)\n   (a) em sentido bom ou neutro: Gl 4.14; Tg 1.12; 1Pe 4.12; esp. de aflições enviadas por Deus  (Dt 7.19; Eclo 21.1-28, al.): 2Pe 2.9; Ap 3.10; pl., Lc 22.28; At 20.19; Tg 1.2; 1Pe 1.6;\n   (b) de prova considerada como algo que leva ao pecado, tentação: Lc 8.13; 1Co 10.13; 1Tm 6.9; da tentação de Jesus pelo diabo, Lc 4.13; εἰσφέρειν (ἔρχεσθαι, εἰσέρχ-) εἰς π., Mt 6.13; 26.41; Mc 14.38; Lc 11.4; 22.40,46;\n   (c) do pôr Deus à prova ou do desafio a Deus por parte do homem (ver: πειράζω, 3, c) : Hb 3.8 (LXX: Sl 95.9, onde κατα τ. ἡμέραν πειρασμοῦ = מַסָּה o dia de Massá).†\n SIN.: δοκίμιον  (AS)"
+  },
   "G3992": {
     "glosa_pt": "enviar",
     "definicao_pt": "πέμπω\n [na LXX principalmente para שָׁלַח ;]\nenviar;\n   (a) de pessoas: com acusativo, absol., Mt 22.7; Lc 7.19; Jo 1.22; 2Co 9.3, al.; part. antes de verbo, Mt 14.10; At 19.31, al.; part. antes de διά (= hebr. יָד;, 1Rs 16.20, al.), Mt 11.2 (cf. Ap 1.1); de mestres enviados por Deus, Jo 1.33; 4.34; Rm 8.3, al.; com acusativo e dativo, 1Co 4.17; Fp 2.19; antes de πρός, com acusativo, Lc 4.26; Jo 16.7, al.; antes de λέγων (cf. hebr. אָמַר שָׁלַח Gn 38.25, al.), Lc 7.6,19; antes de εἰς, com acusativo de lugar, Mt 2.8; Lc 15.15, al.; antes de εἰς (de propósito), Ef 6.22; Cl 4.8; 1Pe 2.14; com inf., Jo 1.33; 1Co 16.3; Ap 22.16;\n   (b) de coisas : Ap 11.10; antes de εἰς, Ap 1.11; id., de propósito, At 11.29; Fp 4.16; com dativo de pessoa, 2Ts 2.11; π. τ. δρέπανον σου (cf. εξαποστείλατε δρέπανα = מַגָּל שָׁלַח, Jl 3.13), Ap 14.15,18 (cf. ἀνα-, ἐκ-, μετα-, προ-, συν-πέμπω)\n SIN.: ἀποστέλλω, ver esse verbete  (AS)"
@@ -1790,6 +1974,10 @@
   "G4002": {
     "glosa_pt": "cinco",
     "definicao_pt": "πέντε\n indecl., οἱ, αἱ, τά,\n cinco: Mt 14.17, al\n (AS)"
+  },
+  "G4005": {
+    "glosa_pt": "Pentecostes",
+    "definicao_pt": "πεντηκοστός, -ή, -όν\n [na LXX para חֲמִישִׁי, חֲמִישִׁי, Lv 25.10-11; 4Rs 15.23; 15.27; 1Mc 4.1-61; 2Mc 14.4; ἡ π., Tb 2.1; 2Mc 12.32 * ;]\nquinquagésimo. Como subst., ἡ π.;\n   (a) (sc. μερίς), em Atenas, um imposto de dois por cento;\n   (b) (sc. ἡμέρα, isto é, o quinquagésimo dia depois da Páscoa), Pentecostes, a segunda das três grandes festas judaicas (Tb, 2Mac, ll. cc.; ἑορτὴ ἑβδομάδων, Dt 16.10, al.) : At 2.1; 20.16; 1Co 16.8.†\n (AS)"
   },
   "G4008": {
     "glosa_pt": "do outro lado, além",
@@ -1839,6 +2027,10 @@
     "glosa_pt": "fé",
     "definicao_pt": "πίστις, -εως, ἡ\n (πείθω), [na LXX principalmente para אֱמוּנָה ;]\n   1. em sentido ativo, fé, crença, confiança, no NT sempre da fé religiosa em Deus ou em Cristo ou nas coisas espirituais: Mt 8.10; Lc 5.20; At 14.9; Rm 1.8; 1Co 2.5; 2Co 1.24; 1Tm 1.5, al.; com genitivo obj., Mc 11.22; At 3.16; Rm 3.22; Gl 2.16; Ef 3.12; Tg 2.1, al.; com prep., ἐν, Rm 3.25; Gl 3.26; Ef 1.15; Cl 1.24; 1Tm 1.14; 3.13; 2Tm 1.13; 3.15; 2Pe 1.1; εἰς, At 20.21; 24.24; 26.18; Cl 2.5; 1Pe 1.21; πρός, 1Ts 1.8, Fm 5; ἐπί, com acusativo Hb 6.1; ἐν τῇ π. στήκειν (εἶναι, μένειν), 1Co 16.13; 1Co 13.5; 1Tm 2.15; ὑπακοὴ τῆς π., Rm 1.5; 16.26; ὁ ἐκ π., Rm 3.26; 4.16; Gl 3.12; διὰ (τῆς) π., Rm 3.30; Gl 2.16; Fp 3.9. Por meton., objetivamente, aquilo que é o objeto ou conteúdo da crença, a fé: At 6.7; 14.22; Gl 1.23; 3.23; 6.10; Fp 1.26,27 Jd 3, 20, e talvez também At 13.8; 16.5; Rm 1.5 e 16.26 (ver acima), 1Co 16.13; Cl 1.23; 2Ts 3.2 (Lft., Notes, 125), 1Tm 1.19; 3.9; 4.1,6; 5.8; 6.10,12; 2Tm 3.8; 4.7 Tt 1.4,13; 3.15; 1Pe 5.9.\n   2. Em sentido passivo,\n  (a) fidelidade, lealdade: Mt 23.23; Gl 5.22; ἡ π. τοῦ θεοῦ, Rm 3.3;\n   (b) objetivamente, fé empenhada, penhor de fidelidade: 1Tm 5.12. (Sobre os vários matizes de sentido em que a palavra é usada no NT, ver esp. ICC sobre Rm 1.17, pp. 31ss.; Lft., Ga., 154ss.; Stevens, Th. NT, 422, 515ss.; DB, i, 830ss.; Cremer, s.v.)\n (AS)"
   },
+  "G4102H": {
+    "glosa_pt": "fé: fidelidade",
+    "definicao_pt": "πίστις, -εως, ἡ\n (πείθω), [na LXX principalmente para אֱמוּנָה ;]\n   1. em sentido ativo, fé, crença, confiança, no NT sempre da fé religiosa em Deus ou em Cristo ou nas coisas espirituais: Mt 8.10; Lc 5.20; At 14.9; Rm 1.8; 1Co 2.5; 2Co 1.24; 1Tm 1.5, al.; com genitivo obj., Mc 11.22; At 3.16; Rm 3.22; Gl 2.16; Ef 3.12; Tg 2.1, al.; com prep., ἐν, Rm 3.25; Gl 3.26; Ef 1.15; Cl 1.24; 1Tm 1.14; 3.13; 2Tm 1.13; 3.15; 2Pe 1.1; εἰς, At 20.21; 24.24; 26.18; Cl 2.5; 1Pe 1.21; πρός, 1Ts 1.8, Fm 5; ἐπί, com acusativo Hb 6.1; ἐν τῇ π. στήκειν (εἶναι, μένειν), 1Co 16.13; 1Co 13.5; 1Tm 2.15; ὑπακοὴ τῆς π., Rm 1.5; 16.26; ὁ ἐκ π., Rm 3.26; 4.16; Gl 3.12; διὰ (τῆς) π., Rm 3.30; Gl 2.16; Fp 3.9. Por meton., objetivamente, aquilo que é o objeto ou conteúdo da crença, a fé: At 6.7; 14.22; Gl 1.23; 3.23; 6.10; Fp 1.26,27 Jd 3, 20, e talvez também At 13.8; 16.5; Rm 1.5 e 16.26 (ver acima), 1Co 16.13; Cl 1.23; 2Ts 3.2 (Lft., Notes, 125), 1Tm 1.19; 3.9; 4.1,6; 5.8; 6.10,12; 2Tm 3.8; 4.7 Tt 1.4,13; 3.15; 1Pe 5.9.\n   2. Em sentido passivo,\n  (a) fidelidade, lealdade: Mt 23.23; Gl 5.22; ἡ π. τοῦ θεοῦ, Rm 3.3;\n   (b) objetivamente, fé empenhada, penhor de fidelidade: 1Tm 5.12. (Sobre os vários matizes de sentido em que a palavra é usada no NT, ver esp. ICC sobre Rm 1.17, pp. 31ss.; Lft., Ga., 154ss.; Stevens, Th. NT, 422, 515ss.; DB, i, 830ss.; Cremer, s.v.)\n (AS)"
+  },
   "G4103": {
     "glosa_pt": "fiel",
     "definicao_pt": "πιστός, -ή, -όν\n (πείθω), [na LXX principalmente para אָמַן ;]\n  I. Pass., digno de confiança ou de crédito;\n   1. de pessoas, confiável, fiel : Mt 24.45; 25.21,23 Lc 12.42; At 16.15; 1Co 4.2; 4.17; 7.25; Ef 1.1; 6.21; Cl 1.2,7; 4.7,9; 1Tm 1.12; 2Tm 2.2; Hb 2.17; 3.2,5; 1Pe 5.12; Ap 2.13; 19.11; de Deus, 1Co 1.9; 10.13; 2Co 1.18; 1Ts 5.24; 2Ts 3.3; Hb 10.23; 11.11; 2Tm 2.13; 1Jo 1.9; 1Pe 4.19; antes de ἐν, Lc 16.10-12; 19.17; 1Tm 3.11; ἐπί, com acusativo, Mt 25.23; ἄχρι θανάτου, Ap 2.10; ὁ μάρτυς ὁ π., Ap 1.5; id. καὶ ἀληθινός, Ap 3.14.\n   2. De coisas, digno de confiança, seguro, certo: At 13.34; 1Tm 1.15; 3.1; 4.9; 2Tm 2.11; Tt 1.9; 3.8; Ap 21.5; 22.6.\n   II. At., que crê, que confia, que se apoia: At 16.1; 2Co 6.15; Gl 3.9; 1Tm 4.10; 5.16; 6.2; Tt 1.6; Ap 17.14; pl., At 10.45; 1Tm 4.3; 4.12; oposto a ἄπιστος, Jo 20.27; π. εἰς θεόν, 1Pe 1.21; π. ποιεῖν, 3Jo 5.\n (Sobre a dificuldade de escolher, em alguns casos, entre o sentido ativo e o passivo, ver Lft., Gal., 157.) †\n (AS)"
@@ -1879,6 +2071,10 @@
     "glosa_pt": "espírito/sopro: espírito",
     "definicao_pt": "πνεῦμα, -τος, τό,\n [na LXX principalmente e com muita frequência para רוּחַ ;]\n   1. do ar em movimento;\n  (a) vento: Jo 3.8; pl., Hb 1.7 (LXX);\n   (b) sopro, fôlego: π. ζωῆς, Ap 11.11; π. τοῦ στόματος, figuradamente, 2Ts 2.8 (cf. Sl 32 (33)6).\n   2. Do princípio vital, o espírito (Arist., Políb., al.): Lc 8.55; Jo 19.30; At 7.59, al.; oposto a σάρξ, Mt 26.41; Mc 14.38; 1Co 5.5, al.; a σῶμα, Rm 8.10; 1Co 6.17; 7.34; 1Pe 4.6; a ψυχή, Fp 1.27; Hb 4.12; τὸ π. καὶ ἡ ψ. καὶ τ. σῶμα, 1Ts 5.23 (M, Th., in l.); dativo, τῷ π., em espírito, Mc 2.8; 8.12; Jo 11.33; 13.21; At 18.25; Rm 12.11; 1Co 7.34; 1Pe 3.18, al.; do espírito humano de Cristo, Rm 1.4; 1Tm 3.16.\n   3. espírito, isto é, disposição de ânimo, índole, influência: Lc 1.17; Rm 8.15; 1Co 4.21, Gl 6.1, Ef 2.2; 2Tm 1.7; 1Jo 4.6, al.\n   4. Um ser incorpóreo, um espírito: Lc 24.37,39 At 23.8; π. ὁ θεός, Deus é espírito, Jo 4.24; πατὴρ τῶν π., Hb 12.9; de seres humanos desencarnados, Hb 12.23; 1Pe 3.19 (ICC, in l.; DB, iii, 795); de anjos. Hb 1.14; de demônios ou espíritos maus, Mt 8.16; Mc 9.20; Lc 9.39, al.; π. πύθυωνα, At 16.16; πνεύματα δαιμονίων, Ap 16.14; π. δαιμονίου ἀκαθάρτου, Lc 4.33; π. ἀσθενείας (Bl., §35, 5), Lc 13.11; π. ἀκάθαρτον, Mt 10.1; Mc 1.23; Lc 4.36; At 5.16; π. ἄλαλον (καὶ κωφόν), Mc 9.17,25; πονηρόν, Lc 7.21; At 19.12, al.\n   5. Do Espírito Santo, π. ἅγιον, τὸ ἅ. π., τὸ π. τὸ ἅ. τὸ π., π. (sendo o artigo, em regra, usado quando o Espírito é considerado como Pessoa ou Poder divino, e omitido quando a referência é a uma operação, influência ou dom do Espírito; ver WM, 151:5; Bl., §46, 7): sem artigo, Mt 1.18; 3.11,16; 4.1; Mc 1.8 (Swete, in l.), ib.10, Lc 1.15; Jo 7.39; At 19.2; Rm 5.5; 1Co 2.4, al.; com art., Mt 4.1; 12.31,32 Mc 1.10; 3.29; Lc 2.26; Jo 7.36; 14.26; At 4.31; 5.3; Rm 8.16, al.; (τὸ) π. (τοῦ) θεοῦ, Mt 3.16; Rm 8.9; Ef 3.16; 1Jo 4.2, al.; τὸ π. τ. πατρός, Mt 10.20; π. θεοῦ ζῶντος, 2Co 3.3; (τὸ) π. τοῦ κυρίου, Lc 4.18; At 5.9; 8.39; τὸ π. Ἰησοῦ, At 16.7; Χριστοῦ, Rm 8.9; Ἰησοῦ Χριστοῦ, Fp 1.19; τὸ π. τ. ἀληθείας, Jo 15.26; 16.13; 1Jo 4.6; λείγει (μαρτυρεῖ) τὸ π. (τὸ ἅγιον), At 21.11; 28.25; 1Tm 4.1; Hb 3.7; 10.15; Ap 14.13; antes de τ. ἐκκλησίαις,  Ap 2.7,11 17, 29; 3.6,12,22; ἐν τ. π., Lc 2.27; κατὰ πνεῦμα, Rm 8.4,5; ἐξ ὕδατος καὶ π., Jo 3.5, διὰ πνεύματος αἰωνίου, Hb 9.14; ἐν ἁγιασμῷ πνεύματος, 2Ts 2.13; 1Pe 1.2; ἓν π., 1Co 12.13; Ef 2.18; 4.4; ὁ δὲ κύριος τὸ π. ἐστιν, 2Co 3.17; daquilo que é efetuado ou governado pelo Espírito, oposto a γράμμα, Rm 2.29; 7.6; 2Co 3.6.\n SIN.: νοῦς, que no NT é contrastado com π. como \"a ação do entendimento no homem com a do impulso espiritual ou extático\" (DB, iv, 612); ψυχή - o termo usual na psicologia cl. - no NT, \"expressa o homem como separado de Deus, um indivíduo distinto, π. expressa o homem como alguém que recebe de Deus a sua vida\" (DB, 1-vol., 872). (AS)"
   },
+  "G4151H": {
+    "glosa_pt": "espírito/sopro: sopro",
+    "definicao_pt": "πνεῦμα, -τος, τό,\n [na LXX principalmente e com muita frequência para רוּחַ ;]\n   1. do ar em movimento;\n  (a) vento: Jo 3.8; pl., Hb 1.7 (LXX);\n   (b) sopro, fôlego: π. ζωῆς, Ap 11.11; π. τοῦ στόματος, figuradamente, 2Ts 2.8 (cf. Sl 32 (33)6).\n   2. Do princípio vital, o espírito (Arist., Políb., al.): Lc 8.55; Jo 19.30; At 7.59, al.; oposto a σάρξ, Mt 26.41; Mc 14.38; 1Co 5.5, al.; a σῶμα, Rm 8.10; 1Co 6.17; 7.34; 1Pe 4.6; a ψυχή, Fp 1.27; Hb 4.12; τὸ π. καὶ ἡ ψ. καὶ τ. σῶμα, 1Ts 5.23 (M, Th., in l.); dativo, τῷ π., em espírito, Mc 2.8; 8.12; Jo 11.33; 13.21; At 18.25; Rm 12.11; 1Co 7.34; 1Pe 3.18, al.; do espírito humano de Cristo, Rm 1.4; 1Tm 3.16.\n   3. espírito, isto é, disposição de ânimo, índole, influência: Lc 1.17; Rm 8.15; 1Co 4.21, Gl 6.1, Ef 2.2; 2Tm 1.7; 1Jo 4.6, al.\n   4. Um ser incorpóreo, um espírito: Lc 24.37,39 At 23.8; π. ὁ θεός, Deus é espírito, Jo 4.24; πατὴρ τῶν π., Hb 12.9; de seres humanos desencarnados, Hb 12.23; 1Pe 3.19 (ICC, in l.; DB, iii, 795); de anjos. Hb 1.14; de demônios ou espíritos maus, Mt 8.16; Mc 9.20; Lc 9.39, al.; π. πύθυωνα, At 16.16; πνεύματα δαιμονίων, Ap 16.14; π. δαιμονίου ἀκαθάρτου, Lc 4.33; π. ἀσθενείας (Bl., §35, 5), Lc 13.11; π. ἀκάθαρτον, Mt 10.1; Mc 1.23; Lc 4.36; At 5.16; π. ἄλαλον (καὶ κωφόν), Mc 9.17,25; πονηρόν, Lc 7.21; At 19.12, al.\n   5. Do Espírito Santo, π. ἅγιον, τὸ ἅ. π., τὸ π. τὸ ἅ. τὸ π., π. (sendo o artigo, em regra, usado quando o Espírito é considerado como Pessoa ou Poder divino, e omitido quando a referência é a uma operação, influência ou dom do Espírito; ver WM, 151:5; Bl., §46, 7): sem artigo, Mt 1.18; 3.11,16; 4.1; Mc 1.8 (Swete, in l.), ib.10, Lc 1.15; Jo 7.39; At 19.2; Rm 5.5; 1Co 2.4, al.; com art., Mt 4.1; 12.31,32 Mc 1.10; 3.29; Lc 2.26; Jo 7.36; 14.26; At 4.31; 5.3; Rm 8.16, al.; (τὸ) π. (τοῦ) θεοῦ, Mt 3.16; Rm 8.9; Ef 3.16; 1Jo 4.2, al.; τὸ π. τ. πατρός, Mt 10.20; π. θεοῦ ζῶντος, 2Co 3.3; (τὸ) π. τοῦ κυρίου, Lc 4.18; At 5.9; 8.39; τὸ π. Ἰησοῦ, At 16.7; Χριστοῦ, Rm 8.9; Ἰησοῦ Χριστοῦ, Fp 1.19; τὸ π. τ. ἀληθείας, Jo 15.26; 16.13; 1Jo 4.6; λείγει (μαρτυρεῖ) τὸ π. (τὸ ἅγιον), At 21.11; 28.25; 1Tm 4.1; Hb 3.7; 10.15; Ap 14.13; antes de τ. ἐκκλησίαις,  Ap 2.7,11 17, 29; 3.6,12,22; ἐν τ. π., Lc 2.27; κατὰ πνεῦμα, Rm 8.4,5; ἐξ ὕδατος καὶ π., Jo 3.5, διὰ πνεύματος αἰωνίου, Hb 9.14; ἐν ἁγιασμῷ πνεύματος, 2Ts 2.13; 1Pe 1.2; ἓν π., 1Co 12.13; Ef 2.18; 4.4; ὁ δὲ κύριος τὸ π. ἐστιν, 2Co 3.17; daquilo que é efetuado ou governado pelo Espírito, oposto a γράμμα, Rm 2.29; 7.6; 2Co 3.6.\n SIN.: νοῦς, que no NT é contrastado com π. como \"a ação do entendimento no homem com a do impulso espiritual ou extático\" (DB, iv, 612); ψυχή - o termo usual na psicologia cl. - no NT, \"expressa o homem como separado de Deus, um indivíduo distinto, π. expressa o homem como alguém que recebe de Deus a sua vida\" (DB, 1-vol., 872). (AS)"
+  },
   "G4152": {
     "glosa_pt": "espiritual",
     "definicao_pt": "πνευματικός, -ή, -όν\n (πνεῦμα),\n  1. do vento, do ar ou do sopro, ou causado por eles (Arist., al.).\n   2. espiritual (oposto a σωματικός, Plut.);\n   (a) de seres criados : τὰ π. (RV, as hostes espirituais), Ef 6.12; daquilo que se relaciona com o espírito humano, oposto a ψυχικός, 1Co 15.44; 15.46;\n   (b) daquilo que pertence ao Espírito divino ou é movido por ele;\n   α de pessoas : 1Co 2.15; 3.1; 14.37; Gl 6.1; οἶκος π., figuradamente, 1Pe 2.5;\n   β de coisas : Rm 1.11; 7.14; 1Co 2.13; 10.3-4; 12.1; 14.1; Ef 1.3; 5.19; Cl 1.9; 3.16; 1Pe 2.5; oposto a τ. σαρκικά, Rm 15.27; 1Co 9.11.†\n SIN.: ψυχικός, ver esse verbete, e cf. DB, ii, 410, iv, 612  (AS)"
@@ -1890,6 +2086,10 @@
   "G4160G": {
     "glosa_pt": "fazer: praticar",
     "definicao_pt": "ποιέω, -ῶ,\n [na LXX para grande variedade de palavras, mas principalmente para עשׂה ;]\n   1. fazer, produzir, criar, causar: com acusativo de coisa, Mt 17.4; Mc 9.5; Jo 9.11; At 9.39; Rm 9.20, al.; de Deus como Criador (também com acusativo de pessoa), Mt 19.4; Mc 10.6; Lc 11.40; At 4.24; Hb 1.2, al.; como hebr. עשׂה, absol. = ἐργάζομαι, trabalhar, Mt 20.12 (cf. Rt 2.19; assim AV, mas ver abaixo), Ap 13.5, R, mg. (mas ver abaixo); σκάνδαλα, Rm 16.17; εἰρεήνην, Ef 2.15; Tg 3.18; ἐπίστασιν, At 24.12; συστροφήν, At 23.12; com acusativo de coisa e dativo de pessoa, Lc 1.68; At 15.3; com substantivos que expressam ação ou a sua realização, formando perífrase do verbo cognato: ὁδόν π. (cl. ὁ ποιεῖσθαι), prosseguir, avançar, Mc 2.23; πόλεμον, Ap 11.7, al.; ἐκδίκησιν, Lc 18.7,8; ἐνέδραν, At 25.3; κρίσιν, Jo 5.27, Jd 15; ἔργα, Jo 5.36, al.; (σημεῖα), Jo 2.23 e freq., At 2.22, al.; assim também na voz méd. ποιεῖσθαι: μονήν, Jo 14.23; πορείαν, Lc 13.22; κοινωνίαν, Rm 15.26; de comida, aprontar, preparar: δεῖπνον, Mc 6.21, al.; δοχήν, Lc 5.29; 14.13; γάμους, Mt 22.2; de tempo, passar (cl.): ὥραν, Mt 20.12, RV (mas ver acima e cf. McN, in l.); μῆνας, Ap 13.5, R, txt. (cf. Swete, in l.; mas ver acima); ἐνιαυτόν, Tg 4.13; com acusativo antes de ἐκ, Jo 2.15, al.; com acusativo e acusativo pred., Mt 3.3; 12.16; Mc 1.3; 3.12; Jo 5.11, al.; com adv., καλῶς, Mc 7.37; ἑορτὴν π. (Dem., Êx 23.16, al.), At 18.21, Rec.; πάσχα, Mt 26.18; fazer ou oferecer um sacrifício (Plat., Xen., al.; Jó 42.8; 3Rs 11.33; assim alguns entendem τοῦτο ποιεῖτε, Lc 22.19, mas ver Abbott, Essays, 110ss.); antes de ἵνα (WM, 422s.; M, Pr., 228), Jo 11.37; Cl 4.16; Ap 3.9.\n   2. fazer, praticar, cumprir, executar: absol., com adv., καλῶς π., Mt 12.12; 1Co 7.37,38 Tg 2.19; id. antes de part. (cl.; ver M, Pr., 228), At 10.33; Fp 4.14; 2Pe 1.19, 3Jo 6; οὕτως, Mt 24.46; Lc 9.15, al.; ὡς (καθώς), Mt 1.24; 2.16, al.; ὁμοίως, Lc 3.11; ὡσαύτως, Mt 20.5; com part., ἀγνοῶν ἐποίησα, 1Tm 1.13; com acusativo de coisa: τί interrog., Mt 12.3; Mc 2.25; Lc 6.2, al.; τοῦτο, Mt 13.28; Mc 5.32; Lc 22.19 (WH om.; ver acima, ref. a Abbott, Essays), Rm 7.20, al.; com substantivos que expressam ordem ou regulamento: τ. νόμον (não como no cl., fazer uma lei), Jo 7.19; Gl 5.3 (cf. na LXX, Js 22.5; 1Cr 22.12, al.); τ. ἐντολάς, Mt 5.19; de modo semelhante com outros substantivos que expressam conduta: τ. δικαιοσύνην, Mt 6.1, al.; τ. ἀλήθειαν, Jo 3.21, al., etc.; com duplo acusativo, Mt 27.22; Mc 15.12; com acusativo de coisa e dativo de pessoa (de vantagem, de desvantagem; raro no cl.), Mt 7.12; Mc 5.19,20 Lc 1.49; Jo 9.26, al.\n SIN.: πράσσω, ver esse verbete. A distinção geral entre as duas palavras é a que há entre a ação particular e a sua prática habitual (cf. Tr., Syn., §xcvi; Westc. sobre Jo 3.21; ICC sobre Rm 1.32).  (AS)"
+  },
+  "G4166": {
+    "glosa_pt": "pastor",
+    "definicao_pt": "ποιμήν, -ίνος, ὁ\n [na LXX para רָעָה ;]\num pastor: Mt 9.36; 25.32; 26.31\" (LXX), Mc 6.34; 14.27; Lc 2.8,15; 2.18,20 Jo 10.2,12 Metafórico, de Cristo; Jo 10.11,14; 10.16 Hb 13.20; 1Pe 2.25; dos pastores cristãos, Ef 4.11 (cf. Hom., Il, i, 263, ποιμένα λαῶν).†\n (AS)"
   },
   "G4169": {
     "glosa_pt": "qual? de que tipo?",
@@ -1943,6 +2143,10 @@
     "glosa_pt": "mais velho: presbítero, ancião",
     "definicao_pt": "πρέσβυς, -εως, ὁ forma poét. de πρεσβύτης (ver esse verbete),\n [na LXX (= πρεσβευτής, um embaixador): Nm 21.20 (21), al. (מֲלְאָךְ), Is 13.8; 57.9 (צִיר), 1Mc 9.70, al. ;]\num homem velho.\n Compar.,\n πρεσβύτερος, -α, -ον,\n [na LXX principalmente para זָקֵן ;]\n  1. de idade, mais velho: ὁ νἱὸς ὁ π., Lc 15.25; como subst., oposto a νεανίσκοι, At 2.17; a νεώτερος, 1Tm 5.1-2; dos líderes religiosos do passado, Mt 15.2; Mc 7.3,5; Hb 11.2 (= οἱ πατέρες, Hb 1.1).\n   2. De dignidade, posição ou ofício (como se encontra em π. e em inscrições, de ofícios civis e religiosos, incluindo o sacerdócio, na Ásia Menor e no Egito; ver Deiss., BS, 154 ss., 233 ss.; LAE, 373);\n   (a) entre os judeus: Mt 16.21; 26.47,57; 27.3,12; 27.20,41; 28.12; Mc 8.31; 11.27; 14.43,53; 15.1; Lc 7.3; 9.22; 20.1; 22.52; Jo 8.9; At 4.5,8; 4.23; 6.12; 23.14; 24.1; τ. Ἰουνδαίων, At 25.15; τ. λαοῦ, Mt 21.23; 26.3; 27.1;\n   (b) entre os cristãos: At 11.30; 14.23; 15.2,4; 15.6,22-23; 16.4; 21.18; 1Tm 5.17; 5.19; Tt 1.5, 2Jo 1, 3Jo 1, 1Pe 5.1; 5.5; τ. ἐκκλησίας, At 20.17; Tg 5.14;\n   (c) nas visões do Apocalipse: Ap 4.4,10; 5.5-6,8; 5.11,14; 7.11,13; 11.16; 14.3; 19.4.\n (Sobre o uso desta palavra no NT e a sua relação com ἐπίσκοπος (ver esse verbete), cf. Lft., Phi., 93 ss., 189 ss.; CGT, Past. Epp., lvi ss.) †\n (AS)"
   },
+  "G4245H": {
+    "glosa_pt": "mais velho: idoso",
+    "definicao_pt": "πρέσβυς, -εως, ὁ forma poét. de πρεσβύτης (ver esse verbete),\n [na LXX (= πρεσβευτής, um embaixador): Nm 21.20 (21), al. (מֲלְאָךְ), Is 13.8; 57.9 (צִיר), 1Mc 9.70, al. ;]\num homem velho.\n Compar.,\n πρεσβύτερος, -α, -ον,\n [na LXX principalmente para זָקֵן ;]\n  1. de idade, mais velho: ὁ νἱὸς ὁ π., Lc 15.25; como subst., oposto a νεανίσκοι, At 2.17; a νεώτερος, 1Tm 5.1-2; dos líderes religiosos do passado, Mt 15.2; Mc 7.3,5; Hb 11.2 (= οἱ πατέρες, Hb 1.1).\n   2. De dignidade, posição ou ofício (como se encontra em π. e em inscrições, de ofícios civis e religiosos, incluindo o sacerdócio, na Ásia Menor e no Egito; ver Deiss., BS, 154 ss., 233 ss.; LAE, 373);\n   (a) entre os judeus: Mt 16.21; 26.47,57; 27.3,12; 27.20,41; 28.12; Mc 8.31; 11.27; 14.43,53; 15.1; Lc 7.3; 9.22; 20.1; 22.52; Jo 8.9; At 4.5,8; 4.23; 6.12; 23.14; 24.1; τ. Ἰουνδαίων, At 25.15; τ. λαοῦ, Mt 21.23; 26.3; 27.1;\n   (b) entre os cristãos: At 11.30; 14.23; 15.2,4; 15.6,22-23; 16.4; 21.18; 1Tm 5.17; 5.19; Tt 1.5, 2Jo 1, 3Jo 1, 1Pe 5.1; 5.5; τ. ἐκκλησίας, At 20.17; Tg 5.14;\n   (c) nas visões do Apocalipse: Ap 4.4,10; 5.5-6,8; 5.11,14; 7.11,13; 11.16; 14.3; 19.4.\n (Sobre o uso desta palavra no NT e a sua relação com ἐπίσκοπος (ver esse verbete), cf. Lft., Phi., 93 ss., 189 ss.; CGT, Past. Epp., lvi ss.) †\n (AS)"
+  },
   "G4253": {
     "glosa_pt": "antes de, diante de",
     "definicao_pt": "πρό\n prep. com genitivo,  [na LXX principalmente para פָּנִים ;]\nantes de, diante de;\n   (a) de lugar: At 12.6,14; 14.13; Tg 5.9; π. προσώπου (= hebr. פָּנִים, Dt 3.18; Ml 3.1, al.; Bl., § 40, 9), Mt 11.10; Mc 1.2; Lc 1.76; 7.27; 9.52; 10.1; At 14.13;\n   (b) de tempo: Mt 8.29; 24.38; Lc 11.38; 21.12; Jo 11.55; 13.1; 17.24; At 5.36; 21.38; 1Co 2.7; 4.5; Ef 1.4; Cl 1.17; 2Tm 1.9; 4.21; Tt 1.2; Hb 11.5; 1Pe 1.20, Jd 25; π. ἐτῶν δεκατεσσάρων, há catorze anos, 2Co 12.2; π. προσώπου (ver acima), At 13.24; com genitivo de pessoa, Mt 5.12; Jo 5.7; 10.8; Rm 16.7; Gl 1.17; com genitivo do inf. articular (= πρίν; M, Pr., 100; Bl., § 69, 7), Mt 6.8 Lc 2.21; 22.15; Jo 1.49; 13.19; 17.5; At 23.15; Gl 2.12; 3.23; como em escritores tardios (semelhante a uma expressão latina, mas indepen­dente dela; Bl., § 40, 5; M, Pr., 100 s.; cf. Am 2Mc 15.36, e para outros exemplos, Soph., Lex., s.v.), πρὸ ἓξ ἡμέρας τοῦ πάσχα, no sexto dia antes da Páscoa, Jo 12.1;\n   (c) de preferência: π. πάντων, Tg 5.12; 1Pe 4.8;\n   (d) em composição,\n   α com subst., de posição à frente: προαύλιον, πρόδρομος; prioridade de posição ou ordem, προπάτωρ; antecipação, πρό γνωσις, πρό νοια;\n   β com adj., intensidade, πρόδηλος;\n   γ com verbo, de lugar, προάγω, προβαίνω; de preferência, προαιρέομαι.†\n (AS)"
@@ -1970,6 +2174,10 @@
   "G4337": {
     "glosa_pt": "atentar para, acautelar-se",
     "definicao_pt": "προσ-έχω\n [na LXX para קָשַׁב hi., שָׁמַר ni., etc. ;]\n  1. voltar para, trazer a (frequentemente ναῦν, expresso ou subentendido, trazer ao porto, aportar; Hdt., al.).\n   2. τ. νοῦν, antes de dativo, voltar a mente para, dar atenção a; em Xen. e em escritores posteriores com νοῦν omitido (Bl., § 53, 1; 81, 1): At 8.6; 16.14; Hb 2.1; 2Pe 1.19; no sentido de cuidar de ou prover para, At 20.28; π. ἑαυτῷ, atentar para si mesmo (M, Pr., 157; cf. Gn 24.6; Êx 10.28, al.): Lc 17.3; 21.34; At 5.35; id. antes de ἀπό (M, Pr., 102; Bl., § 34, 11; 40, 3; ver: βλέπω), Lc 12.1; (sem dativo) Mt 7.15; 10.17; 16.6,11-12; Lc 20.46 (cf. Eclo 6.13, al.); antes de μή, com inf. (M, Pr., 193; Bl., § 69, 4), Mt 6.1.\n   3. apegar-se ou dedicar-se a: com dativo de pessoa, At 8.10-11; 1Tm 4.1; com dativo de coisa, 1Tm 1.4; 3.8; 4.13; 6.3 T (-ερχ-, WH, R), Tt 1.14; Hb 7.13.†\n (AS)"
+  },
+  "G4339": {
+    "glosa_pt": "prosélito",
+    "definicao_pt": "προσήλυτος, -ον\n (προοελαύνω), [na LXX para גֵּר ;]\n  1. alguém que chegou, um estrangeiro.\n   2. Dos convertidos ao judaísmo, um prosélito (ver DB, s.v.): Mt 23.15; At 2.10; 6.5; 13.43.†\n (AS)"
   },
   "G4341": {
     "glosa_pt": "chamar a si, convocar",
@@ -2015,6 +2223,18 @@
     "glosa_pt": "como?!",
     "definicao_pt": "πῶς, adv. interrog., correlativo de ὅπως,\n   1. propriamente, em perguntas diretas, como?: com indic., Mt 12.29; Mc 3.23; Lc 11.18; Jo 3.4, al.; καὶ π., Mc 4.13; Lc 20.44; π. οὖν, Mt 12.26; π. οὐ, Mt 16.11; Lc 12.56; em perguntas deliberativas (cf. Bl., §64, 6), com subj., Mt 23.33; 26.54; π. οὖν, Rm 10.14; π. δέ, Rm 10.14,15; antes de ἄν, com optativo, At 8.31.\n   2. Como às vezes no cl., mas com frequência maior e crescente em escritores tardios (ver WM, §57, 2; Bl., §70, 2; Thumb, MGr., 192; Jannaris, Gr., App., vi, 13s.), = ὅπως, ὥς;\n  (a) em discurso indireto: com indic., Mt 6.28; Mc 12.41; Lc 8.36; Jo 9.15; At 9.27, al.; com subj., Mc 11.18; Lc 12.11;\n   (b) em exclamações: Mt 21.20; Mc 10.23,24 Lc 12.50; 18.24; Jo 11.36.\n (AS)"
   },
+  "G4461": {
+    "glosa_pt": "Rabi",
+    "definicao_pt": "ῥαββεί (Rec. -βί, ver WH, App., 155) (hebr. e aram. רַב, meu mestre; ver Dalman, Words, 327, 331 ss.),\n título de tratamento respeitoso dado a mestres judeus, Rabi: Mt 23.7-8; de João, Jo 3.26; de Cristo, Mt 26.25,49; Mc 9.5; 11.21; 14.45; Jo 1.30,50; 3.2; 4.31; 6.25; 9.2; 11.8; κύριε ῥ Mc 10.51 (WH, mg., ver: ῥαββουνεί).†\n  ῥαββουνεί (Rec. -βονί, ver: ῥαββεί) (aram. רַבּוֺנִי, mais tarde, רִבּוֺנִי meu mestre; sobre a vocalização grega e a relação da palavra com ῥαββεί, ver Dalman, Words, 324, 340; Gr., 140; DB, iv, 190)\n Raboni: Mc 10.51 (WH, mg., κύριε ῥαββεί), Jo 20.16.†\n (AS)"
+  },
+  "G4462": {
+    "glosa_pt": "Raboni",
+    "definicao_pt": "ῥαββουνεί (Rec. -βονί, ver: ῥαββεί) (aram. רַבּוֺנִי, mais tarde, רִבּוֺנִי meu mestre; sobre a vocalização grega e a relação da palavra com ῥαββεί, ver Dalman, Words, 324, 340; Gr., 140; DB, iv, 190)\n Raboni: Mc 10.51 (WH, mg., κύριε ῥαββεί), Jo 20.16.†\n (AS)"
+  },
+  "G4469": {
+    "glosa_pt": "tolo (raca)",
+    "definicao_pt": "ῥακά (T, ῥαχά),\n geralmente tomado como representando o aram. רֵיקָא, forma abreviada de H7386, \" vazio\", conforme vocalizado no dialeto galileu; uma expressão de desprezo, raca: Mt 5.22 (cf. DB, iv, 191 s.; e para outras explicações, ver Zorell, s.v.).†\n (AS)"
+  },
   "G4483": {
     "glosa_pt": "dizer",
     "definicao_pt": "λέγω,\n [na LXX muito freq., principalmente para אמר; λέγει para נְאֻם, Gn 22.16, al. ;]\n   1. em Homero, escolher, recolher, contar, enumerar.\n   2. Em Heródoto e no ático, dizer, falar, afirmar, declarar: absol., At 13.15; 24.10; antes de discurso direto, Mt 9.34; Mc 3.11; Jo 1.29, al.; antes de ὅτι recitativo, Mc 3.21; Lc 1.24; Jo 6.14, al.; acusativo e inf., Lc 11.18; Jo 12.29, al.; depois de outro verbo de dizer, προσφωνεῖν κ. λέγειν, Mt 11.17, al.; ἀπεκρίθη (ἐλάλησεν) λέγων (καὶ λέγει; Dalman, Words, 24 ss.), Mt 25.9; Mc 3.33; 7.28; Lc 24.6,7, al.; de pensamento não expresso, λ. ἐν ἑαυτῷ, Mt 3.9; Lc 3.8, al.; de escrita, 2Co 8.8; Fp 4.11, al.; λέγει ἡ γραφή, Rm 4.3; Tg 2.23, al.; com acusativo de coisa, Lc 8.8; 9.33; Jo 5.34, al.; σὺ λέγεις (uma expressão evasiva; Swete, Mk., 359, 369s.), Mt 27.11; Mc 15.2; Lc 23.3; Jo 18.37; com dativo de pessoa, antes de discurso direto, Mt 8.20; Mc 2.17, al. mult.; id. antes de ὅτι, Mt 3.9, al.; com prep., πρός, μετά, περί, etc., Mc 4.41; Jo 11.56; Hb 9.5, al.; querer dizer (cl.), Mc 14.71; Jo 6.71; 1Co 10.29, al.; chamar, nomear, Mc 10.18; pass., Mt 9.9; Mc 15.7, al (cf. ἀντι-, δια- (-μαι), προ-, συλ-λέγω).\n SIN.: λαλέω, que se refere à enunciação, assim como λέγω ao sentido do que é dito, à sua correspondência com o pensamento (Tr., Syn., Ixxvi; Thayer, s.v. λαλέω). (AS)"
@@ -2023,9 +2243,25 @@
     "glosa_pt": "palavra, declaração",
     "definicao_pt": "ῥῆμα, -τος, τό\n [na LXX principalmente para דָּבָר, também para פֶּה e aram. פִּתְגָּם, etc. ;]\n  1. propriamente, daquilo que é dito ou falado,\n   (a) uma palavra: Mt 27.14; 2Co 12.4; pl., τὰ ῥ., de fala, discurso, Lc 7.1; Jo 8.20; At 2.14; Rm 10.18; 2Pe 3.2, al.;\n   (b) em oposição a ὄνομα (uma palavra isolada), um dito, afirmação, palavra de profecia, instrução ou ordem (no cl., frase): Mt 26.75; Mc 9.32; Lc 1.38; 2.50; At 11.16; Rm 10.8; Hb 11.3; ῥ. θεοῦ (κυρίου), Lc 3.2; At 11.16; Ef 6.17; Hb 6.5; 11.3; 1Pe 1.25\" (LXX) ; τὰ ῥ. τ. θεοῦ, Jo 3.34; 8.47; ῥ. ἀργόν, Mt 12.36;ῥ. ἄρρητα, 2Co 12.4.\n   2. Como hebr. דָּבָר (mas talvez também um coloquialismo grego, ver Kennedy, Sources, 124; Thackeray, Gr., 41), daquilo que é o assunto da fala, uma coisa, assunto (Gn 15.1; Dt 17.8, al.): Lc 1.37; 2.15; At 10.37; pl., Lc 1.65; 2.19,51; At 5.32; 13.42\n (AS)"
   },
+  "G4518": {
+    "glosa_pt": "sabactâni",
+    "definicao_pt": "σαβαχθανεί (Rec. -νί; ζαφθανεί, Mt, l.c., WH, mg.) (aram. שְׁבַקְתַּנִי),\n sabactâni, isto é, tu me desamparaste: Mt 27.46; Mc 15.34 (Sl 22.2, hebr. עָזַב).†\n  ζαφθανεί (cf. hebr. עָזַב),\n   zafthanei: Mt 27.46 (WH, mg., em lugar do Rec. σεβαχθανεί, ver esse verbete; \"provavelmente uma tentativa de reproduzir as formas hebraicas, em distinção às aramaicas\", WE, Notes, 21; cf. também Dalman, Words, 53 s.).†\n (AS)"
+  },
+  "G4519": {
+    "glosa_pt": "exércitos (Sabaote)",
+    "definicao_pt": "σαβαώθ  indecl.,\n [na LXX para צָבָא, principalmente em Isaías (em outros lugares, a expressão também é traduzida por κύριος παντοκράτωρ, κ. τῶν δυνάμεων; ver DB, iii, 137 s.) ;]\nSabaote, isto é, hostes ou exércitos (ver DB, l.c.): Rm 9.29 (LXX), Tg 5.4.†\n (AS)"
+  },
   "G4521": {
     "glosa_pt": "sábado",
     "definicao_pt": "σάββατον, -ου, τό (aram. שַׁבָּתָא, transliterado σάββατα, e, sendo este tomado por plural, formou-se dele o sing. σάββατον), e σάββατα, -ων, τά\n [na LXX para שַׁבָּת, שַׁבָּתוֹן ;]\n  1. o sétimo dia da semana, o sábado\n   (a) a forma sing. -ον, τὸ σ.: Mt 12.8; Mc 2.27; Lc 6.5,  al.; ἡ ἡμέρα τοῦ σ. (na LXX, Êx 20.8, al., geralmente τῶν σ., ver abaixo), Lc 13.16; 14.5; ὁδὸς σαββάτου, At 1.12 (cf. Mt 24.29); dativo, de tempo (τῷ) σ., Lc 6.9; 14.1; ἐν (τῷ) σ., Mt 12.2; Lc 6.7; Jo 5.16, al.; acusativo, de duração, τὸ σ., Lc 23.56; κατὰ πᾶν σ., At 13.27; 15.21; 18.4; pl., σ. τρία, At 17.2 R, txt. (mas ver abaixo);\n   (b) como mais frequentemente na LXX (ver Swete, Mk., 17; Thackeray, Gr., 35) a forma pl., τὰ σ. (ver acima sobre a forma aram. Há também uma analogia nos nomes de outras festas, τ. ἐγκαίνια, ἄζυμα, etc.): Mt 28.1; Cl 2.16; ἡ ἡμέρα τῶν σ. (Êx 20.8, al.), Lc 4.16; At 13.14; 16.13; dativo pl. (na LXX -τοις, mas 1Mc 2.38 como no NT) por metaplasmo (Bl., § 9, 3), σάββασι, Mt 12.1,5; 12.10-12 Mc 1.21; 2.23; 3.2,4; Lc 4.31; 6.2.\n   2. sete dias, uma semana;\n   (a) a forma sing.: πρώτη σαββάτσυ, Mc 16.9; δὶς τοῦ σ. (Bl., § 35, 4; 36, 13), Lc 18.12; κατὰ μίαν σαββάτου, 1Co 16.2; pl., σ. τρία, At 17.2 R, mg. (mas ver acima);\n   (b) a forma pl.: ἡ μία τῶν σ. (onde o genitivo = μετὰ τά; Soph., Lex., 43a), Mt 28.1; Mc 16.2; Lc 24.1; Jo 20.1,19; At 20.7\n (AS)"
+  },
+  "G4523": {
+    "glosa_pt": "saduceu",
+    "definicao_pt": "Σαδδουκαῖος, -ου, ὁ\n (hebr. צָדוֹק, 2Rs 15.24, al.),\num saduceu (cf. Swete, Mk., 277): Mt 3.7; 16.1,6; 16.11-12; 22.23-34 Mc 12.18; Lc 20.27; At 4.1; 5.17; 23.6-8.†\n (AS)"
+  },
+  "G4541": {
+    "glosa_pt": "samaritano",
+    "definicao_pt": "Σαμαρείτης\n (-ίτης, Τ; ver WH, App., 154; Bl., § 3, 4), -ον, ό,\num samaritano, isto é, um habitante da cidade ou da região de Samaria, no NT sempre esta última (ver: Σαμαρία): Mt 10.5; Lc 9.52; 10.33; 17.16; Jo 4.9,39-40; At 8.25; como epíteto injurioso, Jo 8.48.†\n (AS)"
   },
   "G4561": {
     "glosa_pt": "carne",
@@ -2135,6 +2371,10 @@
     "glosa_pt": "salvação",
     "definicao_pt": "σωτηρία, -ας, ἡ\n (σωτήρ), [na LXX para יֶשַׁע, יְשׁוּעָה, תְּשׁוּעָה, פְּלֵיטָה, etc. ;]\nlivramento, preservação, salvação, segurança (lat. salus): At 7.25; 27.34; Hb 11.7; ἐξ ἐχθρῶν, Lc 1.71. No NT, esp. da salvação messiânica e espiritual (ver: σώζω): Lc 19.9; Jo 4.22; At 4.12; 13.47; Rm 11.11,  2Ts 2.13; 2Tm 3.15; Hb 2.3; 6.9; 2Pe 3.15, Jd 3; oposto a ἀπηώλεια, Fp 1.28; αἰώνιος-., Hb 5.9; ὁ λόγος (τὸ εὐαγγέλιον) τῆς σ., At 13.26; Ef 1.13; ὁδὸς σωτηρίας, At 16.17; κέρας σωτηρίας, Lc 1.69; ἡμέρα σωτηρίας, 2Co 6.2 (LXX); κατεργάζεσθαι τὴν ἑαυτοῦ σ., Fp 2.12; κληρονομεῖν σ., Hb 1.14; ὁ ἀρχηγὸς τῆς σ., Hb 2.10; εἰς σ., Rm 1.16; 10.1,10; 1Pe 2.2; σ. como posse presente (ver: σώζω), Lc 1.77; 2Co 1.6; 7.10; Fp 1.19; 2Tm 2.10; como realizada mais plenamente no futuro: Rm 13.11; 1Ts 5.8-9; Hb 9.28; 1Pe 1.5; 1.9-10; Ap 7.10; 12.10; 19.1.†\n (AS)"
   },
+  "G5008": {
+    "glosa_pt": "menina",
+    "definicao_pt": "ταλειθά (Rec. ταλιθά), (aram. טְלִיתָא, ver Dalman, Gr., 150),\n talita, isto é, menina: Mc 5.41.†\n (AS)"
+  },
   "G5037": {
     "glosa_pt": "e/tanto",
     "definicao_pt": "τέ,\npartícula copulativa enclítica (= lat. -que, assim como καί = e, ac, atque), não muito frequente no NT, estando mais de dois terços das ocorrências em Atos.\n   1. τέ solitarium, e, denotando afinidade mais estreita do que καί entre as palavras e orações que liga (BL, §77, 8): Mt 28.12; Jo 4.42; At 2.33,37 40; 10.22; 11.21, al.\n   2. Denotando ligação mais estreita do que o simples καί, τὲ . . . καί, τὲ καί, τὲ . . . τέ (At 26.16 Rm 14.8), tanto . . . como também, tanto . . . como: Lc 12.45; At 1.1; 15.9; 21.30, al.; τὲ . . . δέ, e . . . e, At 19.2; τὲ γάρ . . . ὁμοίως δὲ καί, Rm 1.26,27.\n (AS)"
@@ -2155,6 +2395,10 @@
     "glosa_pt": "fim/imposto",
     "definicao_pt": "τέλος, -ους, τό\n [na LXX para קֵץ, etc.; εἰς τὸ τ., principalmente para נֶצַח e formas cognatas ;]\n  1. fim: mais frequentemente do término ou limite de um ato ou estado (no NT também do fim de um período de tempo, cl. τελευτή), Lc 1.33; 1Co 10.11; 2Co 3.13; 1Pe 4.7; por meton., de alguém que põe fim, Rm 10.4; ἕως (ἄχρι, μέκρι) τέλους, 1Co 1.8; 2Co 1.13; Hb 3.14; 6.11; Ap 2.26; εἰς τ., até o fim ou no fim, Mt 10.22; Mc 13.13; Lc 18.5; Jo 13.1 (ou aqui, até o extremo, ver Westc., in l); τ. ἔχειν, Lc 22.37; adverbialmente, τὸ δὲ τέλος, finalmente, 1Pe 3.8; do último de uma série, Ap 21.6; 22.13; do desfecho, sorte ou destino, Mt 26.58; com genitivo de coisa, Rm 6.21, al.; com genitivo de pessoa, 2Co 11.13, al.; do alvo ou propósito, 1Tm 1.5.\n   2. tributo, imposto, renda: Rm 13.7; pl., como é mais usual, Mt 17.25\n (AS)"
   },
+  "G5057": {
+    "glosa_pt": "publicano, cobrador de impostos",
+    "definicao_pt": "τελώνης, -ου, ὁ\n (τέλος, ὠνέομαι)\n  1. um arrendatário de impostos (lat. publicanus).\n   2. Um subordinado do anterior, que cobrava impostos ou pedágios em determinado distrito, um cobrador de impostos (EV, publicano): Mt 5.46; 10.3; Lc 3.12; 5.27,29; 7.29; 18.10-11,13; pl., τ. κ. ἁμαρτωλοί, Mt 9.10-11; 11.19; Mc 2.15-16; Lc 5.30; 7.34; 15.1; τ. κ. πόρναι, Mt 21.31-32; ὁ ἐθνικὸς κ. ὁ τ., Mt 18.17 (cf. DB, iv, 172; ext., 394 s.; MM, xxiv).†\n (AS)"
+  },
   "G5062": {
     "glosa_pt": "quarenta",
     "definicao_pt": "τεσσεράκοντα (Rec. τεσσαρ-, v. WH, App., 150; M, Pr., 45 s.;  Thackeray, Gr., 62 s., 73 s.), οἱ, αἱ, τά, indecl.,\n quarenta: Mt 4.2; Mc 1.13; Lc 4.2; Jo 2.20; At 1.3, al\n (AS)"
@@ -2162,6 +2406,10 @@
   "G5064": {
     "glosa_pt": "quatro",
     "definicao_pt": "τέσσαρες\n (e jôn. e tardio -ερεν, e acusativo tardio -εν; ver WH, App., 150; M, Pr., 36, 45 s.), οἱ, αἱ, -αρα, τά, genitivo, -ων,\nquatro: Mt 24.31; Mc 2.3; Lc 2.37; Jo 11.17; 19.23; At 10.11; Ap 4.4,6, al\n (AS)"
+  },
+  "G5076": {
+    "glosa_pt": "tetrarca",
+    "definicao_pt": "τετραάρχης (Rec. τετράρχης, ver acima), -ου, ὁ\n (τετρα- em comp. = τέτορα, dórico por τέσσαρα, + ἄρχω),\num tetrarca, isto é,\n   (a) propriamente, o governador da quarta parte de uma região (Estrab.);\n   (b) qualquer governante de menor importância (Plut.); no NT, de Herodes Antipas: Mt 14.1; Lc 3.19; 9.7; At 13.1.†\n (AS)"
   },
   "G5083G": {
     "glosa_pt": "guardar: observar",
@@ -2214,6 +2462,10 @@
   "G5204": {
     "glosa_pt": "água",
     "definicao_pt": "ὕδωρ\n genitivo,\n ὕδατος, τό,\n [na LXX principalmente para מַיִם ;]\nágua: Mt 3.16; Mc 1.10; Lc 7.44; Jo 4.7; Tg 3.12; Ap 8.10, al.; pl., Mt 14.28-29; Jo 3.23; Ap 1.15, al.; βαπτίζειν (ἐν) ὕδατι, Mt 3.11; Mc 1.8; Jo 1.26, al.; τ. λυυτρὸν τοῦ ὕ., Ef 5.26; oposto a οἴνος, Jo 2.9; 4.46; αἷμα, Jo 19.34; Hb 9.19; 1Jo 5.6 Jo 5.8 Mt 17.15 Mc 9.22; πνεῦμα, Jo 1.26,31; 1.33; πνεῦμα καὶ πῦρ, Mt 3.11; Lc 3.16;ἐξ ὕ. κ. πνεύματος γεννηθῆναι, Jo 3.5; metaforicamente, da verdade e da graça divinas (τ.) ὕ. (τ.) ζῶν, Jo 4.10-11 (cf. Jo 4.13-15); τ. ὕ. τ. ζωῆς, de refri­gério espiritual, Ap 21.6; 22.1,17\n (AS)"
+  },
+  "G5206": {
+    "glosa_pt": "adoção (de filho)",
+    "definicao_pt": "υἱοθεσία, -ας, ἡ\n (cf. as expressões cl., υἱὸν τίθεσθαι, θετὸς υἱός), frequente em inscrições (ver Deiss., BS, 239), adoção de um filho (ou filha); metaforicamente, da relação que Deus estabeleceu\n  (a) com Israel: Rm 9.4;\n   (b) com os cris­tãos: Rm 8.15; Gl 4.5; Ef 1.5; da sua consumação, Rm 8.23.†\n (AS)"
   },
   "G5207": {
     "glosa_pt": "filho",
@@ -2351,6 +2603,10 @@
     "glosa_pt": "necessidade",
     "definicao_pt": "χρεία, -ας, ἡ\n [na LXX: 2Cr 2.16 (15) (צֹרֶךְ), Et 7.20 (חַשְׁחוּת) frequentemente em Eclo 1.1-30 -2 Mac ;]\n  1. necessidade, precisão: At 28.10; Tt 3.14; πρὸς οἰκοδομὴν τῆς χ. (RV, txt., para edificação conforme a necessidade; mas ver Field, Notes, 192), Ef 4.29; ἕστι χ., Lc 10.42; Hb 7.11; χ. ἔχειν, com genitivo, Mt 6.8; 21.3; Mc 11.3; Lc 9.11; 15.7; 19.31,34; 22.71; Jo 13.29; 1Co 12.21; 12.24; 1Ts 4.12; Hb 10.36; Ap 21.23; 22.5; antes de τοῦ, com inf. (Bl., § 71, 3), Hb 5.12; absol. (sc. genitivo), At 2.45; 4.35; com genitivo de pessoa, Mt 9.12; 26.65; Mc 2.17; 14.63; Lc 5.31; com inf. (Bl., § 69, 5), Mt 3.14; 14.16; Jo 13.10; 1Ts 1.8; 4.9; antes de ἵνα, Jo 16.30; 1Jo 2.27; absol., Mc 2.25; Ef 4.28; 1Jo 3.17; οὐδὲν χ. ἔχειν, Ap 3.17; ἡ χ., com genitivo subj., Fp 2.25; 4.16,19; pl., At 20.34; Rm 12.13.\n   2. assunto, negócio (assim esp. em escritores tardios, Políb., al.; 1Mc 12.45, al.): At 6.3.†\n (AS)"
   },
+  "G5545": {
+    "glosa_pt": "unção",
+    "definicao_pt": "χρίσμα (T, χρῖσμα, como no cl.; ver Tdf., Pr., 102; Bl., § 4, 2), -τος, το\n (χρίω),\nforma posterior de χρῖμα (Ésquilo, al.),\n [na LXX para מִשְׁחָה e formas cognatas (Êx 29.7, al.) ;]\numa unção (o resultado da ação χρίειν; ICC, in l; mas cf. Westc., in l, para a opinião de que se trata do óleo, não do ato): 1Jo 2.20 Jo 2.27.†\n (AS)"
+  },
   "G5547": {
     "glosa_pt": "Cristo",
     "definicao_pt": "χριστός (Χρ-), -ή, -όν\n (χρίω), [na LXX para מָשִׁיחַ e formas cognatas ;]\n   1. 1. como adj.,\n  (a) de coisas, para ungir, a ser usado como unguento (Ésquilo, Eur., al.; τ. ἔλαιον τὸ χ., Lv 21.10);\n   (b) de pessoas, ungido (ὁ ἰερεὺς ὁ χ., Lv 4.5; οἱ χ. ἰευρεῖς, 2Mc 1.10): ὁ χ. τοῦ κυρίου ou Θεοῦ (1Rs 2.10; Sl 2.2, al.), do Messias (aram., מְשִׁיחָא; cf. Dalman, Words, 289 ss.), Lc 2.11,26 Jo 1.41; At 2.36; 4.26, al.\n   2. Como subst., ὁ Χριστός, o Messias, o Cristo: Mt 2.4; Mc 8.29; Lc 2.11; Jo 1.20; At 2.31; Rm 7.4, al.; Ἰησοῦς, Mc 1.1; Jo 1.17; At 2.38, al.; Χ. Ἰησοῦς, Mt 1.18, WH, mg.  At 5.42; Rm 6.3, al.; Χ. κύριος, Lc 2.11; Ἰησοῦς Χ. ὁ κύριος, At 15.26; Rm 1.7, al.\n (AS)"
@@ -2367,6 +2623,10 @@
     "glosa_pt": "sem, à parte de",
     "definicao_pt": "χωρίς\n adv.,\n  1. separadamente, à parte: Jo 20.7.\n   2. Como prep., com genitivo,\n   (a) separado de, à parte de, sem (praticamente equivalente a ἄνευ; ver Field, Notes, 103): Mt 13.34; Mc 4.34; Lc 6.49; Jo 1.3; 15.5; Rm 3.21,28; 4.6; 7.8-9; 10.14; 1Co 4.8; 11.11; 2Co 12.3; Ef 2.12; Fp 2.14; 1Tm 2.8; 5.21, Fm 14, Hb 4.15; 7.7,20; 9.7,18; 9.22,28; 10.25; 11.6,40; 12.8,14 (οὗ χωρίς; ver Bl., § 82, 3), Tg 2.18,20; 2.26;\n   (b) além de: Mt 14.21; 15.38; 2Co 11.28.†\n (AS)"
   },
+  "G5568": {
+    "glosa_pt": "salmo",
+    "definicao_pt": "ψαλμός, -οῦ, ὁ\n (ψάλλω), [na LXX principalmente para מִזְמוֹר ;]\n  1. um tanger, dedilhar com os dedos (Eur., al.), daí, um tanger de cordas musicais (Ésquilo, al.), e daí, em escritores posteriores,\n   2. um cântico sagrado cantado com acompanhamento musical, um salmo (LXX): 1Co 14.26; Ef 5.19; Cl 3.16; dos salmos do AT, Lc 24.44; At 13.33; βίβλος ψαλμῶν, Lc 20.42; At 1.20.†\n SIN.: ver: ὕμνος  (AS)"
+  },
   "G5590G": {
     "glosa_pt": "alma",
     "definicao_pt": "ψυχή, -ῆς, ἡ,\n [na LXX com muita frequência para נֶפֶשׁ, às vezes para לֵבַב ,לֵב, etc. ;]\n   1. sopro (lat. anima), fôlego de vida, vida (Hom., al.; em Arist., do princípio vital): Mt 6.25; Mc 3.4; 10.45; Lc 12.22; Jo 10.11; At 20.10,24 2Co 1.23; Fp 2.30; 1Ts 2.8, al.\n   2. a alma,\n  (a) como sede da vontade, dos desejos e das afeições: Mt 26.38; Mc 12.30\" (LXX) 14.34, Lc 1.46; Jo 10.24; At 14.2; Fp 1.27, al.; ἐκ ψυχῆς, de coração, de boa vontade: Ef 6.6; Cl 3.23;\n   (b) como perífrase de pessoa ou do próprio eu (frequentemente em  tradução de originais semíticos, ver M, Pr., 87; Robinson, Gospels, 113ss.; mas também frequente no cl., ver LS, s.v. II, 2; Edwards, Lex., App. A.): Mt 11.29; Mc 8.36; At 2.41; Rm 2.9; 1Pe 3.20, al.; πᾶσα ψ., At 2.43; 3.23\" (LXX), Rm 13.1; ψ. ζῶσα (ζωῆς), 1Co 15.45; Ap 16.3;\n   (c) como objeto da graça divina e da salvação eterna: Hb 13.17; Tg 1.21; 5.20; 1Pe 1.9,22; 2.11; 4.19, 3Jo 2.\n SIN.: ver: νοῦς, πνεῦμα, ψυχικός, e cf. ICC sobre 1Ts 5.23, Lft., Notes, 88s. (AS)"
@@ -2374,6 +2634,22 @@
   "G5590H": {
     "glosa_pt": "alma: vida",
     "definicao_pt": "ψυχή, -ῆς, ἡ,\n [na LXX com muita frequência para נֶפֶשׁ, às vezes para לֵבַב ,לֵב, etc. ;]\n   1. sopro (lat. anima), fôlego de vida, vida (Hom., al.; em Arist., do princípio vital): Mt 6.25; Mc 3.4; 10.45; Lc 12.22; Jo 10.11; At 20.10,24 2Co 1.23; Fp 2.30; 1Ts 2.8, al.\n   2. a alma,\n  (a) como sede da vontade, dos desejos e das afeições: Mt 26.38; Mc 12.30\" (LXX) 14.34, Lc 1.46; Jo 10.24; At 14.2; Fp 1.27, al.; ἐκ ψυχῆς, de coração, de boa vontade: Ef 6.6; Cl 3.23;\n   (b) como perífrase de pessoa ou do próprio eu (frequentemente em  tradução de originais semíticos, ver M, Pr., 87; Robinson, Gospels, 113ss.; mas também frequente no cl., ver LS, s.v. II, 2; Edwards, Lex., App. A.): Mt 11.29; Mc 8.36; At 2.41; Rm 2.9; 1Pe 3.20, al.; πᾶσα ψ., At 2.43; 3.23\" (LXX), Rm 13.1; ψ. ζῶσα (ζωῆς), 1Co 15.45; Ap 16.3;\n   (c) como objeto da graça divina e da salvação eterna: Hb 13.17; Tg 1.21; 5.20; 1Pe 1.9,22; 2.11; 4.19, 3Jo 2.\n SIN.: ver: νοῦς, πνεῦμα, ψυχικός, e cf. ICC sobre 1Ts 5.23, Lft., Notes, 88s. (AS)"
+  },
+  "G5590I": {
+    "glosa_pt": "alma: eu mesmo",
+    "definicao_pt": "ψυχή, -ῆς, ἡ,\n [na LXX com muita frequência para נֶפֶשׁ, às vezes para לֵבַב ,לֵב, etc. ;]\n   1. sopro (lat. anima), fôlego de vida, vida (Hom., al.; em Arist., do princípio vital): Mt 6.25; Mc 3.4; 10.45; Lc 12.22; Jo 10.11; At 20.10,24 2Co 1.23; Fp 2.30; 1Ts 2.8, al.\n   2. a alma,\n  (a) como sede da vontade, dos desejos e das afeições: Mt 26.38; Mc 12.30\" (LXX) 14.34, Lc 1.46; Jo 10.24; At 14.2; Fp 1.27, al.; ἐκ ψυχῆς, de coração, de boa vontade: Ef 6.6; Cl 3.23;\n   (b) como perífrase de pessoa ou do próprio eu (frequentemente em  tradução de originais semíticos, ver M, Pr., 87; Robinson, Gospels, 113ss.; mas também frequente no cl., ver LS, s.v. II, 2; Edwards, Lex., App. A.): Mt 11.29; Mc 8.36; At 2.41; Rm 2.9; 1Pe 3.20, al.; πᾶσα ψ., At 2.43; 3.23\" (LXX), Rm 13.1; ψ. ζῶσα (ζωῆς), 1Co 15.45; Ap 16.3;\n   (c) como objeto da graça divina e da salvação eterna: Hb 13.17; Tg 1.21; 5.20; 1Pe 1.9,22; 2.11; 4.19, 3Jo 2.\n SIN.: ver: νοῦς, πνεῦμα, ψυχικός, e cf. ICC sobre 1Ts 5.23, Lft., Notes, 88s. (AS)"
+  },
+  "G5590J": {
+    "glosa_pt": "alma: pessoa",
+    "definicao_pt": "ψυχή, -ῆς, ἡ,\n [na LXX com muita frequência para נֶפֶשׁ, às vezes para לֵבַב ,לֵב, etc. ;]\n   1. sopro (lat. anima), fôlego de vida, vida (Hom., al.; em Arist., do princípio vital): Mt 6.25; Mc 3.4; 10.45; Lc 12.22; Jo 10.11; At 20.10,24 2Co 1.23; Fp 2.30; 1Ts 2.8, al.\n   2. a alma,\n  (a) como sede da vontade, dos desejos e das afeições: Mt 26.38; Mc 12.30\" (LXX) 14.34, Lc 1.46; Jo 10.24; At 14.2; Fp 1.27, al.; ἐκ ψυχῆς, de coração, de boa vontade: Ef 6.6; Cl 3.23;\n   (b) como perífrase de pessoa ou do próprio eu (frequentemente em  tradução de originais semíticos, ver M, Pr., 87; Robinson, Gospels, 113ss.; mas também frequente no cl., ver LS, s.v. II, 2; Edwards, Lex., App. A.): Mt 11.29; Mc 8.36; At 2.41; Rm 2.9; 1Pe 3.20, al.; πᾶσα ψ., At 2.43; 3.23\" (LXX), Rm 13.1; ψ. ζῶσα (ζωῆς), 1Co 15.45; Ap 16.3;\n   (c) como objeto da graça divina e da salvação eterna: Hb 13.17; Tg 1.21; 5.20; 1Pe 1.9,22; 2.11; 4.19, 3Jo 2.\n SIN.: ver: νοῦς, πνεῦμα, ψυχικός, e cf. ICC sobre 1Ts 5.23, Lft., Notes, 88s. (AS)"
+  },
+  "G5590K": {
+    "glosa_pt": "alma: animal",
+    "definicao_pt": "ψυχή, -ῆς, ἡ,\n [na LXX com muita frequência para נֶפֶשׁ, às vezes para לֵבַב ,לֵב, etc. ;]\n   1. sopro (lat. anima), fôlego de vida, vida (Hom., al.; em Arist., do princípio vital): Mt 6.25; Mc 3.4; 10.45; Lc 12.22; Jo 10.11; At 20.10,24 2Co 1.23; Fp 2.30; 1Ts 2.8, al.\n   2. a alma,\n  (a) como sede da vontade, dos desejos e das afeições: Mt 26.38; Mc 12.30\" (LXX) 14.34, Lc 1.46; Jo 10.24; At 14.2; Fp 1.27, al.; ἐκ ψυχῆς, de coração, de boa vontade: Ef 6.6; Cl 3.23;\n   (b) como perífrase de pessoa ou do próprio eu (frequentemente em  tradução de originais semíticos, ver M, Pr., 87; Robinson, Gospels, 113ss.; mas também frequente no cl., ver LS, s.v. II, 2; Edwards, Lex., App. A.): Mt 11.29; Mc 8.36; At 2.41; Rm 2.9; 1Pe 3.20, al.; πᾶσα ψ., At 2.43; 3.23\" (LXX), Rm 13.1; ψ. ζῶσα (ζωῆς), 1Co 15.45; Ap 16.3;\n   (c) como objeto da graça divina e da salvação eterna: Hb 13.17; Tg 1.21; 5.20; 1Pe 1.9,22; 2.11; 4.19, 3Jo 2.\n SIN.: ver: νοῦς, πνεῦμα, ψυχικός, e cf. ICC sobre 1Ts 5.23, Lft., Notes, 88s. (AS)"
+  },
+  "G5598": {
+    "glosa_pt": "Ômega",
+    "definicao_pt": "Ω, ω, ὦ μέγα (cf. ὂ μικρόν),\n ômega, ō, a vigésima quarta e última letra. Como numeral, ω᾽ = 800, ω, = 800.000. Como símbolo do último (= τὸ τέλος), τὸ Ὦ (Rec. Ω, L, ὦ, T, ω), o Ômega: Ap 1.8; 21.6; 22.13 (cf. Ἄλφα).†\n (AS)"
   },
   "G5602": {
     "glosa_pt": "aqui",
@@ -2386,6 +2662,10 @@
   "G5613": {
     "glosa_pt": "como/quando",
     "definicao_pt": "ὡς, forma adverbial do pron. relativo ὅς, ἥ, ὅ.\n   I. Como adv. relat. de modo, como, assim como, tal como, bem como;\n  1. com um demonstrativo, como οὕτως, expresso ou subentendido: οὕτως . . . ὡς, Mc 4.26; 1Co 3.15; Ef 5.28; Tg 2.12, al.; ὡς . . . οὕτως, At 8.32; 1Co 7.17, al.; elipticamente (sc. οὕτως, οὕτω), com nom., Mt 6.29, al.; com acusativo, Mt 19.19; Mc 12.31, al.; com prep., Mt 26.55; Mc 14.48; Lc 22.52; Jo 7.10, al.; com verbo, Jo 15.6; 2Co 3.1; Ef 2.3; 1Ts 5.6, al.; com part. (o part., porém, sem a força especial que tem no cl.; ver Bl., §73, 5; 74, 6), Mt 7.29; Mc 1.22; Hb 13.17, al.; freq. implicando opinião ou crença, Rm 9.32;  assim esp. com genitivo absol., 1Co 4.18; 2Co 5.20; 1Pe 4.12; 2Pe 1.3.\n   2. Antes de numerais, cerca de, quase: Mc 5.13; Jo 1.40; At 5.7, al.\n   3. Antes de adjetivos e advérbios, quão, como: Rm 10.15; 11.33; 1Ts 2.10; com superl., ὡς τάχιστα, o mais depressa possível, At 17.15.\n\n  II. Como conjunção;\n  1. temporal,\n  (a) como, quando, desde que: Mc 9.21; 14.72; Lc 1.23; Jo 2.9, al.;\n   (b) enquanto, quando, por tanto tempo quanto: Lc 12.58; Jo 12.36; Gl 6.10 (Field, Notes, 191); ὡς ἄν (M, Pr., 167, e ver: ἄν), Rm 15.24; 1Co 11.34; Fp 2.23.\n   2. Final, para que; com inf., a fim de (M, Pr., 204n), Lc 9.52; At 20.24; Hb 7.9.\n (AS)"
+  },
+  "G5614": {
+    "glosa_pt": "Hosana",
+    "definicao_pt": "ὡσαννά (T, ὠσ-) (hebr. נָא e הוֹשֵׁעַ; ver Dalman, Words, 220 ss.; Gr., 249),\n hosana: Mt 21.9; Mc 11.9-10; Jo 12.13; τ. υἱῷ Δανείδ, Mt 21.9, 15.†\n (AS)"
   },
   "G5618": {
     "glosa_pt": "assim como",
