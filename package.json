@@ -20,7 +20,7 @@
     "import:conteudo": "tsx scripts/import/conteudo.ts",
     "import:mapa": "tsx scripts/import/mapa.ts",
     "import:fontes": "tsx scripts/import/fontes-migracao.ts",
-    "import:kjv": "tsx scripts/import/kjv.ts",
+    "import:web": "tsx scripts/import/web.ts",
     "import:traduzir": "tsx scripts/import/traduzir-lexico.ts",
     "import:tudo": "pnpm import:numeros && pnpm import:cruzadas && pnpm import:lexico && pnpm import:pessoas && pnpm import:easton && pnpm import:conteudo && pnpm import:mapa && pnpm import:fontes"
   },
