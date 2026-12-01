@@ -37,14 +37,14 @@ test.describe.serial('fluxo do leitor', () => {
     expect(await page.evaluate(() => localStorage.getItem('bb-local'))).toContain('Gn.1');
   });
 
-  test('abrir o leitor e grifar um versículo', async ({ page }) => {
+  test('abrir o leitor e destacar um versículo', async ({ page }) => {
     await entrar(page);
     await page.goto('/leitura?dia=1');
     const v = page.locator('[aria-label^="Versículo 1"]').first();
     await v.focus();
     await page.keyboard.press('Enter');
-    await page.getByRole('button', { name: 'Grifar em Claro' }).click();
-    await expect(page.locator('[aria-label="Versículo 1, grifado em Claro"]').first()).toBeVisible();
+    await page.getByRole('button', { name: 'Destacar' }).click();
+    await expect(page.locator('[aria-label="Versículo 1, destacado"]').first()).toBeVisible();
   });
 
   test('buscar "amou o mundo" e achar João 3.16', async ({ page }) => {
@@ -59,10 +59,10 @@ test.describe.serial('fluxo do leitor', () => {
     await entrar(page);
     await page.goto('/sorteio');
     await page.getByRole('button', { name: 'Sortear', exact: true }).click();
-    await expect(page.locator('figure blockquote')).toBeVisible();
+    await expect(page.getByRole('button', { name: 'Sortear outra' })).toBeVisible();
     const [download] = await Promise.all([
       page.waitForEvent('download'),
-      page.getByRole('button', { name: 'Compartilhar' }).click(),
+      page.getByRole('button', { name: 'Criar imagem para story' }).click(),
     ]);
     expect(download.suggestedFilename()).toMatch(/^back-to-base-p-\d+\.png$/);
   });

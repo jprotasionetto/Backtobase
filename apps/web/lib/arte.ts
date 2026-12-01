@@ -1,3 +1,5 @@
+import { IMAGENS_LIVROS } from './arte-livros';
+
 /**
  * Fotografias realistas geradas por IA para o Back to Base, sem direitos de terceiros,
  * em public/arte como WebP de até 1600 px. Sem legenda de crédito sobre as imagens.
@@ -13,22 +15,7 @@ export type IdArte =
   | 'lavapes'
   | 'ressurreicao'
   | 'pentecostes'
-  | IdArteLivro;
-
-/** Imagens por livro (lote 1, public/arte/livros): cada uma vale a partir de um capítulo. */
-export type IdArteLivro =
-  | 'genesis-arca'
-  | 'genesis-abraao'
-  | 'genesis-jose'
-  | 'exodo-sarca'
-  | 'exodo-mar-vermelho'
-  | 'levitico-tabernaculo'
-  | 'numeros-coluna-de-fogo'
-  | 'salmos-davi'
-  | 'mateus-sermao-do-monte'
-  | 'marcos-tempestade'
-  | 'lucas-filho-prodigo'
-  | 'joao-samaritana';
+  | (string & {});
 
 export interface Arte {
   arquivo: string;
@@ -127,98 +114,10 @@ const ARTE_BASE = {
   },
 } satisfies Record<string, Arte>;
 
-/** Lote 1 de imagens por livro (livros.json): livro, a partir de qual capítulo, título e alt. */
-const LOTE_LIVROS: { id: IdArteLivro; ab: string; cap: number; titulo: string; alt: string }[] = [
-  {
-    id: 'genesis-arca',
-    ab: 'Gn',
-    cap: 8,
-    titulo: 'A arca e o arco-íris',
-    alt: 'A arca sobre o monte depois do dilúvio, com arco-íris',
-  },
-  {
-    id: 'genesis-abraao',
-    ab: 'Gn',
-    cap: 15,
-    titulo: 'Abraão e as estrelas',
-    alt: 'Abraão de costas olhando o céu estrelado sobre o acampamento',
-  },
-  {
-    id: 'genesis-jose',
-    ab: 'Gn',
-    cap: 41,
-    titulo: 'José no Egito',
-    alt: 'José num salão de colunas do Egito ao entardecer',
-  },
-  {
-    id: 'exodo-sarca',
-    ab: 'Êx',
-    cap: 3,
-    titulo: 'A sarça ardente',
-    alt: 'Moisés ajoelhado descalço diante da sarça em chamas',
-  },
-  {
-    id: 'exodo-mar-vermelho',
-    ab: 'Êx',
-    cap: 14,
-    titulo: 'O Mar Vermelho',
-    alt: 'O povo atravessando o mar aberto entre paredes de água',
-  },
-  {
-    id: 'levitico-tabernaculo',
-    ab: 'Lv',
-    cap: 1,
-    titulo: 'O tabernáculo',
-    alt: 'O tabernáculo no deserto à noite com o fogo do altar',
-  },
-  {
-    id: 'numeros-coluna-de-fogo',
-    ab: 'Nm',
-    cap: 9,
-    titulo: 'A coluna de fogo',
-    alt: 'Coluna de fogo sobre o acampamento de Israel no deserto',
-  },
-  {
-    id: 'salmos-davi',
-    ab: 'Sl',
-    cap: 23,
-    titulo: 'Davi, o pastor',
-    alt: 'O jovem Davi tocando lira entre as ovelhas ao entardecer',
-  },
-  {
-    id: 'mateus-sermao-do-monte',
-    ab: 'Mt',
-    cap: 5,
-    titulo: 'O Sermão do Monte',
-    alt: 'Jesus de costas ensinando a multidão à beira do mar da Galileia',
-  },
-  {
-    id: 'marcos-tempestade',
-    ab: 'Mc',
-    cap: 4,
-    titulo: 'A tempestade acalmada',
-    alt: 'Discípulos no barco enquanto a tempestade se acalma',
-  },
-  {
-    id: 'lucas-filho-prodigo',
-    ab: 'Lc',
-    cap: 15,
-    titulo: 'O filho pródigo',
-    alt: 'O pai abraçando o filho que voltou para casa',
-  },
-  {
-    id: 'joao-samaritana',
-    ab: 'Jo',
-    cap: 4,
-    titulo: 'A samaritana',
-    alt: 'Jesus e a mulher samaritana junto ao poço',
-  },
-];
-
 export const ARTE: Record<IdArte, Arte> = {
   ...ARTE_BASE,
   ...(Object.fromEntries(
-    LOTE_LIVROS.map((l) => [
+    IMAGENS_LIVROS.map((l) => [
       l.id,
       {
         arquivo: `/arte/livros/${l.id}.webp`,
@@ -230,7 +129,7 @@ export const ARTE: Record<IdArte, Arte> = {
         altura: 893,
       },
     ]),
-  ) as Record<IdArteLivro, Arte>),
+  ) as Record<string, Arte>),
 };
 
 /** Cada livro: título curto (topo da tela) e tema (frase que começa em minúscula). Imagem própria quando há. */
@@ -361,40 +260,33 @@ const NT = new Set([
 ]);
 export const ehNovoTestamento = (ab: string) => NT.has(ab);
 
-/**
- * Imagem própria de um capítulo: a do lote por livro que vale a partir dele (até a próxima
- * do mesmo livro); antes da primeira, a imagem do livro (ex.: Gênesis 1 a 7, a criação).
- */
-export function arteDoCapitulo(ab: string, cap: number): IdArte | undefined {
-  const doLivro = LOTE_LIVROS.filter((l) => l.ab === ab && l.cap <= cap).sort(
-    (x, y) => y.cap - x.cap,
-  )[0];
-  return doLivro?.id ?? LIVROS[ab]?.arte;
-}
+/** Imagens do livro, em ordem de capítulo. */
+const imagensDo = (ab: string) =>
+  IMAGENS_LIVROS.filter((l) => l.ab === ab).sort((x, y) => x.cap - y.cap);
 
 /**
- * Imagem do topo: a do livro do Antigo Testamento do dia (no capítulo do dia); sem imagem
- * própria, a natividade quando a leitura inclui Mateus 1; senão o túmulo.
+ * Imagem de um capítulo: a do livro que vale a partir dele (até a próxima do mesmo livro).
+ * Antes da primeira, a imagem padrão do livro (Gênesis 1 a 7: a criação; Mateus 1 a 4: a
+ * natividade) ou, sem ela, a primeira imagem do livro. Todos os 66 livros têm imagem.
  */
+export function arteDoCapitulo(ab: string, cap: number): IdArte {
+  const lista = imagensDo(ab);
+  const vale = [...lista].reverse().find((l) => l.cap <= cap);
+  return vale?.id ?? LIVROS[ab]?.arte ?? lista[0]?.id ?? 'tumulo';
+}
+
+/** Imagem do topo da Hoje: a do livro do Antigo Testamento do dia, no capítulo do dia. */
 export function arteDoTopo(livros: string[], chs: readonly string[] = []): IdArte {
   const at = chs.find((c) => !ehNovoTestamento(c.split('.')[0] ?? ''));
   if (at) {
     const [ab = '', cap = '1'] = at.split('.');
-    const propria = arteDoCapitulo(ab, Number(cap));
-    if (propria) return propria;
+    return arteDoCapitulo(ab, Number(cap));
   }
-  if (chs.includes('Mt.1')) return 'natividade';
-  return LIVROS[livros[0] ?? '']?.arte ?? 'tumulo';
+  return arteDoCapitulo(livros[0] ?? '', 1);
 }
 
-/** Imagem do card do livro: a do capítulo; sem ela, a do card, a do livro ou a do testamento. */
-export const arteDoLivro = (ab: string, cap?: number): IdArte =>
-  (cap
-    ? LOTE_LIVROS.filter((l) => l.ab === ab && l.cap <= cap).sort((x, y) => y.cap - x.cap)[0]?.id
-    : undefined) ??
-  LIVROS[ab]?.card ??
-  LIVROS[ab]?.arte ??
-  (ehNovoTestamento(ab) ? 'criancas' : 'criacao');
+/** Imagem do card de um livro no capítulo (ou a de abertura do livro). */
+export const arteDoLivro = (ab: string, cap = 1): IdArte => arteDoCapitulo(ab, cap);
 
 /** Marcos da jornada: liberam ao ler o capítulo. */
 export const MARCOS: { id: string; ab: string; cap: number; titulo: string; arte: IdArte }[] = [
@@ -403,3 +295,6 @@ export const MARCOS: { id: string; ab: string; cap: number; titulo: string; arte
   { id: 'Mt.28', ab: 'Mt', cap: 28, titulo: 'Ele ressuscitou', arte: 'ressurreicao' },
   { id: 'At.2', ab: 'At', cap: 2, titulo: 'Pentecostes', arte: 'pentecostes' },
 ];
+
+/** A imagem pelo id, com o túmulo como reserva (nunca quebra a tela). */
+export const arte = (id: IdArte): Arte => ARTE[id] ?? ARTE_BASE.tumulo;

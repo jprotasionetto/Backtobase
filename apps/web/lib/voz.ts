@@ -212,3 +212,24 @@ export function inicioDasSecoes(ts: Trecho[]): { ref: string; indice: number }[]
   });
   return saida;
 }
+
+/** Roteiro falado de um capítulo avulso (botão de ouvir da Bíblia completa). */
+export async function trechosDoCapitulo(ab: string, capitulo: number): Promise<Trecho[]> {
+  const nome = NOMES[ab] ?? ab;
+  const secao = `${nome} ${capitulo}`;
+  const ref = `${livroPorAb(ab)?.nome ?? ab} ${capitulo}`;
+  const t: Trecho[] = [
+    { secao, ref, texto: ab === 'Sl' ? `${nome} ${capitulo}.` : `${nome}, capítulo ${capitulo}.` },
+  ];
+  const versos = (await carregarLivro(ab))[capitulo - 1] ?? [];
+  let bloco = '';
+  for (const v of versos.map(limparVerso)) {
+    if (bloco && (bloco + ' ' + v).length > MAX) {
+      picotar(bloco).forEach((p) => t.push({ secao, ref, texto: p }));
+      bloco = '';
+    }
+    bloco = bloco ? `${bloco} ${v}` : v;
+  }
+  if (bloco) picotar(bloco).forEach((p) => t.push({ secao, ref, texto: p }));
+  return t;
+}

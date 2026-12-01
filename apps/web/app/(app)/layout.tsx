@@ -38,7 +38,7 @@ export default function LayoutApp({ children }: { children: React.ReactNode }) {
     <Provedores>
       <ProvedorAudio>
         <Navegacao />
-        <div className="min-h-[100svh] pb-[calc(76px+env(safe-area-inset-bottom))] md:pb-0 md:pl-[260px]">
+        <div className="min-h-[100svh] pb-[calc(76px+env(safe-area-inset-bottom))] md:pb-0 md:pl-[264px]">
           <Guarda>{children}</Guarda>
           <Rodape />
         </div>

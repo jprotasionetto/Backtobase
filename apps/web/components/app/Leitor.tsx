@@ -1,11 +1,21 @@
 'use client';
 
-import { grifar, lerGrifos, type CorGrifo } from '@back-to-base/api';
+import { grifar, lerGrifos } from '@back-to-base/api';
 import { livroPorAb, separarTituloSalmo, textoParaCopiar } from '@back-to-base/core';
 import type { TextoLivro } from '@back-to-base/data';
 import { useCallback, useEffect, useRef, useState } from 'react';
 import { carregarLivro } from '@/lib/biblia';
+import { compartilharImagem, gerarImagemVersiculo } from '@/lib/imagem-compartilhar';
 import { useLeitor } from '@/lib/leitor';
+import {
+  alternarDestaquesLocais,
+  alternarMemorizar,
+  anotar,
+  aoMudarPessoal,
+  lerDestaquesLocais,
+  lerMemorizar,
+  lerNotas,
+} from '@/lib/pessoal';
 import { supabase } from '@/lib/supabase';
 import { useAviso } from './Avisos';
 import { ErroComTentar, Esqueleto } from './Estados';
@@ -16,22 +26,14 @@ export interface CapituloRef {
   capitulo: number;
 }
 
-/** Grifos na paleta da marca: vinho, claro (off-white suave) e sublinhado. Os nomes no banco não mudam. */
-const COR: Record<CorGrifo, React.CSSProperties> = {
-  laranja: { background: 'rgb(122 30 58 / 0.45)' },
-  teal: { background: 'rgb(127 125 120 / 0.22)' },
-  petroleo: {
-    textDecoration: 'underline',
-    textDecorationColor: 'var(--detalhe)',
-    textDecorationThickness: '2px',
-    textUnderlineOffset: '4px',
-  },
+/** Destaque da marca: fundo dourado translúcido com sublinhado dourado. */
+const ESTILO_DESTAQUE: React.CSSProperties = {
+  background: 'rgb(212 168 87 / 0.18)',
+  borderBottom: '2px solid var(--btb-gold)',
+  paddingInline: '2px',
 };
-const ROTULO_COR: Record<CorGrifo, string> = {
-  laranja: 'Vinho',
-  teal: 'Claro',
-  petroleo: 'Sublinhado',
-};
+
+const chaveVerso = (ab: string, cap: number, v: number) => `${ab}.${cap}.${v}`;
 
 function rotuloVersos(ab: string, cap: number, vs: number[]): string {
   const ord = [...vs].sort((a, b) => a - b);
@@ -42,59 +44,72 @@ function rotuloVersos(ab: string, cap: number, vs: number[]): string {
     faixas.push(i === j ? `${ord[i]}` : `${ord[i]}-${ord[j]}`);
     i = j + 1;
   }
-  return `${ab} ${cap}.${faixas.join(', ')}`;
+  return `${livroPorAb(ab)?.nome ?? ab} ${cap}.${faixas.join(', ')}`;
 }
 
-/** Um capítulo: versículos com número em Outfit 12px, títulos de salmo em itálico, grifos. */
+function IconeNota({ className = '' }: { className?: string }) {
+  return (
+    <svg
+      aria-hidden
+      width="14"
+      height="14"
+      viewBox="0 0 24 24"
+      fill="none"
+      stroke="var(--btb-gold)"
+      strokeWidth="2"
+      className={className}
+    >
+      <path d="M4 20h4L18 10l-4-4L4 16z" />
+    </svg>
+  );
+}
+
+/** Um capítulo: número do versículo dourado e pequeno, destaques, ícone de nota. */
 function Capitulo({
   ab,
   capitulo,
   texto,
-  grifos,
+  destaques,
+  notas,
   selecionados,
   aoTocar,
-  aoSegurar,
+  aoAbrirNota,
 }: {
   ab: string;
   capitulo: number;
   texto: string[];
-  grifos: Map<number, CorGrifo>;
+  destaques: Set<number>;
+  notas: Set<number>;
   selecionados: Set<number>;
   aoTocar: (v: number) => void;
-  aoSegurar: (v: number) => void;
+  aoAbrirNota: (v: number) => void;
 }) {
   const livro = livroPorAb(ab);
-  const timer = useRef<ReturnType<typeof setTimeout> | null>(null);
-  const origem = useRef<{ x: number; y: number } | null>(null);
-  const segurou = useRef(false);
-  const cancelar = () => {
-    if (timer.current) clearTimeout(timer.current);
-    timer.current = null;
-  };
   return (
     <section
       id={`cap-${ab}-${capitulo}`}
       data-capitulo={`${livro?.nome ?? ab} ${capitulo}`}
       className="scroll-mt-32"
     >
-      <h2 className="mb-8 flex items-end gap-4 text-ink">
+      <h2 className="mb-6 flex items-end gap-[18px] border-b border-[#222] pb-[18px] text-ink">
         <span className="sr-only">
           {livro?.nome} {capitulo}
         </span>
-        <span aria-hidden className="frase text-[4.5rem] leading-[0.8]">
+        <span aria-hidden className="frase text-[5.5rem] leading-[0.8]">
           {capitulo}
         </span>
-        <span aria-hidden className="pb-1.5">
-          <span className="sobrelinha block text-ink-muted">{livro?.nome}</span>
-          <span className="soleira mt-2.5 block w-8" />
+        <span aria-hidden className="flex flex-col gap-1.5 pb-1">
+          <span className="sobrelinha text-ink-muted">{livro?.nome}</span>
+          <span className="soleira block w-8" />
         </span>
       </h2>
-      <div className="texto-biblico text-ink">
+      <div className="texto-biblico max-w-[720px] text-[#ECE8E0]">
         {texto.map((bruto, i) => {
           const v = i + 1;
           const { titulo, texto: corpo } = separarTituloSalmo(bruto);
-          const cor = grifos.get(v);
+          const destacado = destaques.has(v);
           const sel = selecionados.has(v);
+          const temNota = notas.has(v);
           return (
             <span key={v}>
               {titulo && <span className="mb-2 block italic text-ink-muted">{titulo}</span>}
@@ -102,33 +117,15 @@ function Capitulo({
                 role="button"
                 tabIndex={0}
                 aria-pressed={sel}
-                aria-label={`Versículo ${v}${cor ? `, grifado em ${ROTULO_COR[cor]}` : ''}`}
+                aria-label={`Versículo ${v}${destacado ? ', destacado' : ''}${temNota ? ', com anotação' : ''}`}
+                onClick={() => aoTocar(v)}
                 onKeyDown={(e) =>
-                  (e.key === 'Enter' || e.key === ' ') && (e.preventDefault(), aoSegurar(v))
+                  (e.key === 'Enter' || e.key === ' ') && (e.preventDefault(), aoTocar(v))
                 }
-                onPointerDown={(e) => {
-                  segurou.current = false;
-                  origem.current = { x: e.clientX, y: e.clientY };
-                  timer.current = setTimeout(() => {
-                    segurou.current = true;
-                    aoSegurar(v);
-                    navigator.vibrate?.(10);
-                  }, 450);
-                }}
-                onPointerMove={(e) => {
-                  const o = origem.current;
-                  if (o && Math.hypot(e.clientX - o.x, e.clientY - o.y) > 8) cancelar();
-                }}
-                onPointerUp={() => {
-                  cancelar();
-                  if (!segurou.current) aoTocar(v);
-                }}
-                onPointerCancel={cancelar}
-                onContextMenu={(e) => e.preventDefault()}
-                className={`cursor-text rounded-[3px] outline-offset-2 transition-[box-shadow] ${sel ? 'shadow-[0_0_0_2px_var(--focus)]' : ''}`}
-                style={cor ? COR[cor] : undefined}
+                className={`cursor-pointer rounded-[3px] outline-offset-2 transition-[box-shadow] ${sel ? 'shadow-[0_0_0_2px_var(--focus)]' : ''}`}
+                style={destacado ? ESTILO_DESTAQUE : undefined}
               >
-                <sup className="mr-1 select-none font-ui text-[0.75rem] font-semibold not-italic text-ink-muted">
+                <sup className="mr-1 select-none font-ui text-[0.6875rem] font-semibold not-italic text-[var(--btb-gold)]">
                   {v}
                 </sup>
                 {corpo.split(/(\[[^\]]+\])/g).map((p, k) =>
@@ -139,8 +136,18 @@ function Capitulo({
                   ) : (
                     p
                   ),
-                )}{' '}
+                )}
               </span>
+              {temNota && (
+                <button
+                  type="button"
+                  onClick={() => aoAbrirNota(v)}
+                  aria-label={`Abrir anotação do versículo ${v}`}
+                  className="mx-1 inline-grid h-7 w-7 place-items-center rounded-full align-middle hover:bg-[#1E1E1E]"
+                >
+                  <IconeNota />
+                </button>
+              )}{' '}
             </span>
           );
         })}
@@ -149,7 +156,86 @@ function Capitulo({
   );
 }
 
-/** Lista de capítulos em sequência, com âncoras, grifos e cópia. */
+/** Janela da anotação de um versículo (privada, fica no aparelho). */
+function JanelaNota({
+  rotulo,
+  inicial,
+  aoSalvar,
+  aoFechar,
+}: {
+  rotulo: string;
+  inicial: string;
+  aoSalvar: (t: string) => void;
+  aoFechar: () => void;
+}) {
+  const ref = useRef<HTMLDialogElement>(null);
+  const [texto, setTexto] = useState(inicial);
+  useEffect(() => ref.current?.showModal(), []);
+  return (
+    <dialog
+      ref={ref}
+      onClose={aoFechar}
+      aria-labelledby="titulo-nota"
+      className="m-0 mt-auto w-full max-w-none rounded-t-lg border border-line bg-surface p-0 text-ink backdrop:bg-black/60 md:m-auto md:max-w-lg md:rounded-lg"
+    >
+      <form
+        className="flex flex-col gap-4 p-6 pb-[calc(24px+env(safe-area-inset-bottom))]"
+        onSubmit={(e) => {
+          e.preventDefault();
+          aoSalvar(texto);
+          ref.current?.close();
+        }}
+      >
+        <div className="flex items-start justify-between gap-4">
+          <h2 id="titulo-nota" className="rotulo-ouro">
+            Anotação · {rotulo}
+          </h2>
+          <button
+            type="button"
+            onClick={() => ref.current?.close()}
+            aria-label="Fechar"
+            className="-mr-2 -mt-2 grid h-11 w-11 place-items-center text-ink-muted"
+          >
+            <IconeFechar />
+          </button>
+        </div>
+        <label htmlFor="texto-nota" className="text-[0.875rem] text-ink-suave">
+          Só você vê esta anotação.
+        </label>
+        <textarea
+          id="texto-nota"
+          rows={4}
+          autoFocus
+          value={texto}
+          onChange={(e) => setTexto(e.target.value)}
+          className="resize-none rounded-sm border border-[#333] bg-bg p-3.5 text-ink"
+        />
+        <div className="flex flex-wrap gap-3">
+          <button
+            type="submit"
+            className="min-h-11 rounded-full bg-[#F2EFE8] px-6 font-semibold text-[#0A0A0A]"
+          >
+            Salvar anotação
+          </button>
+          {inicial && (
+            <button
+              type="button"
+              onClick={() => {
+                aoSalvar('');
+                ref.current?.close();
+              }}
+              className="min-h-11 px-3 text-ink-muted hover:text-ink"
+            >
+              Apagar
+            </button>
+          )}
+        </div>
+      </form>
+    </dialog>
+  );
+}
+
+/** Lista de capítulos em sequência, com âncoras e as ações do versículo. */
 export function Leitor({
   capitulos,
   aoMudarCapitulo,
@@ -161,9 +247,34 @@ export function Leitor({
   const { local } = useLeitor();
   const [livros, setLivros] = useState<Record<string, TextoLivro>>({});
   const [erro, setErro] = useState<string | null>(null);
-  const [grifos, setGrifos] = useState<Record<string, Map<number, CorGrifo>>>({});
+  /** "Gn.4" -> versículos destacados. */
+  const [destaques, setDestaques] = useState<Record<string, Set<number>>>({});
+  const [notas, setNotas] = useState<Record<string, { texto: string }>>({});
   const [sel, setSel] = useState<{ chave: string; versos: Set<number> } | null>(null);
+  const [nota, setNota] = useState<{ ab: string; cap: number; v: number } | null>(null);
   const chaveCaps = capitulos.map((c) => `${c.ab}.${c.capitulo}`).join('|');
+
+  const lerDestaques = useCallback(async () => {
+    if (local) {
+      const m: Record<string, Set<number>> = {};
+      for (const k of lerDestaquesLocais()) {
+        const [ab = '', cap = '', v = ''] = k.split('.');
+        (m[`${ab}.${cap}`] ??= new Set()).add(Number(v));
+      }
+      return setDestaques(m);
+    }
+    try {
+      const gs = await Promise.all(capitulos.map((c) => lerGrifos(supabase(), c.ab, c.capitulo)));
+      setDestaques(
+        Object.fromEntries(
+          capitulos.map((c, i) => [`${c.ab}.${c.capitulo}`, new Set((gs[i] ?? new Map()).keys())]),
+        ),
+      );
+    } catch {
+      /* destaques são opcionais offline */
+    }
+    // chaveCaps resume capitulos
+  }, [chaveCaps, local]);
 
   const carregar = useCallback(async () => {
     setErro(null);
@@ -178,20 +289,21 @@ export function Leitor({
           : 'Sem internet e este livro ainda não foi guardado no aparelho.',
       );
     }
-    if (local) return;
-    try {
-      const gs = await Promise.all(capitulos.map((c) => lerGrifos(supabase(), c.ab, c.capitulo)));
-      setGrifos(
-        Object.fromEntries(capitulos.map((c, i) => [`${c.ab}.${c.capitulo}`, gs[i] ?? new Map()])),
-      );
-    } catch {
-      /* grifos são opcionais offline */
-    }
-  }, [chaveCaps, local]);
+    void lerDestaques();
+  }, [chaveCaps, lerDestaques]);
 
   useEffect(() => {
     void carregar();
   }, [carregar]);
+
+  useEffect(() => {
+    const ler = () => {
+      setNotas(lerNotas());
+      if (local) void lerDestaques();
+    };
+    ler();
+    return aoMudarPessoal(ler);
+  }, [local, lerDestaques]);
 
   // Cabeçalho fixo: capítulo visível no topo.
   useEffect(() => {
@@ -210,7 +322,7 @@ export function Leitor({
     return () => obs.disconnect();
   }, [livros, aoMudarCapitulo]);
 
-  const segurar = (chave: string, v: number) =>
+  const tocar = (chave: string, v: number) =>
     setSel((s) => {
       if (!s || s.chave !== chave) return { chave, versos: new Set([v]) };
       const n = new Set(s.versos);
@@ -218,47 +330,79 @@ export function Leitor({
       else n.add(v);
       return n.size ? { chave, versos: n } : null;
     });
-  const tocar = (chave: string, v: number) => {
-    if (sel) segurar(chave, v);
-  };
 
-  async function aplicarCor(cor: CorGrifo | null) {
-    if (!sel) return;
-    if (local) {
-      setSel(null);
-      avisar('Entre com seu e-mail para guardar grifos na sua conta.');
-      return;
-    }
+  const selInfo = () => {
+    if (!sel) return null;
     const [ab = '', capStr = '0'] = sel.chave.split('.');
     const cap = Number(capStr);
-    const versos = [...sel.versos];
-    const antes = grifos[sel.chave] ?? new Map<number, CorGrifo>();
-    const depois = new Map(antes);
-    for (const v of versos)
-      if (cor) depois.set(v, cor);
-      else depois.delete(v);
-    setGrifos((g) => ({ ...g, [sel.chave]: depois }));
+    const vs = [...sel.versos].sort((a, b) => a - b);
+    const texto = livros[ab]?.[cap - 1] ?? [];
+    const conteudo = vs
+      .map((v) => separarTituloSalmo(texto[v - 1] ?? '').texto.replace(/\[([^\]]+)\]/g, '$1'))
+      .join(' ');
+    return { ab, cap, vs, conteudo, rotulo: rotuloVersos(ab, cap, vs) };
+  };
+
+  const todosDestacados = !!sel && [...sel.versos].every((v) => destaques[sel.chave]?.has(v));
+
+  async function destacar() {
+    const i = selInfo();
+    if (!i || !sel) return;
+    const ligar = !todosDestacados;
+    const antes = destaques[sel.chave] ?? new Set<number>();
+    const depois = new Set(antes);
+    i.vs.forEach((v) => (ligar ? depois.add(v) : depois.delete(v)));
+    setDestaques((d) => ({ ...d, [sel.chave]: depois }));
+    setSel(null);
+    if (local)
+      return alternarDestaquesLocais(
+        i.vs.map((v) => chaveVerso(i.ab, i.cap, v)),
+        ligar,
+      );
+    try {
+      await grifar(supabase(), i.ab, i.cap, i.vs, ligar ? 'laranja' : null);
+    } catch (e) {
+      setDestaques((d) => ({ ...d, [`${i.ab}.${i.cap}`]: antes }));
+      avisar(e instanceof Error ? e.message : 'Não deu para destacar.', 'erro');
+    }
+  }
+
+  function memorizar() {
+    const i = selInfo();
+    if (!i) return;
+    const chave =
+      chaveVerso(i.ab, i.cap, i.vs[0] ?? 1) + (i.vs.length > 1 ? `-${i.vs.at(-1)}` : '');
+    const ligado = alternarMemorizar({ chave, referencia: i.rotulo, texto: i.conteudo });
+    avisar(ligado ? 'Na sua lista para memorizar.' : 'Tirado da lista para memorizar.', 'sucesso');
+    setSel(null);
+  }
+
+  async function compartilhar() {
+    const i = selInfo();
+    if (!i) return;
     setSel(null);
     try {
-      await grifar(supabase(), ab, cap, versos, cor);
-    } catch (e) {
-      setGrifos((g) => ({ ...g, [sel.chave]: antes }));
-      avisar(e instanceof Error ? e.message : 'Não deu para grifar.', 'erro');
+      const r = await compartilharImagem(
+        await gerarImagemVersiculo({ texto: i.conteudo, referencia: i.rotulo }),
+        'back-to-base-versiculo.png',
+        `${i.rotulo} (BLIVRE)`,
+      );
+      if (r === 'baixado') avisar('Imagem salva no aparelho.', 'sucesso');
+    } catch {
+      avisar('Não deu para gerar a imagem agora.', 'erro');
     }
   }
 
   async function copiar() {
-    if (!sel) return;
-    const [ab = '', capStr = '0'] = sel.chave.split('.');
-    const cap = Number(capStr);
-    const texto = livros[ab]?.[cap - 1] ?? [];
-    const vs = [...sel.versos].sort((a, b) => a - b);
-    const conteudo = textoParaCopiar(
-      vs.map((v) => texto[v - 1] ?? ''),
-      rotuloVersos(ab, cap, vs),
-    );
+    const i = selInfo();
+    if (!i) return;
     try {
-      await navigator.clipboard.writeText(conteudo);
+      await navigator.clipboard.writeText(
+        textoParaCopiar(
+          i.vs.map((v) => livros[i.ab]?.[i.cap - 1]?.[v - 1] ?? ''),
+          i.rotulo,
+        ),
+      );
       avisar('Copiado com a referência.', 'sucesso');
     } catch {
       avisar('Não deu para copiar neste navegador.', 'erro');
@@ -269,6 +413,16 @@ export function Leitor({
   if (erro) return <ErroComTentar mensagem={erro} aoTentar={() => void carregar()} />;
   if (!Object.keys(livros).length) return <Esqueleto linhas={12} />;
 
+  const memorizados = new Set(lerMemorizar().map((m) => m.chave));
+  const iSel = selInfo();
+  const selMemorizado = iSel
+    ? memorizados.has(
+        chaveVerso(iSel.ab, iSel.cap, iSel.vs[0] ?? 1) +
+          (iSel.vs.length > 1 ? `-${iSel.vs.at(-1)}` : ''),
+      )
+    : false;
+  const acao = 'min-h-11 rounded-full px-3.5 text-[0.875rem] font-semibold hover:bg-[#1E1E1E]';
+
   return (
     <>
       <div className="space-y-20">
@@ -276,55 +430,62 @@ export function Leitor({
           const chave = `${ab}.${capitulo}`;
           const texto = livros[ab]?.[capitulo - 1];
           if (!texto) return null;
+          const comNota = new Set(
+            Object.keys(notas)
+              .filter((k) => k.startsWith(`${chave}.`))
+              .map((k) => Number(k.split('.')[2])),
+          );
           return (
             <Capitulo
               key={chave}
               ab={ab}
               capitulo={capitulo}
               texto={texto}
-              grifos={grifos[chave] ?? new Map()}
+              destaques={destaques[chave] ?? new Set()}
+              notas={comNota}
               selecionados={sel?.chave === chave ? sel.versos : new Set()}
               aoTocar={(v) => tocar(chave, v)}
-              aoSegurar={(v) => segurar(chave, v)}
+              aoAbrirNota={(v) => setNota({ ab, cap: capitulo, v })}
             />
           );
         })}
       </div>
 
-      {sel && (
+      {sel && iSel && (
         <div
           role="toolbar"
-          aria-label="Grifar ou copiar versículos"
-          className="entra fixed inset-x-0 bottom-[calc(76px+env(safe-area-inset-bottom))] z-40 mx-auto flex w-fit items-center gap-2 rounded-pill bg-surface-2 p-2 text-ink shadow-float md:bottom-6"
+          aria-label={`Ações para ${iSel.rotulo}`}
+          className="entra fixed inset-x-3 bottom-[calc(72px+env(safe-area-inset-bottom))] z-40 mx-auto flex max-w-fit flex-wrap items-center justify-center gap-1 rounded-[20px] border border-line bg-surface-2 p-1.5 text-ink shadow-[0_20px_40px_rgba(0,0,0,0.5)] md:bottom-6"
         >
-          {(Object.keys(COR) as CorGrifo[]).map((c) => (
-            <button
-              key={c}
-              type="button"
-              onClick={() => void aplicarCor(c)}
-              aria-label={`Grifar em ${ROTULO_COR[c]}`}
-              className="grid h-11 w-11 place-items-center rounded-full"
-            >
-              <span
-                className="grid h-7 w-7 place-items-center rounded-full ring-1 ring-line font-read text-[0.95rem] text-ink"
-                style={COR[c]}
-              >
-                a
-              </span>
-            </button>
-          ))}
+          <span className="px-2.5 text-[0.75rem] text-ink-muted">{iSel.rotulo}</span>
           <button
             type="button"
-            onClick={() => void aplicarCor(null)}
-            className="min-h-11 px-3 text-[0.8125rem] font-semibold"
+            onClick={() => void destacar()}
+            className={`${acao} ${todosDestacados ? '' : 'text-[var(--btb-gold)]'}`}
           >
-            Tirar grifo
+            {todosDestacados ? 'Tirar destaque' : 'Destacar'}
+          </button>
+          <button
+            type="button"
+            onClick={() => {
+              setNota({ ab: iSel.ab, cap: iSel.cap, v: iSel.vs[0] ?? 1 });
+              setSel(null);
+            }}
+            className={acao}
+          >
+            Anotar
+          </button>
+          <button type="button" onClick={() => void compartilhar()} className={acao}>
+            Compartilhar
+          </button>
+          <button type="button" onClick={memorizar} className={acao}>
+            {selMemorizado ? 'Não memorizar' : 'Memorizar'}
           </button>
           <button
             type="button"
             onClick={() => void copiar()}
             aria-label="Copiar com referência"
-            className="grid h-11 w-11 place-items-center rounded-full"
+            className="grid h-11 w-11 place-items-center rounded-full hover:bg-[#1E1E1E]"
           >
             <IconeCopiar />
           </button>
@@ -332,11 +493,23 @@ export function Leitor({
             type="button"
             onClick={() => setSel(null)}
             aria-label="Fechar"
-            className="grid h-11 w-11 place-items-center rounded-full"
+            className="grid h-11 w-11 place-items-center rounded-full hover:bg-[#1E1E1E]"
           >
             <IconeFechar />
           </button>
         </div>
+      )}
+
+      {nota && (
+        <JanelaNota
+          rotulo={rotuloVersos(nota.ab, nota.cap, [nota.v])}
+          inicial={notas[chaveVerso(nota.ab, nota.cap, nota.v)]?.texto ?? ''}
+          aoSalvar={(t) => {
+            anotar(chaveVerso(nota.ab, nota.cap, nota.v), t);
+            avisar(t.trim() ? 'Anotação salva.' : 'Anotação apagada.', 'sucesso');
+          }}
+          aoFechar={() => setNota(null)}
+        />
       )}
     </>
   );
