@@ -587,7 +587,7 @@ export function Leitor({
   );
 }
 
-/** Nota e crédito do texto no idioma atual (a KJV não usa colchetes: em inglês a nota some). */
+/** Nota e crédito do texto no idioma atual (em inglês a nota dos colchetes some: a WEB não marca acréscimos dos tradutores). */
 export function NotaColchetes({ className = '' }: { className?: string }) {
   const { idioma, t } = useIdioma();
   if (idioma !== 'pt') return null;

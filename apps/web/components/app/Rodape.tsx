@@ -9,7 +9,7 @@ export const CREDITO_TEXTO_BIBLICO =
 
 /**
  * Crédito do texto bíblico no idioma atual: Bíblia Livre em português,
- * King James Version (domínio público) em inglês.
+ * World English Bible (domínio público) em inglês.
  */
 export function CreditoTextoBiblico() {
   return useIdioma().t('comum.creditoTextoBiblico');

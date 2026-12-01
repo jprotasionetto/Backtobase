@@ -166,7 +166,7 @@ describe('datas e números', () => {
   });
 });
 
-describe('King James Version (public/biblia-en)', () => {
+describe('World English Bible (public/biblia-en)', () => {
   const ler = (usfm: string) =>
     JSON.parse(
       readFileSync(join(__dirname, '..', '..', 'public', 'biblia-en', `${usfm}.json`), 'utf8'),
@@ -201,9 +201,42 @@ describe('King James Version (public/biblia-en)', () => {
       expect(en, l.usfm).toEqual(pt);
     }
   });
-  it('Gênesis 1.1, João 3.16 e Apocalipse 22.21', () => {
-    expect(ler('GEN')[0]?.[0]).toBe('In the beginning God created the heaven and the earth.');
-    expect(ler('JHN')[2]?.[15]).toMatch(/^For God so loved the world/);
-    expect(ler('REV')[21]?.[20]).toBe('The grace of our Lord Jesus Christ be with you all. Amen.');
+  it('Gênesis 1.1, João 3.16, João 11.35 e Apocalipse 22.21', () => {
+    expect(ler('GEN')[0]?.[0]).toBe('In the beginning, God created the heavens and the earth.');
+    expect(ler('JHN')[2]?.[15]).toBe(
+      'For God so loved the world, that he gave his one and only Son, that whoever believes in him should not perish, but have eternal life.',
+    );
+    expect(ler('JHN')[10]?.[34]).toBe('Jesus wept.');
+    expect(ler('REV')[21]?.[20]).toBe(
+      'The grace of the Lord Jesus Christ be with all the saints. Amen.',
+    );
+  });
+  it('sem marcação de origem, sem travessão e sem espaço sobrando', () => {
+    for (const l of livros)
+      for (const cap of ler(l.usfm))
+        for (const v of cap) {
+          expect(v, l.usfm).not.toMatch(/[<>{}\\\u00b6\u2014]/);
+          expect(v, l.usfm).not.toMatch(/^\s|\s$|\s{2}| [,.;:!?]/);
+        }
+  });
+  it('diferenças de numeração tratadas pelo importador', () => {
+    // A doxologia de Romanos fica em 16.25-27 (na WEB vem em 14.24-26).
+    expect(ler('ROM')[13]).toHaveLength(23);
+    expect(ler('ROM')[15]?.[24]).toMatch(/^Now to him who is able to establish you/);
+    expect(ler('ROM')[15]?.[26]).toMatch(/to whom be the glory forever! Amen\.$/);
+    // Versículos ausentes do texto da WEB trazem a nota da própria WEB, entre colchetes.
+    for (const [usfm, c, v] of [
+      ['LUK', 17, 36],
+      ['ACT', 8, 37],
+      ['ACT', 15, 34],
+      ['ACT', 24, 7],
+    ] as const)
+      expect(ler(usfm)[c - 1]?.[v - 1], `${usfm} ${c}.${v}`).toMatch(/^\[.+\]$/);
+    // Título de salmo na mesma convenção da Bíblia Livre.
+    expect(ler('PSA')[2]?.[0]).toMatch(
+      /^〔A Psalm by David, when he fled from Absalom his son\.〕 Yahweh/,
+    );
+    expect(ler('3JN')[0]).toHaveLength(14);
+    expect(ler('REV')[11]).toHaveLength(17);
   });
 });

@@ -116,7 +116,7 @@ interface Versiculo {
 async function versiculoDe(p: Item, indiceRef: number, idioma: Idioma): Promise<Versiculo> {
   const ref = parseReferencia(p.refs[indiceRef] ?? p.refs[0] ?? '');
   if (!ref) throw new Error('Referência inválida');
-  // O texto citado no estudo é em português; em inglês o versículo vem da KJV.
+  // O texto citado no estudo é em português; em inglês o versículo vem da WEB.
   if (p.texto && indiceRef === 0 && idioma === 'pt')
     return {
       texto: p.texto,
