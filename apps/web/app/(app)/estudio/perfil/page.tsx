@@ -57,7 +57,7 @@ function Formulario({
       perfil.status === 'verificado' &&
       mudouIdentidade &&
       !confirm(
-        'Você mudou o nome ou a igreja. O perfil volta para análise e sai do ar (com os planos e as publicações) até a equipe conferir. Continuar?',
+        'Você mudou o nome ou a igreja. A equipe vai conferir a mudança; enquanto isso, seu perfil, seus planos e suas publicações continuam no ar. Continuar?',
       )
     )
       return;
