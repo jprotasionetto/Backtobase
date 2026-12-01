@@ -136,7 +136,7 @@ export function Navegacao() {
 
   return (
     <>
-      <aside className="fixed inset-y-0 left-0 z-30 hidden w-[264px] flex-col gap-[26px] overflow-y-auto border-r border-[#1E1E1E] bg-bg px-[18px] py-8 md:flex">
+      <aside aria-label="Menu" className="fixed inset-y-0 left-0 z-30 hidden w-[264px] flex-col gap-[26px] overflow-y-auto border-r border-[#1E1E1E] bg-bg px-[18px] py-8 md:flex">
         <Link href="/hoje" className="px-2.5 text-ink">
           <Assinatura />
         </Link>
