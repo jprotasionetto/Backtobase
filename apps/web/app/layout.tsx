@@ -19,10 +19,25 @@ export const metadata: Metadata = {
     apple: '/apple-touch-icon.png',
   },
   openGraph: {
-    title: 'Back to Base: a Bíblia em 1 ano',
-    description: 'Todo dia, de volta à Base.',
+    title: 'Back to Base · Volte à BASE',
+    description: 'A Palavra é a BASE. A BASE é a Palavra. Leia a Bíblia inteira em 365 dias.',
+    siteName: 'Back to Base',
     locale: 'pt_BR',
     type: 'website',
+    images: [
+      {
+        url: '/og-a-palavra-e-a-base.jpg',
+        width: 1200,
+        height: 630,
+        alt: 'Porta de madeira entreaberta com luz entrando, e a frase: A Palavra é a BASE. A BASE é a Palavra.',
+      },
+    ],
+  },
+  twitter: {
+    card: 'summary_large_image',
+    title: 'Back to Base · Volte à BASE',
+    description: 'A Palavra é a BASE. A BASE é a Palavra. Leia a Bíblia inteira em 365 dias.',
+    images: ['/og-a-palavra-e-a-base.jpg'],
   },
 };
 
