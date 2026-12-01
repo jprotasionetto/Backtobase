@@ -1,7 +1,7 @@
 /// <reference lib="webworker" />
 import { defaultCache } from '@serwist/next/worker';
 import type { PrecacheEntry, SerwistGlobalConfig } from 'serwist';
-import { CacheFirst, ExpirationPlugin, Serwist } from 'serwist';
+import { CacheFirst, ExpirationPlugin, NetworkOnly, Serwist } from 'serwist';
 
 declare global {
   interface WorkerGlobalScope extends SerwistGlobalConfig {
@@ -20,6 +20,13 @@ export const CACHE_BIBLIA_EN = 'biblia-web-v1';
 export const CACHES_ANTIGOS = ['biblia-kjv-v1'];
 /** Troque o número quando rodar de novo os scripts de importação (scripts/import). */
 export const CACHE_DADOS = 'dados-ferramentas-v1';
+
+/**
+ * Motor da voz natural (onnxruntime-web e espeak-ng em WebAssembly, em /voz/): guardado quando a
+ * pessoa usa a voz natural pela primeira vez, para funcionar offline. Troque o número quando
+ * esses arquivos mudarem (nova versão do onnxruntime-web ou dos dados do espeak-ng).
+ */
+export const CACHE_VOZ_MOTOR = 'voz-motor-v1';
 
 const serwist = new Serwist({
   precacheEntries: self.__SW_MANIFEST ?? [],
@@ -51,6 +58,17 @@ const serwist = new Serwist({
         cacheName: CACHE_DADOS,
         plugins: [new ExpirationPlugin({ maxEntries: 240 })],
       }),
+    },
+    // Motor da voz natural: só é pedido quando a pessoa usa a voz natural.
+    {
+      matcher: ({ url, sameOrigin }) => sameOrigin && url.pathname.startsWith('/voz/'),
+      handler: new CacheFirst({ cacheName: CACHE_VOZ_MOTOR }),
+    },
+    // Modelos de voz (cerca de 60 MB, do Hugging Face): quem guarda é o próprio app, no cache
+    // "voz-natural-v1" (lib/voz-natural/motor.ts). Aqui passam direto, para não guardar duas vezes.
+    {
+      matcher: ({ url }) => /(^|\.)(huggingface\.co|hf\.co)$/.test(url.hostname),
+      handler: new NetworkOnly(),
     },
     ...defaultCache,
   ],

@@ -37,7 +37,6 @@ export const biblia = definirArea({
       'Bíblia Livre (BLIVRE), Copyright Diego Santos, Mario Sérgio e Marco Teles, licença Creative Commons Atribuição 3.0 Brasil. Palavras entre colchetes foram acrescentadas pelos tradutores.',
     neste: 'Neste capítulo',
     abrirEstudoDoDia: 'Abrir o estudo do dia {dia}',
-    pausarCapitulo: 'Pausar o capítulo',
     ouvirCapitulo: 'Ouvir o capítulo',
     tamanhoDaLetra: 'Tamanho da letra: {atual}. Tocar para {prox}',
     preparandoBusca: 'Preparando a busca: {feitos} de 66 livros',
@@ -112,8 +111,7 @@ export const biblia = definirArea({
     creditoTexto: 'World English Bible (WEB), public domain.',
     neste: 'In this chapter',
     abrirEstudoDoDia: 'Open the study for day {dia}',
-    pausarCapitulo: 'Pause the chapter',
-    ouvirCapitulo: 'Listen to the chapter (audio in Portuguese)',
+    ouvirCapitulo: 'Listen to the chapter',
     tamanhoDaLetra: 'Text size: {atual}. Tap for {prox}',
     preparandoBusca: 'Preparing search: {feitos} of 66 books',
     referenciaNaoEncontrada:

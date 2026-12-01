@@ -21,3 +21,8 @@ apps/web/public/versiculos-chave.json
 
 # áudios gerados (vão para o Storage)
 dados/audios/
+
+# motor da voz natural copiado do npm por apps/web/scripts/preparar-voz.mjs
+apps/web/public/voz/ort.wasm.min.js
+apps/web/public/voz/ort-wasm-simd.wasm
+apps/web/public/voz/espeak-ng.js

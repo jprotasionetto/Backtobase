@@ -31,7 +31,7 @@ export const conta = definirArea({
       'Cinco salmos por dia (o do dia do mês e os de 30 em 30), para ler os 150 em um mês. Desligado, você vê um salmo por dia, o mesmo para todos. Vale neste aparelho.',
     vozDoAudio: 'Voz do áudio',
     vozTexto:
-      'Escolha quem lê para você e o tom da voz. Vale para a leitura do dia, a Bíblia e a oração da noite.',
+      'Escolha quem lê para você: uma voz natural (baixada uma vez) ou a voz do aparelho. Vale para a leitura do dia, a Bíblia e a oração da noite.',
     semInternet: 'Sem internet',
     semInternetTexto:
       'Os livros que você abre ficam guardados. Para ler tudo sem internet, baixe a Bíblia inteira (cerca de 4 MB).',
@@ -96,7 +96,7 @@ export const conta = definirArea({
       'Five psalms a day (the one for the day of the month and every 30th after it), to read all 150 in a month. When off, you see one psalm a day, the same for everyone. Applies to this device.',
     vozDoAudio: 'Audio voice',
     vozTexto:
-      'Choose who reads to you and the pitch of the voice. Applies to the daily reading, the Bible and the evening prayer.',
+      "Choose who reads to you: a natural voice (downloaded once) or your device's voice. Applies to the daily reading, the Bible and the evening prayer.",
     semInternet: 'Offline',
     semInternetTexto:
       'The books you open are saved. To read everything offline, download the whole Bible (about 4 MB).',

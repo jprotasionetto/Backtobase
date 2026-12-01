@@ -2,10 +2,10 @@
 
 import Link from 'next/link';
 import { usePathname } from 'next/navigation';
-import { EscolhaDeVoz } from '@/components/app/EscolhaDeVoz';
 import { formatarTempo, useAudio, type Faixa } from '@/lib/audio';
 import { useIdioma } from '@/lib/i18n';
-import { inicioDasSecoes } from '@/lib/voz';
+import { inicioDasSecoes, usePreferenciaVoz, vozNaturalDesejada } from '@/lib/voz';
+import { useVozesNaturais } from '@/lib/voz-natural/motor';
 import {
   IconeAvancar,
   IconeAvancar30,
@@ -81,6 +81,13 @@ export function PlayerAudio({ faixa, pronta = true }: { faixa: Faixa; pronta?: b
   const ativa = !!a.faixa && a.faixa.dia === faixa.dia && !!a.faixa.url === !!faixa.url;
   const voz = !faixa.url;
   const tocando = ativa && a.tocando;
+  const pref = usePreferenciaVoz();
+  const estados = useVozesNaturais();
+  const desejada = voz ? vozNaturalDesejada(idioma, pref) : null;
+  const natural = ativa
+    ? a.motor === 'natural'
+    : !!desejada && estados[desejada.id]?.estado === 'pronta';
+  const velocidade = String(a.velocidade).replace('.', idioma === 'pt' ? ',' : '.');
   const botao =
     'grid h-12 w-12 place-items-center text-ink-muted hover:text-ink disabled:opacity-30';
   return (
@@ -88,8 +95,9 @@ export function PlayerAudio({ faixa, pronta = true }: { faixa: Faixa; pronta?: b
       <div className="flex items-center gap-2">
         <button
           type="button"
-          onClick={() => (ativa ? a.alternar() : a.tocar(faixa))}
+          onClick={() => (ativa ? a.alternar() : a.abrirPainel(faixa))}
           disabled={!pronta}
+          aria-haspopup={ativa ? undefined : 'dialog'}
           aria-label={tocando ? t('comum.pausar') : t('comum.ouvir')}
           className="grid h-14 w-14 shrink-0 place-items-center rounded-sm bg-accent text-accent-on transition-opacity hover:opacity-90 disabled:opacity-50"
         >
@@ -105,11 +113,15 @@ export function PlayerAudio({ faixa, pronta = true }: { faixa: Faixa; pronta?: b
                   ? t('leitura.vozParou')
                   : t('leitura.erroTocar')
                 : ativa && a.carregando
-                  ? t('comum.carregando')
+                  ? voz
+                    ? t('leitura.preparandoVoz')
+                    : t('comum.carregando')
                   : voz
-                    ? t('leitura.naVozDoAparelho')
+                    ? natural && desejada
+                      ? t('leitura.naVozNatural', { nome: desejada.nome })
+                      : t('leitura.naVozDoAparelho')
                     : t('leitura.leituraEEstudo')}
-            {idioma !== 'pt' && ` ${t('leitura.audioEmPortugues')}`}
+            {!voz && idioma !== 'pt' && ` ${t('leitura.audioEmPortugues')}`}
           </p>
         </div>
       </div>
@@ -127,11 +139,12 @@ export function PlayerAudio({ faixa, pronta = true }: { faixa: Faixa; pronta?: b
             </button>
             <button
               type="button"
-              onClick={a.trocarVelocidade}
-              aria-label={t('leitura.velocidade', { v: a.velocidade })}
+              onClick={() => a.abrirPainel(faixa)}
+              aria-haspopup="dialog"
+              aria-label={t('leitura.velocidade', { v: velocidade })}
               className="min-h-12 min-w-16 font-display text-[0.8125rem] font-semibold tracking-[0.1em] text-ink"
             >
-              {String(a.velocidade).replace('.', ',')}x
+              {velocidade}x
             </button>
             <button
               type="button"
@@ -145,20 +158,16 @@ export function PlayerAudio({ faixa, pronta = true }: { faixa: Faixa; pronta?: b
         </div>
       )}
       {voz && (
-        <details className="mt-4 border-t border-line pt-3">
-          <summary className="min-h-11 cursor-pointer content-center text-[0.9375rem] font-medium text-ink">
-            {t('leitura.trocarAVoz')}
-          </summary>
-          <div className="mt-3">
-            <EscolhaDeVoz compacto />
-            <Link
-              href="/conta#t-voz"
-              className="mt-3 inline-block min-h-11 content-center text-[0.875rem] text-ink-suave underline underline-offset-4"
-            >
-              {t('leitura.verTodasAsVozes')}
-            </Link>
-          </div>
-        </details>
+        <div className="mt-4 border-t border-line pt-3">
+          <button
+            type="button"
+            onClick={() => a.abrirPainel(faixa)}
+            aria-haspopup="dialog"
+            className="min-h-11 text-[0.9375rem] font-medium text-ink underline underline-offset-4"
+          >
+            {t('leitura.velocidadeEVoz')}
+          </button>
+        </div>
       )}
       {voz && pronta && faixa.trechos && (
         <Secoes faixa={faixa} atual={ativa ? (a.faixa?.trechos?.[a.tempo]?.ref ?? null) : null} />
