@@ -130,7 +130,9 @@ export function citacoesAusentes(estudo: string, textoFonte: string): string[] {
   const semAspasCurvas = (t: string) => t.replace(/[“”‘’]/g, '');
   const fonte = normalizar(semAspasCurvas(textoFonte.replace(/^\d+ /gm, '')).replace(/\s+/g, ' '));
   const citacoes = [...secao1.matchAll(/"([^"]{12,})"/gu)].map((m) => m[1] ?? '');
-  return citacoes.filter((c) => !fonte.includes(normalizar(semAspasCurvas(c)).replace(/[.;,]$/, '')));
+  return citacoes.filter(
+    (c) => !fonte.includes(normalizar(semAspasCurvas(c)).replace(/[.;,]$/, '')),
+  );
 }
 
 export interface SecaoEstudo {

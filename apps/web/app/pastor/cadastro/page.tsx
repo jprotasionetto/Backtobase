@@ -11,6 +11,7 @@ import {
   SituacaoVerificacao,
 } from '@/components/app/VerificacaoPastor';
 import { Assinatura } from '@/components/marca/Logo';
+import { SeletorIdioma } from '@/components/SeletorIdioma';
 import { lerOrigem, registrar } from '@/lib/eventos';
 import { useLeitor } from '@/lib/leitor';
 import { api, enviarImagem, UFS, useMeuPerfilPastor, type TipoDocumento } from '@/lib/pastores';
@@ -357,9 +358,12 @@ export default function CadastroPastor() {
   if (!pronto || perfil === undefined) return <Carregando />;
   return (
     <main className="mx-auto flex min-h-[100svh] max-w-xl flex-col px-4 pb-16 pt-[max(env(safe-area-inset-top),24px)]">
-      <Link href="/pastores" aria-label="Voltar para Para pastores" className="text-ink">
-        <Assinatura />
-      </Link>
+      <div className="flex items-center justify-between gap-3">
+        <Link href="/pastores" aria-label="Voltar para Para pastores" className="text-ink">
+          <Assinatura />
+        </Link>
+        <SeletorIdioma />
+      </div>
       <p className="rotulo-ouro mt-12">Sou pastor</p>
       {perfil ? (
         <>

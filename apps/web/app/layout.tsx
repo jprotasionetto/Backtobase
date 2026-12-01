@@ -1,6 +1,7 @@
 import { Medicao } from '@/components/medicao/Medicao';
 import type { Metadata, Viewport } from 'next';
 import { classesFontes } from '@/lib/fontes';
+import { ProvedorIdioma, SCRIPT_IDIOMA } from '@/lib/i18n';
 import { SCRIPT_TEMA } from '@/lib/tema';
 import './globals.css';
 
@@ -42,9 +43,10 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
     >
       <head>
         <script dangerouslySetInnerHTML={{ __html: SCRIPT_TEMA }} />
+        <script dangerouslySetInnerHTML={{ __html: SCRIPT_IDIOMA }} />
       </head>
       <body>
-        {children}
+        <ProvedorIdioma>{children}</ProvedorIdioma>
         <Medicao />
       </body>
     </html>

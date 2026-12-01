@@ -18,12 +18,18 @@ export function ListaFontes({ iniciais }: { iniciais: Fonte[] }) {
   useEffect(() => {
     let vivo = true;
     rpc<Fonte[]>('fontes_listar')
-      .then((r) => vivo && Array.isArray(r) && r.length > 0 && setFontes(r))
+      .then((r) => {
+        if (!vivo || !Array.isArray(r) || r.length === 0) return;
+        // Fonte que já vai com o app mas ainda não está na tabela (ex.: KJV) continua aparecendo.
+        const ids = new Set(r.map((f) => f.id));
+        const soLocais = iniciais.filter((f) => !ids.has(f.id));
+        setFontes([...r, ...soLocais].sort((a, b) => a.ordem - b.ordem));
+      })
       .catch(() => undefined);
     return () => {
       vivo = false;
     };
-  }, []);
+  }, [iniciais]);
 
   return (
     <ul className="mt-8 flex flex-col gap-4">

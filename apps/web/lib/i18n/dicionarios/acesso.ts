@@ -1,0 +1,71 @@
+import { definirArea } from '../traduzir';
+
+/** Entrar (/entrar) e primeiro acesso (/boas-vindas). */
+export const acesso = definirArea({
+  pt: {
+    entrarRotulo: 'Entrar',
+    entrarTitulo: 'Bem-vindo de volta à base.',
+    lema: 'Todo dia, de volta à base.',
+    linkEnviado: 'Link enviado para {email}.',
+    linkEnviadoTexto:
+      'Abra o e-mail neste aparelho e toque no link para entrar. Pode levar um minutinho.',
+    usarOutroEmail: 'Usar outro e-mail',
+    seuEmail: 'Seu e-mail',
+    emailExemplo: 'voce@email.com',
+    enviando: 'Enviando…',
+    receberLink: 'Receber link de acesso',
+    ou: 'ou',
+    continuarGoogle: 'Continuar com Google',
+    erroEnviar: 'Não deu para enviar o link agora. Confira o e-mail e tente de novo.',
+    erroSemInternet: 'Sem internet agora. Conecte e tente de novo.',
+    erroGoogle: 'O login com Google não respondeu. Tente pelo e-mail.',
+    ehPastor: 'É pastor?',
+    souPastor: 'Sou pastor: criar meu perfil grátis',
+    primeiroPasso: 'Primeiro passo',
+    boasVindasTitulo: 'Vamos montar o seu plano.',
+    boasVindasTexto:
+      'O plano é seu: ele só avança quando você marca a leitura. A data de início serve de referência para o calendário.',
+    comoChamar: 'Como podemos te chamar?',
+    seuNome: 'Seu nome',
+    quandoComeca: 'Quando você começa?',
+    dia1Em: 'Dia 1 em {data}. Dá para mudar depois na sua conta.',
+    horarioLembrete: 'Horário do lembrete',
+    lembreteDepois: 'O lembrete diário chega numa próxima versão.',
+    semLogin:
+      'Sem login, seu progresso fica guardado neste aparelho. Quando entrar com seu e-mail, ele vai junto para a sua conta.',
+    comecar: 'Começar no dia 1',
+  },
+  en: {
+    entrarRotulo: 'Sign in',
+    entrarTitulo: 'Welcome back to base.',
+    lema: 'Every day, back to base.',
+    linkEnviado: 'Link sent to {email}.',
+    linkEnviadoTexto:
+      'Open the email on this device and tap the link to sign in. It may take a minute to arrive.',
+    usarOutroEmail: 'Use a different email',
+    seuEmail: 'Your email',
+    emailExemplo: 'you@email.com',
+    enviando: 'Sending…',
+    receberLink: 'Email me a sign-in link',
+    ou: 'or',
+    continuarGoogle: 'Continue with Google',
+    erroEnviar: "We couldn't send the link right now. Check the email address and try again.",
+    erroSemInternet: "You're offline right now. Connect and try again.",
+    erroGoogle: "Google sign-in didn't respond. Try with your email instead.",
+    ehPastor: 'Are you a pastor?',
+    souPastor: "I'm a pastor: create my free profile",
+    primeiroPasso: 'First step',
+    boasVindasTitulo: "Let's set up your plan.",
+    boasVindasTexto:
+      'The plan is yours: it only moves forward when you mark a reading as done. The start date is the reference for your calendar.',
+    comoChamar: 'What should we call you?',
+    seuNome: 'Your name',
+    quandoComeca: 'When do you start?',
+    dia1Em: 'Day 1 on {data}. You can change this later in your account.',
+    horarioLembrete: 'Reminder time',
+    lembreteDepois: 'Daily reminders are coming in a future version.',
+    semLogin:
+      'Without signing in, your progress stays on this device. When you sign in with your email, it moves to your account.',
+    comecar: 'Start on day 1',
+  },
+});

@@ -3,6 +3,7 @@ import Link from 'next/link';
 import { Provedores } from '@/components/app/Provedores';
 import { Rodape } from '@/components/app/Rodape';
 import { Assinatura } from '@/components/marca/Logo';
+import { SeletorIdioma } from '@/components/SeletorIdioma';
 
 export const metadata: Metadata = {
   title: 'Pastor no Back to Base',
@@ -19,6 +20,7 @@ export default function LayoutPastorPublico({ children }: { children: React.Reac
           <Assinatura />
         </Link>
         <nav aria-label="Atalhos" className="flex items-center gap-1 text-[0.875rem]">
+          <SeletorIdioma />
           <Link
             href="/explorar"
             className="hidden min-h-11 content-center px-3 text-ink-suave hover:text-ink sm:block"
