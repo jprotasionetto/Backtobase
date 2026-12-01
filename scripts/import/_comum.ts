@@ -84,7 +84,8 @@ export function sha256(caminho: string): string {
 export function gravar(relativo: string, dados: unknown): number {
   const destino = join(DADOS, relativo);
   mkdirSync(dirname(destino), { recursive: true });
-  const json = JSON.stringify(dados);
+  // Regra do projeto: nenhum travessão em texto do app, nem no que vem das fontes.
+  const json = JSON.stringify(dados).replace(/\s*\u2014\s*/g, ' - ');
   writeFileSync(destino, json);
   return Buffer.byteLength(json);
 }
