@@ -2,6 +2,7 @@
 
 import Link from 'next/link';
 import { usePathname } from 'next/navigation';
+import { EscolhaDeVoz } from '@/components/app/EscolhaDeVoz';
 import { formatarTempo, useAudio, type Faixa } from '@/lib/audio';
 import { inicioDasSecoes } from '@/lib/voz';
 import {
@@ -138,6 +139,22 @@ export function PlayerAudio({ faixa, pronta = true }: { faixa: Faixa; pronta?: b
             </button>
           </div>
         </div>
+      )}
+      {voz && (
+        <details className="mt-4 border-t border-line pt-3">
+          <summary className="min-h-11 cursor-pointer content-center text-[0.9375rem] font-medium text-ink">
+            Trocar a voz
+          </summary>
+          <div className="mt-3">
+            <EscolhaDeVoz compacto />
+            <Link
+              href="/conta#t-voz"
+              className="mt-3 inline-block min-h-11 content-center text-[0.875rem] text-ink-suave underline underline-offset-4"
+            >
+              Ver todas as vozes e como instalar outras
+            </Link>
+          </div>
+        </details>
       )}
       {voz && pronta && faixa.trechos && (
         <Secoes faixa={faixa} atual={ativa ? (a.faixa?.trechos?.[a.tempo]?.ref ?? null) : null} />

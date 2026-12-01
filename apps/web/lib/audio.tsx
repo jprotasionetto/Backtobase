@@ -9,7 +9,7 @@ import {
   useRef,
   useState,
 } from 'react';
-import { criarAncora, escolherVoz, type Trecho } from './voz';
+import { criarAncora, escolherVoz, tomDaVoz, type Trecho } from './voz';
 
 /** Uma faixa: MP3 publicado (url) ou leitura pela voz do aparelho (trechos). */
 export interface Faixa {
@@ -121,6 +121,7 @@ export function ProvedorAudio({ children }: { children: React.ReactNode }) {
     const u = new SpeechSynthesisUtterance(t?.texto ?? '');
     u.lang = 'pt-BR';
     u.voice = escolherVoz();
+    u.pitch = tomDaVoz();
     u.rate = velRef.current;
     u.onend = () => {
       if (falando.current && faixaRef.current === f && indice.current === i) falarDe(i + 1);

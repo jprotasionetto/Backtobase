@@ -1,5 +1,6 @@
 'use client';
 
+import { EscolhaDeVoz } from '@/components/app/EscolhaDeVoz';
 import { exportarMeusDados, souAdmin } from '@back-to-base/api';
 import { formatarDataExtenso } from '@back-to-base/core';
 import Link from 'next/link';
@@ -222,6 +223,17 @@ export default function Conta() {
             </span>
           </span>
         </label>
+      </section>
+
+      <section className={cartao} aria-labelledby="t-voz">
+        <h2 id="t-voz" className="scroll-mt-24 font-ui text-h3 font-semibold text-ink">
+          Voz do áudio
+        </h2>
+        <p className="mb-4 mt-1 text-[0.9375rem] text-ink-muted">
+          Escolha quem lê para você e o tom da voz. Vale para a leitura do dia, a Bíblia e a oração
+          da noite.
+        </p>
+        <EscolhaDeVoz />
       </section>
 
       <section className={cartao} aria-labelledby="t-offline">
