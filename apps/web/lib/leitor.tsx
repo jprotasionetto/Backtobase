@@ -187,6 +187,11 @@ export function ProvedorLeitor({ children }: { children: React.ReactNode }) {
             /* tenta de novo no próximo acesso */
           });
       // Anotações, memorizar e diário: junta aparelho e conta (sem travar a abertura).
+      void import('./progresso-jornadas')
+        .then((m) => m.sincronizarJornadas())
+        .catch(() => {
+          /* tenta de novo no próximo acesso */
+        });
       void sincronizarPessoal().catch(() => {
         /* tenta de novo no próximo acesso */
       });

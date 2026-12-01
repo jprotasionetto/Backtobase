@@ -8,3 +8,4 @@ export * from './plano.ts';
 export * from './sequencia.ts';
 export * from './estudo.ts';
 export * from './busca.ts';
+export * from './devocional.ts';

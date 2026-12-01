@@ -1,154 +1,84 @@
+import j_21_dias_de_oracao from '@/content/trilhas/21-dias-de-oracao.json';
+import j_ansiedade_e_paz from '@/content/trilhas/ansiedade-e-paz.json';
+import j_casamento_e_familia from '@/content/trilhas/casamento-e-familia.json';
+import j_trabalho_e_financas from '@/content/trilhas/trabalho-e-financas.json';
+import j_luto_e_consolo from '@/content/trilhas/luto-e-consolo.json';
+import j_proposito_e_chamado from '@/content/trilhas/proposito-e-chamado.json';
+import j_perdao_e_recomeco from '@/content/trilhas/perdao-e-recomeco.json';
+import j_primeiros_passos from '@/content/trilhas/primeiros-passos.json';
+import j_jejum_de_daniel from '@/content/trilhas/jejum-de-daniel.json';
+import j_herois_da_fe from '@/content/trilhas/herois-da-fe.json';
+import j_mulheres_da_biblia from '@/content/trilhas/mulheres-da-biblia.json';
+
 /**
  * Jornadas: trilhas de dias com passagem, reflexão, pergunta e oração.
- * A estrutura está pronta; o conteúdo devocional ainda será escrito e revisado à parte
- * (pastor ou liderança). Enquanto `dias` estiver vazio, a jornada aparece como "Em breve".
+ * O conteúdo fica em content/trilhas/*.json (um arquivo por trilha), para revisar e editar
+ * sem mexer no código. Dia com status "rascunho" não aparece; trilha sem dia publicado
+ * aparece como "Em breve" e não abre.
  */
 export interface DiaJornada {
-  /** Referência bíblica do dia, ex.: "Marcos 4.35-41". */
+  dia: number;
+  /** Referência principal, ex.: "Marcos 4.35-41". */
   passagem: string;
+  /** Outras referências do dia. */
+  outras: string[];
+  titulo: string;
   reflexao: string;
   pergunta: string;
   oracao: string;
+  /** Estudo completo de onde veio o texto (p-12, dia-007). */
+  estudo?: string;
+  audio: string | null;
+  status: 'rascunho' | 'publicado';
+  /** true enquanto o pastor não revisou o dia. */
+  revisar?: boolean;
 }
 
-export type TipoJornada = 'sazonal' | 'tema' | 'trilha';
+export type TipoJornada = 'campanha' | 'tema' | 'trilha';
 
 export interface Jornada {
   id: string;
   tipo: TipoJornada;
   nome: string;
-  /** Duração prevista em dias. */
-  duracao: number;
+  descricao: string;
   /** Id da imagem (lib/arte) ou caminho em public. */
   imagem: string;
-  /** Texto alternativo; sem ele, vale o da imagem do livro. */
   alt?: string;
-  descricao: string;
-  /** Linha curta no card, ex.: "Começa em Marcos 4" ou "Hebreus 11". */
+  /** Linha curta no card, ex.: "7 dias · começa em Marcos 4". */
   detalhe: string;
-  selo?: 'Grátis' | 'Jornada guiada · vídeo' | 'Jornada guiada · áudio';
-  /** Conteúdo dia a dia. Vazio = "Em breve". */
+  selo?: string;
+  /** Campanha: data de início comum (AAAA-MM-DD). */
+  inicio?: string;
+  autor: string;
+  status: 'rascunho' | 'publicada';
   dias: DiaJornada[];
+  /** Número de dias (todos, publicados ou não). */
+  duracao: number;
 }
 
-export const JORNADAS: Jornada[] = [
-  {
-    id: '21-dias-de-oracao',
-    tipo: 'sazonal',
-    nome: '21 dias de oração',
-    duracao: 21,
-    imagem: '/arte/landing/ore.webp',
-    alt: 'Mãos postas sobre uma Bíblia aberta à luz de um abajur',
-    descricao:
-      'Comece o ano junto com a sua igreja: um texto, uma reflexão e um motivo de oração por dia, com áudio do pastor.',
-    detalhe: 'Janeiro · 21 dias · 10 min por dia',
-    dias: [],
-  },
-  {
-    id: 'ansiedade-e-paz',
-    tipo: 'tema',
-    nome: 'Ansiedade e paz',
-    duracao: 7,
-    imagem: 'marcos-tempestade',
-    descricao: 'Sete dias para entregar a Deus o que tira o seu sono.',
-    detalhe: 'Começa em Marcos 4',
-    dias: [],
-  },
-  {
-    id: 'casamento-e-familia',
-    tipo: 'tema',
-    nome: 'Casamento e família',
-    duracao: 7,
-    imagem: 'cantares-noivos',
-    descricao: 'Sete dias sobre amor, aliança e a vida em casa.',
-    detalhe: 'Começa em Cantares 2',
-    dias: [],
-  },
-  {
-    id: 'trabalho-e-financas',
-    tipo: 'tema',
-    nome: 'Trabalho e finanças',
-    duracao: 7,
-    imagem: '2tessalonicenses-trabalho',
-    descricao: 'Sete dias sobre trabalho, provisão e contentamento.',
-    detalhe: 'Começa em 2 Tessalonicenses 3',
-    dias: [],
-  },
-  {
-    id: 'luto-e-consolo',
-    tipo: 'tema',
-    nome: 'Luto e consolo',
-    duracao: 7,
-    imagem: 'lamentacoes-ruinas',
-    descricao: 'Sete dias para quem chora e espera o consolo de Deus.',
-    detalhe: 'Começa em Lamentações 3',
-    dias: [],
-  },
-  {
-    id: 'proposito-e-chamado',
-    tipo: 'tema',
-    nome: 'Propósito e chamado',
-    duracao: 7,
-    imagem: 'isaias-templo',
-    descricao: 'Sete dias sobre ouvir e responder ao chamado de Deus.',
-    detalhe: 'Começa em Isaías 6',
-    dias: [],
-  },
-  {
-    id: 'perdao-e-recomeco',
-    tipo: 'tema',
-    nome: 'Perdão e recomeço',
-    duracao: 7,
-    imagem: 'lucas-filho-prodigo',
-    descricao: 'Sete dias sobre voltar para casa e recomeçar.',
-    detalhe: 'Começa em Lucas 15',
-    dias: [],
-  },
-  {
-    id: 'primeiros-passos',
-    tipo: 'trilha',
-    nome: 'Primeiros passos',
-    duracao: 30,
-    imagem: 'galatas-liberdade',
-    descricao: 'Trinta dias para quem está começando a caminhar com Jesus.',
-    detalhe: '30 dias · para novos na fé',
-    selo: 'Grátis',
-    dias: [],
-  },
-  {
-    id: 'jejum-de-daniel',
-    tipo: 'trilha',
-    nome: 'Jejum de Daniel',
-    duracao: 21,
-    imagem: 'daniel-leoes',
-    descricao: 'Vinte e um dias de leitura e oração, com guia de jejum.',
-    detalhe: '21 dias · com guia de jejum',
-    selo: 'Grátis',
-    dias: [],
-  },
-  {
-    id: 'herois-da-fe',
-    tipo: 'trilha',
-    nome: 'Heróis da fé',
-    duracao: 12,
-    imagem: 'hebreus-corrida',
-    descricao: 'Doze dias com a galeria da fé de Hebreus 11.',
-    detalhe: '12 dias · Hebreus 11',
-    selo: 'Jornada guiada · vídeo',
-    dias: [],
-  },
-  {
-    id: 'mulheres-da-biblia',
-    tipo: 'trilha',
-    nome: 'Mulheres da Bíblia',
-    duracao: 14,
-    imagem: 'rute-campo',
-    descricao: 'Catorze dias com mulheres de fé, de Rute a Maria.',
-    detalhe: '14 dias · de Rute a Maria',
-    selo: 'Jornada guiada · áudio',
-    dias: [],
-  },
-];
+type Arquivo = Omit<Jornada, 'duracao'>;
+const ARQUIVOS = [
+  j_21_dias_de_oracao,
+  j_ansiedade_e_paz,
+  j_casamento_e_familia,
+  j_trabalho_e_financas,
+  j_luto_e_consolo,
+  j_proposito_e_chamado,
+  j_perdao_e_recomeco,
+  j_primeiros_passos,
+  j_jejum_de_daniel,
+  j_herois_da_fe,
+  j_mulheres_da_biblia,
+] as unknown as Arquivo[];
+
+export const JORNADAS: Jornada[] = ARQUIVOS.map((j) => ({
+  ...j,
+  duracao: j.dias.length,
+  dias: j.dias.filter((d) => d.status === 'publicado'),
+}));
 
 export const jornadaPorId = (id: string) => JORNADAS.find((j) => j.id === id);
-export const emBreve = (j: Jornada) => j.dias.length < j.duracao;
+/** Sem conteúdo publicado completo: aparece como "Em breve" e não abre. */
+export const emBreve = (j: Jornada) => j.status !== 'publicada' || j.dias.length < j.duracao;
+/** No máximo duas trilhas ao mesmo tempo. */
+export const MAX_ATIVAS = 2;

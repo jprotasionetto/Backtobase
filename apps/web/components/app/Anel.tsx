@@ -1,5 +1,13 @@
 /** Anel de progresso dourado com um número em Cormorant no centro (referência da tela Hoje). */
-export function Anel({ fracao, numero, tamanho = 96 }: { fracao: number; numero: string | number; tamanho?: number }) {
+export function Anel({
+  fracao,
+  numero,
+  tamanho = 96,
+}: {
+  fracao: number;
+  numero: string | number;
+  tamanho?: number;
+}) {
   const c = 2 * Math.PI * 42;
   const f = Math.max(0, Math.min(1, fracao));
   const texto = String(numero);

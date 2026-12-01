@@ -1,6 +1,7 @@
 import Image from 'next/image';
 import Link from 'next/link';
 import { CardTema, CardTrilha, imagemDa } from '@/components/app/CardJornada';
+import { Contagem, JornadasAtivas } from '@/components/app/JornadasAtivas';
 import { JORNADAS } from '@/lib/jornadas';
 
 /** O nome da igreja só aparece com autorização da liderança (mesma chave do Sobre). */
@@ -8,12 +9,13 @@ const IGREJA =
   process.env.NEXT_PUBLIC_MOSTRAR_MARCA_IGREJA === 'true' ? 'Base Church' : 'Sua igreja';
 
 export default function Jornadas() {
-  const sazonal = JORNADAS.find((j) => j.tipo === 'sazonal');
+  const sazonal = JORNADAS.find((j) => j.tipo === 'campanha');
   const temas = JORNADAS.filter((j) => j.tipo === 'tema');
   const trilhas = JORNADAS.filter((j) => j.tipo === 'trilha');
   return (
     <main className="flex flex-col gap-12 px-5 pb-16 pt-[max(env(safe-area-inset-top),24px)] sm:px-10 md:px-12 md:pt-10">
       <h1 className="sr-only">Jornadas</h1>
+      <JornadasAtivas />
       {sazonal && (
         <section
           aria-labelledby="t-sazonal"
@@ -47,6 +49,7 @@ export default function Jornadas() {
               <span className="text-[0.875rem] text-[#D9D4CA]">
                 {IGREJA} · {sazonal.duracao} dias · 10 min por dia
               </span>
+              <Contagem id={sazonal.id} />
             </div>
           </div>
         </section>

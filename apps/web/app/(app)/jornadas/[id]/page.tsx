@@ -3,7 +3,8 @@ import Link from 'next/link';
 import { notFound } from 'next/navigation';
 import { imagemDa } from '@/components/app/CardJornada';
 import { IconeVoltar } from '@/components/app/Icones';
-import { emBreve, JORNADAS, jornadaPorId } from '@/lib/jornadas';
+import { PainelJornada } from '@/components/app/PainelJornada';
+import { JORNADAS, jornadaPorId } from '@/lib/jornadas';
 
 export function generateStaticParams() {
   return JORNADAS.map((j) => ({ id: j.id }));
@@ -56,28 +57,8 @@ export default async function PaginaJornada({ params }: { params: Promise<{ id: 
           <p className="m-0 text-[1.0625rem] leading-relaxed text-[#D9D4CA]">{j.descricao}</p>
         </div>
       </section>
-      <div className="px-5 sm:px-10 md:px-12">
-        {emBreve(j) ? (
-          <div className="cartao mt-6 flex flex-col gap-3 p-7">
-            <span className="self-start rounded-full border border-[var(--btb-gold)] px-3 py-1 text-[0.8125rem] font-semibold text-ouro">
-              Em breve
-            </span>
-            <p className="m-0 text-ink-suave">
-              Os {j.duracao} dias desta jornada estão sendo escritos e revisados. Cada dia terá uma
-              passagem, uma reflexão, uma pergunta e uma oração.
-            </p>
-          </div>
-        ) : (
-          <ol className="mt-6 flex flex-col gap-4">
-            {j.dias.map((d, i) => (
-              <li key={i} className="cartao p-6">
-                <span className="rotulo-ouro">Dia {i + 1}</span>
-                <p className="frase mt-2 text-[1.5rem] text-ink">{d.passagem}</p>
-                <p className="mt-2 text-ink-suave">{d.reflexao}</p>
-              </li>
-            ))}
-          </ol>
-        )}
+      <div className="mx-auto max-w-3xl px-4 sm:px-10 md:mx-0 md:px-12">
+        <PainelJornada id={j.id} />
       </div>
     </main>
   );

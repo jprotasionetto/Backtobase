@@ -14,6 +14,7 @@ import {
   IconePausar,
   IconeVoltar,
 } from '@/components/app/Icones';
+import { buscarDevocional } from '@/lib/devocional';
 import { buscarEstudo, partesDoEstudo, type PartesEstudo } from '@/lib/estudos';
 import { useLeitor } from '@/lib/leitor';
 import { escolherVoz, vozSuportada } from '@/lib/voz';
@@ -71,7 +72,12 @@ function Oracao() {
 
   useEffect(() => {
     let vivo = true;
-    void buscarEstudo('dia', dia).then((t) => vivo && setPartes(t ? partesDoEstudo(t) : {}));
+    void Promise.all([buscarEstudo('dia', dia), buscarDevocional(dia)]).then(([t, d]) => {
+      if (!vivo) return;
+      const p = t ? partesDoEstudo(t) : {};
+      // A oração do devocional publicado tem prioridade sobre a do estudo.
+      setPartes(d?.origem === 'publicado' && d.oracao ? { ...p, oracao: d.oracao } : p);
+    });
     return () => {
       vivo = false;
     };
