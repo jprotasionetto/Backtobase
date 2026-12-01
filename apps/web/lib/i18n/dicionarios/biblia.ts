@@ -109,7 +109,7 @@ export const biblia = definirArea({
     notaSalva: 'Note saved.',
     notaApagada: 'Note deleted.',
     notaColchetes: '',
-    creditoTexto: 'King James Version (public domain).',
+    creditoTexto: 'World English Bible (WEB), public domain.',
     neste: 'In this chapter',
     abrirEstudoDoDia: 'Open the study for day {dia}',
     pausarCapitulo: 'Pause the chapter',

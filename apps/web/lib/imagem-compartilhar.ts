@@ -91,7 +91,7 @@ function quebrar(g: CanvasRenderingContext2D, texto: string, largura: number): s
 
 /** Nome da tradução no rodapé da imagem, conforme o idioma do app (o texto vem do mesmo idioma). */
 export const versaoDoTexto = (idioma: Idioma = idiomaAtual()) =>
-  idioma === 'en' ? 'King James Version (KJV)' : 'Bíblia Livre (BLIVRE)';
+  idioma === 'en' ? 'World English Bible (WEB)' : 'Bíblia Livre (BLIVRE)';
 
 export interface OpcoesImagem {
   texto: string;

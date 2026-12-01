@@ -8,11 +8,11 @@ import { idiomaAtual, tradutor, type Idioma } from './i18n';
  * Onde fica o texto de cada idioma. Os dois têm o mesmo formato e a mesma numeração
  * (livro.capítulo.versículo), então destaques, anotações e progresso valem nos dois.
  *  - pt: Bíblia Livre (BLIVRE), em /biblia/{USFM}.json
- *  - en: King James Version (domínio público), em /biblia-en/{USFM}.json (scripts/import/kjv.ts)
+ *  - en: World English Bible (WEB, domínio público), em /biblia-en/{USFM}.json (scripts/import/web.ts)
  */
 const PASTA: Record<Idioma, string> = { pt: '/biblia', en: '/biblia-en' };
 /** Nomes dos caches do service worker (os mesmos de app/sw.ts). */
-const CACHE: Record<Idioma, string> = { pt: 'biblia-blivre-v1', en: 'biblia-kjv-v1' };
+const CACHE: Record<Idioma, string> = { pt: 'biblia-blivre-v1', en: 'biblia-web-v1' };
 
 const memoria = new Map<string, Promise<TextoLivro>>();
 

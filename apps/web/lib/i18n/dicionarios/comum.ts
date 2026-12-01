@@ -60,7 +60,7 @@ export const comum = definirArea({
     offlineTexto:
       "The books you've already opened are still available. Everything syncs when you're back online.",
     offlineVoltar: 'Back to home',
-    creditoTextoBiblico: 'Scripture text: King James Version (public domain).',
+    creditoTextoBiblico: 'Scripture text: World English Bible (WEB), public domain.',
     creditosELicencas: 'Credits and licenses',
     emBreve: 'Coming soon',
     entrar: 'Sign in',
@@ -73,7 +73,7 @@ export const comum = definirArea({
     copiar: 'Copy',
     compartilhar: 'Share',
     inicioMarca: 'Back to Base: home page',
-    siglaVersao: 'KJV',
+    siglaVersao: 'WEB',
     antigoTestamento: 'Old Testament',
     novoTestamento: 'New Testament',
     capitulo: 'Chapter {n}',

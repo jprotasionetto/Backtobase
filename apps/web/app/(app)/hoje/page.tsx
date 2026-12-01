@@ -122,7 +122,7 @@ function VersiculoDoDia({ dia }: { dia: number }) {
       const p = estudo ? partesDoEstudo(estudo).versiculo : undefined;
       const ref = p ? parseReferencia(p.ref) : null;
       if (!p || !ref) return;
-      // O estudo traz o versículo em português; em inglês o texto vem da KJV.
+      // O estudo traz o versículo em português; em inglês o texto vem da WEB.
       let texto = p.texto;
       if (idioma !== 'pt') {
         try {

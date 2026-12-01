@@ -11,8 +11,13 @@ declare global {
 declare const self: ServiceWorkerGlobalScope;
 
 export const CACHE_BIBLIA = 'biblia-blivre-v1';
-/** Texto em inglês (King James Version), em /biblia-en/. O nome é o mesmo de lib/biblia.ts. */
-export const CACHE_BIBLIA_EN = 'biblia-kjv-v1';
+/**
+ * Texto em inglês (World English Bible), em /biblia-en/. O nome é o mesmo de lib/biblia.ts.
+ * Troque o nome quando o texto mudar: os arquivos têm o mesmo endereço, e o cache é CacheFirst.
+ */
+export const CACHE_BIBLIA_EN = 'biblia-web-v1';
+/** Caches de versões anteriores do texto em inglês, apagados quando este service worker ativa. */
+export const CACHES_ANTIGOS = ['biblia-kjv-v1'];
 /** Troque o número quando rodar de novo os scripts de importação (scripts/import). */
 export const CACHE_DADOS = 'dados-ferramentas-v1';
 
@@ -31,7 +36,7 @@ const serwist = new Serwist({
         plugins: [new ExpirationPlugin({ maxEntries: 80 })],
       }),
     },
-    // Texto bíblico em inglês (KJV) por livro: mesmo esquema, em cache próprio.
+    // Texto bíblico em inglês (WEB) por livro: mesmo esquema, em cache próprio.
     {
       matcher: ({ url }) => url.pathname.startsWith('/biblia-en/'),
       handler: new CacheFirst({
@@ -52,6 +57,12 @@ const serwist = new Serwist({
   fallbacks: {
     entries: [{ url: '/offline', matcher: ({ request }) => request.destination === 'document' }],
   },
+});
+
+// O texto em inglês mudou de tradução: sem isto, quem já tinha livros guardados continuaria
+// lendo a versão antiga (mesmo endereço, cache CacheFirst).
+self.addEventListener('activate', (evento) => {
+  evento.waitUntil(Promise.all(CACHES_ANTIGOS.map((nome) => caches.delete(nome))));
 });
 
 serwist.addEventListeners();

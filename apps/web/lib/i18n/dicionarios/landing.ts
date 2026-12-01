@@ -218,7 +218,7 @@ export const landing = definirArea({
     p2: 'Do I need an account?',
     r2: 'Not to get started. Your progress is saved on your device; create an account whenever you want to continue on another phone or computer.',
     p3: 'Which Bible translation?',
-    r3: 'In English, the King James Version (public domain). In Portuguese, the Bíblia Livre (BLIVRE), a freely licensed translation.',
+    r3: 'In English, the World English Bible (WEB), public domain. In Portuguese, the Bíblia Livre (BLIVRE), a freely licensed translation.',
     p4: 'Does it work offline?',
     r4: 'Yes. The full Bible works offline.',
     p5: 'How do I add it to my home screen?',

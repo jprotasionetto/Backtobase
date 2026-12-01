@@ -23,7 +23,7 @@ português. Regras que valem sempre:
 | `formatos.ts`  | Datas e números no idioma atual                                                                                       |
 | `livros.ts`    | Nomes dos livros, grupos, título e tema de cada livro                                                                 |
 | `dicionarios/` | Um arquivo por área, cada um com `{ pt: {...}, en: {...} }`                                                           |
-| `i18n.test.ts` | Testes do `t()`, da interpolação, dos dicionários e da contagem da KJV                                                |
+| `i18n.test.ts` | Testes do `t()`, da interpolação, dos dicionários e da contagem da WEB                                                |
 
 **Qual idioma vale.** Se a pessoa já escolheu, vale o que está em `localStorage['bb-idioma']`.
 Na primeira visita vale o navegador: inglês só se `navigator.language` começar com `en`;
@@ -121,7 +121,7 @@ inglês nunca toma o lugar de uma em português ("Jn" continua sendo Jonas).
 ### Texto bíblico
 
 `carregarLivro(ab, idioma)` de `lib/biblia.ts` devolve o texto do idioma: Bíblia Livre em
-`/biblia/` e King James Version em `/biblia-en/` (gerada por `pnpm import:kjv`, com a mesma
+`/biblia/` e World English Bible em `/biblia-en/` (gerada por `pnpm import:web`, com a mesma
 numeração de capítulos e versículos). Dentro de um `useEffect`, passe o `idioma` do
 `useIdioma()` e coloque-o nas dependências, para o texto trocar quando a pessoa muda o idioma.
 O áudio (voz do aparelho) continua em português.
