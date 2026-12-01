@@ -11,12 +11,12 @@
   "importado_em": "2026-12-01"
  },
  {
-  "id": "kjv",
-  "nome": "King James Version (KJV)",
-  "url": "https://github.com/aruljohn/Bible-kjv",
+  "id": "web",
+  "nome": "World English Bible (WEB)",
+  "url": "https://github.com/seven1m/open-bibles",
   "licenca": "Domínio público (public domain)",
-  "atribuicao": "Bible text in English: King James Version (public domain).",
-  "commit": "a9aa4e55afbb3e095f57e4b14cd1f22c5ee8d7c9",
+  "atribuicao": "Bible text in English: World English Bible (WEB), public domain.",
+  "commit": "3c3298f0e12b14f279c3080851e07745d8403d0a",
   "uso": "Texto bíblico em inglês (quando o idioma do app é inglês): 66 livros, 1189 capítulos e 31102 versículos, com a mesma numeração da Bíblia Livre (conferido por script).",
   "ordem": 11,
   "importado_em": "2026-12-01"
