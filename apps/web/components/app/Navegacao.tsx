@@ -23,6 +23,8 @@ export const GRUPOS = [
     itens: [
       { href: '/jornadas#temas', rotulo: 'Temas da vida' },
       { href: '/jornadas#trilhas', rotulo: 'Trilhas de dias' },
+      { href: '/explorar', rotulo: 'Explorar pastores' },
+      { href: '/seguindo', rotulo: 'Seguindo' },
     ],
   },
   {
@@ -46,7 +48,12 @@ export const GRUPOS = [
 const BARRA = [
   { href: '/hoje', rotulo: 'Hoje', Icone: IconeInicio, prefixos: ['/hoje', '/leitura', '/oracao'] },
   { href: '/biblia', rotulo: 'Bíblia', Icone: IconeBiblia, prefixos: ['/biblia'] },
-  { href: '/jornadas', rotulo: 'Jornadas', Icone: IconeJornadas, prefixos: ['/jornadas'] },
+  {
+    href: '/jornadas',
+    rotulo: 'Jornadas',
+    Icone: IconeJornadas,
+    prefixos: ['/jornadas', '/explorar', '/seguindo', '/estudio'],
+  },
   { href: '/igreja', rotulo: 'Igreja', Icone: IconeIgreja, prefixos: ['/igreja'] },
   {
     href: '/eu',

@@ -60,7 +60,9 @@ function Entrar() {
       </header>
       <div className="mx-auto flex w-full max-w-sm flex-1 flex-col justify-center">
         <p className="rotulo-ouro">Entrar</p>
-        <h1 className="mt-3 frase text-[2rem] leading-tight text-ink">Bem-vindo de volta à base.</h1>
+        <h1 className="mt-3 frase text-[2rem] leading-tight text-ink">
+          Bem-vindo de volta à base.
+        </h1>
         <p className="mt-2 font-accent text-lg italic text-ink">Todo dia, de volta à base.</p>
 
         {estado === 'enviado' ? (
@@ -122,6 +124,15 @@ function Entrar() {
                 {mensagem}
               </p>
             )}
+            <p className="mt-8 border-t border-line pt-5 text-[0.9375rem] text-ink-suave">
+              É pastor?{' '}
+              <Link
+                href="/pastor/cadastro"
+                className="inline-block min-h-11 content-center font-semibold text-ink underline underline-offset-4"
+              >
+                Sou pastor: criar meu perfil grátis
+              </Link>
+            </p>
           </>
         )}
       </div>

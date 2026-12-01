@@ -18,6 +18,7 @@ import {
 } from '@/lib/pessoal';
 import { supabase } from '@/lib/supabase';
 import { useAviso } from './Avisos';
+import { DosPastoresVersiculo } from './DosPastores';
 import { ErroComTentar, Esqueleto } from './Estados';
 import { IconeCopiar, IconeFechar } from './Icones';
 
@@ -252,6 +253,13 @@ export function Leitor({
   const [notas, setNotas] = useState<Record<string, { texto: string }>>({});
   const [sel, setSel] = useState<{ chave: string; versos: Set<number> } | null>(null);
   const [nota, setNota] = useState<{ ab: string; cap: number; v: number } | null>(null);
+  // Etapa 5: publicações de pastores ligadas ao versículo tocado.
+  const [dosPastores, setDosPastores] = useState<{
+    ab: string;
+    cap: number;
+    v: number;
+    rotulo: string;
+  } | null>(null);
   const chaveCaps = capitulos.map((c) => `${c.ab}.${c.capitulo}`).join('|');
 
   const lerDestaques = useCallback(async () => {
@@ -483,6 +491,21 @@ export function Leitor({
           </button>
           <button
             type="button"
+            onClick={() => {
+              setDosPastores({
+                ab: iSel.ab,
+                cap: iSel.cap,
+                v: iSel.vs[0] ?? 1,
+                rotulo: iSel.rotulo,
+              });
+              setSel(null);
+            }}
+            className={acao}
+          >
+            Dos pastores
+          </button>
+          <button
+            type="button"
             onClick={() => void copiar()}
             aria-label="Copiar com referência"
             className="grid h-11 w-11 place-items-center rounded-full hover:bg-[#1E1E1E]"
@@ -498,6 +521,16 @@ export function Leitor({
             <IconeFechar />
           </button>
         </div>
+      )}
+
+      {dosPastores && (
+        <DosPastoresVersiculo
+          ab={dosPastores.ab}
+          capitulo={dosPastores.cap}
+          versiculo={dosPastores.v}
+          rotulo={dosPastores.rotulo}
+          aoFechar={() => setDosPastores(null)}
+        />
       )}
 
       {nota && (

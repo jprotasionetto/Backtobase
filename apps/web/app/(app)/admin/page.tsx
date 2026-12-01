@@ -86,6 +86,11 @@ export default function Admin() {
           Devocional diário: importar planilha e publicar
         </Link>
       </p>
+      <p className="mt-2">
+        <Link href="/admin/pastores" className="text-ink underline underline-offset-4">
+          Pastores: fila de verificação, denúncias e suspensão
+        </Link>
+      </p>
       <form onSubmit={salvar} className="mt-8 space-y-6">
         <label className="block space-y-2">
           <span className="font-medium text-ink">Dia</span>
