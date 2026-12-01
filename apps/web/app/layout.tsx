@@ -1,3 +1,4 @@
+import { Medicao } from '@/components/medicao/Medicao';
 import type { Metadata, Viewport } from 'next';
 import { classesFontes } from '@/lib/fontes';
 import { SCRIPT_TEMA } from '@/lib/tema';
@@ -33,11 +34,19 @@ export const viewport: Viewport = {
 
 export default function RootLayout({ children }: { children: React.ReactNode }) {
   return (
-    <html lang="pt-BR" className={classesFontes} data-scroll-behavior="smooth" suppressHydrationWarning>
+    <html
+      lang="pt-BR"
+      className={classesFontes}
+      data-scroll-behavior="smooth"
+      suppressHydrationWarning
+    >
       <head>
         <script dangerouslySetInnerHTML={{ __html: SCRIPT_TEMA }} />
       </head>
-      <body>{children}</body>
+      <body>
+        {children}
+        <Medicao />
+      </body>
     </html>
   );
 }

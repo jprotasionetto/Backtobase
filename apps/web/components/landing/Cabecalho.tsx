@@ -6,14 +6,28 @@ import { IconeFechar } from '@/components/app/Icones';
 import { Assinatura, Simbolo } from '@/components/marca/Logo';
 import { BotaoRastreado } from './BotaoRastreado';
 
-const LINKS = [
-  { href: '#app', rotulo: 'O app' },
-  { href: '#igrejas', rotulo: 'Para igrejas' },
-  { href: '#perguntas', rotulo: 'Perguntas' },
-] as const;
+const LINKS_LEITOR = [
+  { href: '/#app', rotulo: 'O app' },
+  { href: '/#como-funciona', rotulo: 'Como funciona' },
+  { href: '/#perguntas', rotulo: 'Perguntas' },
+  { href: '/pastores', rotulo: 'Para pastores' },
+];
+
+interface Acao {
+  href: string;
+  rotulo: string;
+  evento: string;
+}
+const COMECAR: Acao = { href: '/hoje', rotulo: 'Começar agora', evento: 'comecar_agora' };
 
 /** Cabeçalho sobre o vídeo; no celular vira um menu compacto. */
-export function Cabecalho() {
+export function Cabecalho({
+  links = LINKS_LEITOR,
+  acao = COMECAR,
+}: {
+  links?: { href: string; rotulo: string }[];
+  acao?: Acao;
+} = {}) {
   const [aberto, setAberto] = useState(false);
   return (
     <header className="absolute inset-x-0 top-0 z-20 px-5 pt-[max(env(safe-area-inset-top),20px)] sm:px-10 lg:px-14 lg:pt-7">
@@ -30,7 +44,7 @@ export function Cabecalho() {
           aria-label="Principal"
           className="hidden items-center gap-7 text-[0.9375rem] text-[#D9D4CA] lg:flex"
         >
-          {LINKS.map((l) => (
+          {links.map((l) => (
             <a key={l.href} href={l.href} className="hover:text-[#F2EFE8]">
               {l.rotulo}
             </a>
@@ -39,22 +53,22 @@ export function Cabecalho() {
             Entrar
           </Link>
           <BotaoRastreado
-            href="/hoje"
-            evento="comecar_agora"
+            href={acao.href}
+            evento={acao.evento}
             origem="cabecalho"
             className="rounded-full bg-[#F2EFE8] px-[22px] py-3 font-semibold text-[#0A0A0A] hover:opacity-90"
           >
-            Começar agora
+            {acao.rotulo}
           </BotaoRastreado>
         </nav>
         <div className="flex items-center gap-2 lg:hidden">
           <BotaoRastreado
-            href="/hoje"
-            evento="comecar_agora"
+            href={acao.href}
+            evento={acao.evento}
             origem="cabecalho-celular"
             className="whitespace-nowrap rounded-full bg-[#F2EFE8] px-4 py-2.5 text-[0.875rem] font-semibold text-[#0A0A0A]"
           >
-            Começar agora
+            {acao.rotulo}
           </BotaoRastreado>
           <button
             type="button"
@@ -89,7 +103,7 @@ export function Cabecalho() {
           aria-label="Menu"
           className="mx-auto mt-3 flex max-w-[1320px] flex-col rounded-lg border border-[#262626] bg-[rgb(10_10_10/0.96)] p-2 text-[1.0625rem] text-[#F2EFE8] backdrop-blur lg:hidden"
         >
-          {LINKS.map((l) => (
+          {links.map((l) => (
             <a
               key={l.href}
               href={l.href}

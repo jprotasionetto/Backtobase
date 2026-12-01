@@ -6,6 +6,7 @@ import { useRouter } from 'next/navigation';
 import { useEffect, useState } from 'react';
 import { Carregando } from '@/components/app/Estados';
 import { Assinatura } from '@/components/marca/Logo';
+import { registrar } from '@/lib/eventos';
 import { useLeitor } from '@/lib/leitor';
 
 /** Primeiro acesso: cada pessoa escolhe a própria data de início (padrão: hoje). */
@@ -36,6 +37,7 @@ export default function BoasVindas() {
         hora_lembrete: hora,
         fuso,
       });
+      registrar('inicio_dia_1');
       router.replace('/hoje');
     } catch {
       setSalvando(false);

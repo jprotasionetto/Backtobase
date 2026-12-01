@@ -7,9 +7,6 @@ import { VideoTopo } from '@/components/landing/VideoTopo';
 
 export const dynamic = 'force-static';
 
-/** Para onde vai "Quero para minha igreja" (WhatsApp, e-mail ou formulário). Definir antes de publicar. */
-const CONTATO_IGREJAS = process.env.NEXT_PUBLIC_CONTATO_IGREJAS || '#igrejas';
-
 const ROTULO = 'font-display text-[0.75rem] font-semibold uppercase tracking-[0.25em]';
 const TITULO = 'frase m-0 leading-[1.02]';
 const BOTAO =
@@ -109,8 +106,16 @@ const PERGUNTAS = [
     'Abra o site no navegador do celular e toque em Adicionar à tela de início. Ele passa a abrir como um aplicativo.',
   ],
   [
+    'Posso ajudar a minha igreja?',
+    'Sim. Ao assinar o Back to Base+, você escolhe a sua igreja na lista de igrejas cadastradas, e todo mês 30% do valor líquido da sua assinatura é repassado a ela.',
+  ],
+  [
+    'Como sei que o pastor é pastor de verdade?',
+    'Todo pastor passa por verificação antes de publicar: conferimos a igreja e a credencial ministerial. Só perfis aprovados recebem o selo de verificado.',
+  ],
+  [
     'Quem está por trás do Back to Base?',
-    'O Back to Base foi criado em Palmas-TO por um membro da Base Church, para ajudar a igreja a ler a Bíblia inteira junta.',
+    'Uma plataforma cristã criada em Palmas-TO, aberta a pastores e igrejas de todo o Brasil.',
   ],
 ] as const;
 
@@ -144,17 +149,17 @@ export default function Abertura() {
               style={{ ['--i' as string]: 2 }}
             >
               Gênesis ao Apocalipse em 365 dias, um dia de cada vez. Ler, ouvir e orar no mesmo
-              lugar, junto com a sua igreja.
+              lugar, com o devocional do pastor que você segue.
             </p>
             <div className="entra mt-2 flex flex-wrap gap-3" style={{ ['--i' as string]: 3 }}>
               <BotaoRastreado href="/hoje" evento="comecar_agora" origem="topo" className={BOTAO}>
                 Começar agora
               </BotaoRastreado>
               <a
-                href="#igrejas"
+                href="#como-funciona"
                 className="inline-flex min-h-[58px] items-center justify-center rounded-full border border-[rgb(242_239_232/0.4)] bg-[rgb(10_10_10/0.35)] px-[30px] font-display text-[0.8125rem] font-semibold uppercase tracking-[0.18em] hover:bg-[rgb(242_239_232/0.08)]"
               >
-                Para igrejas
+                Como funciona
               </a>
             </div>
             <ul
@@ -244,7 +249,7 @@ export default function Abertura() {
       </section>
 
       {/* ===== Um dia com a Palavra */}
-      <section className="bg-[#F2EFE8] text-[#0A0A0A]">
+      <section id="como-funciona" className="scroll-mt-4 bg-[#F2EFE8] text-[#0A0A0A]">
         <div className={`${CONTEUDO} flex flex-col gap-14`}>
           <div className="flex max-w-[760px] flex-col gap-[18px]">
             <span className={`${ROTULO} text-[#7A1E3A]`}>Um dia com a Palavra</span>
@@ -321,25 +326,25 @@ export default function Abertura() {
         </div>
       </section>
 
-      {/* ===== Para pastores e igrejas */}
-      <section id="igrejas" className="scroll-mt-4 bg-[#141414]">
+      {/* ===== Pastores que você confia */}
+      <section id="pastores" className="scroll-mt-4 bg-[#141414]">
         <div className={`${CONTEUDO} flex flex-col gap-14`}>
           <div className="flex flex-wrap items-center gap-14">
             <div className="flex flex-[1_1_460px] flex-col gap-5">
-              <span className={`${ROTULO} text-[#D4A857]`}>Para pastores e igrejas</span>
+              <span className={`${ROTULO} text-[#D4A857]`}>Pastores que você confia</span>
               <h2 className={`${TITULO} text-[clamp(2.5rem,5.2vw,3.75rem)]`}>
-                Toda a igreja lendo a mesma porção, no mesmo ritmo.
+                O devocional do pastor que você admira, todo dia no seu celular.
               </h2>
               <p className="m-0 text-[#D9D4CA]">
-                Com o Estúdio, o pastor monta o plano de leitura da igreja, escreve estudos e
-                devocionais na linha teológica da sua comunidade e publica para a igreja inteira, um
-                ministério ou uma célula.
+                Siga pastores verificados, entre no plano de leitura que eles montaram e receba
+                devocionais, pregações e reflexões junto com a sua leitura do dia.
               </p>
               <ul className="m-0 flex list-none flex-col gap-3 p-0">
                 {[
-                  'Planos próprios: escolha livros, ordem, ritmo e data de início',
-                  'Estudos e devocionais em texto ou áudio, assinados pela igreja',
-                  'Painel da igreja e das células, com a leitura de cada membro privada',
+                  'Só pastores com selo de verificado',
+                  'O plano e o devocional do pastor que você segue, todo dia',
+                  'Pregações em vídeo ou áudio e reflexões curtas para o seu dia',
+                  'No Back to Base+, você escolhe sua igreja e 30% do líquido da assinatura vai para ela',
                 ].map((b) => (
                   <li key={b} className="flex gap-3">
                     <Check tamanho={20} traco={2} />
@@ -349,16 +354,21 @@ export default function Abertura() {
               </ul>
               <div className="mt-1.5 flex flex-wrap items-center gap-3.5">
                 <BotaoRastreado
-                  href={CONTATO_IGREJAS}
-                  evento="quero_para_minha_igreja"
-                  origem="igrejas"
+                  href="/hoje"
+                  evento="comecar_agora"
+                  origem="pastores"
                   className={BOTAO}
                 >
-                  Quero para minha igreja
+                  Começar agora
                 </BotaoRastreado>
-                <span className="rounded-full border border-[#D4A857] px-3 py-1.5 text-[0.75rem] font-semibold text-[#D4A857]">
-                  Estúdio em breve
-                </span>
+                <BotaoRastreado
+                  href="/pastores"
+                  evento="para_pastores"
+                  origem="secao_pastores"
+                  className="min-h-11 content-center text-[0.875rem] text-[#D9D4CA] underline underline-offset-4 hover:text-[#F2EFE8]"
+                >
+                  É pastor? Veja como funciona
+                </BotaoRastreado>
               </div>
             </div>
             <div className="relative min-h-[460px] flex-[1_1_520px] overflow-hidden rounded-lg">
@@ -371,22 +381,22 @@ export default function Abertura() {
               />
               <div className="absolute bottom-5 right-5 flex w-[min(300px,calc(100%-40px))] flex-col gap-2.5 rounded-[18px] border border-[#2A2A2A] bg-[rgb(10_10_10/0.88)] p-5">
                 <span className="font-display text-[0.625rem] font-semibold uppercase tracking-[0.2em] text-[#D4A857]">
-                  Estúdio · Novo plano
+                  De quem você segue · Nova reflexão
                 </span>
-                <span className="frase text-[1.625rem] leading-[1.1]">Atos em 28 dias</span>
+                <span className="frase text-[1.625rem] leading-[1.1]">
+                  Quando Deus parece demorar
+                </span>
                 <span className="text-[0.8125rem] text-[#B9B4AA]">
-                  1 capítulo por dia · estudo em áudio aos domingos
+                  Habacuque 2.3 · 4 min de leitura
                 </span>
                 <div className="flex flex-wrap gap-1.5 text-[0.75rem]">
-                  <span className="rounded-full bg-[#1E1E1E] px-2.5 py-1">Igreja toda</span>
-                  <span className="rounded-full bg-[#7A1E3A] px-2.5 py-1">Células</span>
-                  <span className="rounded-full bg-[#1E1E1E] px-2.5 py-1">Jovens</span>
+                  <span className="rounded-full bg-[#1E1E1E] px-2.5 py-1">Pastor verificado</span>
                 </div>
                 <span
                   aria-hidden
                   className="mt-1 rounded-full bg-[#F2EFE8] p-2.5 text-center text-[0.8125rem] font-semibold text-[#0A0A0A]"
                 >
-                  Publicar para as células
+                  Ler agora
                 </span>
               </div>
             </div>
@@ -406,7 +416,7 @@ export default function Abertura() {
             <p
               className={`${TITULO} relative max-w-[760px] p-7 text-[clamp(1.75rem,4vw,2.5rem)] sm:p-10`}
             >
-              Na célula, cada um vê quem já leu hoje. Sem cobrança, com cuidado.
+              Igrejas inteiras lendo a mesma porção, guiadas pelo próprio pastor.
             </p>
           </div>
         </div>
@@ -480,9 +490,9 @@ export default function Abertura() {
             <Link href="/sobre" className="min-h-11 content-center hover:text-[#F2EFE8]">
               Sobre
             </Link>
-            <a href="#igrejas" className="min-h-11 content-center hover:text-[#F2EFE8]">
-              Para igrejas
-            </a>
+            <Link href="/pastores" className="min-h-11 content-center hover:text-[#F2EFE8]">
+              Para pastores
+            </Link>
             <Link href="/privacidade" className="min-h-11 content-center hover:text-[#F2EFE8]">
               Privacidade
             </Link>
