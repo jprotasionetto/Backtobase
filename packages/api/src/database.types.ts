@@ -3,6 +3,27 @@ export type Json = string | number | boolean | null | { [key: string]: Json | un
 export type Database = {
   public: {
     Tables: {
+      notas_versiculo: {
+        Row: { atualizado_em: string; chave: string; texto: string; user_id: string };
+        ComputedFields: never;
+        Insert: { atualizado_em?: string; chave: string; texto: string; user_id?: string };
+        Update: { atualizado_em?: string; chave?: string; texto?: string; user_id?: string };
+        Relationships: [];
+      };
+      memorizar: {
+        Row: { chave: string; criado_em: string; nivel: number; proxima: string; referencia: string; texto: string; user_id: string };
+        ComputedFields: never;
+        Insert: { chave: string; criado_em?: string; nivel?: number; proxima?: string; referencia: string; texto: string; user_id?: string };
+        Update: { chave?: string; criado_em?: string; nivel?: number; proxima?: string; referencia?: string; texto?: string; user_id?: string };
+        Relationships: [];
+      };
+      diario_oracao: {
+        Row: { criado_em: string; id: string; ref: string | null; respondido_em: string | null; texto: string; tipo: string; user_id: string };
+        ComputedFields: never;
+        Insert: { criado_em?: string; id: string; ref?: string | null; respondido_em?: string | null; texto: string; tipo?: string; user_id?: string };
+        Update: { criado_em?: string; id?: string; ref?: string | null; respondido_em?: string | null; texto?: string; tipo?: string; user_id?: string };
+        Relationships: [];
+      };
       admins: {
         Row: { criado_em: string; user_id: string };
         ComputedFields: never;
