@@ -412,3 +412,59 @@ body {
     box-shadow: 0 0 0 1px rgb(10 10 10 / 0.08);
   }
 }
+
+/* ---------- mapa da Enciclopédia (SVG próprio, dados do Natural Earth) */
+.mapa {
+  --mapa-mar: #0d171c;
+  --mapa-terra: #2a2620;
+  --mapa-costa: #5d5444;
+  --mapa-agua: #4f8196;
+  --mapa-rotulo-mar: #8db4c4;
+  --mapa-rotulo-terra: #b9b4aa;
+  --mapa-ponto: var(--btb-gold);
+  --mapa-halo: #0a0a0a;
+  background: var(--mapa-mar);
+}
+:root[data-theme='light'] .mapa {
+  --mapa-mar: #cfdcdf;
+  --mapa-terra: #f6f1e4;
+  --mapa-costa: #a89c84;
+  --mapa-agua: #5f8d9e;
+  --mapa-rotulo-mar: #2f5868;
+  --mapa-rotulo-terra: #5c564b;
+  --mapa-ponto: var(--btb-wine);
+  --mapa-halo: #fbf8f0;
+}
+@media (prefers-color-scheme: light) {
+  :root:not([data-theme]) .mapa {
+    --mapa-mar: #cfdcdf;
+    --mapa-terra: #f6f1e4;
+    --mapa-costa: #a89c84;
+    --mapa-agua: #5f8d9e;
+    --mapa-rotulo-mar: #2f5868;
+    --mapa-rotulo-terra: #5c564b;
+    --mapa-ponto: var(--btb-wine);
+    --mapa-halo: #fbf8f0;
+  }
+}
+.mapa-area {
+  touch-action: none;
+  cursor: grab;
+  user-select: none;
+  -webkit-user-select: none;
+}
+.mapa-area:active {
+  cursor: grabbing;
+}
+.mapa text {
+  paint-order: stroke;
+  stroke: var(--mapa-halo);
+  stroke-width: 3px;
+  stroke-linejoin: round;
+}
+.mapa .mapa-rotulo-mar {
+  stroke: var(--mapa-mar);
+}
+.mapa .mapa-rotulo-terra {
+  stroke: var(--mapa-terra);
+}
