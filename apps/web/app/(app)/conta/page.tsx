@@ -219,6 +219,26 @@ export default function Conta() {
         )}
       </section>
 
+      <section className={cartao} aria-labelledby="t-mais">
+        <h2 id="t-mais" className="font-ui text-h3 font-semibold text-ink">
+          Back to Base+
+        </h2>
+        <p className="text-ink-muted">
+          Assine para sustentar a plataforma e destinar 30% do valor líquido à igreja que você
+          escolher. Ler, ouvir e acompanhar o progresso continuam grátis.
+        </p>
+        <div className="flex flex-wrap gap-3">
+          <Link href="/assinar" className="botao-secundario text-ink">
+            Conhecer o Back to Base+
+          </Link>
+          {!local && (
+            <Link href="/assinatura" className="botao-secundario text-ink">
+              Minha assinatura
+            </Link>
+          )}
+        </div>
+      </section>
+
       <section className={cartao} aria-labelledby="t-dados">
         <h2 id="t-dados" className="font-ui text-h3 font-semibold text-ink">
           Seus dados
