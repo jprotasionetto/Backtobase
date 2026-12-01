@@ -11,3 +11,4 @@ export * from './busca.ts';
 export * from './devocional.ts';
 export * from './conteudo-do-dia.ts';
 export * from './unidades.ts';
+export * from './mapa.ts';

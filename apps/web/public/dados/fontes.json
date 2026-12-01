@@ -33,6 +33,17 @@
   "importado_em": "2026-12-01"
  },
  {
+  "id": "natural-earth",
+  "nome": "Natural Earth",
+  "url": "https://www.naturalearthdata.com/",
+  "licenca": "Domínio público",
+  "atribuicao": "Made with Natural Earth. Free vector and raster map data @ naturalearthdata.com.",
+  "commit": "f1890d9f152c896d250a77557a5751a93d494776 (nvkelso/natural-earth-vector, v5.1.2)",
+  "uso": "Mapa da Enciclopédia: terra, costa, lagos e rios da região bíblica (longitude 5 a 60 leste, latitude 10 a 48 norte), em dois níveis de detalhe (17200 pontos, 96 KB). Desenho próprio em SVG, sem serviço de mapas.",
+  "ordem": 22,
+  "importado_em": "2026-12-01"
+ },
+ {
   "id": "stepbible-lexico",
   "nome": "STEPBible Data · Léxico TBESH e TBESG",
   "url": "https://github.com/STEPBible/STEPBible-Data",
