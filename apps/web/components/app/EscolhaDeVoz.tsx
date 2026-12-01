@@ -16,17 +16,19 @@ import {
 } from '@/lib/voz';
 import {
   megabytes,
+  VOZES_NATURAIS,
   vozesNaturaisDoIdioma,
   vozNaturalEscolhida,
   type VozNatural,
 } from '@/lib/voz-natural/catalogo';
 import {
   apagarVoz,
-  baixarVoz,
   conferirVozes,
   naturalSuportada,
+  prepararVoz,
   sintetizar,
   useVozesNaturais,
+  vozNaturalPronta,
 } from '@/lib/voz-natural/motor';
 import { urlDeSilencio } from '@/lib/voz-natural/som';
 
@@ -42,8 +44,9 @@ const botaoLateral =
   'min-h-11 shrink-0 rounded-full border border-line px-4 text-[0.875rem] text-ink-suave hover:text-ink disabled:opacity-60';
 
 /**
- * Escolha de quem lê: as vozes naturais (baixadas uma vez, cerca de 60 MB cada) e a voz do
- * aparelho, com o tom. É o mesmo componente no painel de áudio, no player da tela Hoje e na Conta.
+ * Escolha de quem lê: as vozes naturais (preparadas sozinhas no aparelho, cerca de 60 MB cada) e
+ * a voz do aparelho, com o tom. Não há botão de baixar: escolher uma voz já começa o preparo.
+ * É o mesmo componente no painel de áudio e na Conta.
  */
 export function EscolhaDeVoz({ compacto = false }: { compacto?: boolean }) {
   const { idioma, t } = useIdioma();
@@ -89,8 +92,16 @@ export function EscolhaDeVoz({ compacto = false }: { compacto?: boolean }) {
   // Lê de novo antes de gravar: a preferência pode ter mudado em outra tela.
   const mudar = (parte: Partial<PreferenciaVoz>) =>
     guardarPreferenciaVoz({ ...lerPreferenciaVoz(), ...parte });
-  const escolherNatural = (v: VozNatural) =>
+  const escolherNatural = (v: VozNatural) => {
     mudar({ motor: 'natural', naturais: { ...lerPreferenciaVoz().naturais, [idioma]: v.id } });
+    // Escolher já prepara a voz, sem outro toque.
+    void prepararVoz(v).catch(() => undefined);
+  };
+  /** Apagar a voz em uso passa a leitura para a voz do aparelho (senão ela voltaria sozinha). */
+  const apagar = (v: VozNatural) => {
+    if (motor === 'natural' && natural === v.id) mudar({ motor: 'aparelho' });
+    void apagarVoz(v);
+  };
 
   function calar() {
     som.current?.pause();
@@ -110,6 +121,8 @@ export function EscolhaDeVoz({ compacto = false }: { compacto?: boolean }) {
     void a.play().catch(() => undefined);
     setPreparando(v.id);
     try {
+      // Voz que ainda não está no aparelho: prepara sozinha e toca a amostra em seguida.
+      if (!vozNaturalPronta(v.id)) await prepararVoz(v);
       const fala = await sintetizar(AMOSTRA[idioma], v);
       if (urlAmostra.current) URL.revokeObjectURL(urlAmostra.current);
       urlAmostra.current = URL.createObjectURL(fala.wav);
@@ -149,6 +162,10 @@ export function EscolhaDeVoz({ compacto = false }: { compacto?: boolean }) {
   const cartao = (ativa: boolean) =>
     `flex flex-wrap items-center gap-x-3 gap-y-2 rounded-sm border p-3 ${ativa ? 'border-[var(--btb-gold)]' : 'border-line'}`;
   const lista = compacto ? vozes.slice(0, 6) : vozes;
+  /** Vozes que ocupam espaço neste aparelho (de qualquer idioma). */
+  const preparadas = suportada
+    ? VOZES_NATURAIS.filter((v) => estados[v.id]?.estado === 'pronta')
+    : [];
 
   return (
     <div className="flex flex-col gap-5">
@@ -156,11 +173,10 @@ export function EscolhaDeVoz({ compacto = false }: { compacto?: boolean }) {
         <legend className="mb-2 font-medium text-ink">{t('conta.voz')}</legend>
         {naturais.map((v) => {
           const e = estados[v.id] ?? { estado: 'ausente' };
-          const mb = megabytes(v);
           const ativa = motor === 'natural' && natural === v.id;
           return (
             <div key={v.id} className={cartao(ativa)}>
-              <label className="flex min-h-11 min-w-0 flex-1 basis-32 cursor-pointer items-center gap-3">
+              <label className="flex min-h-11 min-w-0 flex-1 basis-40 cursor-pointer items-center gap-3">
                 <input
                   type="radio"
                   name={`${grupo}-voz`}
@@ -172,66 +188,35 @@ export function EscolhaDeVoz({ compacto = false }: { compacto?: boolean }) {
                   <span className="block font-semibold text-ink">{v.nome}</span>
                   <span className="block text-[0.8125rem] text-ink-muted">
                     {t(`leitura.${v.detalhe}`)}
-                    {/* Sem download, o estado é o próprio botão ao lado: "Baixar 60 MB". */}
-                    {e.estado === 'pronta'
-                      ? ` · ${t('leitura.vozPronta')}`
-                      : e.estado === 'baixando'
-                        ? ` · ${t('leitura.baixandoVoz', { pct: e.pct })}`
-                        : e.estado === 'erro'
-                          ? ` · ${t('leitura.vozErro')}`
-                          : ''}
+                    {' · '}
+                    <span data-estado-da-voz={e.estado}>
+                      {e.estado === 'pronta'
+                        ? t('leitura.vozPronta')
+                        : e.estado === 'baixando'
+                          ? t('leitura.preparandoPct', { pct: e.pct })
+                          : e.estado === 'erro'
+                            ? t('leitura.vozSemConexao')
+                            : t('leitura.vozNaPrimeiraVez')}
+                    </span>
                   </span>
                 </span>
               </label>
-              {e.estado === 'pronta' ? (
-                <span className="flex shrink-0 gap-2">
-                  <button
-                    type="button"
-                    onClick={() => void amostraNatural(v)}
-                    disabled={preparando === v.id}
-                    aria-label={t(
-                      ouvindo === v.id ? 'leitura.pararAmostra' : 'leitura.ouvirAmostraDe',
-                      { nome: v.nome },
-                    )}
-                    className={botaoLateral}
-                  >
-                    {preparando === v.id
-                      ? t('leitura.preparandoAmostra')
-                      : ouvindo === v.id
-                        ? t('conta.parar')
-                        : t('leitura.ouvirAmostra')}
-                  </button>
-                  {!compacto && (
-                    <button
-                      type="button"
-                      onClick={() => void apagarVoz(v)}
-                      aria-label={t('leitura.apagarVoz', { nome: v.nome })}
-                      className={botaoLateral}
-                    >
-                      {t('leitura.apagar')}
-                    </button>
-                  )}
-                </span>
-              ) : e.estado === 'baixando' ? (
-                <progress
-                  value={e.pct}
-                  max={100}
-                  aria-label={t('leitura.baixandoVozNome', { nome: v.nome, pct: e.pct })}
-                  className="h-2 w-24 shrink-0"
-                />
-              ) : (
-                <button
-                  type="button"
-                  onClick={() => {
-                    escolherNatural(v);
-                    void baixarVoz(v).catch(() => undefined);
-                  }}
-                  aria-label={t('leitura.baixarVozNome', { nome: v.nome, mb })}
-                  className={botaoLateral}
-                >
-                  {e.estado === 'erro' ? t('leitura.tentarDeNovo') : t('leitura.baixarVoz', { mb })}
-                </button>
-              )}
+              <button
+                type="button"
+                onClick={() => void amostraNatural(v)}
+                disabled={preparando === v.id}
+                aria-label={t(
+                  ouvindo === v.id ? 'leitura.pararAmostra' : 'leitura.ouvirAmostraDe',
+                  { nome: v.nome },
+                )}
+                className={botaoLateral}
+              >
+                {preparando === v.id
+                  ? t('leitura.preparandoAmostra')
+                  : ouvindo === v.id
+                    ? t('conta.parar')
+                    : t('leitura.ouvirAmostra')}
+              </button>
             </div>
           );
         })}
@@ -316,6 +301,41 @@ export function EscolhaDeVoz({ compacto = false }: { compacto?: boolean }) {
             {compacto || idioma !== 'pt' ? t('leitura.semVozDoAparelho') : t('conta.semVoz')}
           </p>
         ))}
+
+      {naturais.length > 0 && (
+        <details className="text-[0.9375rem] text-ink-suave">
+          <summary className="min-h-11 cursor-pointer content-center font-medium text-ink">
+            {t('leitura.espacoNoAparelho')}
+          </summary>
+          <p className="mt-1">
+            {t('leitura.espacoTexto', { mb: naturais[0] ? megabytes(naturais[0]) : 60 })}
+          </p>
+          {preparadas.length ? (
+            <ul className="mt-3 flex flex-col gap-2">
+              {preparadas.map((v) => (
+                <li key={v.id} className="flex items-center justify-between gap-3">
+                  <span className="text-ink">
+                    {v.nome}
+                    <span className="text-ink-muted"> · {megabytes(v)} MB</span>
+                  </span>
+                  <button
+                    type="button"
+                    onClick={() => apagar(v)}
+                    aria-label={t('leitura.apagarVoz', { nome: v.nome })}
+                    className={botaoLateral}
+                  >
+                    {t('leitura.apagar')}
+                  </button>
+                </li>
+              ))}
+            </ul>
+          ) : (
+            <p className="mt-2 text-[0.8125rem] text-ink-muted">
+              {t('leitura.nenhumaVozPreparada')}
+            </p>
+          )}
+        </details>
+      )}
 
       {!compacto && (
         <details className="text-[0.9375rem] text-ink-suave">

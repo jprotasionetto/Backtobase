@@ -6,7 +6,7 @@ import { useFaixaDoDia } from '@/lib/faixa-dia';
 import { inicioDasSecoes } from '@/lib/voz';
 import { IconeOuvir, IconePausar } from './Icones';
 
-/** No leitor: abre o painel de áudio para ouvir o dia a partir do capítulo que está na tela. */
+/** No leitor: começa a ouvir o dia a partir do capítulo que está na tela e abre o painel de áudio. */
 export function BotaoOuvir({ dia, capitulo }: { dia: number; capitulo: string }) {
   const a = useAudio();
   const { t } = useIdioma();
@@ -21,10 +21,12 @@ export function BotaoOuvir({ dia, capitulo }: { dia: number; capitulo: string })
       disabled={!pronta}
       aria-haspopup="dialog"
       onClick={() => {
-        // Abre o painel (tocar ou pausar, velocidade e voz). Pausado no mesmo capítulo, continua
-        // de onde parou; senão, começa no capítulo da tela.
+        // Um toque só: a leitura começa na hora e o painel (pausar, velocidade e voz) abre junto.
+        // Pausado no mesmo capítulo, continua de onde parou; senão, começa no capítulo da tela.
         const mesmo = ativa && a.faixa?.trechos?.[a.tempo]?.ref === capitulo;
-        a.abrirPainel(faixa, mesmo || tocando ? undefined : inicio);
+        const de = mesmo || tocando ? undefined : inicio;
+        if (!tocando) a.tocar(faixa, de);
+        a.abrirPainel(faixa, de);
       }}
       aria-label={
         tocando ? t('leitura.controlesDoAudio') : t('leitura.ouvirAPartirDeCap', { capitulo })

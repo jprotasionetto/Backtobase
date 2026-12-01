@@ -1,6 +1,6 @@
 'use client';
 
-import { useEffect, useRef } from 'react';
+import { useEffect, useRef, useState } from 'react';
 import { useAviso } from '@/components/app/Avisos';
 import { EscolhaDeVoz } from '@/components/app/EscolhaDeVoz';
 import { useAudio, VELOCIDADES, type PedidoDeAudio } from '@/lib/audio';
@@ -10,14 +10,65 @@ import {
   lerPreferenciaVoz,
   usePreferenciaVoz,
   vozNaturalDesejada,
-  vozSuportada,
 } from '@/lib/voz';
-import { megabytes } from '@/lib/voz-natural/catalogo';
-import { aquecerVoz, baixarVoz, useVozesNaturais } from '@/lib/voz-natural/motor';
+import type { VozNatural } from '@/lib/voz-natural/catalogo';
+import { aquecerVoz, useVozesNaturais } from '@/lib/voz-natural/motor';
+import { pctDoAviso } from '@/lib/voz-natural/preparo';
 import { IconeFechar, IconePausar, IconeTocar } from './Icones';
 
 const usarVozDoAparelho = () =>
   guardarPreferenciaVoz({ ...lerPreferenciaVoz(), motor: 'aparelho' });
+
+/**
+ * O aviso do preparo da voz natural: "Preparando a voz natural… 40%" enquanto ela chega ao
+ * aparelho e, por alguns segundos, "Voz natural pronta". Fora disso, null.
+ */
+function useAvisoDePreparo(voz: VozNatural | null): string | null {
+  const { t } = useIdioma();
+  const estado = useVozesNaturais()[voz?.id ?? ''];
+  const anterior = useRef<{ id: string; estado: string } | null>(null);
+  const [pronta, setPronta] = useState<string | null>(null);
+  useEffect(() => {
+    const antes = anterior.current;
+    anterior.current = voz && estado ? { id: voz.id, estado: estado.estado } : null;
+    if (voz && estado?.estado === 'pronta' && antes?.id === voz.id && antes.estado === 'baixando')
+      setPronta(voz.id);
+  }, [voz, estado]);
+  useEffect(() => {
+    if (!pronta) return;
+    const prazo = setTimeout(() => setPronta(null), 6000);
+    return () => clearTimeout(prazo);
+  }, [pronta]);
+  if (!voz) return null;
+  if (estado?.estado === 'baixando')
+    return t('leitura.preparandoVozNatural', { pct: pctDoAviso(estado.pct) });
+  if (estado?.estado === 'pronta' && pronta === voz.id) return t('leitura.vozNaturalPronta');
+  return null;
+}
+
+/**
+ * Aviso discreto, fora do painel, para quem está ouvindo pela voz do aparelho enquanto a voz
+ * natural se prepara sozinha. A região fica sempre montada para o leitor de tela anunciar.
+ */
+function AvisoDePreparo({ visivel }: { visivel: boolean }) {
+  const a = useAudio();
+  const pref = usePreferenciaVoz();
+  const ouvindo = !!a.faixa && !a.faixa.url;
+  const voz = ouvindo ? vozNaturalDesejada(a.faixa?.idioma ?? 'pt', pref) : null;
+  const texto = useAvisoDePreparo(voz);
+  return (
+    <div
+      role="status"
+      className="pointer-events-none fixed inset-x-0 bottom-[calc(140px+env(safe-area-inset-bottom))] z-40 flex justify-center px-4 md:bottom-24 md:left-[264px]"
+    >
+      {visivel && texto && (
+        <span className="rounded-full border border-line bg-surface-2 px-4 py-2 text-[0.8125rem] text-ink shadow-float">
+          {texto}
+        </span>
+      )}
+    </div>
+  );
+}
 
 /**
  * Painel de áudio: abre pelo MESMO botão que inicia o áudio (tela Hoje, leitura do dia e Bíblia)
@@ -41,8 +92,12 @@ export function PainelAudio() {
     dispensarAviso();
   }, [aviso, painel, avisar, dispensarAviso, t]);
 
-  if (!painel) return null;
-  return <Folha pedido={painel} />;
+  return (
+    <>
+      <AvisoDePreparo visivel={!painel} />
+      {painel && <Folha pedido={painel} />}
+    </>
+  );
 }
 
 function Folha({ pedido }: { pedido: PedidoDeAudio }) {
@@ -57,14 +112,13 @@ function Folha({ pedido }: { pedido: PedidoDeAudio }) {
   const tocando = ativa && a.tocando;
   const desejada = gravado ? null : vozNaturalDesejada(idioma, pref);
   const estado = desejada ? (estados[desejada.id]?.estado ?? 'ausente') : null;
-  const baixando = desejada ? estados[desejada.id] : undefined;
-  const precisaBaixar = !!desejada && estado !== 'pronta';
+  const avisoDePreparo = useAvisoDePreparo(desejada);
 
   useEffect(() => {
     const d = ref.current;
     if (d && !d.open) d.showModal();
   }, []);
-  // Voz já baixada: carrega o motor enquanto a pessoa olha o painel, para o áudio começar logo.
+  // Voz já preparada: carrega o motor enquanto a pessoa olha o painel, para o áudio começar logo.
   useEffect(() => {
     if (desejada && estado === 'pronta') aquecerVoz(desejada);
   }, [desejada, estado]);
@@ -109,39 +163,6 @@ function Folha({ pedido }: { pedido: PedidoDeAudio }) {
               <IconePausar className="h-5 w-5" />
               {t('comum.pausar')}
             </button>
-          ) : precisaBaixar && desejada ? (
-            <>
-              <p className="text-[0.9375rem] text-ink-suave">
-                {estado === 'erro' ? t('leitura.avisoFalhouBaixar') : t('leitura.avisoVozNatural')}
-              </p>
-              {baixando?.estado === 'baixando' ? (
-                <div className="flex min-h-14 flex-col justify-center gap-2" role="status">
-                  <span className="text-[0.9375rem] font-medium text-ink">
-                    {t('leitura.baixandoVozNome', { nome: desejada.nome, pct: baixando.pct })}
-                  </span>
-                  <progress value={baixando.pct} max={100} className="h-2 w-full" aria-hidden />
-                </div>
-              ) : (
-                <button
-                  type="button"
-                  autoFocus
-                  onClick={() => void baixarVoz(desejada).catch(() => undefined)}
-                  className={principal}
-                >
-                  {estado === 'erro'
-                    ? t('leitura.tentarDeNovo')
-                    : t('leitura.baixarVozEOuvir', {
-                        nome: desejada.nome,
-                        mb: megabytes(desejada),
-                      })}
-                </button>
-              )}
-              {vozSuportada() && (
-                <button type="button" onClick={tocar} className={secundario}>
-                  {t('leitura.ouvirComVozDoAparelho')}
-                </button>
-              )}
-            </>
           ) : (
             <button type="button" autoFocus onClick={tocar} className={principal}>
               <IconeTocar className="h-5 w-5" />
@@ -157,13 +178,15 @@ function Folha({ pedido }: { pedido: PedidoDeAudio }) {
                 ? gravado
                   ? t('comum.carregando')
                   : t('leitura.preparandoVoz')
-                : gravado
-                  ? t('leitura.audioGravado')
-                  : ativa && a.motor === 'aparelho'
-                    ? t('leitura.naVozDoAparelho')
-                    : desejada && estado === 'pronta'
-                      ? t('leitura.naVozNatural', { nome: desejada.nome })
-                      : ''}
+                : avisoDePreparo
+                  ? avisoDePreparo
+                  : gravado
+                    ? t('leitura.audioGravado')
+                    : ativa && a.motor === 'aparelho'
+                      ? t('leitura.naVozDoAparelho')
+                      : desejada && estado === 'pronta'
+                        ? t('leitura.naVozNatural', { nome: desejada.nome })
+                        : ''}
           </p>
           {a.aviso && (
             <div className="flex flex-col gap-3 rounded-sm border border-detalhe p-3" role="alert">

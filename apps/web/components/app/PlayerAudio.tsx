@@ -95,7 +95,12 @@ export function PlayerAudio({ faixa, pronta = true }: { faixa: Faixa; pronta?: b
       <div className="flex items-center gap-2">
         <button
           type="button"
-          onClick={() => (ativa ? a.alternar() : a.abrirPainel(faixa))}
+          onClick={() => {
+            if (ativa) return a.alternar();
+            // Um toque só: a leitura começa na hora e o painel (velocidade e voz) abre junto.
+            a.tocar(faixa);
+            a.abrirPainel(faixa);
+          }}
           disabled={!pronta}
           aria-haspopup={ativa ? undefined : 'dialog'}
           aria-label={tocando ? t('comum.pausar') : t('comum.ouvir')}
