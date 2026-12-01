@@ -3,14 +3,16 @@
 import { separarCapId } from '@back-to-base/core';
 import { useEffect, useState } from 'react';
 import { carregarLivro } from './biblia';
+import { useIdioma } from './i18n';
 
 /** Leitura em voz baixa: ~900 caracteres por minuto (cerca de 150 palavras). */
 const POR_MINUTO = 900;
 
 /** Minutos estimados para ler cada livro do dia: { Gn: 8, Mt: 6 }. */
 export function useMinutosLeitura(chs: string[]): Record<string, number> {
+  const { idioma } = useIdioma();
   const [min, setMin] = useState<Record<string, number>>({});
-  const chave = chs.join('|');
+  const chave = `${idioma}|${chs.join('|')}`;
   useEffect(() => {
     let vivo = true;
     void (async () => {
@@ -18,7 +20,7 @@ export function useMinutosLeitura(chs: string[]): Record<string, number> {
       for (const id of chs) {
         const { ab, capitulo } = separarCapId(id);
         try {
-          const cap = (await carregarLivro(ab))[capitulo - 1] ?? [];
+          const cap = (await carregarLivro(ab, idioma))[capitulo - 1] ?? [];
           total[ab] = (total[ab] ?? 0) + cap.join(' ').length;
         } catch {
           /* offline: sem estimativa */
@@ -34,7 +36,7 @@ export function useMinutosLeitura(chs: string[]): Record<string, number> {
     return () => {
       vivo = false;
     };
-    // a chave resume chs
+    // a chave resume chs e o idioma
   }, [chave]);
   return min;
 }

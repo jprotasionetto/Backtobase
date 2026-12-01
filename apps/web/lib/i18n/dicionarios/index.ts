@@ -1,8 +1,10 @@
 import { acesso } from './acesso';
 import { comum } from './comum';
+import { biblia } from './biblia';
 import { pastores } from './pastores';
 import { landing } from './landing';
 import { institucional } from './institucional';
+import { livros } from './livros';
 import { navegacao } from './navegacao';
 
 /**
@@ -12,9 +14,11 @@ import { navegacao } from './navegacao';
 export const DICIONARIOS = {
   acesso,
   comum,
+  biblia,
   pastores,
   landing,
   institucional,
+  livros,
   navegacao,
 };
 

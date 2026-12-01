@@ -3,6 +3,9 @@
 import { diaDoPlano, livroPorAb, secoesEstudo, separarCapId } from '@back-to-base/core';
 import { carregarLivro } from './biblia';
 
+// O áudio é falado em português (voz pt-BR e estudo em português): o texto lido é sempre o da
+// Bíblia Livre, mesmo quando a interface está em inglês.
+
 /** Um pedaço curto de fala (o Chrome corta falas longas) e a seção a que pertence. */
 export interface Trecho {
   /** Nome falado da seção (aparece no player e na tela bloqueada). */
@@ -134,7 +137,7 @@ export async function trechosDoDia(dia: number, estudo: string | null): Promise<
       ref,
       texto: ab === 'Sl' ? `${nome} ${capitulo}.` : `${nome}, capítulo ${capitulo}.`,
     });
-    const versos = (await carregarLivro(ab))[capitulo - 1] ?? [];
+    const versos = (await carregarLivro(ab, 'pt'))[capitulo - 1] ?? [];
     let bloco = '';
     for (const v of versos.map(limparVerso)) {
       if (bloco && (bloco + ' ' + v).length > MAX) {
@@ -309,7 +312,7 @@ export async function trechosDoCapitulo(ab: string, capitulo: number): Promise<T
   const t: Trecho[] = [
     { secao, ref, texto: ab === 'Sl' ? `${nome} ${capitulo}.` : `${nome}, capítulo ${capitulo}.` },
   ];
-  const versos = (await carregarLivro(ab))[capitulo - 1] ?? [];
+  const versos = (await carregarLivro(ab, 'pt'))[capitulo - 1] ?? [];
   let bloco = '';
   for (const v of versos.map(limparVerso)) {
     if (bloco && (bloco + ' ' + v).length > MAX) {
