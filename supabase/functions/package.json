@@ -5,7 +5,7 @@
   "type": "module",
   "scripts": {
     "test": "vitest run",
-    "lint": "eslint _shared gerar-estudo test",
+    "lint": "eslint _shared gerar-estudo conferir-cnpj test",
     "typecheck": "tsc --noEmit"
   },
   "dependencies": {
