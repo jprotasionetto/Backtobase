@@ -21,7 +21,7 @@ export default function Sobre() {
         <h1 className="mt-2 font-ui text-h1 font-extrabold leading-tight text-ink">
           Back to Base: a Bíblia em 1 ano
         </h1>
-        <p className="mt-3 font-accent text-xl italic text-ink">Todo dia, de volta à Base.</p>
+        <p className="mt-3 font-accent text-xl italic text-ink">Todo dia, de volta à BASE.</p>
 
         <section className="mt-10 space-y-3 text-ink">
           <h2 className="font-ui text-h3 font-semibold">O plano Dois Trilhos</h2>

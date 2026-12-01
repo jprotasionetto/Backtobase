@@ -179,7 +179,8 @@ O TypeScript acusa chave que falta (ou sobra) em `en`, e `t('minhaArea.naoExiste
 
 - **Área**: uma por tela ou grupo de telas, com o nome da tela em português: `hoje`, `biblia`,
   `leitura`, `progresso`, `passagem`, `conta`, `acesso`, `landing`, `pastores`, `avulsas`,
-  `navegacao`, `institucional`. Textos usados em várias telas vão em `comum`.
+  `navegacao`, `institucional`, `artes` (texto alternativo das fotos de topo). Textos usados em
+  várias telas vão em `comum`.
 - **Chave**: `camelCase`, em português, sem acento, dizendo o que o texto é e não onde fica:
   `marcarComoLido`, `erroAbrirTexto`, `diasSeguidos`. Sem pontos dentro da chave.
 - Prefixos úteis: `erro...` (mensagens de erro), `sufixo...` (pedaço que se junta a um

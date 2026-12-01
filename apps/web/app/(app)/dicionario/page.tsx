@@ -1,5 +1,6 @@
 'use client';
 
+import { CabecalhoArte } from '@/components/app/HeroArte';
 import Link from 'next/link';
 import { useRouter, useSearchParams } from 'next/navigation';
 import { Suspense, useEffect, useMemo, useState } from 'react';
@@ -15,7 +16,6 @@ import {
   Selo,
   useDados,
 } from '@/components/app/Ferramentas';
-import { CabecalhoPagina } from '@/components/app/Hub';
 import {
   faixaDoStrong,
   semAcento,
@@ -405,23 +405,26 @@ function Dicionario() {
   const aba: Aba = params.get('aba') === 'lexico' || strong ? 'lexico' : 'verbetes';
 
   return (
-    <main className="mx-auto flex max-w-4xl flex-col gap-8 px-5 pb-16 pt-[max(env(safe-area-inset-top),32px)] sm:px-10">
-      <CabecalhoPagina
+    <main>
+      <CabecalhoArte
+        arte="dicionario"
         rotulo="Ferramentas"
         titulo="Dicionário"
         texto="Palavras da Bíblia explicadas em português e o léxico do hebraico, do aramaico e do grego, pelo número de Strong."
       />
-      <Abas
-        rotulo="Parte do dicionário"
-        opcoes={ABAS}
-        atual={aba}
-        aoEscolher={(a) => router.push(a === 'lexico' ? '/dicionario?aba=lexico' : '/dicionario')}
-      />
-      {aba === 'verbetes' ? (
-        <Verbetes abrir={verbete} />
-      ) : (
-        <Lexico key={strong?.charAt(0) ?? 'x'} strong={strong} />
-      )}
+      <div className="mx-auto flex max-w-4xl flex-col gap-8 px-5 pb-16 pt-8 sm:px-10">
+        <Abas
+          rotulo="Parte do dicionário"
+          opcoes={ABAS}
+          atual={aba}
+          aoEscolher={(a) => router.push(a === 'lexico' ? '/dicionario?aba=lexico' : '/dicionario')}
+        />
+        {aba === 'verbetes' ? (
+          <Verbetes abrir={verbete} />
+        ) : (
+          <Lexico key={strong?.charAt(0) ?? 'x'} strong={strong} />
+        )}
+      </div>
     </main>
   );
 }

@@ -17,7 +17,7 @@ import {
   Selo,
   useDados,
 } from '@/components/app/Ferramentas';
-import { CabecalhoPagina } from '@/components/app/Hub';
+import { CabecalhoArte } from '@/components/app/HeroArte';
 import {
   LegendaConfianca,
   MapaBiblico,
@@ -803,11 +803,6 @@ function Inicio({ aba }: { aba: Aba }) {
   const [filtro, setFiltro] = useState('');
   return (
     <>
-      <CabecalhoPagina
-        rotulo="Ferramentas"
-        titulo="Enciclopédia"
-        texto="Pessoas, lugares e temas da Bíblia, com as passagens em que aparecem."
-      />
       <section aria-labelledby="t-especiais" className="flex flex-col gap-3">
         <h2 id="t-especiais" className="sobrelinha text-ink-muted">
           Páginas especiais
@@ -877,8 +872,25 @@ function Enciclopedia() {
   const abaParam = params.get('aba');
   const aba: Aba = abaParam === 'pessoas' || abaParam === 'lugares' ? abaParam : 'verbetes';
 
+  const CORPO = 'mx-auto flex max-w-4xl flex-col gap-8 px-5 pb-16 sm:px-10';
+  // Só a página inicial tem a foto no topo; os detalhes abrem direto no conteúdo.
+  if (!pessoa && !lugar && !verbete && !pagina)
+    return (
+      <main>
+        <CabecalhoArte
+          arte="enciclopedia"
+          rotulo="Ferramentas"
+          titulo="Enciclopédia"
+          texto="Pessoas, lugares e temas da Bíblia, com as passagens em que aparecem."
+        />
+        <div className={`${CORPO} pt-8`}>
+          <Inicio key={aba} aba={aba} />
+        </div>
+      </main>
+    );
+
   return (
-    <main className="mx-auto flex max-w-4xl flex-col gap-8 px-5 pb-16 pt-[max(env(safe-area-inset-top),32px)] sm:px-10">
+    <main className={`${CORPO} pt-[max(env(safe-area-inset-top),32px)]`}>
       {pessoa ? (
         <DetalhePessoa key={pessoa} id={pessoa} />
       ) : lugar ? (
@@ -887,10 +899,8 @@ function Enciclopedia() {
         <DetalheVerbete key={verbete} id={verbete} />
       ) : pagina === 'numeros' ? (
         <PaginaNumeros />
-      ) : pagina ? (
-        <PaginaEscrita key={pagina} id={pagina} />
       ) : (
-        <Inicio key={aba} aba={aba} />
+        <PaginaEscrita key={pagina ?? ''} id={pagina ?? ''} />
       )}
     </main>
   );

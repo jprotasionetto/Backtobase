@@ -1,10 +1,10 @@
 'use client';
 
+import { CabecalhoArte } from '@/components/app/HeroArte';
 import type { TipoPublicacao } from '@back-to-base/core';
 import Link from 'next/link';
 import { useState } from 'react';
 import { ErroComTentar, Esqueleto } from '@/components/app/Estados';
-import { CabecalhoPagina } from '@/components/app/Hub';
 import { CartaoPublicacao, FiltroTipo, FotoPastor, useLista } from '@/components/app/Pastores';
 import { useLeitor } from '@/lib/leitor';
 import { api } from '@/lib/pastores';
@@ -77,30 +77,33 @@ function LinhaDoTempo() {
 export default function Seguindo() {
   const { local } = useLeitor();
   return (
-    <main className="mx-auto max-w-3xl px-4 pb-16 pt-[max(env(safe-area-inset-top),32px)] sm:px-10">
-      <CabecalhoPagina
+    <main>
+      <CabecalhoArte
+        arte="seguindo"
         rotulo="Jornadas"
         titulo="Seguindo"
         texto="O que os pastores que você segue publicaram."
       />
-      {local ? (
-        <div className="cartao mt-8 flex flex-col items-start gap-4 p-6">
-          <p className="m-0 text-ink-suave">
-            Para seguir pastores é preciso entrar com o seu e-mail. Só você vê quem você segue: o
-            pastor recebe apenas o número de seguidores.
-          </p>
-          <div className="flex flex-wrap gap-3">
-            <Link href="/entrar?voltar=/seguindo" className="botao-principal min-h-11">
-              Entrar com e-mail
-            </Link>
-            <Link href="/explorar" className="botao-secundario min-h-11">
-              Explorar pastores
-            </Link>
+      <div className="mx-auto max-w-3xl px-4 pb-16 sm:px-10">
+        {local ? (
+          <div className="cartao mt-8 flex flex-col items-start gap-4 p-6">
+            <p className="m-0 text-ink-suave">
+              Para seguir pastores é preciso entrar com o seu e-mail. Só você vê quem você segue: o
+              pastor recebe apenas o número de seguidores.
+            </p>
+            <div className="flex flex-wrap gap-3">
+              <Link href="/entrar?voltar=/seguindo" className="botao-principal min-h-11">
+                Entrar com e-mail
+              </Link>
+              <Link href="/explorar" className="botao-secundario min-h-11">
+                Explorar pastores
+              </Link>
+            </div>
           </div>
-        </div>
-      ) : (
-        <LinhaDoTempo />
-      )}
+        ) : (
+          <LinhaDoTempo />
+        )}
+      </div>
     </main>
   );
 }

@@ -1,5 +1,6 @@
 'use client';
 
+import { useIdioma } from '@/lib/i18n';
 import { useCallback, useEffect, useState } from 'react';
 import { useAviso } from '@/components/app/Avisos';
 import { PortaIgreja } from '@/components/app/PortaIgreja';
@@ -199,9 +200,12 @@ function Pedidos({ m }: { m: MinhaIgreja }) {
 }
 
 export default function PedidosDeOracao() {
+  const { t } = useIdioma();
   return (
     <PortaIgreja
-      titulo="Pedidos de oração"
+      arte="pedidos"
+      rotulo="Pedidos de oração"
+      titulo={t('artes.pedidosTitulo')}
       texto="Ore pelos irmãos e compartilhe os seus, com quem você escolher."
     >
       {(m) => <Pedidos m={m} />}

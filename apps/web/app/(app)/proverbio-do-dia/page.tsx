@@ -1,5 +1,6 @@
 'use client';
 
+import { CabecalhoArte } from '@/components/app/HeroArte';
 import {
   CAPITULOS_PROVERBIOS,
   PROVERBIO_DESTAQUE,
@@ -10,7 +11,6 @@ import Link from 'next/link';
 import { useSearchParams } from 'next/navigation';
 import { Suspense } from 'react';
 import { Carregando } from '@/components/app/Estados';
-import { CabecalhoPagina } from '@/components/app/Hub';
 import { Leitor, NotaColchetes } from '@/components/app/Leitor';
 import {
   BotaoMarcarLido,
@@ -39,8 +39,9 @@ function Conteudo() {
   const lida = a.lidaHoje('proverbio', referencia);
 
   return (
-    <main className="mx-auto max-w-3xl px-5 pb-16 pt-[max(env(safe-area-inset-top),32px)] sm:px-10">
-      <CabecalhoPagina
+    <main>
+      <CabecalhoArte
+        arte="proverbio"
         rotulo={
           ehDoDia
             ? `${t('navegacao.proverbioDoDia')} · ${dataPorExtenso(a.hoje, idioma)}`
@@ -53,62 +54,64 @@ function Conteudo() {
             : t('avulsas.capituloDeHojeE', { n: doDia.capitulo })
         }
       />
-      {!ehDoDia && (
-        <p className="mt-4">
-          <Link href="/proverbio-do-dia" className="text-ink underline underline-offset-4">
-            {t('avulsas.irParaCapituloDeHoje')}
-          </Link>
+      <div className="mx-auto max-w-3xl px-5 pb-16 sm:px-10">
+        {!ehDoDia && (
+          <p className="mt-4">
+            <Link href="/proverbio-do-dia" className="text-ink underline underline-offset-4">
+              {t('avulsas.irParaCapituloDeHoje')}
+            </Link>
+          </p>
+        )}
+
+        <div className="mt-8 flex flex-col gap-6">
+          <CartaoLeituraDoDia
+            Titulo="h2"
+            sobrelinha={t('avulsas.destaque')}
+            titulo={titulo}
+            ab="Pv"
+            capitulo={capitulo}
+            destaque={PROVERBIO_DESTAQUE[capitulo] ?? { de: 1, ate: 1 }}
+            tipo="proverbio"
+            referencia={referencia}
+            lida={lida}
+          />
+          <ChipsLeitura
+            titulo={
+              doDia.tambem.length === 1
+                ? t('avulsas.mesTerminaUmAMais')
+                : t('avulsas.mesTerminaFaltam')
+            }
+            itens={doDia.tambem.map((c) => ({
+              href: `/proverbio-do-dia?cap=${c}`,
+              rotulo: t('avulsas.lerTambem', { n: c }),
+              lida: a.lidaHoje('proverbio', refProverbio(c)),
+              atual: c === capitulo,
+            }))}
+          />
+        </div>
+
+        <p className="mt-10 text-[0.875rem] text-ink-suave">
+          Toque num versículo para destacar, anotar ou criar uma imagem.
         </p>
-      )}
+        <div className="mt-6">
+          <Leitor capitulos={[{ ab: 'Pv', capitulo }]} />
+        </div>
+        <NotaColchetes className="mt-10 text-[0.8125rem] text-ink-suave" />
 
-      <div className="mt-8 flex flex-col gap-6">
-        <CartaoLeituraDoDia
-          Titulo="h2"
-          sobrelinha={t('avulsas.destaque')}
-          titulo={titulo}
-          ab="Pv"
-          capitulo={capitulo}
-          destaque={PROVERBIO_DESTAQUE[capitulo] ?? { de: 1, ate: 1 }}
-          tipo="proverbio"
-          referencia={referencia}
-          lida={lida}
-        />
-        <ChipsLeitura
-          titulo={
-            doDia.tambem.length === 1
-              ? t('avulsas.mesTerminaUmAMais')
-              : t('avulsas.mesTerminaFaltam')
-          }
-          itens={doDia.tambem.map((c) => ({
-            href: `/proverbio-do-dia?cap=${c}`,
-            rotulo: t('avulsas.lerTambem', { n: c }),
-            lida: a.lidaHoje('proverbio', refProverbio(c)),
-            atual: c === capitulo,
-          }))}
-        />
-      </div>
-
-      <p className="mt-10 text-[0.875rem] text-ink-suave">
-        Toque num versículo para destacar, anotar ou criar uma imagem.
-      </p>
-      <div className="mt-6">
-        <Leitor capitulos={[{ ab: 'Pv', capitulo }]} />
-      </div>
-      <NotaColchetes className="mt-10 text-[0.8125rem] text-ink-suave" />
-
-      <div className="mt-10 flex flex-col items-start gap-4 border-t border-line pt-8">
-        <BotaoMarcarLido
-          tipo="proverbio"
-          referencia={referencia}
-          lida={lida}
-          rotulo={titulo}
-          className="botao-principal"
-        />
-        <FraseSequencia dias={a.sequencia.dias} />
-        <p className="text-[0.875rem] text-ink-suave">{t('avulsas.sequenciaSo')}</p>
-        <Link href="/salmo-do-dia" className="text-ink underline underline-offset-4">
-          {t('avulsas.lerSalmoDoDia')}
-        </Link>
+        <div className="mt-10 flex flex-col items-start gap-4 border-t border-line pt-8">
+          <BotaoMarcarLido
+            tipo="proverbio"
+            referencia={referencia}
+            lida={lida}
+            rotulo={titulo}
+            className="botao-principal"
+          />
+          <FraseSequencia dias={a.sequencia.dias} />
+          <p className="text-[0.875rem] text-ink-suave">{t('avulsas.sequenciaSo')}</p>
+          <Link href="/salmo-do-dia" className="text-ink underline underline-offset-4">
+            {t('avulsas.lerSalmoDoDia')}
+          </Link>
+        </div>
       </div>
     </main>
   );

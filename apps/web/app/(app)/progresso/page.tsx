@@ -2,7 +2,7 @@
 
 import { diaDoPlano, livroPorAb, resumoProgresso, type StatusLivro } from '@back-to-base/core';
 import { secoes } from '@back-to-base/data';
-import Image from 'next/image';
+import { HeroArte } from '@/components/app/HeroArte';
 import Link from 'next/link';
 import { useEffect, useMemo, useRef, useState } from 'react';
 import { Carregando } from '@/components/app/Estados';
@@ -171,26 +171,13 @@ export default function Progresso() {
   return (
     <main className="pb-10">
       {/* Topo: a pintura da caminhada e o anel dourado */}
-      <section
-        aria-labelledby="t-progresso"
-        className="relative flex min-h-[420px] items-end overflow-hidden"
+      <HeroArte
+        src={ARTE.criacao.arquivo}
+        alt={ARTE.criacao.alt}
+        rotuladoPor="t-progresso"
+        sizes="(min-width: 768px) calc(100vw - 260px), 100vw"
+        classeImagem=""
       >
-        <Image
-          src={ARTE.criacao.arquivo}
-          alt={ARTE.criacao.alt}
-          fill
-          priority
-          sizes="(min-width: 768px) calc(100vw - 260px), 100vw"
-          className="object-cover"
-        />
-        <div
-          aria-hidden
-          className="absolute inset-0 bg-[linear-gradient(0deg,#0a0a0a_0%,rgb(10_10_10/0.85)_45%,rgb(10_10_10/0.3)_100%)] md:bg-[linear-gradient(90deg,rgb(10_10_10/0.96)_0%,rgb(10_10_10/0.75)_45%,rgb(10_10_10/0.15)_100%)]"
-        />
-        <div
-          aria-hidden
-          className="absolute inset-0 bg-[linear-gradient(0deg,#0a0a0a_0%,rgb(10_10_10/0)_45%)]"
-        />
         <div className="relative flex w-full flex-wrap items-end justify-between gap-8 px-5 pb-10 pt-40 sm:px-10 md:px-16 md:pt-24">
           <div className="entra">
             <p className="rotulo-ouro">{t('navegacao.meuProgresso')}</p>
@@ -221,7 +208,7 @@ export default function Progresso() {
             </div>
           </div>
         </div>
-      </section>
+      </HeroArte>
 
       <div className="px-5 sm:px-10 md:px-16">
         <dl className="mt-6 grid gap-4 sm:grid-cols-3">

@@ -1,5 +1,6 @@
 'use client';
 
+import { useIdioma } from '@/lib/i18n';
 import Link from 'next/link';
 import { useEffect, useState } from 'react';
 import { useAviso } from '@/components/app/Avisos';
@@ -150,8 +151,9 @@ function Painel({ m, recarregar }: { m: MinhaIgreja; recarregar: () => Promise<v
 }
 
 export default function Igreja() {
+  const { t } = useIdioma();
   return (
-    <PortaIgreja titulo="Juntos na Palavra.">
+    <PortaIgreja arte="igreja" titulo={t('artes.igrejaTitulo')}>
       {(m, recarregar) => <Painel m={m} recarregar={recarregar} />}
     </PortaIgreja>
   );

@@ -45,7 +45,7 @@ export const leitura = definirArea({
     imagemNoAparelho:
       'A imagem é criada no seu aparelho e leva no rodapé a referência, a tradução {versao} e o nome do app.',
     baixarPng: 'Baixar PNG',
-    festaAno: 'Um ano de volta à Base. Glória a Deus.',
+    festaAno: 'Um ano de volta à BASE. Glória a Deus.',
     fraseDiaConcluido: 'Leitura de hoje feita. O céu celebra cada passo, família.',
     irParaDiaAtual: 'ir para o dia atual',
     conteudoDoDia: 'Conteúdo do dia',
@@ -120,7 +120,7 @@ export const leitura = definirArea({
     imagemNoAparelho:
       'The image is created on your device and carries in its footer the reference, the {versao} translation and the name of the app.',
     baixarPng: 'Download PNG',
-    festaAno: 'A year back at base. Glory to God.',
+    festaAno: 'A year back at the BASE. Glory to God.',
     fraseDiaConcluido: "Today's reading is done. Heaven celebrates every step, family.",
     irParaDiaAtual: 'go to the current day',
     conteudoDoDia: "Today's content",

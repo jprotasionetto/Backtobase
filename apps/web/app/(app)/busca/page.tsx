@@ -1,5 +1,6 @@
 'use client';
 
+import { CabecalhoArte } from '@/components/app/HeroArte';
 import {
   livroPorAb,
   parseReferencia,
@@ -23,7 +24,6 @@ import {
   Selo,
   useDados,
 } from '@/components/app/Ferramentas';
-import { CabecalhoPagina } from '@/components/app/Hub';
 import { idiomaAtual } from '@/lib/i18n';
 import { carregarLivro } from '@/lib/biblia';
 import { hrefBiblia, type Colecao } from '@/lib/dados';
@@ -277,172 +277,174 @@ function Busca() {
   const totalSemLivro = contagem.reduce((n, l) => n + l.n, 0);
 
   return (
-    <main className="mx-auto flex max-w-4xl flex-col gap-8 px-5 pb-16 pt-[max(env(safe-area-inset-top),32px)] sm:px-10">
-      <CabecalhoPagina
+    <main>
+      <CabecalhoArte
+        arte="busca"
         rotulo="Ferramentas"
         titulo="Busca na Bíblia"
         texto="Procure uma palavra ou digite uma referência. A busca ignora acentos e funciona sem internet depois da primeira vez."
       />
-
-      <div className="flex flex-col gap-3">
-        <CampoBusca
-          valor={consulta}
-          aoMudar={mudarConsulta}
-          aoEnviar={enviar}
-          rotulo="Buscar na Bíblia"
-          exemplo="Palavra ou referência (graça, Jo 3:16, 1 Co 13:4-7)"
-        />
-        <div className="flex flex-wrap items-center gap-2">
-          <span className="text-[0.8125rem] text-ink-muted" id="rotulo-atalhos">
-            Atalhos:
-          </span>
-          <ul aria-labelledby="rotulo-atalhos" className="flex flex-wrap gap-2">
-            {ATALHOS.map((a) => (
-              <li key={a}>
-                <button
-                  type="button"
-                  onClick={() => mudarConsulta(a)}
-                  className="min-h-11 rounded-full border border-line bg-surface px-4 text-[0.875rem] font-semibold text-ink hover:border-ink-muted"
-                >
-                  {a}
-                </button>
-              </li>
-            ))}
-          </ul>
+      <div className="mx-auto flex max-w-4xl flex-col gap-8 px-5 pb-16 pt-8 sm:px-10">
+        <div className="flex flex-col gap-3">
+          <CampoBusca
+            valor={consulta}
+            aoMudar={mudarConsulta}
+            aoEnviar={enviar}
+            rotulo="Buscar na Bíblia"
+            exemplo="Palavra ou referência (graça, Jo 3:16, 1 Co 13:4-7)"
+          />
+          <div className="flex flex-wrap items-center gap-2">
+            <span className="text-[0.8125rem] text-ink-muted" id="rotulo-atalhos">
+              Atalhos:
+            </span>
+            <ul aria-labelledby="rotulo-atalhos" className="flex flex-wrap gap-2">
+              {ATALHOS.map((a) => (
+                <li key={a}>
+                  <button
+                    type="button"
+                    onClick={() => mudarConsulta(a)}
+                    className="min-h-11 rounded-full border border-line bg-surface px-4 text-[0.875rem] font-semibold text-ink hover:border-ink-muted"
+                  >
+                    {a}
+                  </button>
+                </li>
+              ))}
+            </ul>
+          </div>
         </div>
-      </div>
 
-      {referencia && <Passagem referencia={referencia} />}
+        {referencia && <Passagem referencia={referencia} />}
 
-      {!referencia && q.length >= 2 && (
-        <section aria-labelledby="t-resultados" className="flex flex-col gap-5">
-          <div className="flex flex-col gap-3">
-            <Abas
-              rotulo="Onde buscar"
-              opcoes={TESTAMENTOS}
-              atual={testamento}
-              aoEscolher={(t) => {
-                setTestamento(t);
-                setLivro('');
-                setLimite(PASSO);
-              }}
-            />
-            <label className="flex flex-wrap items-center gap-2 text-[0.875rem] text-ink-suave">
-              <span>Livro:</span>
-              <select
-                value={livro}
-                onChange={(e) => {
-                  setLivro(e.target.value);
+        {!referencia && q.length >= 2 && (
+          <section aria-labelledby="t-resultados" className="flex flex-col gap-5">
+            <div className="flex flex-col gap-3">
+              <Abas
+                rotulo="Onde buscar"
+                opcoes={TESTAMENTOS}
+                atual={testamento}
+                aoEscolher={(t) => {
+                  setTestamento(t);
+                  setLivro('');
                   setLimite(PASSO);
                 }}
-                className="min-h-11 max-w-full rounded-full border border-line bg-surface px-4 text-ink"
-              >
-                <option value="">Todos os livros{resposta ? ` (${totalSemLivro})` : ''}</option>
-                {(resposta ? contagem : livros.map((l) => ({ ...l, n: -1 }))).map((l) => (
-                  <option key={l.ab} value={l.ab}>
-                    {l.nome}
-                    {l.n >= 0 ? ` (${l.n})` : ''}
-                  </option>
-                ))}
-              </select>
-            </label>
-          </div>
-
-          <div aria-live="polite" className="flex flex-col gap-2">
-            <h2 id="t-resultados" className="font-ui text-[1.0625rem] font-semibold text-ink">
-              {estado.tipo === 'buscando' && (estado.progresso ?? 'Buscando…')}
-              {estado.tipo === 'erro' && 'Busca indisponível'}
-              {estado.tipo === 'parado' && 'Buscando…'}
-              {resposta &&
-                (resposta.total === 0
-                  ? `Nenhum versículo com “${estado.tipo === 'pronto' ? estado.consulta : q}”`
-                  : `${resposta.total.toLocaleString('pt-BR')} ${resposta.total === 1 ? 'versículo' : 'versículos'} com “${estado.tipo === 'pronto' ? estado.consulta : q}”${livro ? ` em ${livroPorAb(livro)?.nome ?? livro}` : ''}`)}
-            </h2>
-            {estado.tipo === 'erro' && <p className="text-ink-suave">{estado.mensagem}</p>}
-            {resposta?.modo === 'palavras' && (
-              <p className="text-[0.875rem] text-ink-suave">
-                A frase exata não aparece. Mostrando versículos que têm todas as palavras.
-              </p>
-            )}
-            {resposta?.modo === 'aproximada' && (
-              <p className="text-[0.875rem] text-ink-suave">
-                Não achei exatamente o que você digitou. Mostrando resultados para:{' '}
-                <strong className="text-ink">{resposta.sugestoes.join(', ')}</strong>.
-              </p>
-            )}
-            {resposta && resposta.total === 0 && (
-              <p className="text-ink-suave">
-                Confira a grafia, tente outra palavra ou tire os filtros.
-              </p>
-            )}
-          </div>
-
-          {resposta && contagem.length > 1 && (
-            <details className="cartao px-5">
-              <summary className="flex min-h-[52px] cursor-pointer items-center text-[0.9375rem] font-semibold text-ink">
-                Contagem por livro ({contagem.length} livros)
-              </summary>
-              <ul className="flex flex-wrap gap-2 pb-4">
-                {contagem.map((l) => (
-                  <li key={l.ab}>
-                    <button
-                      type="button"
-                      aria-pressed={livro === l.ab}
-                      onClick={() => {
-                        setLivro(livro === l.ab ? '' : l.ab);
-                        setLimite(PASSO);
-                      }}
-                      className={`min-h-11 rounded-full border px-3.5 text-[0.8125rem] font-semibold ${
-                        livro === l.ab
-                          ? 'border-ink bg-ink text-bg'
-                          : 'border-line text-ink-suave hover:border-ink-muted'
-                      }`}
-                    >
-                      {l.nome} <span className="tabular-nums">{l.n}</span>
-                    </button>
-                  </li>
-                ))}
-              </ul>
-            </details>
-          )}
-
-          {resposta && resposta.resultados.length > 0 && (
-            <>
-              <ol className="divide-y divide-line">
-                {resposta.resultados.map((r) => (
-                  <li key={`${r.ab}.${r.capitulo}.${r.versiculo}`}>
-                    <Link href={hrefBiblia(r.ab, r.capitulo, r.versiculo)} className="block py-4">
-                      <span className="sobrelinha text-ouro">
-                        {livroPorAb(r.ab)?.nome} {r.capitulo}.{r.versiculo}
-                      </span>
-                      <span className="mt-1.5 block font-read text-[1.125rem] leading-relaxed text-ink">
-                        <Destaque r={r} />
-                      </span>
-                    </Link>
-                  </li>
-                ))}
-              </ol>
-              {resposta.total > resposta.resultados.length && (
-                <button
-                  type="button"
-                  onClick={() => setLimite((l) => l + PASSO)}
-                  className="botao-secundario self-start text-ink"
+              />
+              <label className="flex flex-wrap items-center gap-2 text-[0.875rem] text-ink-suave">
+                <span>Livro:</span>
+                <select
+                  value={livro}
+                  onChange={(e) => {
+                    setLivro(e.target.value);
+                    setLimite(PASSO);
+                  }}
+                  className="min-h-11 max-w-full rounded-full border border-line bg-surface px-4 text-ink"
                 >
-                  Mostrar mais ({resposta.resultados.length} de{' '}
-                  {resposta.total.toLocaleString('pt-BR')})
-                </button>
+                  <option value="">Todos os livros{resposta ? ` (${totalSemLivro})` : ''}</option>
+                  {(resposta ? contagem : livros.map((l) => ({ ...l, n: -1 }))).map((l) => (
+                    <option key={l.ab} value={l.ab}>
+                      {l.nome}
+                      {l.n >= 0 ? ` (${l.n})` : ''}
+                    </option>
+                  ))}
+                </select>
+              </label>
+            </div>
+
+            <div aria-live="polite" className="flex flex-col gap-2">
+              <h2 id="t-resultados" className="font-ui text-[1.0625rem] font-semibold text-ink">
+                {estado.tipo === 'buscando' && (estado.progresso ?? 'Buscando…')}
+                {estado.tipo === 'erro' && 'Busca indisponível'}
+                {estado.tipo === 'parado' && 'Buscando…'}
+                {resposta &&
+                  (resposta.total === 0
+                    ? `Nenhum versículo com “${estado.tipo === 'pronto' ? estado.consulta : q}”`
+                    : `${resposta.total.toLocaleString('pt-BR')} ${resposta.total === 1 ? 'versículo' : 'versículos'} com “${estado.tipo === 'pronto' ? estado.consulta : q}”${livro ? ` em ${livroPorAb(livro)?.nome ?? livro}` : ''}`)}
+              </h2>
+              {estado.tipo === 'erro' && <p className="text-ink-suave">{estado.mensagem}</p>}
+              {resposta?.modo === 'palavras' && (
+                <p className="text-[0.875rem] text-ink-suave">
+                  A frase exata não aparece. Mostrando versículos que têm todas as palavras.
+                </p>
               )}
-            </>
-          )}
-        </section>
-      )}
+              {resposta?.modo === 'aproximada' && (
+                <p className="text-[0.875rem] text-ink-suave">
+                  Não achei exatamente o que você digitou. Mostrando resultados para:{' '}
+                  <strong className="text-ink">{resposta.sugestoes.join(', ')}</strong>.
+                </p>
+              )}
+              {resposta && resposta.total === 0 && (
+                <p className="text-ink-suave">
+                  Confira a grafia, tente outra palavra ou tire os filtros.
+                </p>
+              )}
+            </div>
 
-      {!q && <Colecoes />}
+            {resposta && contagem.length > 1 && (
+              <details className="cartao px-5">
+                <summary className="flex min-h-[52px] cursor-pointer items-center text-[0.9375rem] font-semibold text-ink">
+                  Contagem por livro ({contagem.length} livros)
+                </summary>
+                <ul className="flex flex-wrap gap-2 pb-4">
+                  {contagem.map((l) => (
+                    <li key={l.ab}>
+                      <button
+                        type="button"
+                        aria-pressed={livro === l.ab}
+                        onClick={() => {
+                          setLivro(livro === l.ab ? '' : l.ab);
+                          setLimite(PASSO);
+                        }}
+                        className={`min-h-11 rounded-full border px-3.5 text-[0.8125rem] font-semibold ${
+                          livro === l.ab
+                            ? 'border-ink bg-ink text-bg'
+                            : 'border-line text-ink-suave hover:border-ink-muted'
+                        }`}
+                      >
+                        {l.nome} <span className="tabular-nums">{l.n}</span>
+                      </button>
+                    </li>
+                  ))}
+                </ul>
+              </details>
+            )}
 
-      <CreditoFonte>
-        Texto bíblico: Bíblia Livre (BLIVRE). Para ver passagens relacionadas, toque num versículo
-        na Bíblia e escolha Relacionadas (referências cruzadas: OpenBible.info, CC BY).
-      </CreditoFonte>
+            {resposta && resposta.resultados.length > 0 && (
+              <>
+                <ol className="divide-y divide-line">
+                  {resposta.resultados.map((r) => (
+                    <li key={`${r.ab}.${r.capitulo}.${r.versiculo}`}>
+                      <Link href={hrefBiblia(r.ab, r.capitulo, r.versiculo)} className="block py-4">
+                        <span className="sobrelinha text-ouro">
+                          {livroPorAb(r.ab)?.nome} {r.capitulo}.{r.versiculo}
+                        </span>
+                        <span className="mt-1.5 block font-read text-[1.125rem] leading-relaxed text-ink">
+                          <Destaque r={r} />
+                        </span>
+                      </Link>
+                    </li>
+                  ))}
+                </ol>
+                {resposta.total > resposta.resultados.length && (
+                  <button
+                    type="button"
+                    onClick={() => setLimite((l) => l + PASSO)}
+                    className="botao-secundario self-start text-ink"
+                  >
+                    Mostrar mais ({resposta.resultados.length} de{' '}
+                    {resposta.total.toLocaleString('pt-BR')})
+                  </button>
+                )}
+              </>
+            )}
+          </section>
+        )}
+
+        {!q && <Colecoes />}
+
+        <CreditoFonte>
+          Texto bíblico: Bíblia Livre (BLIVRE). Para ver passagens relacionadas, toque num versículo
+          na Bíblia e escolha Relacionadas (referências cruzadas: OpenBible.info, CC BY).
+        </CreditoFonte>
+      </div>
     </main>
   );
 }

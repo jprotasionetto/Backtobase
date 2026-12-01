@@ -1,5 +1,6 @@
 'use client';
 
+import { useIdioma } from '@/lib/i18n';
 import { acharLivro, parseReferencia } from '@back-to-base/core';
 import Link from 'next/link';
 import { useCallback, useEffect, useState } from 'react';
@@ -374,9 +375,12 @@ function Sermoes({ m }: { m: MinhaIgreja }) {
 }
 
 export default function SermaoDeDomingo() {
+  const { t } = useIdioma();
   return (
     <PortaIgreja
-      titulo="Sermão de domingo"
+      arte="sermao"
+      rotulo="Sermão de domingo"
+      titulo={t('artes.sermaoTitulo')}
       texto="O texto, os pontos da mensagem e as suas anotações do culto."
     >
       {(m) => <Sermoes m={m} />}

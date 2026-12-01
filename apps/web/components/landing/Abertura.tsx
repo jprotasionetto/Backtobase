@@ -442,17 +442,18 @@ export function Abertura() {
           className="absolute inset-0 bg-[linear-gradient(180deg,rgb(10_10_10/0.9)_0%,rgb(10_10_10/0.6)_60%,rgb(10_10_10/0.85)_100%)]"
         />
         <div className="relative flex max-w-[860px] flex-col items-center gap-[26px] px-6 py-20 sm:px-10">
-          <p className={`${TITULO} text-[clamp(2.25rem,5.5vw,3.75rem)]`}>
-            {t('landing.versiculoFinal')}
-          </p>
-          <span className="text-[0.9375rem] text-[#D9D4CA]">{t('landing.versiculoFinalRef')}</span>
+          <span className={`${ROTULO} text-[#D4A857]`}>{t('landing.fechoRotulo')}</span>
+          <h2 className={`${TITULO} text-[clamp(2.5rem,7vw,4.5rem)]`}>
+            <span className="block">{t('landing.fechoLinha1')}</span>
+            <span className="block">{t('landing.fechoLinha2')}</span>
+          </h2>
           <BotaoRastreado
             href="/hoje"
             evento="comecar_agora"
             origem="fechamento"
             className={`${BOTAO} mt-2.5`}
           >
-            {t('landing.comecarDia1')}
+            {t('landing.comecarHoje')}
           </BotaoRastreado>
         </div>
       </section>

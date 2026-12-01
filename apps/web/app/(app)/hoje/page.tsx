@@ -9,6 +9,7 @@ import {
   separarCapId,
 } from '@back-to-base/core';
 import Image from 'next/image';
+import { HeroArte } from '@/components/app/HeroArte';
 import Link from 'next/link';
 import { useEffect, useMemo, useState } from 'react';
 import { Anel } from '@/components/app/Anel';
@@ -251,6 +252,8 @@ export default function Hoje() {
   const feito = diaCompleto(dia, new Set(lidos.keys()));
   const trechos = trechosDoDia(dia, lidos, idioma, t);
   const atual = deslocamento === 0;
+  // Dia 1 do plano: o topo recebe a pessoa (é a tela de boas-vindas depois do cadastro inicial).
+  const boasVindas = atual && D === 1 && !feito;
   const livrosDia = trechos.map((x) => x.ab);
   const idArte = arteDoTopo(livrosDia, chs);
   const arteTopo = arte(idArte);
@@ -284,30 +287,27 @@ export default function Hoje() {
   return (
     <main className="pb-16">
       {/* ===== Topo: a pintura do dia */}
-      <section
-        aria-labelledby="t-dia"
-        className="relative flex min-h-[560px] items-end overflow-hidden md:min-h-[640px]"
+      <HeroArte
+        src={arteTopo.arquivo}
+        alt={arteTopo.alt}
+        rotuladoPor="t-dia"
+        className="min-h-[560px] md:min-h-[640px]"
+        sizes="(min-width: 768px) calc(100vw - 260px), 100vw"
+        foco={arteTopo.foco}
+        mascara={
+          <>
+            <div
+              aria-hidden
+              className="absolute inset-0 hidden bg-[linear-gradient(90deg,rgb(10_10_10/0.96)_0%,rgb(10_10_10/0.82)_40%,rgb(10_10_10/0.2)_75%,rgb(10_10_10/0.05)_100%)] md:block"
+            />
+            <div
+              aria-hidden
+              className="absolute inset-0 bg-[linear-gradient(0deg,#0a0a0a_0%,rgb(10_10_10/0.9)_45%,rgb(10_10_10/0.35)_70%,rgb(10_10_10/0.1)_100%)] md:bg-[linear-gradient(0deg,#0a0a0a_0%,rgb(10_10_10/0.55)_35%,rgb(10_10_10/0)_60%)]"
+            />
+            <div aria-hidden className="grao absolute inset-0" />
+          </>
+        }
       >
-        <Image
-          key={idArte}
-          src={arteTopo.arquivo}
-          alt={arteTopo.alt}
-          fill
-          priority
-          sizes="(min-width: 768px) calc(100vw - 260px), 100vw"
-          className="object-cover"
-          style={{ objectPosition: arteTopo.foco }}
-        />
-        <div
-          aria-hidden
-          className="absolute inset-0 hidden bg-[linear-gradient(90deg,rgb(10_10_10/0.96)_0%,rgb(10_10_10/0.82)_40%,rgb(10_10_10/0.2)_75%,rgb(10_10_10/0.05)_100%)] md:block"
-        />
-        <div
-          aria-hidden
-          className="absolute inset-0 bg-[linear-gradient(0deg,#0a0a0a_0%,rgb(10_10_10/0.9)_45%,rgb(10_10_10/0.35)_70%,rgb(10_10_10/0.1)_100%)] md:bg-[linear-gradient(0deg,#0a0a0a_0%,rgb(10_10_10/0.55)_35%,rgb(10_10_10/0)_60%)]"
-        />
-        <div aria-hidden className="grao absolute inset-0" />
-
         <div className="relative flex w-full flex-wrap items-end justify-between gap-8 px-5 pb-12 pt-56 sm:px-10 md:px-16 md:pb-16 md:pt-24">
           <div className="entra flex max-w-[600px] flex-col gap-5">
             <p className="rotulo-ouro">
@@ -319,14 +319,18 @@ export default function Hoje() {
               id="t-dia"
               className="frase m-0 text-[clamp(3.25rem,11vw,5.5rem)] leading-[0.95] text-[#F2EFE8]"
             >
-              {titulo}
+              {boasVindas ? t('hoje.boasVindasTitulo') : titulo}
             </h1>
             <p className="m-0 text-[1.0625rem] leading-relaxed text-[#D9D4CA] md:text-[1.125rem]">
-              {frase}
+              {boasVindas ? t('hoje.boasVindasTexto') : frase}
             </p>
             <div className="mt-2 flex flex-wrap gap-3">
               <Link href={`/leitura?dia=${dia}`} className="botao-principal">
-                {feito ? t('hoje.lerDeNovo') : t('hoje.comecarLeitura')}{' '}
+                {boasVindas
+                  ? t('hoje.lerDia1')
+                  : feito
+                    ? t('hoje.lerDeNovo')
+                    : t('hoje.comecarLeitura')}{' '}
                 <IconeAvancar className="h-4 w-4" />
               </Link>
               {faixa && (
@@ -363,7 +367,7 @@ export default function Hoje() {
             </div>
           </div>
         </div>
-      </section>
+      </HeroArte>
 
       <div className="px-5 sm:px-10 md:px-16">
         {/* ===== Outros dias */}

@@ -1,5 +1,6 @@
 'use client';
 
+import { CabecalhoArte } from '@/components/app/HeroArte';
 import { EscolhaDeVoz } from '@/components/app/EscolhaDeVoz';
 import { exportarMeusDados, souAdmin } from '@back-to-base/api';
 import Link from 'next/link';
@@ -82,230 +83,238 @@ export default function Conta() {
   const cartao = 'cartao p-6 space-y-4';
 
   return (
-    <main className="mx-auto max-w-2xl space-y-6 px-4 pb-12 pt-[max(env(safe-area-inset-top),20px)] sm:px-8">
-      <div className="pt-4">
-        <p className="rotulo-ouro">{t('comum.conta')}</p>
-        <h1 className="mt-2 frase text-[2rem] leading-tight text-ink">
-          {perfil.nome || t('navegacao.suaConta')}
-        </h1>
-        {local ? (
-          <div className="mt-4 border border-line p-5">
+    <main>
+      <CabecalhoArte
+        arte="conta"
+        rotulo={t('comum.conta')}
+        titulo={perfil.nome || t('navegacao.suaConta')}
+        {...(!local && sessao?.user.email ? { texto: sessao.user.email } : {})}
+      />
+      <div className="mx-auto max-w-2xl space-y-6 px-4 pb-12 pt-8 sm:px-8">
+        {local && (
+          <div className="border border-line p-5">
             <p className="text-ink">{t('conta.soNesteAparelho')}</p>
             <p className="mt-1 text-[0.9375rem] text-ink-muted">{t('conta.entreParaLevar')}</p>
             <Link href="/entrar?voltar=/conta" className="botao-principal mt-4">
               {t('conta.entrarComEmail')}
             </Link>
           </div>
-        ) : (
-          <p className="text-[0.9375rem] text-ink-muted">{sessao?.user.email}</p>
         )}
-      </div>
 
-      <section className={cartao} aria-labelledby="t-plano">
-        <h2 id="t-plano" className="font-ui text-h3 font-semibold text-ink">
-          {t('conta.seuPlano')}
-        </h2>
-        <label className="block space-y-2">
-          <span className="font-semibold text-ink">{t('conta.nome')}</span>
-          <input
-            className={campo}
-            value={nome}
-            maxLength={80}
-            onChange={(e) => setNome(e.target.value)}
-            onBlur={() =>
-              nome !== (perfil.nome ?? '') && void salvar({ nome: nome.trim() || null })
-            }
-          />
-        </label>
-        <label className="block space-y-2">
-          <span className="font-semibold text-ink">{t('conta.dataDeInicio')}</span>
-          <input
-            className={campo}
-            type="date"
-            value={perfil.data_inicio ?? ''}
-            onChange={(e) =>
-              e.target.value &&
-              void salvar({ data_inicio: e.target.value }, t('conta.dataAtualizada'))
-            }
-          />
-          <span className="block text-[0.8125rem] text-ink-muted">
-            {t('conta.dia1Em', {
-              data: perfil.data_inicio
-                ? dataExtenso(perfil.data_inicio, idioma)
-                : t('conta.aDefinir'),
-            })}
-          </span>
-        </label>
-        <label className="block space-y-2">
-          <span className="font-semibold text-ink">{t('acesso.horarioLembrete')}</span>
-          <input
-            className={campo}
-            type="time"
-            value={perfil.hora_lembrete.slice(0, 5)}
-            onChange={(e) => e.target.value && void salvar({ hora_lembrete: e.target.value })}
-          />
-          <span className="block text-[0.8125rem] text-ink-muted">
-            {t('acesso.lembreteDepois')}
-          </span>
-        </label>
-      </section>
+        <section className={cartao} aria-labelledby="t-plano">
+          <h2 id="t-plano" className="font-ui text-h3 font-semibold text-ink">
+            {t('conta.seuPlano')}
+          </h2>
+          <label className="block space-y-2">
+            <span className="font-semibold text-ink">{t('conta.nome')}</span>
+            <input
+              className={campo}
+              value={nome}
+              maxLength={80}
+              onChange={(e) => setNome(e.target.value)}
+              onBlur={() =>
+                nome !== (perfil.nome ?? '') && void salvar({ nome: nome.trim() || null })
+              }
+            />
+          </label>
+          <label className="block space-y-2">
+            <span className="font-semibold text-ink">{t('conta.dataDeInicio')}</span>
+            <input
+              className={campo}
+              type="date"
+              value={perfil.data_inicio ?? ''}
+              onChange={(e) =>
+                e.target.value &&
+                void salvar({ data_inicio: e.target.value }, t('conta.dataAtualizada'))
+              }
+            />
+            <span className="block text-[0.8125rem] text-ink-muted">
+              {t('conta.dia1Em', {
+                data: perfil.data_inicio
+                  ? dataExtenso(perfil.data_inicio, idioma)
+                  : t('conta.aDefinir'),
+              })}
+            </span>
+          </label>
+          <label className="block space-y-2">
+            <span className="font-semibold text-ink">{t('acesso.horarioLembrete')}</span>
+            <input
+              className={campo}
+              type="time"
+              value={perfil.hora_lembrete.slice(0, 5)}
+              onChange={(e) => e.target.value && void salvar({ hora_lembrete: e.target.value })}
+            />
+            <span className="block text-[0.8125rem] text-ink-muted">
+              {t('acesso.lembreteDepois')}
+            </span>
+          </label>
+        </section>
 
-      <section className={cartao} aria-labelledby="t-leitura">
-        <h2 id="t-leitura" className="font-ui text-h3 font-semibold text-ink">
-          {t('conta.leitura')}
-        </h2>
-        <fieldset>
-          <legend className="mb-2 font-semibold text-ink">{t('conta.tema')}</legend>
-          <div className="flex flex-wrap gap-2">
-            {TEMAS.map((tema) => (
-              <button
-                key={tema.id}
-                type="button"
-                aria-pressed={perfil.tema === tema.id}
-                onClick={() => void salvar({ tema: tema.id }, t('conta.temaAtualizado'))}
-                className={`min-h-11 rounded-sm px-4 font-semibold ${perfil.tema === tema.id ? 'bg-ink text-bg' : 'bg-surface-2 text-ink-muted'}`}
-              >
-                {t(tema.rotulo)}
-              </button>
-            ))}
-          </div>
-        </fieldset>
-        <label className="block space-y-2">
-          <span className="font-semibold text-ink">{t('conta.tamanhoDaLetra', { fonte })}</span>
-          <input
-            type="range"
-            min={16}
-            max={24}
-            step={1}
-            value={fonte}
-            onChange={(e) => {
-              const v = Number(e.target.value);
-              setFonte(v);
-              document.documentElement.style.setProperty('--fs-read', `${v / 16}rem`);
-            }}
-            onPointerUp={() =>
-              fonte !== perfil.fonte_leitura && void salvar({ fonte_leitura: fonte })
-            }
-            onKeyUp={() => fonte !== perfil.fonte_leitura && void salvar({ fonte_leitura: fonte })}
-            className="w-full accent-[var(--accent)]"
-          />
-        </label>
-        <p className="texto-biblico rounded-sm bg-surface-2 p-4 text-ink">
-          <sup className="mr-1 font-ui text-[0.75rem] font-semibold text-ink-muted">105</sup>
-          {t('conta.versiculoExemplo')}
-        </p>
-      </section>
-
-      <section className={cartao} aria-labelledby="t-salmos">
-        <h2 id="t-salmos" className="scroll-mt-24 font-ui text-h3 font-semibold text-ink">
-          {t('navegacao.salmoDoDia')}
-        </h2>
-        <label className="flex min-h-11 cursor-pointer items-start gap-3">
-          <input
-            type="checkbox"
-            checked={salmos30}
-            onChange={(e) => {
-              setSalmos30(e.target.checked);
-              definirSalmos30(e.target.checked);
-              avisar(
-                e.target.checked ? t('conta.salmos30Ligado') : t('conta.salmos30Desligado'),
-                'sucesso',
-              );
-            }}
-            className="mt-1 h-5 w-5 shrink-0 accent-[var(--accent)]"
-          />
-          <span>
-            <span className="block font-semibold text-ink">{t('conta.salmos30')}</span>
-            <span className="block text-[0.875rem] text-ink-muted">{t('conta.salmos30Texto')}</span>
-          </span>
-        </label>
-      </section>
-
-      <section className={cartao} aria-labelledby="t-voz">
-        <h2 id="t-voz" className="scroll-mt-24 font-ui text-h3 font-semibold text-ink">
-          {t('conta.vozDoAudio')}
-        </h2>
-        <p className="mb-4 mt-1 text-[0.9375rem] text-ink-muted">{t('conta.vozTexto')}</p>
-        <EscolhaDeVoz />
-      </section>
-
-      <section className={cartao} aria-labelledby="t-offline">
-        <h2 id="t-offline" className="font-ui text-h3 font-semibold text-ink">
-          {t('conta.semInternet')}
-        </h2>
-        <p className="text-ink-muted">{t('conta.semInternetTexto')}</p>
-        {download ? (
-          <div role="status">
-            <div className="h-2 overflow-hidden rounded-sm bg-surface-2">
-              <div
-                className="h-full bg-accent transition-[width]"
-                style={{ width: `${(download.feitos / download.total) * 100}%` }}
-              />
+        <section className={cartao} aria-labelledby="t-leitura">
+          <h2 id="t-leitura" className="font-ui text-h3 font-semibold text-ink">
+            {t('conta.leitura')}
+          </h2>
+          <fieldset>
+            <legend className="mb-2 font-semibold text-ink">{t('conta.tema')}</legend>
+            <div className="flex flex-wrap gap-2">
+              {TEMAS.map((tema) => (
+                <button
+                  key={tema.id}
+                  type="button"
+                  aria-pressed={perfil.tema === tema.id}
+                  onClick={() => void salvar({ tema: tema.id }, t('conta.temaAtualizado'))}
+                  className={`min-h-11 rounded-sm px-4 font-semibold ${perfil.tema === tema.id ? 'bg-ink text-bg' : 'bg-surface-2 text-ink-muted'}`}
+                >
+                  {t(tema.rotulo)}
+                </button>
+              ))}
             </div>
-            <p className="mt-2 text-[0.8125rem] text-ink-muted">
-              {t('conta.livrosBaixados', { a: download.feitos, b: download.total })}
-            </p>
-          </div>
-        ) : (
-          <button type="button" onClick={() => void baixar()} className="botao-secundario text-ink">
-            {baixados >= 66 ? t('conta.bibliaGuardada') : t('conta.baixarBiblia')}
-          </button>
-        )}
-      </section>
+          </fieldset>
+          <label className="block space-y-2">
+            <span className="font-semibold text-ink">{t('conta.tamanhoDaLetra', { fonte })}</span>
+            <input
+              type="range"
+              min={16}
+              max={24}
+              step={1}
+              value={fonte}
+              onChange={(e) => {
+                const v = Number(e.target.value);
+                setFonte(v);
+                document.documentElement.style.setProperty('--fs-read', `${v / 16}rem`);
+              }}
+              onPointerUp={() =>
+                fonte !== perfil.fonte_leitura && void salvar({ fonte_leitura: fonte })
+              }
+              onKeyUp={() =>
+                fonte !== perfil.fonte_leitura && void salvar({ fonte_leitura: fonte })
+              }
+              className="w-full accent-[var(--accent)]"
+            />
+          </label>
+          <p className="texto-biblico rounded-sm bg-surface-2 p-4 text-ink">
+            <sup className="mr-1 font-ui text-[0.75rem] font-semibold text-ink-muted">105</sup>
+            {t('conta.versiculoExemplo')}
+          </p>
+        </section>
 
-      <section className={cartao} aria-labelledby="t-mais">
-        <h2 id="t-mais" className="font-ui text-h3 font-semibold text-ink">
-          Back to Base+
-        </h2>
-        <p className="text-ink-muted">{t('conta.maisTexto')}</p>
-        <div className="flex flex-wrap gap-3">
-          <Link href="/assinar" className="botao-secundario text-ink">
-            {t('conta.conhecerMais')}
-          </Link>
-          {!local && (
-            <Link href="/assinatura" className="botao-secundario text-ink">
-              {t('conta.minhaAssinatura')}
-            </Link>
+        <section className={cartao} aria-labelledby="t-salmos">
+          <h2 id="t-salmos" className="scroll-mt-24 font-ui text-h3 font-semibold text-ink">
+            {t('navegacao.salmoDoDia')}
+          </h2>
+          <label className="flex min-h-11 cursor-pointer items-start gap-3">
+            <input
+              type="checkbox"
+              checked={salmos30}
+              onChange={(e) => {
+                setSalmos30(e.target.checked);
+                definirSalmos30(e.target.checked);
+                avisar(
+                  e.target.checked ? t('conta.salmos30Ligado') : t('conta.salmos30Desligado'),
+                  'sucesso',
+                );
+              }}
+              className="mt-1 h-5 w-5 shrink-0 accent-[var(--accent)]"
+            />
+            <span>
+              <span className="block font-semibold text-ink">{t('conta.salmos30')}</span>
+              <span className="block text-[0.875rem] text-ink-muted">
+                {t('conta.salmos30Texto')}
+              </span>
+            </span>
+          </label>
+        </section>
+
+        <section className={cartao} aria-labelledby="t-voz">
+          <h2 id="t-voz" className="scroll-mt-24 font-ui text-h3 font-semibold text-ink">
+            {t('conta.vozDoAudio')}
+          </h2>
+          <p className="mb-4 mt-1 text-[0.9375rem] text-ink-muted">{t('conta.vozTexto')}</p>
+          <EscolhaDeVoz />
+        </section>
+
+        <section className={cartao} aria-labelledby="t-offline">
+          <h2 id="t-offline" className="font-ui text-h3 font-semibold text-ink">
+            {t('conta.semInternet')}
+          </h2>
+          <p className="text-ink-muted">{t('conta.semInternetTexto')}</p>
+          {download ? (
+            <div role="status">
+              <div className="h-2 overflow-hidden rounded-sm bg-surface-2">
+                <div
+                  className="h-full bg-accent transition-[width]"
+                  style={{ width: `${(download.feitos / download.total) * 100}%` }}
+                />
+              </div>
+              <p className="mt-2 text-[0.8125rem] text-ink-muted">
+                {t('conta.livrosBaixados', { a: download.feitos, b: download.total })}
+              </p>
+            </div>
+          ) : (
+            <button
+              type="button"
+              onClick={() => void baixar()}
+              className="botao-secundario text-ink"
+            >
+              {baixados >= 66 ? t('conta.bibliaGuardada') : t('conta.baixarBiblia')}
+            </button>
           )}
-        </div>
-      </section>
+        </section>
 
-      <section className={cartao} aria-labelledby="t-dados">
-        <h2 id="t-dados" className="font-ui text-h3 font-semibold text-ink">
-          {t('conta.seusDados')}
-        </h2>
-        <div className="flex flex-wrap gap-3">
+        <section className={cartao} aria-labelledby="t-mais">
+          <h2 id="t-mais" className="font-ui text-h3 font-semibold text-ink">
+            Back to Base+
+          </h2>
+          <p className="text-ink-muted">{t('conta.maisTexto')}</p>
+          <div className="flex flex-wrap gap-3">
+            <Link href="/assinar" className="botao-secundario text-ink">
+              {t('conta.conhecerMais')}
+            </Link>
+            {!local && (
+              <Link href="/assinatura" className="botao-secundario text-ink">
+                {t('conta.minhaAssinatura')}
+              </Link>
+            )}
+          </div>
+        </section>
+
+        <section className={cartao} aria-labelledby="t-dados">
+          <h2 id="t-dados" className="font-ui text-h3 font-semibold text-ink">
+            {t('conta.seusDados')}
+          </h2>
+          <div className="flex flex-wrap gap-3">
+            {!local && (
+              <button
+                type="button"
+                onClick={() => void exportar()}
+                className="botao-secundario text-ink"
+              >
+                {t('conta.exportar')}
+              </button>
+            )}
+            <Link href="/sobre" className="botao-secundario text-ink">
+              {t('institucional.sobre')}
+            </Link>
+            <Link href="/creditos" className="botao-secundario text-ink">
+              {t('comum.creditosELicencas')}
+            </Link>
+            {admin && (
+              <Link href="/admin" className="botao-secundario text-ink">
+                {t('conta.editarEstudos')}
+              </Link>
+            )}
+          </div>
           {!local && (
             <button
               type="button"
-              onClick={() => void exportar()}
-              className="botao-secundario text-ink"
+              onClick={() => void sair().then(() => router.replace('/'))}
+              className="min-h-11 font-semibold text-accent-text"
             >
-              {t('conta.exportar')}
+              {t('conta.sair')}
             </button>
           )}
-          <Link href="/sobre" className="botao-secundario text-ink">
-            {t('institucional.sobre')}
-          </Link>
-          <Link href="/creditos" className="botao-secundario text-ink">
-            {t('comum.creditosELicencas')}
-          </Link>
-          {admin && (
-            <Link href="/admin" className="botao-secundario text-ink">
-              {t('conta.editarEstudos')}
-            </Link>
-          )}
-        </div>
-        {!local && (
-          <button
-            type="button"
-            onClick={() => void sair().then(() => router.replace('/'))}
-            className="min-h-11 font-semibold text-accent-text"
-          >
-            {t('conta.sair')}
-          </button>
-        )}
-      </section>
+        </section>
+      </div>
     </main>
   );
 }

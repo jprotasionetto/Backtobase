@@ -1,4 +1,5 @@
 import { acesso } from './acesso';
+import { artes } from './artes';
 import { comum } from './comum';
 import { conta } from './conta';
 import { passagem } from './passagem';
@@ -19,6 +20,7 @@ import { navegacao } from './navegacao';
  */
 export const DICIONARIOS = {
   acesso,
+  artes,
   comum,
   conta,
   passagem,

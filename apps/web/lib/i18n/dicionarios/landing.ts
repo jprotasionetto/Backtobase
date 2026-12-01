@@ -4,7 +4,7 @@ import { definirArea } from '../traduzir';
 export const landing = definirArea({
   pt: {
     rotuloTopo: 'A Bíblia inteira em um ano',
-    titulo: 'Volte à Base.',
+    titulo: 'Volte à BASE.',
     subtitulo:
       'Gênesis ao Apocalipse em 365 dias, um dia de cada vez. Ler, ouvir e orar no mesmo lugar, com o devocional do pastor que você segue.',
     comecarAgora: 'Começar agora',
@@ -107,9 +107,10 @@ export const landing = definirArea({
     p8: 'Quem está por trás do Back to Base?',
     r8: 'Uma plataforma cristã criada em Palmas-TO, aberta a pastores e igrejas de todo o Brasil.',
     amanhecerAlt: 'Amanhecer sobre um lago, com o sol refletido na água',
-    versiculoFinal: '“A graça do nosso Senhor Jesus Cristo seja com todos.”',
-    versiculoFinalRef: 'Apocalipse 22.21 · o último versículo do seu ano',
-    comecarDia1: 'Começar pelo dia 1',
+    fechoRotulo: '365 dias · a Bíblia inteira',
+    fechoLinha1: 'A Palavra é a BASE.',
+    fechoLinha2: 'A BASE é a Palavra.',
+    comecarHoje: 'Começar hoje',
     feitoEm: 'Back to Base · Feito em Palmas-TO',
     rodape: 'Rodapé',
     sobre: 'Sobre',
@@ -124,7 +125,7 @@ export const landing = definirArea({
   },
   en: {
     rotuloTopo: 'The whole Bible in one year',
-    titulo: 'Come back to Base.',
+    titulo: 'Come back to the BASE.',
     subtitulo:
       'Genesis to Revelation in 365 days, one day at a time. Read, listen and pray in one place, with the devotional from the pastor you follow.',
     comecarAgora: 'Start now',
@@ -230,9 +231,10 @@ export const landing = definirArea({
     p8: 'Who is behind Back to Base?',
     r8: 'A Christian platform created in Palmas, Brazil, open to pastors and churches across the country.',
     amanhecerAlt: 'Sunrise over a lake, with the sun reflected on the water',
-    versiculoFinal: '“The grace of our Lord Jesus Christ be with you all.”',
-    versiculoFinalRef: 'Revelation 22:21 · the last verse of your year',
-    comecarDia1: 'Start on day 1',
+    fechoRotulo: '365 days · the whole Bible',
+    fechoLinha1: 'The Word is the BASE.',
+    fechoLinha2: 'The BASE is the Word.',
+    comecarHoje: 'Start today',
     feitoEm: 'Back to Base · Made in Palmas, Brazil',
     rodape: 'Footer',
     sobre: 'About',
