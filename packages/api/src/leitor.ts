@@ -31,11 +31,7 @@ async function usuarioId(c: ClienteBB): Promise<string> {
 // ---------------------------------------------------------------- perfil
 export async function lerPerfil(c: ClienteBB): Promise<Perfil | null> {
   const id = await usuarioId(c);
-  const { data, error } = await c
-    .from('perfis')
-    .select(COLUNAS_PERFIL)
-    .eq('id', id)
-    .maybeSingle();
+  const { data, error } = await c.from('perfis').select(COLUNAS_PERFIL).eq('id', id).maybeSingle();
   if (error) falhar('carregar seu perfil', error);
   return data as Perfil | null;
 }
@@ -95,12 +91,10 @@ export async function importarLidos(
     return { user_id, livro: ab, capitulo, lido_em };
   });
   for (let i = 0; i < linhas.length; i += 500) {
-    const { error } = await c
-      .from('capitulos_lidos')
-      .upsert(linhas.slice(i, i + 500), {
-        onConflict: 'user_id,livro,capitulo',
-        ignoreDuplicates: true,
-      });
+    const { error } = await c.from('capitulos_lidos').upsert(linhas.slice(i, i + 500), {
+      onConflict: 'user_id,livro,capitulo',
+      ignoreDuplicates: true,
+    });
     if (error) falhar('guardar seu progresso na conta', error);
   }
 }

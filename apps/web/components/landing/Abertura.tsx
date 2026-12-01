@@ -153,7 +153,7 @@ export function Abertura() {
               className="entra m-0 mt-1.5 flex list-none flex-wrap gap-x-[22px] gap-y-2 p-0 text-[0.875rem] text-[#D9D4CA]"
               style={{ ['--i' as string]: 4 }}
             >
-              {[t('landing.gratis'), t('landing.semCadastro'), t('landing.semInternet')].map(
+              {[t('landing.gratis'), t('landing.cadastroGratis'), t('landing.semInternet')].map(
                 (s) => (
                   <li key={s} className="flex items-center gap-2">
                     <Check />

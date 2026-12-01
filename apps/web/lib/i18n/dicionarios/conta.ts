@@ -42,6 +42,21 @@ export const conta = definirArea({
       'Assine para sustentar a plataforma e destinar 30% do valor líquido à igreja que você escolher. Ler, ouvir e acompanhar o progresso continuam grátis.',
     conhecerMais: 'Conhecer o Back to Base+',
     minhaAssinatura: 'Minha assinatura',
+    seuCadastro: 'Seu cadastro',
+    nomeCompleto: 'Nome completo',
+    nomeCompletoAtualizado: 'Nome completo atualizado.',
+    email: 'E-mail',
+    cpf: 'CPF',
+    cpfAjuda:
+      'Só você vê o seu CPF, e ele aparece mascarado. Ele não pode ser alterado aqui: para corrigir, fale com o suporte.',
+    excluirConta: 'Pedir a exclusão da minha conta',
+    excluirConfirmar:
+      'Pedir a exclusão da conta? Sua conta e seus dados pessoais serão apagados pela nossa equipe. Enquanto isso você pode desistir aqui mesmo.',
+    exclusaoPedida:
+      'Exclusão pedida em {data}. Sua conta e seus dados pessoais serão apagados pela nossa equipe.',
+    exclusaoDesistir: 'Desistir da exclusão',
+    exclusaoCancelada: 'Pedido de exclusão cancelado.',
+    exclusaoRegistrada: 'Pedido de exclusão registrado.',
     seusDados: 'Seus dados',
     exportar: 'Exportar meus dados (JSON)',
     editarEstudos: 'Editar estudos e áudios',
@@ -107,6 +122,21 @@ export const conta = definirArea({
       'Subscribe to support the platform and direct 30% of the net value to the church you choose. Reading, listening and tracking your progress remain free.',
     conhecerMais: 'Learn about Back to Base+',
     minhaAssinatura: 'My subscription',
+    seuCadastro: 'Your details',
+    nomeCompleto: 'Full name',
+    nomeCompletoAtualizado: 'Full name updated.',
+    email: 'Email',
+    cpf: 'CPF',
+    cpfAjuda:
+      'Only you can see your CPF, and it is shown masked. It cannot be changed here: to correct it, contact support.',
+    excluirConta: 'Ask to delete my account',
+    excluirConfirmar:
+      'Ask to delete your account? Your account and personal data will be erased by our team. Until then you can change your mind right here.',
+    exclusaoPedida:
+      'Deletion requested on {data}. Your account and personal data will be erased by our team.',
+    exclusaoDesistir: 'Cancel the deletion request',
+    exclusaoCancelada: 'Deletion request cancelled.',
+    exclusaoRegistrada: 'Deletion request recorded.',
     seusDados: 'Your data',
     exportar: 'Export my data (JSON)',
     editarEstudos: 'Edit studies and audio',

@@ -9,6 +9,7 @@ import { useEffect, useState } from 'react';
 import { useAviso } from '@/components/app/Avisos';
 import { Carregando } from '@/components/app/Estados';
 import { baixarBibliaInteira, bibliaJaBaixada } from '@/lib/biblia';
+import { alterarNomeCompleto, lerCpfMascarado, pedirExclusao } from '@/lib/cadastro';
 import { definirSalmos30, lerSalmos30 } from '@/lib/leituras-avulsas';
 import { dataExtenso, useIdioma, type Chave } from '@/lib/i18n';
 import { useLeitor } from '@/lib/leitor';
@@ -21,7 +22,7 @@ const TEMAS = [
 ] as const satisfies readonly { id: string; rotulo: Chave }[];
 
 export default function Conta() {
-  const { perfil, sessao, local, atualizarPerfil, sair } = useLeitor();
+  const { perfil, sessao, local, atualizarPerfil, recarregar, sair } = useLeitor();
   const avisar = useAviso();
   const { idioma, t } = useIdioma();
   const router = useRouter();
@@ -31,7 +32,16 @@ export default function Conta() {
   const [baixados, setBaixados] = useState(0);
   const [admin, setAdmin] = useState(false);
   const [salmos30, setSalmos30] = useState(false);
+  const [nomeCompleto, setNomeCompleto] = useState('');
+  const [cpfMascarado, setCpfMascarado] = useState<string | null>(null);
   useEffect(() => setSalmos30(lerSalmos30()), []);
+  const cadastrado = !local && Boolean(perfil?.cadastro_concluido_em);
+  useEffect(() => {
+    if (cadastrado)
+      void lerCpfMascarado()
+        .then(setCpfMascarado)
+        .catch(() => undefined);
+  }, [cadastrado]);
   useEffect(() => {
     if (!local) void souAdmin(supabase()).then(setAdmin);
   }, [local]);
@@ -39,6 +49,7 @@ export default function Conta() {
   useEffect(() => {
     if (perfil) {
       setNome(perfil.nome ?? '');
+      setNomeCompleto(perfil.nome_completo ?? '');
       setFonte(perfil.fonte_leitura);
     }
   }, [perfil]);
@@ -65,9 +76,34 @@ export default function Conta() {
     }
   }
 
+  async function salvarNomeCompleto() {
+    if (!perfil || nomeCompleto.trim() === (perfil.nome_completo ?? '')) return;
+    try {
+      await alterarNomeCompleto(nomeCompleto);
+      await recarregar();
+      avisar(t('conta.nomeCompletoAtualizado'), 'sucesso');
+    } catch (e) {
+      setNomeCompleto(perfil.nome_completo ?? '');
+      avisar(e instanceof Error ? e.message : t('acesso.erroCadastro'), 'erro');
+    }
+  }
+
+  async function exclusao(pedir: boolean) {
+    if (pedir && !window.confirm(t('conta.excluirConfirmar'))) return;
+    try {
+      await pedirExclusao(pedir);
+      await recarregar();
+      avisar(t(pedir ? 'conta.exclusaoRegistrada' : 'conta.exclusaoCancelada'), 'sucesso');
+    } catch (e) {
+      avisar(e instanceof Error ? e.message : t('acesso.erroCadastro'), 'erro');
+    }
+  }
+
   async function exportar() {
     try {
       const dados = await exportarMeusDados(supabase());
+      // O e-mail fica na conta (não na tabela de perfis): entra junto na cópia.
+      dados.conta = { email: sessao?.user.email ?? null };
       const blob = new Blob([JSON.stringify(dados, null, 2)], { type: 'application/json' });
       const a = document.createElement('a');
       a.href = URL.createObjectURL(blob);
@@ -99,6 +135,46 @@ export default function Conta() {
               {t('conta.entrarComEmail')}
             </Link>
           </div>
+        )}
+
+        {cadastrado && (
+          <section className={cartao} aria-labelledby="t-cadastro">
+            <h2 id="t-cadastro" className="font-ui text-h3 font-semibold text-ink">
+              {t('conta.seuCadastro')}
+            </h2>
+            <label className="block space-y-2">
+              <span className="font-semibold text-ink">{t('conta.nomeCompleto')}</span>
+              <input
+                className={campo}
+                value={nomeCompleto}
+                maxLength={120}
+                autoComplete="name"
+                onChange={(e) => setNomeCompleto(e.target.value)}
+                onBlur={() => void salvarNomeCompleto()}
+              />
+            </label>
+            <label className="block space-y-2">
+              <span className="font-semibold text-ink">{t('conta.email')}</span>
+              <input
+                className={`${campo} text-ink-suave`}
+                type="email"
+                value={sessao?.user.email ?? ''}
+                readOnly
+              />
+            </label>
+            <label className="block space-y-2">
+              <span className="font-semibold text-ink">{t('conta.cpf')}</span>
+              <input
+                className={`${campo} text-ink-suave`}
+                value={cpfMascarado ?? '***.***.***-**'}
+                readOnly
+                aria-describedby="ajuda-cpf"
+              />
+              <span id="ajuda-cpf" className="block text-[0.8125rem] text-ink-muted">
+                {t('conta.cpfAjuda')}
+              </span>
+            </label>
+          </section>
         )}
 
         <section className={cartao} aria-labelledby="t-plano">
@@ -304,6 +380,31 @@ export default function Conta() {
               </Link>
             )}
           </div>
+          {!local &&
+            (perfil.exclusao_pedida_em ? (
+              <div role="status" className="border border-line p-4">
+                <p className="text-[0.9375rem] text-ink">
+                  {t('conta.exclusaoPedida', {
+                    data: dataExtenso(perfil.exclusao_pedida_em.slice(0, 10), idioma),
+                  })}
+                </p>
+                <button
+                  type="button"
+                  onClick={() => void exclusao(false)}
+                  className="mt-1 min-h-11 font-semibold text-ink underline underline-offset-4"
+                >
+                  {t('conta.exclusaoDesistir')}
+                </button>
+              </div>
+            ) : (
+              <button
+                type="button"
+                onClick={() => void exclusao(true)}
+                className="block min-h-11 text-left text-[0.9375rem] font-semibold text-ink-suave underline underline-offset-4"
+              >
+                {t('conta.excluirConta')}
+              </button>
+            ))}
           {!local && (
             <button
               type="button"
