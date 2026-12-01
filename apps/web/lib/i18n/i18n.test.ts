@@ -43,7 +43,9 @@ describe('interpolação e plural', () => {
     expect(interpolar('Link enviado para {email}.', { email: 'a@b.c' })).toBe(
       'Link enviado para a@b.c.',
     );
-    expect(t('en', 'acesso.linkEnviado', { email: 'a@b.c' })).toBe('Link sent to a@b.c.');
+    expect(t('en', 'acesso.codigoEnviado', { email: 'a@b.c' })).toBe(
+      'We sent a 6-digit code to a@b.c.',
+    );
     expect(t('pt', 'biblia.capitulosLidos', { lidos: 3, total: 50 })).toBe(
       '3 de 50 capítulos lidos',
     );
