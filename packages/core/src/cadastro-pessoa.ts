@@ -56,3 +56,43 @@ export function erroNomeCompleto(v: string): ErroNomeCompleto | null {
   return null;
 }
 export const validarNomeCompleto = (v: string) => erroNomeCompleto(v) === null;
+
+/** As 27 unidades da federação, em ordem alfabética do nome. */
+export const UFS = [
+  { sigla: 'AC', nome: 'Acre' },
+  { sigla: 'AL', nome: 'Alagoas' },
+  { sigla: 'AP', nome: 'Amapá' },
+  { sigla: 'AM', nome: 'Amazonas' },
+  { sigla: 'BA', nome: 'Bahia' },
+  { sigla: 'CE', nome: 'Ceará' },
+  { sigla: 'DF', nome: 'Distrito Federal' },
+  { sigla: 'ES', nome: 'Espírito Santo' },
+  { sigla: 'GO', nome: 'Goiás' },
+  { sigla: 'MA', nome: 'Maranhão' },
+  { sigla: 'MT', nome: 'Mato Grosso' },
+  { sigla: 'MS', nome: 'Mato Grosso do Sul' },
+  { sigla: 'MG', nome: 'Minas Gerais' },
+  { sigla: 'PA', nome: 'Pará' },
+  { sigla: 'PB', nome: 'Paraíba' },
+  { sigla: 'PR', nome: 'Paraná' },
+  { sigla: 'PE', nome: 'Pernambuco' },
+  { sigla: 'PI', nome: 'Piauí' },
+  { sigla: 'RJ', nome: 'Rio de Janeiro' },
+  { sigla: 'RN', nome: 'Rio Grande do Norte' },
+  { sigla: 'RS', nome: 'Rio Grande do Sul' },
+  { sigla: 'RO', nome: 'Rondônia' },
+  { sigla: 'RR', nome: 'Roraima' },
+  { sigla: 'SC', nome: 'Santa Catarina' },
+  { sigla: 'SP', nome: 'São Paulo' },
+  { sigla: 'SE', nome: 'Sergipe' },
+  { sigla: 'TO', nome: 'Tocantins' },
+] as const;
+export const validarUf = (v: string) => UFS.some((u) => u.sigla === v);
+
+/** Tira espaços sobrando do nome da cidade. */
+export const normalizarCidade = (v: string) => v.trim().replace(/\s+/g, ' ');
+/** Cidade em texto livre: 2 a 80 caracteres, sem números nem símbolos estranhos. */
+export function validarCidade(v: string): boolean {
+  const c = normalizarCidade(v);
+  return c.length >= 2 && c.length <= 80 && !/[0-9@_<>/\\|{}=+*^%$#;:"]/.test(c);
+}

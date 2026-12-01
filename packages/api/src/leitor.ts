@@ -13,13 +13,17 @@ export type Perfil = LinhaPerfil & {
   cadastro_concluido_em: string | null;
   aceite_privacidade_em: string | null;
   exclusao_pedida_em: string | null;
+  cidade: string | null;
+  uf: string | null;
 };
 /** Preferências que a pessoa grava direto. Nome completo e CPF passam pelas funções do cadastro. */
-export type PerfilEditavel = Partial<Omit<LinhaPerfil, 'id' | 'criado_em' | 'atualizado_em'>>;
+export type PerfilEditavel = Partial<
+  Omit<LinhaPerfil, 'id' | 'criado_em' | 'atualizado_em'> & { cidade: string; uf: string }
+>;
 
 // A lista é escrita (em vez de `*`) para o CPF nunca vir junto.
 const COLUNAS_PERFIL =
-  'id, nome, data_inicio, fuso, hora_lembrete, lembrete_ativo, tema, fonte_leitura, origem, criado_em, atualizado_em, nome_completo, cadastro_concluido_em, aceite_privacidade_em, exclusao_pedida_em' as '*';
+  'id, nome, data_inicio, fuso, hora_lembrete, lembrete_ativo, tema, fonte_leitura, origem, criado_em, atualizado_em, nome_completo, cadastro_concluido_em, aceite_privacidade_em, exclusao_pedida_em, cidade, uf' as '*';
 
 async function usuarioId(c: ClienteBB): Promise<string> {
   const { data } = await c.auth.getSession();
@@ -40,7 +44,8 @@ export async function salvarPerfil(c: ClienteBB, mudancas: PerfilEditavel): Prom
   const id = await usuarioId(c);
   const { data, error } = await c
     .from('perfis')
-    .upsert({ id, ...mudancas })
+    // cidade e uf ainda não estão nos tipos gerados do banco.
+    .upsert({ id, ...mudancas } as unknown as Database['public']['Tables']['perfis']['Insert'])
     .select(COLUNAS_PERFIL)
     .single();
   if (error) falhar('salvar suas preferências', error);

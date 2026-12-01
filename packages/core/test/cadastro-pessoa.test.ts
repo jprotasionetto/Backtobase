@@ -4,8 +4,11 @@ import {
   limparCpf,
   mascararCpf,
   normalizarNomeCompleto,
+  UFS,
+  validarCidade,
   validarCpf,
   validarNomeCompleto,
+  validarUf,
 } from '../src/index.ts';
 
 describe('CPF', () => {
@@ -70,5 +73,28 @@ describe('nome completo', () => {
   it('normaliza espaços', () => {
     expect(normalizarNomeCompleto('  Maria   da  Silva ')).toBe('Maria da Silva');
     expect(validarNomeCompleto('  Maria   Silva ')).toBe(true);
+  });
+});
+
+describe('estado e cidade', () => {
+  it('são as 27 UFs, sem repetição', () => {
+    expect(UFS).toHaveLength(27);
+    expect(new Set(UFS.map((u) => u.sigla)).size).toBe(27);
+    expect(validarUf('TO')).toBe(true);
+    expect(validarUf('to')).toBe(false);
+    expect(validarUf('XX')).toBe(false);
+    expect(validarUf('')).toBe(false);
+  });
+  it('cidade: texto livre de 2 a 80 caracteres, sem números', () => {
+    for (const c of [
+      'Palmas',
+      "São João d'Aliança",
+      'Sant’Ana do Livramento',
+      'Embu-Guaçu',
+      ' Ji-Paraná ',
+    ])
+      expect(validarCidade(c), c).toBe(true);
+    for (const c of ['', ' ', 'P', 'Palmas 2', 'a@b', 'x'.repeat(81)])
+      expect(validarCidade(c), c).toBe(false);
   });
 });

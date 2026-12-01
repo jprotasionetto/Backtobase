@@ -22,8 +22,11 @@ export type DecisaoPorta =
   | { acao: 'aberta' }
   | { acao: 'ir'; motivo: 'sem-sessao' | 'sem-cadastro' | 'sem-plano'; destino: string };
 
-/** Telas do grupo (app) que abrem sem conta mesmo com a porta ligada (pedem login só na hora de agir). */
-export const ROTAS_ABERTAS = ['/assinar'] as const;
+/**
+ * Telas do grupo (app) que abririam sem conta mesmo com a porta ligada. Hoje nenhuma:
+ * ninguém conhece o app sem cadastro. (As páginas públicas ficam fora do grupo.)
+ */
+export const ROTAS_ABERTAS: readonly string[] = [];
 
 export const ROTA_ENTRAR = '/entrar';
 export const ROTA_CADASTRO = '/boas-vindas';

@@ -52,22 +52,30 @@ describe('porta do app (cadastro obrigatório ligado)', () => {
     expect(decidirPorta({ ...base, rota: '/assinar' })).toEqual({ acao: 'entrar' });
   });
 
-  it('/assinar abre sem conta (o login é pedido só na hora de assinar)', () => {
+  it('nenhuma tela do app abre sem conta, nem /assinar', () => {
     const semConta = { ...base, temSessao: false, cadastroConcluido: false, temPlano: false };
-    expect(decidirPorta({ ...semConta, rota: '/assinar' })).toEqual({ acao: 'aberta' });
-    expect(decidirPorta({ ...semConta, rota: '/assinar?plano=anual' })).toEqual({ acao: 'aberta' });
-    expect(decidirPorta({ ...semConta, rota: '/assinatura' })).toMatchObject({
-      motivo: 'sem-sessao',
-    });
-    // Com sessão, o cadastro vem antes de assinar.
-    expect(decidirPorta({ ...base, cadastroConcluido: false, rota: '/assinar' })).toMatchObject({
-      motivo: 'sem-cadastro',
-      destino: '/boas-vindas?voltar=%2Fassinar',
-    });
-    // Cadastro feito e sem plano: a página abre do mesmo jeito.
-    expect(decidirPorta({ ...base, temPlano: false, rota: '/assinar' })).toEqual({
-      acao: 'aberta',
-    });
+    for (const rota of [
+      '/assinar',
+      '/salmo-do-dia',
+      '/proverbio-do-dia',
+      '/ferramentas',
+      '/busca',
+      '/dicionario',
+      '/enciclopedia',
+      '/explorar',
+      '/jornadas',
+      '/igreja',
+      '/biblia',
+    ]) {
+      expect(decidirPorta({ ...semConta, rota }), rota).toMatchObject({
+        acao: 'ir',
+        motivo: 'sem-sessao',
+        destino: `/entrar?voltar=${encodeURIComponent(rota)}`,
+      });
+      expect(decidirPorta({ ...base, cadastroConcluido: false, rota }), rota).toMatchObject({
+        motivo: 'sem-cadastro',
+      });
+    }
   });
 });
 
