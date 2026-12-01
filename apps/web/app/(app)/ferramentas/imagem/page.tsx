@@ -70,9 +70,12 @@ function Conteudo() {
         className="mt-8 grid grid-cols-2 gap-3 sm:grid-cols-4"
         onSubmit={(ev) => ev.preventDefault()}
       >
-        <label className="col-span-2 sm:col-span-1">
-          <span className={rotuloCampo}>Livro</span>
+        <div className="col-span-2 sm:col-span-1">
+          <label htmlFor="img-1" className={rotuloCampo}>
+            Livro
+          </label>
           <select
+            id="img-1"
             className={campo}
             value={e.ab}
             onChange={(ev) => setE({ ab: ev.target.value, capitulo: 1, de: 1, ate: 1 })}
@@ -83,10 +86,13 @@ function Conteudo() {
               </option>
             ))}
           </select>
-        </label>
-        <label className="col-span-2 sm:col-span-1">
-          <span className={rotuloCampo}>Capítulo</span>
+        </div>
+        <div className="col-span-2 sm:col-span-1">
+          <label htmlFor="img-2" className={rotuloCampo}>
+            Capítulo
+          </label>
           <select
+            id="img-2"
             className={campo}
             value={e.capitulo}
             onChange={(ev) => setE({ ...e, capitulo: Number(ev.target.value), de: 1, ate: 1 })}
@@ -95,10 +101,13 @@ function Conteudo() {
               <option key={n}>{n}</option>
             ))}
           </select>
-        </label>
-        <label>
-          <span className={rotuloCampo}>Do versículo</span>
+        </div>
+        <div>
+          <label htmlFor="img-3" className={rotuloCampo}>
+            Do versículo
+          </label>
           <select
+            id="img-3"
             className={campo}
             value={de}
             disabled={!versos}
@@ -111,10 +120,13 @@ function Conteudo() {
               <option key={n}>{n}</option>
             ))}
           </select>
-        </label>
-        <label>
-          <span className={rotuloCampo}>Até o versículo</span>
+        </div>
+        <div>
+          <label htmlFor="img-4" className={rotuloCampo}>
+            Até o versículo
+          </label>
           <select
+            id="img-4"
             className={campo}
             value={ate}
             disabled={!versos}
@@ -124,7 +136,7 @@ function Conteudo() {
               <option key={n}>{n}</option>
             ))}
           </select>
-        </label>
+        </div>
       </form>
 
       <section aria-label="Prévia e opções da imagem" className="mt-8">

@@ -32,7 +32,8 @@ const numero = (s: string) => {
   const n = Number(t.includes(',') ? t.replace(/\./g, '').replace(',', '.') : t);
   return s.trim() && Number.isFinite(n) && n >= 0 ? n : null;
 };
-const nomeDe = (u: Unidade, valor: number) => (Math.abs(valor - 1) < 1e-9 ? u.nome : u.plural);
+// Em português, o plural da unidade começa em 2 (1,5 metro; 2 metros).
+const nomeDe = (u: Unidade, valor: number) => (Math.abs(valor) < 2 ? u.nome : u.plural);
 const escrever = (u: Unidade, valor: number) =>
   u.id === 'real' ? formatarMedida(valor, true) : `${formatarMedida(valor)} ${nomeDe(u, valor)}`;
 
@@ -217,21 +218,31 @@ export default function Calculadora() {
           className="cartao mt-4 grid gap-4 p-6 sm:grid-cols-[1fr_1.4fr_auto_1.4fr] sm:items-end sm:p-8"
           onSubmit={(ev) => ev.preventDefault()}
         >
-          <label>
-            <span className={rotuloCampo}>Quantidade</span>
+          <div>
+            <label htmlFor="calc-1" className={rotuloCampo}>
+              Quantidade
+            </label>
             <input
+              id="calc-1"
               className={campo}
               inputMode="decimal"
               value={quantidade}
               onChange={(ev) => setQuantidade(ev.target.value)}
             />
-          </label>
-          <label>
-            <span className={rotuloCampo}>De</span>
-            <select className={campo} value={de} onChange={(ev) => setDe(ev.target.value)}>
+          </div>
+          <div>
+            <label htmlFor="calc-2" className={rotuloCampo}>
+              De
+            </label>
+            <select
+              id="calc-2"
+              className={campo}
+              value={de}
+              onChange={(ev) => setDe(ev.target.value)}
+            >
               <Opcoes categoria={categoria} />
             </select>
-          </label>
+          </div>
           <button
             type="button"
             onClick={() => {
@@ -242,17 +253,27 @@ export default function Calculadora() {
           >
             Inverter
           </button>
-          <label>
-            <span className={rotuloCampo}>Para</span>
-            <select className={campo} value={para} onChange={(ev) => setPara(ev.target.value)}>
+          <div>
+            <label htmlFor="calc-3" className={rotuloCampo}>
+              Para
+            </label>
+            <select
+              id="calc-3"
+              className={campo}
+              value={para}
+              onChange={(ev) => setPara(ev.target.value)}
+            >
               <Opcoes categoria={categoria} />
             </select>
-          </label>
+          </div>
 
           {categoria === 'moedas' && (
-            <label className="sm:col-span-4">
-              <span className={rotuloCampo}>Sua diária em reais (opcional)</span>
+            <div className="sm:col-span-4">
+              <label htmlFor="calc-4" className={rotuloCampo}>
+                Sua diária em reais (opcional)
+              </label>
               <input
+                id="calc-4"
                 className={`${campo} sm:max-w-[240px]`}
                 inputMode="decimal"
                 placeholder={formatarMedida(diariaPadrao(), true)}
@@ -264,7 +285,7 @@ export default function Calculadora() {
                 salário mínimo ({formatarMedida(SALARIO_MINIMO_REAIS, true)}) dividido por{' '}
                 {DIAS_UTEIS_NO_MES} dias úteis: {formatarMedida(diariaPadrao(), true)} por dia.
               </span>
-            </label>
+            </div>
           )}
 
           <div

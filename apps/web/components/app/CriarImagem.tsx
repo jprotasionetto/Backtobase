@@ -36,7 +36,14 @@ const nomeArquivo = (referencia: string, parte: number | null) =>
  * Imagem com versículo: escolhe formato e fundo, vê a prévia e compartilha (celular) ou
  * baixa o PNG (computador). Acima de 60 palavras, sugere dividir em mais de uma imagem.
  */
-export function EditorImagem({ trecho }: { trecho: TrechoImagem }) {
+export function EditorImagem({
+  trecho,
+  acoesFixas = false,
+}: {
+  trecho: TrechoImagem;
+  /** Na janela do celular, os botões ficam presos embaixo, sempre à vista. */
+  acoesFixas?: boolean;
+}) {
   const avisar = useAviso();
   const [formato, setFormato] = useState<FormatoImagem>('stories');
   const [iFundo, setIFundo] = useState(0);
@@ -216,7 +223,14 @@ export function EditorImagem({ trecho }: { trecho: TrechoImagem }) {
           </div>
         </fieldset>
 
-        <div className="flex flex-wrap gap-3">
+        <p className="text-[0.8125rem] text-ink-suave">
+          A imagem é criada no seu aparelho e leva no rodapé a referência, a tradução Bíblia Livre
+          (BLIVRE) e o nome do app.
+        </p>
+
+        <div
+          className={`flex flex-wrap gap-3 ${acoesFixas ? 'max-md:sticky max-md:bottom-0 max-md:-mx-5 max-md:-mb-5 max-md:border-t max-md:border-line max-md:bg-surface max-md:px-5 max-md:pb-[calc(12px+env(safe-area-inset-bottom))] max-md:pt-3' : ''}`}
+        >
           {podeCompartilhar && (
             <button
               type="button"
@@ -236,10 +250,6 @@ export function EditorImagem({ trecho }: { trecho: TrechoImagem }) {
             Baixar PNG
           </button>
         </div>
-        <p className="text-[0.8125rem] text-ink-suave">
-          A imagem é criada no seu aparelho e leva no rodapé a referência, a tradução Bíblia Livre
-          (BLIVRE) e o nome do app.
-        </p>
       </div>
     </div>
   );
@@ -256,7 +266,7 @@ export function JanelaImagem({ trecho, aoFechar }: { trecho: TrechoImagem; aoFec
       aria-labelledby="titulo-imagem"
       className="m-0 mt-auto max-h-[94svh] w-full max-w-none overflow-y-auto rounded-t-[20px] border border-line bg-surface p-0 text-ink backdrop:bg-black/60 md:m-auto md:max-w-3xl md:rounded-[20px]"
     >
-      <div className="flex flex-col gap-4 p-5 pb-[calc(20px+env(safe-area-inset-bottom))] sm:p-7">
+      <div className="flex flex-col gap-4 p-5 md:p-7">
         <div className="flex items-start justify-between gap-4">
           <div>
             <h2 id="titulo-imagem" className="rotulo-ouro">
@@ -273,7 +283,7 @@ export function JanelaImagem({ trecho, aoFechar }: { trecho: TrechoImagem; aoFec
             <IconeFechar />
           </button>
         </div>
-        <EditorImagem trecho={trecho} />
+        <EditorImagem trecho={trecho} acoesFixas />
       </div>
     </dialog>
   );

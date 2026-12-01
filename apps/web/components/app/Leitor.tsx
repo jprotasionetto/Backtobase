@@ -58,7 +58,7 @@ function IconeNota({ className = '' }: { className?: string }) {
       height="14"
       viewBox="0 0 24 24"
       fill="none"
-      stroke="var(--btb-gold)"
+      stroke="var(--ouro)"
       strokeWidth="2"
       className={className}
     >
@@ -98,7 +98,7 @@ function Capitulo({
       data-capitulo={`${livro?.nome ?? ab} ${capitulo}`}
       className="scroll-mt-32"
     >
-      <h2 className="mb-6 flex items-end gap-[18px] border-b border-[#222] pb-[18px] text-ink">
+      <h2 className="mb-6 flex items-end gap-[18px] border-b border-line pb-[18px] text-ink">
         <span className="sr-only">
           {livro?.nome} {capitulo}
         </span>
@@ -110,7 +110,7 @@ function Capitulo({
           <span className="soleira block w-8" />
         </span>
       </h2>
-      <div className="texto-biblico max-w-[720px] text-[#ECE8E0]">
+      <div className="texto-biblico max-w-[720px] text-ink">
         {texto.map((bruto, i) => {
           const v = i + 1;
           if (v < de || v > ate) return null;
@@ -133,7 +133,7 @@ function Capitulo({
                 className={`cursor-pointer rounded-[3px] outline-offset-2 transition-[box-shadow] ${sel ? 'shadow-[0_0_0_2px_var(--focus)]' : ''}`}
                 style={destacado ? ESTILO_DESTAQUE : undefined}
               >
-                <sup className="mr-1 select-none font-ui text-[0.6875rem] font-semibold not-italic text-[var(--btb-gold)]">
+                <sup className="mr-1 select-none font-ui text-[0.6875rem] font-semibold not-italic text-ouro">
                   {v}
                 </sup>
                 {corpo.split(/(\[[^\]]+\])/g).map((p, k) =>
@@ -151,7 +151,7 @@ function Capitulo({
                   type="button"
                   onClick={() => aoAbrirNota(v)}
                   aria-label={`Abrir anotação do versículo ${v}`}
-                  className="mx-1 inline-grid h-7 w-7 place-items-center rounded-full align-middle hover:bg-[#1E1E1E]"
+                  className="mx-1 inline-grid h-7 w-7 place-items-center rounded-full align-middle hover:bg-surface"
                 >
                   <IconeNota />
                 </button>
@@ -423,7 +423,7 @@ export function Leitor({
           (iSel.vs.length > 1 ? `-${iSel.vs.at(-1)}` : ''),
       )
     : false;
-  const acao = 'min-h-11 rounded-full px-3.5 text-[0.875rem] font-semibold hover:bg-[#1E1E1E]';
+  const acao = 'min-h-11 rounded-full px-3.5 text-[0.875rem] font-semibold hover:bg-surface';
 
   return (
     <>
@@ -465,7 +465,7 @@ export function Leitor({
           <button
             type="button"
             onClick={() => void destacar()}
-            className={`${acao} ${todosDestacados ? '' : 'text-[var(--btb-gold)]'}`}
+            className={`${acao} ${todosDestacados ? '' : 'text-ouro'}`}
           >
             {todosDestacados ? 'Tirar destaque' : 'Destacar'}
           </button>
@@ -489,7 +489,7 @@ export function Leitor({
             type="button"
             onClick={() => void copiar()}
             aria-label="Copiar com referência"
-            className="grid h-11 w-11 place-items-center rounded-full hover:bg-[#1E1E1E]"
+            className="grid h-11 w-11 place-items-center rounded-full hover:bg-surface"
           >
             <IconeCopiar />
           </button>
@@ -497,7 +497,7 @@ export function Leitor({
             type="button"
             onClick={() => setSel(null)}
             aria-label="Fechar"
-            className="grid h-11 w-11 place-items-center rounded-full hover:bg-[#1E1E1E]"
+            className="grid h-11 w-11 place-items-center rounded-full hover:bg-surface"
           >
             <IconeFechar />
           </button>

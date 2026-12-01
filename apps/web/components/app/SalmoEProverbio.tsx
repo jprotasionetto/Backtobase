@@ -56,7 +56,7 @@ export function BotaoMarcarLido({
       }}
       className={className}
     >
-      {lida && <IconeCheck className="h-4 w-4 text-ouro" />}
+      {lida && <IconeCheck className={`h-4 w-4 ${className === botaoLinha ? 'text-ouro' : ''}`} />}
       {lida ? 'Lido hoje' : 'Marcar como lido'}
     </button>
   );

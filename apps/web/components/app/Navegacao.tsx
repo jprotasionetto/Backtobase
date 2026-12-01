@@ -73,7 +73,7 @@ function Avatar() {
       <Link
         href="/conta"
         aria-label="Conta e entrar"
-        className="sobrelinha grid h-11 min-w-11 place-items-center rounded-full border border-[rgb(242_239_232/0.35)] bg-[rgb(10_10_10/0.5)] px-4 text-[#F2EFE8] backdrop-blur"
+        className="sobrelinha grid h-11 min-w-11 place-items-center rounded-full border border-[rgb(242_239_232/0.35)] bg-[rgb(10_10_10/0.72)] px-4 text-[#F2EFE8] backdrop-blur"
       >
         Entrar
       </Link>
@@ -133,7 +133,7 @@ export function Navegacao() {
         </Link>
         {GRUPOS.map((g) => (
           <nav key={g.titulo} aria-label={g.titulo} className="flex flex-col gap-0.5">
-            <span className="sobrelinha px-3 pb-1.5 text-[0.625rem] text-[#8F8A82]">
+            <span className="sobrelinha px-3 pb-1.5 text-[0.625rem] text-ink-muted">
               {g.titulo}
             </span>
             {g.itens.map((it) => {
