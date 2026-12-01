@@ -28,7 +28,7 @@ describe('lerCsv', () => {
     ]);
   });
   it('aceita ponto e vírgula (Excel) e BOM', () => {
-    expect(lerCsv('﻿a;b\r\n1;2\r\n')).toEqual([
+    expect(lerCsv('\uFEFFa;b\r\n1;2\r\n')).toEqual([
       ['a', 'b'],
       ['1', '2'],
     ]);

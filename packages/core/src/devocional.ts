@@ -66,7 +66,7 @@ export const contarPalavras = (t: string) => (t.trim() ? t.trim().split(/\s+/u).
  * vírgula ou ponto e vírgula como separador e marca de início de arquivo (BOM).
  */
 export function lerCsv(texto: string): string[][] {
-  const t = texto.replace(/^﻿/, '').replace(/\r\n?/g, '\n');
+  const t = texto.replace(/^\uFEFF/, '').replace(/\r\n?/g, '\n');
   const primeira = t.split('\n', 1)[0] ?? '';
   const sep = (primeira.match(/;/g)?.length ?? 0) > (primeira.match(/,/g)?.length ?? 0) ? ';' : ',';
   const linhas: string[][] = [];
