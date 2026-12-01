@@ -44,5 +44,10 @@ export const ROTAS_SO_EM_PORTUGUES = [
 export function AvisoDaRota() {
   const rota = usePathname();
   if (!ROTAS_SO_EM_PORTUGUES.some((p) => rota === p || rota.startsWith(`${p}/`))) return null;
-  return <AvisoSoPortugues className="px-5 pt-3 sm:px-10 md:px-12" />;
+  // Fica fora do <main> da página, então ganha a própria área nomeada (leitores de tela).
+  return (
+    <aside aria-label="Language notice">
+      <AvisoSoPortugues className="px-5 pt-3 sm:px-10 md:px-12" />
+    </aside>
+  );
 }
