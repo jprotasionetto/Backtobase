@@ -240,7 +240,7 @@ function SeusDados({
           />
         </>
       )}
-      {pedeSenha && senhaSalva && (
+      {senhaSalva && (
         <p role="status" className="text-[0.9375rem] font-semibold text-ink">
           {t('acesso.senhaJaSalva')}
         </p>
