@@ -195,6 +195,12 @@ export function ProvedorLeitor({ children }: { children: React.ReactNode }) {
       void sincronizarPessoal().catch(() => {
         /* tenta de novo no próximo acesso */
       });
+      // Salmo e Provérbio do dia marcados sem conta.
+      void import('./leituras-avulsas')
+        .then((m) => m.sincronizarAvulsas())
+        .catch(() => {
+          /* tenta de novo no próximo acesso */
+        });
       // Destaques feitos sem conta sobem como grifos.
       const destaquesLocais = lerDestaquesLocais();
       if (destaquesLocais.length) {

@@ -8,6 +8,7 @@ import { useEffect, useState } from 'react';
 import { useAviso } from '@/components/app/Avisos';
 import { Carregando } from '@/components/app/Estados';
 import { baixarBibliaInteira, bibliaJaBaixada } from '@/lib/biblia';
+import { definirSalmos30, lerSalmos30 } from '@/lib/leituras-avulsas';
 import { useLeitor } from '@/lib/leitor';
 import { supabase } from '@/lib/supabase';
 
@@ -26,6 +27,8 @@ export default function Conta() {
   const [download, setDownload] = useState<{ feitos: number; total: number } | null>(null);
   const [baixados, setBaixados] = useState(0);
   const [admin, setAdmin] = useState(false);
+  const [salmos30, setSalmos30] = useState(false);
+  useEffect(() => setSalmos30(lerSalmos30()), []);
   useEffect(() => {
     if (!local) void souAdmin(supabase()).then(setAdmin);
   }, [local]);
@@ -87,7 +90,8 @@ export default function Conta() {
           <div className="mt-4 border border-line p-5">
             <p className="text-ink">Seu progresso está guardado só neste aparelho.</p>
             <p className="mt-1 text-[0.9375rem] text-ink-muted">
-              Entre com seu e-mail para levar o progresso para a sua conta, usar grifos e anotações e ler em outros aparelhos.
+              Entre com seu e-mail para levar o progresso para a sua conta, usar grifos e anotações
+              e ler em outros aparelhos.
             </p>
             <Link href="/entrar?voltar=/conta" className="botao-principal mt-4">
               Entrar com e-mail
@@ -190,6 +194,36 @@ export default function Conta() {
         </p>
       </section>
 
+      <section className={cartao} aria-labelledby="t-salmos">
+        <h2 id="t-salmos" className="scroll-mt-24 font-ui text-h3 font-semibold text-ink">
+          Salmo do dia
+        </h2>
+        <label className="flex min-h-11 cursor-pointer items-start gap-3">
+          <input
+            type="checkbox"
+            checked={salmos30}
+            onChange={(e) => {
+              setSalmos30(e.target.checked);
+              definirSalmos30(e.target.checked);
+              avisar(
+                e.target.checked
+                  ? 'Salmos em 30 dias ligado: cinco salmos por dia.'
+                  : 'Voltou para um salmo por dia.',
+                'sucesso',
+              );
+            }}
+            className="mt-1 h-5 w-5 shrink-0 accent-[var(--accent)]"
+          />
+          <span>
+            <span className="block font-semibold text-ink">Salmos em 30 dias</span>
+            <span className="block text-[0.875rem] text-ink-muted">
+              Cinco salmos por dia (o do dia do mês e os de 30 em 30), para ler os 150 em um mês.
+              Desligado, você vê um salmo por dia, o mesmo para todos. Vale neste aparelho.
+            </span>
+          </span>
+        </label>
+      </section>
+
       <section className={cartao} aria-labelledby="t-offline">
         <h2 id="t-offline" className="font-ui text-h3 font-semibold text-ink">
           Sem internet
@@ -225,16 +259,19 @@ export default function Conta() {
         </h2>
         <div className="flex flex-wrap gap-3">
           {!local && (
-          <button
-            type="button"
-            onClick={() => void exportar()}
-            className="botao-secundario text-ink"
-          >
-            Exportar meus dados (JSON)
-          </button>
+            <button
+              type="button"
+              onClick={() => void exportar()}
+              className="botao-secundario text-ink"
+            >
+              Exportar meus dados (JSON)
+            </button>
           )}
           <Link href="/sobre" className="botao-secundario text-ink">
             Sobre o Back to Base
+          </Link>
+          <Link href="/creditos" className="botao-secundario text-ink">
+            Créditos e licenças
           </Link>
           {admin && (
             <Link href="/admin" className="botao-secundario text-ink">
@@ -243,13 +280,13 @@ export default function Conta() {
           )}
         </div>
         {!local && (
-        <button
-          type="button"
-          onClick={() => void sair().then(() => router.replace('/'))}
-          className="min-h-11 font-semibold text-accent-text"
-        >
-          Sair da conta
-        </button>
+          <button
+            type="button"
+            onClick={() => void sair().then(() => router.replace('/'))}
+            className="min-h-11 font-semibold text-accent-text"
+          >
+            Sair da conta
+          </button>
         )}
       </section>
     </main>

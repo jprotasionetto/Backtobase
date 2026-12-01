@@ -28,6 +28,7 @@ import { compartilharImagem, gerarImagemVersiculo } from '@/lib/imagem-compartil
 import { useLeitor } from '@/lib/leitor';
 import { DevocionalDoDia } from '@/components/app/DevocionalDoDia';
 import { JornadasAtivas } from '@/components/app/JornadasAtivas';
+import { SalmoEProverbioDoDia } from '@/components/app/SalmoEProverbio';
 import { useMarcarDia } from '@/lib/marcar-dia';
 import { minutosDeFala, semanaAtual, useMinutosLeitura } from '@/lib/tempo';
 
@@ -433,6 +434,9 @@ export default function Hoje() {
             </button>
           )}
         </section>
+
+        {/* ===== Salmo do dia e Provérbio do dia (iguais para todos na mesma data) */}
+        <SalmoEProverbioDoDia />
 
         {/* ===== Jornadas em andamento: o dia de cada uma, sem substituir o plano */}
         <div className="mt-14 empty:hidden">

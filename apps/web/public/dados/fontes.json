@@ -1,0 +1,79 @@
+[
+ {
+  "id": "blivre",
+  "nome": "Bíblia Livre (BLIVRE)",
+  "url": "https://sites.google.com/site/biblialivre/",
+  "licenca": "Creative Commons Atribuição 3.0 Brasil (CC BY 3.0 BR)",
+  "atribuicao": "Texto bíblico: Bíblia Livre (BLIVRE), Copyright Diego Santos, Mario Sérgio e Marco Teles, licença Creative Commons Atribuição 3.0 Brasil.",
+  "commit": "texto do kit do projeto (packages/data/raw/blivre.json)",
+  "uso": "Todo o texto bíblico do app: 66 livros, 1189 capítulos, 31102 versículos e 695624 palavras (contagem feita por script).",
+  "ordem": 10,
+  "importado_em": "2026-12-01"
+ },
+ {
+  "id": "openbible-cruzadas",
+  "nome": "OpenBible.info · Referências cruzadas",
+  "url": "https://www.openbible.info/labs/cross-references/",
+  "licenca": "CC BY 4.0",
+  "atribuicao": "Referências cruzadas: OpenBible.info, CC BY",
+  "commit": "arquivo de 2026-11-30, sha256 bae14b4b409c00551173115e44c0376611739849a74f3837517a7792ec7141d9",
+  "uso": "Passagens relacionadas: 225047 referências (as 10 mais votadas de 29320 versículos), em 66 arquivos por livro.",
+  "ordem": 20,
+  "importado_em": "2026-12-01"
+ },
+ {
+  "id": "openbible-geocoding",
+  "nome": "OpenBible.info · Bible Geocoding Data",
+  "url": "https://github.com/openbibleinfo/Bible-Geocoding-Data",
+  "licenca": "CC BY 4.0",
+  "atribuicao": "Coordenadas dos lugares: OpenBible.info (Bible Geocoding Data), CC BY 4.0",
+  "commit": "7eb18a5ee62f27b9b93bd6689ea272d76dd23b8f",
+  "uso": "Enciclopédia: coordenadas e grau de confiança de 963 lugares (611 como local provável, 352 como local incerto).",
+  "ordem": 21,
+  "importado_em": "2026-12-01"
+ },
+ {
+  "id": "stepbible-lexico",
+  "nome": "STEPBible Data · Léxico TBESH e TBESG",
+  "url": "https://github.com/STEPBible/STEPBible-Data",
+  "licenca": "CC BY 4.0",
+  "atribuicao": "STEPBible.org, com base em trabalho da Tyndale House, Cambridge, CC BY 4.0",
+  "commit": "5de0a47f35f0fc13dfe1430d104e5db8a4285f9c",
+  "uso": "Dicionário (léxico original): 11682 entradas de hebraico e aramaico (TBESH) e 11035 de grego (TBESG), definições em inglês aguardando tradução revisada.",
+  "ordem": 30,
+  "importado_em": "2026-12-01"
+ },
+ {
+  "id": "stepbible-tipnr",
+  "nome": "STEPBible Data · TIPNR (pessoas e lugares)",
+  "url": "https://github.com/STEPBible/STEPBible-Data",
+  "licenca": "CC BY 4.0",
+  "atribuicao": "STEPBible.org, com base em trabalho da Tyndale House, Cambridge, CC BY 4.0",
+  "commit": "5de0a47f35f0fc13dfe1430d104e5db8a4285f9c",
+  "uso": "Enciclopédia: 3119 pessoas e grupos (21482 referências, 9414 ligações de parentesco) e 1006 lugares (8404 referências).",
+  "ordem": 31,
+  "importado_em": "2026-12-01"
+ },
+ {
+  "id": "easton",
+  "nome": "Easton's Bible Dictionary (M. G. Easton, 1897)",
+  "url": "https://github.com/neuu-org/bible-dictionary-dataset",
+  "licenca": "Domínio público (edição digital: CCEL; arquivo: NEUU bible-dictionary-dataset, CC BY 4.0)",
+  "atribuicao": "Textos de verbetes: Easton's Bible Dictionary, de M. G. Easton (1897), domínio público. Edição digital da Christian Classics Ethereal Library (CCEL).",
+  "commit": "b8e82aa7ca847f4d97fb432cd965e398a111333c",
+  "uso": "Enciclopédia: 239 verbetes principais (114 pessoas, 78 lugares, 47 temas) no original em inglês, aguardando tradução revisada. O dicionário completo tem 3962 verbetes.",
+  "ordem": 40,
+  "importado_em": "2026-12-01"
+ },
+ {
+  "id": "openstreetmap",
+  "nome": "OpenStreetMap",
+  "url": "https://www.openstreetmap.org/copyright",
+  "licenca": "Open Database License (ODbL) 1.0",
+  "atribuicao": "© colaboradores do OpenStreetMap",
+  "commit": "não se aplica (nenhum dado do mapa é copiado para o app)",
+  "uso": "Enciclopédia: o botão \"Ver no mapa\" de cada lugar abre o OpenStreetMap na coordenada. Parte das geometrias do Bible Geocoding Data também vem do OpenStreetMap.",
+  "ordem": 50,
+  "importado_em": "2026-12-01"
+ }
+]

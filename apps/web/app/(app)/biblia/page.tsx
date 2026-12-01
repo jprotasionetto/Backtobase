@@ -598,7 +598,7 @@ function Biblia() {
           )}
         </article>
 
-        <aside className="flex min-w-0 flex-[1_1_260px] flex-col gap-[18px]">
+        <aside aria-label="Neste capítulo e próximos livros" className="flex min-w-0 flex-[1_1_260px] flex-col gap-[18px]">
           <NesteCapitulo ab={pos.ab} cap={pos.cap} />
           <div className="cartao flex flex-col gap-3 rounded-[20px] p-[22px]">
             <h2 className="sobrelinha m-0 text-ink-muted">Ao tocar num versículo</h2>

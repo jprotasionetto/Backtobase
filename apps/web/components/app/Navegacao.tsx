@@ -4,10 +4,11 @@ import Link from 'next/link';
 import { usePathname } from 'next/navigation';
 import { useEffect, useState } from 'react';
 import { Assinatura } from '@/components/marca/Logo';
+import { FERRAMENTAS } from '@/lib/ferramentas';
 import { useLeitor } from '@/lib/leitor';
 import { IconeBiblia, IconeEu, IconeIgreja, IconeInicio, IconeJornadas } from './Icones';
 
-/** Menu lateral em quatro grupos (design "Back to Base · Redesign"). */
+/** Menu lateral em grupos (design "Back to Base · Redesign"), mais Ferramentas (Etapa 7). */
 export const GRUPOS = [
   {
     titulo: 'Leitura',
@@ -15,6 +16,8 @@ export const GRUPOS = [
       { href: '/hoje', rotulo: 'Meu plano diário' },
       { href: '/biblia', rotulo: 'Bíblia completa' },
       { href: '/sorteio', rotulo: 'Passagem do dia' },
+      { href: '/salmo-do-dia', rotulo: 'Salmo do dia' },
+      { href: '/proverbio-do-dia', rotulo: 'Provérbio do dia' },
       { href: '/progresso', rotulo: 'Meu progresso' },
     ],
   },
@@ -33,6 +36,8 @@ export const GRUPOS = [
       { href: '/igreja/pedidos', rotulo: 'Pedidos de oração' },
     ],
   },
+  // Ferramentas da Bíblia: a lista fica em lib/ferramentas.ts (acrescente itens lá).
+  { titulo: 'Ferramentas', itens: FERRAMENTAS.map(({ href, rotulo }) => ({ href, rotulo })) },
   {
     titulo: 'Eu',
     itens: [
@@ -44,7 +49,12 @@ export const GRUPOS = [
 
 /** Barra de baixo do celular: cinco destinos. */
 const BARRA = [
-  { href: '/hoje', rotulo: 'Hoje', Icone: IconeInicio, prefixos: ['/hoje', '/leitura', '/oracao'] },
+  {
+    href: '/hoje',
+    rotulo: 'Hoje',
+    Icone: IconeInicio,
+    prefixos: ['/hoje', '/leitura', '/oracao', '/salmo-do-dia', '/proverbio-do-dia'],
+  },
   { href: '/biblia', rotulo: 'Bíblia', Icone: IconeBiblia, prefixos: ['/biblia'] },
   { href: '/jornadas', rotulo: 'Jornadas', Icone: IconeJornadas, prefixos: ['/jornadas'] },
   { href: '/igreja', rotulo: 'Igreja', Icone: IconeIgreja, prefixos: ['/igreja'] },
@@ -52,7 +62,16 @@ const BARRA = [
     href: '/eu',
     rotulo: 'Eu',
     Icone: IconeEu,
-    prefixos: ['/eu', '/progresso', '/sorteio', '/conta'],
+    prefixos: [
+      '/eu',
+      '/progresso',
+      '/sorteio',
+      '/conta',
+      '/ferramentas',
+      '/busca',
+      '/dicionario',
+      '/enciclopedia',
+    ],
   },
 ] as const;
 
@@ -63,7 +82,7 @@ function Avatar() {
       <Link
         href="/conta"
         aria-label="Conta e entrar"
-        className="sobrelinha grid h-11 min-w-11 place-items-center rounded-full border border-[rgb(242_239_232/0.35)] bg-[rgb(10_10_10/0.5)] px-4 text-[#F2EFE8] backdrop-blur"
+        className="sobrelinha grid h-11 min-w-11 place-items-center rounded-full border border-[rgb(242_239_232/0.35)] bg-[rgb(10_10_10/0.72)] px-4 text-[#F2EFE8] backdrop-blur"
       >
         Entrar
       </Link>
@@ -95,7 +114,7 @@ function Chama() {
   );
 }
 
-/** Navegação: lateral no desktop (4 grupos), barra de 5 itens no celular; Conta pelo avatar. */
+/** Navegação: lateral no desktop (5 grupos), barra de 5 itens no celular; Conta pelo avatar. */
 export function Navegacao() {
   const rota = usePathname();
   const { sequencia } = useLeitor();
@@ -117,13 +136,13 @@ export function Navegacao() {
 
   return (
     <>
-      <aside className="fixed inset-y-0 left-0 z-30 hidden w-[264px] flex-col gap-[26px] overflow-y-auto border-r border-[#1E1E1E] bg-bg px-[18px] py-8 md:flex">
+      <aside aria-label="Menu" className="fixed inset-y-0 left-0 z-30 hidden w-[264px] flex-col gap-[26px] overflow-y-auto border-r border-[#1E1E1E] bg-bg px-[18px] py-8 md:flex">
         <Link href="/hoje" className="px-2.5 text-ink">
           <Assinatura />
         </Link>
         {GRUPOS.map((g) => (
           <nav key={g.titulo} aria-label={g.titulo} className="flex flex-col gap-0.5">
-            <span className="sobrelinha px-3 pb-1.5 text-[0.625rem] text-[#8F8A82]">
+            <span className="sobrelinha px-3 pb-1.5 text-[0.625rem] text-ink-muted">
               {g.titulo}
             </span>
             {g.itens.map((it) => {
