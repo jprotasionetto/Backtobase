@@ -1,5 +1,6 @@
 import { acesso } from './acesso';
 import { comum } from './comum';
+import { leitura } from './leitura';
 import { avulsas } from './avulsas';
 import { hoje } from './hoje';
 import { biblia } from './biblia';
@@ -16,6 +17,7 @@ import { navegacao } from './navegacao';
 export const DICIONARIOS = {
   acesso,
   comum,
+  leitura,
   avulsas,
   hoje,
   biblia,

@@ -3,6 +3,8 @@
 import Link from 'next/link';
 import { useEffect, useState } from 'react';
 import { buscarDevocional, type DevocionalDia } from '@/lib/devocional';
+import { useIdioma } from '@/lib/i18n';
+import { AvisoSoPortugues } from './AvisoSoPortugues';
 import { Esqueleto } from './Estados';
 import { TextoComReferencias } from './TextoComReferencias';
 
@@ -36,6 +38,7 @@ export function SecoesDevocional({ d }: { d: DevocionalDia }) {
 export function DevocionalDoDia({ dia }: { dia: number }) {
   const [d, setD] = useState<DevocionalDia | null | undefined>(undefined);
   const [aberto, setAberto] = useState(false);
+  const { t } = useIdioma();
   useEffect(() => {
     let vivo = true;
     setD(undefined);
@@ -48,11 +51,13 @@ export function DevocionalDoDia({ dia }: { dia: number }) {
 
   if (d === undefined) return <Esqueleto linhas={4} />;
   // Dia sem devocional: só a leitura, sem erro.
-  if (d === null)
-    return <p className="text-ink-muted">Hoje é só a leitura. Bom tempo na Palavra.</p>;
+  if (d === null) return <p className="text-ink-muted">{t('leitura.soALeitura')}</p>;
   return (
     <div>
-      <p className="frase m-0 text-[1.875rem] leading-tight text-ink">{d.titulo}</p>
+      <AvisoSoPortugues className="mb-3" />
+      <p lang="pt-BR" className="frase m-0 text-[1.875rem] leading-tight text-ink">
+        {d.titulo}
+      </p>
       <p className="mt-2 text-[0.875rem] text-ink-muted">
         {d.origem === 'publicado' ? `${d.leituras} · ` : ''}
         {d.autor}
@@ -63,7 +68,7 @@ export function DevocionalDoDia({ dia }: { dia: number }) {
         </audio>
       )}
       {aberto && (
-        <div className="mt-8">
+        <div className="mt-8" lang="pt-BR">
           <SecoesDevocional d={d} />
         </div>
       )}
@@ -74,13 +79,13 @@ export function DevocionalDoDia({ dia }: { dia: number }) {
           onClick={() => setAberto((a) => !a)}
           className="botao-secundario text-ink"
         >
-          {aberto ? 'Fechar' : 'Ler o estudo'}
+          {aberto ? t('comum.fechar') : t('leitura.lerOEstudo')}
         </button>
         <Link
           href={`/leitura?dia=${dia}&aba=estudo`}
           className="min-h-11 content-center text-[0.9375rem] text-ink-suave underline underline-offset-4 hover:text-ink"
         >
-          Estudo completo
+          {t('leitura.estudoCompleto')}
         </Link>
       </div>
     </div>

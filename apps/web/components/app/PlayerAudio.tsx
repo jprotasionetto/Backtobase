@@ -4,6 +4,7 @@ import Link from 'next/link';
 import { usePathname } from 'next/navigation';
 import { EscolhaDeVoz } from '@/components/app/EscolhaDeVoz';
 import { formatarTempo, useAudio, type Faixa } from '@/lib/audio';
+import { useIdioma } from '@/lib/i18n';
 import { inicioDasSecoes } from '@/lib/voz';
 import {
   IconeAvancar,
@@ -17,6 +18,7 @@ import {
 
 function Barra({ compacta = false }: { compacta?: boolean }) {
   const { tempo, duracao, irPara, modo, secao } = useAudio();
+  const { t } = useIdioma();
   const voz = modo === 'voz';
   const pct = duracao ? ((voz ? tempo + 1 : tempo) / duracao) * 100 : 0;
   if (compacta)
@@ -43,11 +45,11 @@ function Barra({ compacta = false }: { compacta?: boolean }) {
           step={1}
           value={Math.floor(tempo)}
           onChange={(e) => irPara(Number(e.target.value))}
-          aria-label="Posição do áudio"
+          aria-label={t('leitura.posicaoDoAudio')}
           aria-valuetext={
             voz
-              ? `Trecho ${tempo + 1} de ${duracao}: ${secao}`
-              : `${formatarTempo(tempo)} de ${formatarTempo(duracao)}`
+              ? t('leitura.trechoDe', { a: tempo + 1, b: duracao, secao })
+              : t('leitura.tempoDe', { a: formatarTempo(tempo), b: formatarTempo(duracao) })
           }
           disabled={!duracao}
           className="absolute inset-0 h-full w-full cursor-pointer opacity-0"
@@ -75,6 +77,7 @@ function Barra({ compacta = false }: { compacta?: boolean }) {
 /** Player completo da tela Hoje: leitura dos capítulos e depois o estudo, numa faixa só. */
 export function PlayerAudio({ faixa, pronta = true }: { faixa: Faixa; pronta?: boolean }) {
   const a = useAudio();
+  const { idioma, t } = useIdioma();
   const ativa = !!a.faixa && a.faixa.dia === faixa.dia && !!a.faixa.url === !!faixa.url;
   const voz = !faixa.url;
   const tocando = ativa && a.tocando;
@@ -87,7 +90,7 @@ export function PlayerAudio({ faixa, pronta = true }: { faixa: Faixa; pronta?: b
           type="button"
           onClick={() => (ativa ? a.alternar() : a.tocar(faixa))}
           disabled={!pronta}
-          aria-label={tocando ? 'Pausar' : 'Ouvir'}
+          aria-label={tocando ? t('comum.pausar') : t('comum.ouvir')}
           className="grid h-14 w-14 shrink-0 place-items-center rounded-sm bg-accent text-accent-on transition-opacity hover:opacity-90 disabled:opacity-50"
         >
           {tocando ? <IconePausar /> : <IconeTocar />}
@@ -96,16 +99,17 @@ export function PlayerAudio({ faixa, pronta = true }: { faixa: Faixa; pronta?: b
           <p className="truncate font-ui font-medium text-ink">{faixa.titulo}</p>
           <p className="text-[0.8125rem] text-ink-muted" role="status">
             {!pronta
-              ? 'Preparando a leitura…'
+              ? t('leitura.preparandoLeitura')
               : ativa && a.erro
                 ? voz
-                  ? 'A voz do aparelho parou. Toque para tentar de novo.'
-                  : 'Não deu para tocar agora. Confira a internet.'
+                  ? t('leitura.vozParou')
+                  : t('leitura.erroTocar')
                 : ativa && a.carregando
-                  ? 'Carregando…'
+                  ? t('comum.carregando')
                   : voz
-                    ? 'Leitura e estudo na voz do aparelho'
-                    : 'Leitura do dia e estudo'}
+                    ? t('leitura.naVozDoAparelho')
+                    : t('leitura.leituraEEstudo')}
+            {idioma !== 'pt' && ` ${t('leitura.audioEmPortugues')}`}
           </p>
         </div>
       </div>
@@ -116,7 +120,7 @@ export function PlayerAudio({ faixa, pronta = true }: { faixa: Faixa; pronta?: b
             <button
               type="button"
               onClick={() => a.pular(-15)}
-              aria-label={voz ? 'Trecho anterior' : 'Voltar 15 segundos'}
+              aria-label={voz ? t('leitura.trechoAnterior') : t('leitura.voltar15')}
               className={botao}
             >
               {voz ? <IconeVoltar /> : <IconeVoltar15 />}
@@ -124,7 +128,7 @@ export function PlayerAudio({ faixa, pronta = true }: { faixa: Faixa; pronta?: b
             <button
               type="button"
               onClick={a.trocarVelocidade}
-              aria-label={`Velocidade ${a.velocidade}x. Tocar para mudar`}
+              aria-label={t('leitura.velocidade', { v: a.velocidade })}
               className="min-h-12 min-w-16 font-display text-[0.8125rem] font-semibold tracking-[0.1em] text-ink"
             >
               {String(a.velocidade).replace('.', ',')}x
@@ -132,7 +136,7 @@ export function PlayerAudio({ faixa, pronta = true }: { faixa: Faixa; pronta?: b
             <button
               type="button"
               onClick={() => a.pular(30)}
-              aria-label={voz ? 'Próximo trecho' : 'Avançar 30 segundos'}
+              aria-label={voz ? t('leitura.proximoTrecho') : t('leitura.avancar30')}
               className={botao}
             >
               {voz ? <IconeAvancar /> : <IconeAvancar30 />}
@@ -143,7 +147,7 @@ export function PlayerAudio({ faixa, pronta = true }: { faixa: Faixa; pronta?: b
       {voz && (
         <details className="mt-4 border-t border-line pt-3">
           <summary className="min-h-11 cursor-pointer content-center text-[0.9375rem] font-medium text-ink">
-            Trocar a voz
+            {t('leitura.trocarAVoz')}
           </summary>
           <div className="mt-3">
             <EscolhaDeVoz compacto />
@@ -151,7 +155,7 @@ export function PlayerAudio({ faixa, pronta = true }: { faixa: Faixa; pronta?: b
               href="/conta#t-voz"
               className="mt-3 inline-block min-h-11 content-center text-[0.875rem] text-ink-suave underline underline-offset-4"
             >
-              Ver todas as vozes e como instalar outras
+              {t('leitura.verTodasAsVozes')}
             </Link>
           </div>
         </details>
@@ -166,10 +170,11 @@ export function PlayerAudio({ faixa, pronta = true }: { faixa: Faixa; pronta?: b
 /** Atalhos: começar (ou pular) direto para um capítulo ou para o estudo. */
 function Secoes({ faixa, atual }: { faixa: Faixa; atual: string | null }) {
   const a = useAudio();
+  const { t } = useIdioma();
   const secoes = inicioDasSecoes(faixa.trechos ?? []);
   return (
     <div className="mt-4 border-t border-line pt-4">
-      <p className="sobrelinha text-ink-muted">Ouvir a partir de</p>
+      <p className="sobrelinha text-ink-muted">{t('leitura.ouvirAPartirDe')}</p>
       <div className="mt-3 flex flex-wrap gap-2">
         {secoes.map((s) => (
           <button
@@ -190,6 +195,7 @@ function Secoes({ faixa, atual }: { faixa: Faixa; atual: string | null }) {
 /** Mini player: aparece nas outras telas enquanto há um áudio em andamento. */
 export function MiniPlayer() {
   const a = useAudio();
+  const { t } = useIdioma();
   const caminho = usePathname();
   if (!a.faixa || caminho === '/hoje') return null;
   return (
@@ -197,7 +203,7 @@ export function MiniPlayer() {
       <div className="h-16" aria-hidden />
       <div
         role="region"
-        aria-label="Áudio em andamento"
+        aria-label={t('leitura.audioEmAndamento')}
         className="fixed inset-x-0 bottom-[calc(61px+env(safe-area-inset-bottom))] z-30 border-t border-line bg-surface/95 backdrop-blur md:bottom-0 md:left-[264px]"
       >
         <div className="relative mx-auto flex max-w-3xl items-center gap-2 px-3 py-2">
@@ -205,7 +211,7 @@ export function MiniPlayer() {
           <button
             type="button"
             onClick={a.alternar}
-            aria-label={a.tocando ? 'Pausar' : 'Continuar'}
+            aria-label={a.tocando ? t('comum.pausar') : t('leitura.continuar')}
             className="grid h-11 w-11 shrink-0 place-items-center text-ink"
           >
             {a.tocando ? <IconePausar /> : <IconeTocar />}
@@ -221,7 +227,7 @@ export function MiniPlayer() {
           <button
             type="button"
             onClick={() => a.pular(-15)}
-            aria-label={a.modo === 'voz' ? 'Trecho anterior' : 'Voltar 15 segundos'}
+            aria-label={a.modo === 'voz' ? t('leitura.trechoAnterior') : t('leitura.voltar15')}
             className="grid h-11 w-10 shrink-0 place-items-center text-ink-muted hover:text-ink"
           >
             {a.modo === 'voz' ? <IconeVoltar /> : <IconeVoltar15 />}
@@ -229,7 +235,7 @@ export function MiniPlayer() {
           <button
             type="button"
             onClick={() => a.pular(30)}
-            aria-label={a.modo === 'voz' ? 'Próximo trecho' : 'Avançar 30 segundos'}
+            aria-label={a.modo === 'voz' ? t('leitura.proximoTrecho') : t('leitura.avancar30')}
             className="grid h-11 w-10 shrink-0 place-items-center text-ink-muted hover:text-ink"
           >
             {a.modo === 'voz' ? <IconeAvancar /> : <IconeAvancar30 />}
@@ -237,7 +243,7 @@ export function MiniPlayer() {
           <button
             type="button"
             onClick={a.fechar}
-            aria-label="Fechar o áudio"
+            aria-label={t('leitura.fecharAudio')}
             className="grid h-11 w-10 shrink-0 place-items-center text-ink-muted hover:text-ink"
           >
             <IconeFechar />

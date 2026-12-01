@@ -3,9 +3,7 @@
 import {
   diaCompleto,
   diaDoPlano,
-  FRASE_DIA_CONCLUIDO,
   leituraDoDia,
-  livroPorAb,
   marcoDoDia,
   resumoProgresso,
   separarCapId,
@@ -19,8 +17,9 @@ import { ControleFonte } from '@/components/app/ControleFonte';
 import { Celebracao } from '@/components/app/Celebracao';
 import { Carregando } from '@/components/app/Estados';
 import { Estudo } from '@/components/app/Estudo';
-import { CREDITO_BLIVRE, Leitor, NOTA_COLCHETES } from '@/components/app/Leitor';
+import { CreditoTexto, Leitor, NotaColchetes } from '@/components/app/Leitor';
 import { ESTUDOS_IA } from '@/lib/config';
+import { abDoLivro, leituraNoIdioma, nomeDoLivro, useIdioma, type Chave } from '@/lib/i18n';
 import { buscarEstudo } from '@/lib/estudos';
 import { useLeitor } from '@/lib/leitor';
 
@@ -28,6 +27,7 @@ type Aba = 'leitura' | 'estudo' | 'anotacoes';
 
 function LeituraDoDia() {
   const { estado, lidos, alternar } = useLeitor();
+  const { idioma, t } = useIdioma();
   const params = useSearchParams();
   const router = useRouter();
   const [aba, setAba] = useState<Aba>((params.get('aba') as Aba) || 'leitura');
@@ -52,7 +52,7 @@ function LeituraDoDia() {
     if (ESTUDOS_IA) return;
     let vivo = true;
     buscarEstudo('dia', dia)
-      .then((t) => vivo && setTemEstudo(!!t))
+      .then((x) => vivo && setTemEstudo(!!x))
       .catch(() => vivo && setTemEstudo(false));
     return () => {
       vivo = false;
@@ -76,32 +76,33 @@ function LeituraDoDia() {
     );
     if (dia === 365 || depois.total === 1189)
       setFesta({
-        titulo: 'Bíblia completa.',
-        texto: 'Um ano de volta à base. Glória a Deus.',
+        titulo: t('hoje.festaBibliaCompleta'),
+        texto: t('leitura.festaAno'),
         duracao: 2500,
       });
     else if (marco)
       setFesta({
-        titulo: `Marco alcançado: ${marco.descricao}.`,
-        texto: FRASE_DIA_CONCLUIDO,
+        titulo: t('hoje.festaMarco', { marco: t(`hoje.marco${marco.dia}` as Chave) }),
+        texto: t('leitura.fraseDiaConcluido'),
         duracao: 2200,
       });
     else if (novoLivro)
       setFesta({
-        titulo: `Você terminou ${livroPorAb(novoLivro.ab)?.nome}.`,
-        texto: FRASE_DIA_CONCLUIDO,
+        titulo: t('hoje.festaLivro', { livro: nomeDoLivro(novoLivro.ab, idioma) }),
+        texto: t('leitura.fraseDiaConcluido'),
         duracao: 2000,
       });
     else
       setFesta({
-        titulo: 'Leitura de hoje feita.',
-        texto: 'Amanhã a porta continua aberta.',
+        titulo: t('hoje.festaDia'),
+        texto: t('hoje.festaDiaTexto'),
         duracao: 1500,
       });
   }
 
   const titulo =
-    capAtual || `${livroPorAb(capitulos[0]?.ab ?? '')?.nome ?? ''} ${capitulos[0]?.capitulo ?? ''}`;
+    capAtual || `${nomeDoLivro(capitulos[0]?.ab ?? '', idioma)} ${capitulos[0]?.capitulo ?? ''}`;
+  const leitura = leituraNoIdioma(leituraDoDia(dia), idioma);
 
   return (
     <main>
@@ -110,10 +111,10 @@ function LeituraDoDia() {
           <div className="flex items-center justify-between gap-3 py-3 pr-28 md:pr-0">
             <div className="min-w-0">
               <h1 className="truncate font-ui text-[1.0625rem] font-semibold text-ink">
-                {aba === 'leitura' ? titulo : leituraDoDia(dia)}
+                {aba === 'leitura' ? titulo : leitura}
               </h1>
               <p className="text-[0.8125rem] text-ink-muted">
-                Dia {dia} · {leituraDoDia(dia)}
+                {t('comum.diaN', { n: dia })} · {leitura}
                 {!ehAtual && estado.D !== null && (
                   <>
                     {' · '}
@@ -121,7 +122,7 @@ function LeituraDoDia() {
                       href={`/leitura?dia=${estado.D}`}
                       className="text-ink underline underline-offset-2 hover:underline"
                     >
-                      ir para o dia atual
+                      {t('leitura.irParaDiaAtual')}
                     </Link>
                   </>
                 )}
@@ -132,7 +133,7 @@ function LeituraDoDia() {
               <ControleFonte />
             </div>
           </div>
-          <div role="tablist" aria-label="Conteúdo do dia" className="-mb-px flex gap-1">
+          <div role="tablist" aria-label={t('leitura.conteudoDoDia')} className="-mb-px flex gap-1">
             {(['leitura', 'estudo', 'anotacoes'] as const)
               .filter((a) => a !== 'estudo' || temEstudo)
               .map((a) => (
@@ -158,7 +159,11 @@ function LeituraDoDia() {
                   }}
                   className={`min-h-11 border-b-2 px-4 text-[0.9375rem] font-semibold ${aba === a ? 'border-detalhe text-ink' : 'border-transparent text-ink-muted hover:text-ink'}`}
                 >
-                  {a === 'leitura' ? 'Leitura' : a === 'estudo' ? 'Estudo' : 'Anotações'}
+                  {a === 'leitura'
+                    ? t('leitura.abaLeitura')
+                    : a === 'estudo'
+                      ? t('leitura.abaEstudo')
+                      : t('leitura.abaAnotacoes')}
                 </button>
               ))}
           </div>
@@ -169,25 +174,25 @@ function LeituraDoDia() {
         {aba === 'leitura' && (
           <div id="painel-leitura" role="tabpanel">
             {capitulos.length > 1 && (
-              <nav aria-label="Capítulos do dia" className="mb-8 flex flex-wrap gap-2">
+              <nav aria-label={t('leitura.capitulosDoDia')} className="mb-8 flex flex-wrap gap-2">
                 {capitulos.map((c) => (
                   <a
                     key={`${c.ab}${c.capitulo}`}
                     href={`#cap-${c.ab}-${c.capitulo}`}
                     className="min-h-11 content-center rounded-sm border border-line px-4 text-[0.8125rem] font-medium text-ink-muted hover:text-ink"
                   >
-                    {c.ab} {c.capitulo}
+                    {abDoLivro(c.ab, idioma)} {c.capitulo}
                   </a>
                 ))}
               </nav>
             )}
             <Leitor capitulos={capitulos} aoMudarCapitulo={aoMudarCapitulo} />
-            <p className="mt-10 text-[0.8125rem] text-ink-muted">{NOTA_COLCHETES}</p>
+            <NotaColchetes className="mt-10 text-[0.8125rem] text-ink-muted" />
 
             <div className="mt-10 flex flex-col items-start gap-3 border-t border-line pt-8">
               {feito ? (
                 <>
-                  <p className="font-medium text-ink">Leitura do dia {dia} marcada.</p>
+                  <p className="font-medium text-ink">{t('leitura.leituraMarcada', { dia })}</p>
                   <div className="flex flex-wrap gap-3">
                     {estado.D !== null && estado.D !== dia && (
                       <button
@@ -195,7 +200,7 @@ function LeituraDoDia() {
                         onClick={() => router.push(`/leitura?dia=${estado.D}`)}
                         className="botao-principal"
                       >
-                        Ir para o dia {estado.D}
+                        {t('leitura.irParaODia', { dia: estado.D })}
                       </button>
                     )}
                     <button
@@ -203,14 +208,14 @@ function LeituraDoDia() {
                       onClick={() => setAba('estudo')}
                       className="botao-secundario text-ink"
                     >
-                      Ver o estudo
+                      {t('leitura.verOEstudo')}
                     </button>
                     <button
                       type="button"
                       onClick={() => void alternar(diaDoPlano(dia).chs, false)}
                       className="min-h-11 px-2 text-[0.9375rem] font-semibold text-ink-muted hover:text-ink"
                     >
-                      Desmarcar
+                      {t('comum.desmarcar')}
                     </button>
                   </div>
                 </>
@@ -220,17 +225,17 @@ function LeituraDoDia() {
                   onClick={() => void marcar()}
                   className="botao-principal w-full sm:w-auto"
                 >
-                  Marcar como lido
+                  {t('comum.marcarComoLido')}
                 </button>
               )}
             </div>
             <section aria-labelledby="titulo-estudo" className="mt-14">
               <h2 id="titulo-estudo" className="sobrelinha mb-4 text-ink-muted">
-                Estudo do dia
+                {t('hoje.estudoDoDia')}
               </h2>
               <Estudo tipo="dia" id={dia} gerarAoAbrir={ehAtual} />
             </section>
-            <p className="mt-12 text-[0.75rem] leading-relaxed text-ink-muted">{CREDITO_BLIVRE}</p>
+            <CreditoTexto className="mt-12 text-[0.75rem] leading-relaxed text-ink-muted" />
           </div>
         )}
         {aba === 'estudo' && (

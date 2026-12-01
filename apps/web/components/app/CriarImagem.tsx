@@ -12,7 +12,9 @@ import {
   podeCompartilharArquivo,
   registrarImagemGerada,
   type FormatoImagem,
+  versaoDoTexto,
 } from '@/lib/imagem-compartilhar';
+import { useIdioma } from '@/lib/i18n';
 import { useAviso } from './Avisos';
 import { IconeCompartilhar, IconeFechar } from './Icones';
 
@@ -45,6 +47,7 @@ export function EditorImagem({
   acoesFixas?: boolean;
 }) {
   const avisar = useAviso();
+  const { idioma, t } = useIdioma();
   const [formato, setFormato] = useState<FormatoImagem>('stories');
   const [iFundo, setIFundo] = useState(0);
   const [dividido, setDividido] = useState(false);
@@ -98,15 +101,15 @@ export function EditorImagem({
     const r = await compartilharImagem(
       previa.blob,
       nomeArquivo(trecho.referencia, indice),
-      `${referencia} · Bíblia Livre (BLIVRE)`,
+      `${referencia} · ${versaoDoTexto(idioma)}`,
     );
-    if (r === 'baixado') avisar('Imagem salva no aparelho.', 'sucesso');
+    if (r === 'baixado') avisar(t('hoje.imagemSalva'), 'sucesso');
   }
   function baixar() {
     if (!previa) return;
     registrarImagemGerada(formato, trecho.referencia);
     baixarImagem(previa.blob, nomeArquivo(trecho.referencia, indice));
-    avisar('Imagem salva no aparelho.', 'sucesso');
+    avisar(t('hoje.imagemSalva'), 'sucesso');
   }
 
   const chip = (ligado: boolean) =>
@@ -126,7 +129,7 @@ export function EditorImagem({
             // Prévia gerada no aparelho (blob), não passa pelo otimizador de imagens.
             <img
               src={previa.url}
-              alt={`Prévia da imagem: ${referencia}`}
+              alt={t('leitura.previaDaImagem', { referencia })}
               className="h-full w-full object-contain"
             />
           ) : (
@@ -135,10 +138,10 @@ export function EditorImagem({
               className="absolute inset-0 grid place-items-center p-4 text-center text-[0.875rem] text-ink-suave"
             >
               {bloqueado
-                ? 'Divida o trecho para ver a prévia.'
+                ? t('leitura.dividaParaVer')
                 : erro
-                  ? 'Não deu para gerar a imagem agora.'
-                  : 'Gerando a prévia…'}
+                  ? t('hoje.erroImagem')
+                  : t('leitura.gerandoPrevia')}
             </p>
           )}
         </div>
@@ -147,14 +150,11 @@ export function EditorImagem({
       <div className="flex min-w-0 flex-col gap-5">
         {excede && (
           <div className="rounded-[14px] border border-[var(--btb-gold)] p-4 text-[0.9375rem] text-ink">
-            <p>
-              Este trecho tem {palavras} palavras. Cada imagem leva até {LIMITE_PALAVRAS_IMAGEM},
-              para a letra ficar legível.
-            </p>
+            <p>{t('leitura.trechoLongo', { palavras, limite: LIMITE_PALAVRAS_IMAGEM })}</p>
             {dividido ? (
               <div
                 role="group"
-                aria-label="Parte do trecho"
+                aria-label={t('leitura.parteDoTrecho')}
                 className="mt-3 flex flex-wrap items-center gap-2"
               >
                 {partes.map((_, i) => (
@@ -165,7 +165,7 @@ export function EditorImagem({
                     onClick={() => setParte(i)}
                     className={chip(indice === i)}
                   >
-                    Parte {i + 1} de {partes.length}
+                    {t('leitura.parteDe', { a: i + 1, b: partes.length })}
                   </button>
                 ))}
               </div>
@@ -175,14 +175,14 @@ export function EditorImagem({
                 onClick={() => setDividido(true)}
                 className="mt-3 min-h-11 rounded-full bg-ink px-5 text-[0.875rem] font-semibold text-bg"
               >
-                Dividir em {partes.length} imagens
+                {t('leitura.dividirEm', { n: partes.length })}
               </button>
             )}
           </div>
         )}
 
         <fieldset>
-          <legend className="sobrelinha mb-2.5 text-ink-suave">Formato</legend>
+          <legend className="sobrelinha mb-2.5 text-ink-suave">{t('leitura.formato')}</legend>
           <div className="flex flex-wrap gap-2">
             {FORMATOS_IMAGEM.map((f) => (
               <button
@@ -202,14 +202,14 @@ export function EditorImagem({
         </fieldset>
 
         <fieldset className="min-w-0">
-          <legend className="sobrelinha mb-2.5 text-ink-suave">Fundo</legend>
+          <legend className="sobrelinha mb-2.5 text-ink-suave">{t('leitura.fundo')}</legend>
           <div className="-mx-1 flex gap-2 overflow-x-auto px-1 py-1">
             {fundos.map((f, i) => (
               <button
                 key={f.tipo === 'cor' ? f.cor : f.src}
                 type="button"
                 aria-pressed={iFundo === i}
-                aria-label={`Fundo: ${f.nome}`}
+                aria-label={t('leitura.fundoNome', { nome: f.nome })}
                 title={f.nome}
                 onClick={() => setIFundo(i)}
                 className={`h-12 w-12 shrink-0 rounded-[10px] border-2 bg-cover bg-center ${iFundo === i ? 'border-[var(--focus)] shadow-[0_0_0_2px_var(--bg),0_0_0_4px_var(--focus)]' : 'border-line'}`}
@@ -224,8 +224,7 @@ export function EditorImagem({
         </fieldset>
 
         <p className="text-[0.8125rem] text-ink-suave">
-          A imagem é criada no seu aparelho e leva no rodapé a referência, a tradução Bíblia Livre
-          (BLIVRE) e o nome do app.
+          {t('leitura.imagemNoAparelho', { versao: versaoDoTexto(idioma) })}
         </p>
 
         <div
@@ -238,7 +237,7 @@ export function EditorImagem({
               onClick={() => void compartilhar()}
               className="botao-principal flex-1 disabled:opacity-50"
             >
-              <IconeCompartilhar className="h-4 w-4" /> Compartilhar
+              <IconeCompartilhar className="h-4 w-4" /> {t('comum.compartilhar')}
             </button>
           )}
           <button
@@ -247,7 +246,7 @@ export function EditorImagem({
             onClick={baixar}
             className={`${podeCompartilhar ? 'min-h-[54px] rounded-full border border-line px-6 text-[0.875rem] font-semibold text-ink' : 'botao-principal flex-1'} disabled:opacity-50`}
           >
-            Baixar PNG
+            {t('leitura.baixarPng')}
           </button>
         </div>
       </div>
@@ -258,6 +257,7 @@ export function EditorImagem({
 /** O editor numa janela (abre pelo versículo selecionado e pelos cards de Salmo e Provérbio). */
 export function JanelaImagem({ trecho, aoFechar }: { trecho: TrechoImagem; aoFechar: () => void }) {
   const ref = useRef<HTMLDialogElement>(null);
+  const { t } = useIdioma();
   useEffect(() => ref.current?.showModal(), []);
   return (
     <dialog
@@ -270,14 +270,14 @@ export function JanelaImagem({ trecho, aoFechar }: { trecho: TrechoImagem; aoFec
         <div className="flex items-start justify-between gap-4">
           <div>
             <h2 id="titulo-imagem" className="rotulo-ouro">
-              Imagem com versículo
+              {t('navegacao.imagemComVersiculo')}
             </h2>
             <p className="mt-1 text-[0.9375rem] text-ink-suave">{trecho.referencia}</p>
           </div>
           <button
             type="button"
             onClick={() => ref.current?.close()}
-            aria-label="Fechar"
+            aria-label={t('comum.fechar')}
             className="-mr-2 -mt-2 grid h-11 w-11 shrink-0 place-items-center text-ink-suave"
           >
             <IconeFechar />
