@@ -65,6 +65,16 @@ function Painel({ m, recarregar }: { m: MinhaIgreja; recarregar: () => Promise<v
                   rotulo: 'Membros e papéis',
                   texto: 'Defina pastores, autores e líderes.',
                 },
+                {
+                  href: '/igreja/repasse',
+                  rotulo: 'Repasse à igreja',
+                  texto: 'Assinantes que escolheram a igreja e o extrato de cada mês.',
+                },
+                {
+                  href: '/igreja/cadastro',
+                  rotulo: 'Cadastro para repasse',
+                  texto: 'CNPJ, documentos, conta e chave PIX da igreja.',
+                },
               ]
             : []),
         ]}

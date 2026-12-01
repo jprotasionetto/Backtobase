@@ -12,3 +12,5 @@ export * from './devocional.ts';
 export * from './conteudo-do-dia.ts';
 export * from './unidades.ts';
 export * from './estudio.ts';
+export * from './cadastro-igreja.ts';
+export * from './repasse.ts';
