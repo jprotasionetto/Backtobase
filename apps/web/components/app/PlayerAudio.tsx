@@ -87,6 +87,7 @@ export function PlayerAudio({ faixa, pronta = true }: { faixa: Faixa; pronta?: b
   const natural = ativa
     ? a.motor === 'natural'
     : !!desejada && estados[desejada.id]?.estado === 'pronta';
+  const velocidade = String(a.velocidade).replace('.', idioma === 'pt' ? ',' : '.');
   const botao =
     'grid h-12 w-12 place-items-center text-ink-muted hover:text-ink disabled:opacity-30';
   return (
@@ -140,10 +141,10 @@ export function PlayerAudio({ faixa, pronta = true }: { faixa: Faixa; pronta?: b
               type="button"
               onClick={() => a.abrirPainel(faixa)}
               aria-haspopup="dialog"
-              aria-label={t('leitura.velocidade', { v: String(a.velocidade).replace('.', ',') })}
+              aria-label={t('leitura.velocidade', { v: velocidade })}
               className="min-h-12 min-w-16 font-display text-[0.8125rem] font-semibold tracking-[0.1em] text-ink"
             >
-              {String(a.velocidade).replace('.', ',')}x
+              {velocidade}x
             </button>
             <button
               type="button"

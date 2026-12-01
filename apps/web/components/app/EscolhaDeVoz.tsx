@@ -160,7 +160,7 @@ export function EscolhaDeVoz({ compacto = false }: { compacto?: boolean }) {
           const ativa = motor === 'natural' && natural === v.id;
           return (
             <div key={v.id} className={cartao(ativa)}>
-              <label className="flex min-h-11 min-w-0 flex-1 basis-40 cursor-pointer items-center gap-3">
+              <label className="flex min-h-11 min-w-0 flex-1 basis-32 cursor-pointer items-center gap-3">
                 <input
                   type="radio"
                   name={`${grupo}-voz`}
@@ -172,14 +172,14 @@ export function EscolhaDeVoz({ compacto = false }: { compacto?: boolean }) {
                   <span className="block font-semibold text-ink">{v.nome}</span>
                   <span className="block text-[0.8125rem] text-ink-muted">
                     {t(`leitura.${v.detalhe}`)}
-                    {' · '}
+                    {/* Sem download, o estado é o próprio botão ao lado: "Baixar 60 MB". */}
                     {e.estado === 'pronta'
-                      ? t('leitura.vozPronta')
+                      ? ` · ${t('leitura.vozPronta')}`
                       : e.estado === 'baixando'
-                        ? t('leitura.baixandoVoz', { pct: e.pct })
+                        ? ` · ${t('leitura.baixandoVoz', { pct: e.pct })}`
                         : e.estado === 'erro'
-                          ? t('leitura.vozErro')
-                          : t('leitura.vozParaBaixar', { mb })}
+                          ? ` · ${t('leitura.vozErro')}`
+                          : ''}
                   </span>
                 </span>
               </label>
@@ -261,7 +261,7 @@ export function EscolhaDeVoz({ compacto = false }: { compacto?: boolean }) {
               <legend className="mb-2 font-medium text-ink">{t('leitura.vozesDoAparelho')}</legend>
               {lista.map((v) => (
                 <div key={v.id} className={cartao(doAparelho === v.id)}>
-                  <label className="flex min-h-11 min-w-0 flex-1 basis-40 cursor-pointer items-center gap-3">
+                  <label className="flex min-h-11 min-w-0 flex-1 basis-32 cursor-pointer items-center gap-3">
                     <input
                       type="radio"
                       name={`${grupo}-aparelho`}

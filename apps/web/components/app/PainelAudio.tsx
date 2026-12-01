@@ -70,6 +70,8 @@ function Folha({ pedido }: { pedido: PedidoDeAudio }) {
   }, [desejada, estado]);
 
   const tocar = () => a.tocar(faixa, ativa ? undefined : pedido.inicio);
+  // 1,25 em português; 1.25 em inglês.
+  const numero = (v: number) => String(v).replace('.', idioma === 'pt' ? ',' : '.');
   const principal =
     'flex min-h-14 w-full items-center justify-center gap-3 rounded-sm bg-accent px-5 font-ui text-[1rem] font-semibold text-accent-on transition-opacity hover:opacity-90 disabled:opacity-60';
   const secundario =
@@ -199,11 +201,11 @@ function Folha({ pedido }: { pedido: PedidoDeAudio }) {
                 key={v}
                 type="button"
                 aria-pressed={a.velocidade === v}
-                aria-label={t('leitura.velocidadeOpcao', { v: String(v).replace('.', ',') })}
+                aria-label={t('leitura.velocidadeOpcao', { v: numero(v) })}
                 onClick={() => a.definirVelocidade(v)}
                 className={`min-h-11 min-w-[3.25rem] flex-1 rounded-full border px-2 text-[0.9375rem] tabular-nums ${a.velocidade === v ? 'border-[var(--btb-gold)] font-semibold text-ink' : 'border-line text-ink-suave'}`}
               >
-                {String(v).replace('.', idioma === 'pt' ? ',' : '.')}x
+                {numero(v)}x
               </button>
             ))}
           </div>

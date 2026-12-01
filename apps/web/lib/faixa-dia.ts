@@ -4,7 +4,7 @@ import { leituraDoDia } from '@back-to-base/core';
 import { useEffect, useState } from 'react';
 import type { Faixa } from './audio';
 import { buscarConteudoDia } from './estudos';
-import { useIdioma } from './i18n';
+import { leituraNoIdioma, useIdioma } from './i18n';
 import { trechosDoDia, vozSuportada } from './voz';
 import { naturalSuportada } from './voz-natural/motor';
 
@@ -16,12 +16,12 @@ import { naturalSuportada } from './voz-natural/motor';
 export function useFaixaDoDia(dia: number): { faixa: Faixa | null | undefined; pronta: boolean } {
   const [faixa, setFaixa] = useState<Faixa | null | undefined>(undefined);
   const [pronta, setPronta] = useState(false);
-  const { idioma } = useIdioma();
+  const { idioma, t } = useIdioma();
   useEffect(() => {
     let vivo = true;
     setFaixa(undefined);
     setPronta(false);
-    const titulo = `Dia ${dia} · ${leituraDoDia(dia)}`;
+    const titulo = `${t('comum.diaN', { n: dia })} · ${leituraNoIdioma(leituraDoDia(dia), idioma)}`;
     void buscarConteudoDia(dia).then(async (c) => {
       if (!vivo) return;
       if (c.audio) {
@@ -44,6 +44,6 @@ export function useFaixaDoDia(dia: number): { faixa: Faixa | null | undefined; p
     return () => {
       vivo = false;
     };
-  }, [dia, idioma]);
+  }, [dia, idioma, t]);
   return { faixa, pronta };
 }
