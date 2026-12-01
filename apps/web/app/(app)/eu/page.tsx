@@ -31,6 +31,11 @@ export default function Eu() {
             rotulo: 'Diário de oração',
             texto: 'Pedidos, agradecimentos e o que Deus já respondeu.',
           },
+          {
+            href: '/ferramentas',
+            rotulo: 'Ferramentas',
+            texto: 'Calculadora bíblica e imagem com versículo.',
+          },
           { href: '/conta', rotulo: 'Conta', texto: 'Entrar, tema e letra, Bíblia sem internet.' },
         ]}
       />

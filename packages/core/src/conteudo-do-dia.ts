@@ -188,9 +188,6 @@ export function sequenciaAvulsa(datas: Iterable<string>, hoje: string): Sequenci
 
 export const LIMITE_PALAVRAS_IMAGEM = 60;
 
-export const contarPalavras = (texto: string): number =>
-  texto.trim() ? texto.trim().split(/\s+/).length : 0;
-
 const FIM_DE_FRASE = /[.;:!?”)]$/;
 
 /**

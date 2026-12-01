@@ -4,10 +4,11 @@ import Link from 'next/link';
 import { usePathname } from 'next/navigation';
 import { useEffect, useState } from 'react';
 import { Assinatura } from '@/components/marca/Logo';
+import { FERRAMENTAS } from '@/lib/ferramentas';
 import { useLeitor } from '@/lib/leitor';
 import { IconeBiblia, IconeEu, IconeIgreja, IconeInicio, IconeJornadas } from './Icones';
 
-/** Menu lateral em quatro grupos (design "Back to Base · Redesign"). */
+/** Menu lateral em cinco grupos (design "Back to Base · Redesign"). */
 export const GRUPOS = [
   {
     titulo: 'Leitura',
@@ -15,6 +16,8 @@ export const GRUPOS = [
       { href: '/hoje', rotulo: 'Meu plano diário' },
       { href: '/biblia', rotulo: 'Bíblia completa' },
       { href: '/sorteio', rotulo: 'Passagem do dia' },
+      { href: '/salmo-do-dia', rotulo: 'Salmo do dia' },
+      { href: '/proverbio-do-dia', rotulo: 'Provérbio do dia' },
       { href: '/progresso', rotulo: 'Meu progresso' },
     ],
   },
@@ -33,6 +36,8 @@ export const GRUPOS = [
       { href: '/igreja/pedidos', rotulo: 'Pedidos de oração' },
     ],
   },
+  // Ferramentas da Bíblia: a lista fica em lib/ferramentas.ts (acrescente itens lá).
+  { titulo: 'Ferramentas', itens: FERRAMENTAS.map(({ href, rotulo }) => ({ href, rotulo })) },
   {
     titulo: 'Eu',
     itens: [
@@ -44,7 +49,12 @@ export const GRUPOS = [
 
 /** Barra de baixo do celular: cinco destinos. */
 const BARRA = [
-  { href: '/hoje', rotulo: 'Hoje', Icone: IconeInicio, prefixos: ['/hoje', '/leitura', '/oracao'] },
+  {
+    href: '/hoje',
+    rotulo: 'Hoje',
+    Icone: IconeInicio,
+    prefixos: ['/hoje', '/leitura', '/oracao', '/salmo-do-dia', '/proverbio-do-dia'],
+  },
   { href: '/biblia', rotulo: 'Bíblia', Icone: IconeBiblia, prefixos: ['/biblia'] },
   { href: '/jornadas', rotulo: 'Jornadas', Icone: IconeJornadas, prefixos: ['/jornadas'] },
   { href: '/igreja', rotulo: 'Igreja', Icone: IconeIgreja, prefixos: ['/igreja'] },
@@ -52,7 +62,7 @@ const BARRA = [
     href: '/eu',
     rotulo: 'Eu',
     Icone: IconeEu,
-    prefixos: ['/eu', '/progresso', '/sorteio', '/conta'],
+    prefixos: ['/eu', '/progresso', '/sorteio', '/conta', '/ferramentas'],
   },
 ] as const;
 
@@ -95,7 +105,7 @@ function Chama() {
   );
 }
 
-/** Navegação: lateral no desktop (4 grupos), barra de 5 itens no celular; Conta pelo avatar. */
+/** Navegação: lateral no desktop (5 grupos), barra de 5 itens no celular; Conta pelo avatar. */
 export function Navegacao() {
   const rota = usePathname();
   const { sequencia } = useLeitor();

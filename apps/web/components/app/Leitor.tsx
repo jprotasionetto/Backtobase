@@ -5,7 +5,6 @@ import { livroPorAb, separarTituloSalmo, textoParaCopiar } from '@back-to-base/c
 import type { TextoLivro } from '@back-to-base/data';
 import { useCallback, useEffect, useRef, useState } from 'react';
 import { carregarLivro } from '@/lib/biblia';
-import { compartilharImagem, gerarImagemVersiculo } from '@/lib/imagem-compartilhar';
 import { useLeitor } from '@/lib/leitor';
 import {
   alternarDestaquesLocais,
@@ -18,12 +17,16 @@ import {
 } from '@/lib/pessoal';
 import { supabase } from '@/lib/supabase';
 import { useAviso } from './Avisos';
+import { JanelaImagem, type TrechoImagem } from './CriarImagem';
 import { ErroComTentar, Esqueleto } from './Estados';
 import { IconeCopiar, IconeFechar } from './Icones';
 
 export interface CapituloRef {
   ab: string;
   capitulo: number;
+  /** Só um trecho do capítulo (ex.: uma parte do Salmo 119). */
+  de?: number;
+  ate?: number;
 }
 
 /** Destaque da marca: fundo dourado translúcido com sublinhado dourado. */
@@ -69,6 +72,8 @@ function Capitulo({
   ab,
   capitulo,
   texto,
+  de = 1,
+  ate = Infinity,
   destaques,
   notas,
   selecionados,
@@ -78,6 +83,8 @@ function Capitulo({
   ab: string;
   capitulo: number;
   texto: string[];
+  de?: number;
+  ate?: number;
   destaques: Set<number>;
   notas: Set<number>;
   selecionados: Set<number>;
@@ -106,6 +113,7 @@ function Capitulo({
       <div className="texto-biblico max-w-[720px] text-[#ECE8E0]">
         {texto.map((bruto, i) => {
           const v = i + 1;
+          if (v < de || v > ate) return null;
           const { titulo, texto: corpo } = separarTituloSalmo(bruto);
           const destacado = destaques.has(v);
           const sel = selecionados.has(v);
@@ -252,7 +260,10 @@ export function Leitor({
   const [notas, setNotas] = useState<Record<string, { texto: string }>>({});
   const [sel, setSel] = useState<{ chave: string; versos: Set<number> } | null>(null);
   const [nota, setNota] = useState<{ ab: string; cap: number; v: number } | null>(null);
-  const chaveCaps = capitulos.map((c) => `${c.ab}.${c.capitulo}`).join('|');
+  const [imagem, setImagem] = useState<TrechoImagem | null>(null);
+  const chaveCaps = capitulos
+    .map((c) => `${c.ab}.${c.capitulo}${c.de ? `.${c.de}-${c.ate ?? ''}` : ''}`)
+    .join('|');
 
   const lerDestaques = useCallback(async () => {
     if (local) {
@@ -377,20 +388,11 @@ export function Leitor({
     setSel(null);
   }
 
-  async function compartilhar() {
+  function criarImagem() {
     const i = selInfo();
     if (!i) return;
     setSel(null);
-    try {
-      const r = await compartilharImagem(
-        await gerarImagemVersiculo({ texto: i.conteudo, referencia: i.rotulo }),
-        'back-to-base-versiculo.png',
-        `${i.rotulo} (BLIVRE)`,
-      );
-      if (r === 'baixado') avisar('Imagem salva no aparelho.', 'sucesso');
-    } catch {
-      avisar('Não deu para gerar a imagem agora.', 'erro');
-    }
+    setImagem({ texto: i.conteudo, referencia: i.rotulo, ab: i.ab, capitulo: i.cap });
   }
 
   async function copiar() {
@@ -426,7 +428,7 @@ export function Leitor({
   return (
     <>
       <div className="space-y-20">
-        {capitulos.map(({ ab, capitulo }) => {
+        {capitulos.map(({ ab, capitulo, de, ate }) => {
           const chave = `${ab}.${capitulo}`;
           const texto = livros[ab]?.[capitulo - 1];
           if (!texto) return null;
@@ -441,6 +443,8 @@ export function Leitor({
               ab={ab}
               capitulo={capitulo}
               texto={texto}
+              {...(de ? { de } : {})}
+              {...(ate ? { ate } : {})}
               destaques={destaques[chave] ?? new Set()}
               notas={comNota}
               selecionados={sel?.chave === chave ? sel.versos : new Set()}
@@ -475,8 +479,8 @@ export function Leitor({
           >
             Anotar
           </button>
-          <button type="button" onClick={() => void compartilhar()} className={acao}>
-            Compartilhar
+          <button type="button" onClick={criarImagem} className={acao}>
+            Criar imagem
           </button>
           <button type="button" onClick={memorizar} className={acao}>
             {selMemorizado ? 'Não memorizar' : 'Memorizar'}
@@ -499,6 +503,8 @@ export function Leitor({
           </button>
         </div>
       )}
+
+      {imagem && <JanelaImagem trecho={imagem} aoFechar={() => setImagem(null)} />}
 
       {nota && (
         <JanelaNota
