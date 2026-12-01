@@ -266,7 +266,13 @@ export function ProvedorLeitor({ children }: { children: React.ReactNode }) {
     const sb = supabase();
     void sb.auth.getSession().then(({ data }) => carregar(data.session));
     const { data } = sb.auth.onAuthStateChange((evento, s) => {
-      if (evento === 'SIGNED_IN' || evento === 'SIGNED_OUT' || evento === 'USER_UPDATED')
+      if (
+        evento === 'SIGNED_IN' ||
+        evento === 'SIGNED_OUT' ||
+        evento === 'USER_UPDATED' ||
+        // Quem chega pelo link de "esqueci a senha" também entra na conta.
+        evento === 'PASSWORD_RECOVERY'
+      )
         void carregar(s);
       else setSessao(s);
     });
