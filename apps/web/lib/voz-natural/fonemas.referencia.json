@@ -1,0 +1,596 @@
+[
+ {
+  "voz": "pt-br",
+  "texto": "No princípio criou Deus os céus e a terra",
+  "bruto": "n_ʊ p__ɾ_ˌĩ_n_s_ˈi_p_j_ʊ k__ɾ_i__ˈoʊ d_ˈeʊ_z ʊ_s s_ˈɛʊ_z__ i_ a t_ˈɛ_x_ɐ",
+  "esperado": "nʊ pɾˌĩnsˈipjʊ kɾiʲˈoʊ dˈeʊz ʊs sˈɛʊz iʲ a tˈɛxɐ"
+ },
+ {
+  "voz": "pt-br",
+  "texto": "E a terra estava desordenada e vazia",
+  "bruto": "i_ a t_ˈɛ_x_ɐ e_s_t_ˌa_v_ɐ d_ˌe_z_o_ɾ__d_e_n_ˈa_d_ɐ__ i v_ˌa_z_ˈi__ɐ",
+  "esperado": "iʲ a tˈɛxɐ estˌavɐ dˌezoɾdenˈadɐ i vˌazˈiʲɐ"
+ },
+ {
+  "voz": "pt-br",
+  "texto": "e as trevas estavam sobre a face do abismo",
+  "bruto": "i_ a_s t__ɾ_ˈɛ_v_ɐ_z e_s_t_ˌa_v_ɐ̃ʊ̃ s_ˈo_b__ɾ_i_ a f_ˈa_s_ɪ d_w ˌa_b_ˈi_z_m_ʊ",
+  "esperado": "iʲ as tɾˈɛvɐz estˌavɐ̃ʊ̃ sˈobɾiʲ a fˈasɪ dw ˌabˈizmʊ"
+ },
+ {
+  "voz": "pt-br",
+  "texto": "e o Espírito de Deus se movia sobre a face das águas",
+  "bruto": "i_ u ˌe_s_p_ˈi_ɾ_i_t_ʊ dʒ_ɪ d_ˈeʊ_s s_ɪ m_ˌo_v_ˈi__ɐ s_ˈo_b__ɾ_i_ a f_ˈa_s_ɪ d_a_z ˈa_ɡ_w_ɐ_s",
+  "esperado": "iʲ u ˌespˈiɾitʊ dʒɪ dˈeʊs sɪ mˌovˈiʲɐ sˈobɾiʲ a fˈasɪ daz ˈaɡwɐs"
+ },
+ {
+  "voz": "pt-br",
+  "texto": "e houve luz",
+  "bruto": "i_ ˈoʊ_v_ɪ l_ˈu_s",
+  "esperado": "iʲ ˈoʊvɪ lˈus"
+ },
+ {
+  "voz": "pt-br",
+  "texto": "E viu Deus que a luz era boa",
+  "bruto": "i v_ˈiʊ d_ˈeʊ_s k_ɪ_ a l_ˈu_z ˌɛ_ɾ_ɐ b_ˈo_ɐ",
+  "esperado": "i vˈiʊ dˈeʊs kɪʲ a lˈuz ˌɛɾɐ bˈoɐ"
+ },
+ {
+  "voz": "pt-br",
+  "texto": "E chamou Deus à luz Dia",
+  "bruto": "i ʃ_ɐ_m_ˈoʊ d_ˈeʊ_z ˌaː l_ˈu_z dʒ_ˈi__ɐ",
+  "esperado": "i ʃɐmˈoʊ dˈeʊz ˌaː lˈuz dʒˈiʲɐ"
+ },
+ {
+  "voz": "pt-br",
+  "texto": "e às trevas chamou Noite",
+  "bruto": "i_ aː_s t__ɾ_ˈɛ_v_ɐ_s ʃ_ɐ_m_ˈoʊ n_ˈoɪ_tʃ_ɪ",
+  "esperado": "iʲ aːs tɾˈɛvɐs ʃɐmˈoʊ nˈoɪtʃɪ"
+ },
+ {
+  "voz": "pt-br",
+  "texto": "e foi a tarde e a manhã o primeiro dia",
+  "bruto": "i f_oɪ_ a t_ˈa_ɾ__dʒ_i__ i_ a m_ɐ̃_ɲ_ˈɐ̃ ʊ p__ɾ_ˌi_m_ˈeɪ_ɾ_ʊ dʒ_ˈi__ɐ",
+  "esperado": "i foɪʲ a tˈaɾdʒi iʲ a mɐ̃ɲˈɐ̃ ʊ pɾˌimˈeɪɾʊ dʒˈiʲɐ"
+ },
+ {
+  "voz": "pt-br",
+  "texto": "Haja expansão no meio das águas",
+  "bruto": "ˈa_ʒ_ɐ ˌe_s_p_ɐ̃_n_s_ˈɐ̃ʊ̃ n_ʊ m_ˈeɪ__ʊ d_a_z ˈa_ɡ_w_ɐ_s",
+  "esperado": "ˈaʒɐ ˌespɐ̃nsˈɐ̃ʊ̃ nʊ mˈeɪʲʊ daz ˈaɡwɐs"
+ },
+ {
+  "voz": "pt-br",
+  "texto": "e separe as águas das águas",
+  "bruto": "i s_ˌe_p_ˈa_ɾ_i_ a_z ˈa_ɡ_w_ɐ_z d_a_z ˈa_ɡ_w_ɐ_s",
+  "esperado": "i sˌepˈaɾiʲ az ˈaɡwɐz daz ˈaɡwɐs"
+ },
+ {
+  "voz": "pt-br",
+  "texto": "e separou as águas que estavam debaixo da expansão",
+  "bruto": "i s_ˌe_p_a_ɾ_ˈo_w a_z ˈa_ɡ_w_ɐ_s k_ɪ_ e_s_t_ˌa_v_ɐ̃ʊ̃ d_ˌe_b_ˈaɪ_ʃ_ʊ d_a ˌe_s_p_ɐ̃_n_s_ˈɐ̃ʊ̃",
+  "esperado": "i sˌepaɾˈow az ˈaɡwɐs kɪʲ estˌavɐ̃ʊ̃ dˌebˈaɪʃʊ da ˌespɐ̃nsˈɐ̃ʊ̃"
+ },
+ {
+  "voz": "pt-br",
+  "texto": "e foi assim",
+  "bruto": "i f_oɪ_ a_s_ˈĩ_ŋ",
+  "esperado": "i foɪʲ asˈĩm"
+ },
+ {
+  "voz": "pt-br",
+  "texto": "Façamos ao ser humano à nossa imagem",
+  "bruto": "f_ˌa_s_ˈɐ̃_m_ʊ_z aʊ s_ˈe_ɾ ˌu_m_ˈɐ̃_n_w ˌaː n_ˌɔ_s_ɐ ˌi_m_ˈa_ʒ_eɪ_ŋ",
+  "esperado": "fˌasˈɐ̃mʊz aʊ sˈeɾ ˌumˈɐ̃nw ˌaː nˌɔsɐ ˌimˈaʒeɪm"
+ },
+ {
+  "voz": "pt-br",
+  "texto": "E criou Deus o ser humano à sua imagem",
+  "bruto": "i k__ɾ_i__ˈoʊ d_ˈeʊ_z ʊ s_ˈe_ɾ ˌu_m_ˈɐ̃_n_w ˌaː s_ˌu_ɐ ˌi_m_ˈa_ʒ_eɪ_ŋ",
+  "esperado": "i kɾiʲˈoʊ dˈeʊz ʊ sˈeɾ ˌumˈɐ̃nw ˌaː sˌuɐ ˌimˈaʒeɪm"
+ },
+ {
+  "voz": "pt-br",
+  "texto": "também a árvore da vida em meio do jardim",
+  "bruto": "t_ɐ̃_m_b_ˈeɪ_ŋ a ˈa_ɾ__v_o_ɾ_ɪ d_a v_ˈi_d_ɐ eɪ_n m_ˈeɪ__ʊ d_ʊ ʒ_a_ɾ__dʒ_ˈĩ_ŋ",
+  "esperado": "tɐ̃mbˈeɪŋ a ˈaɾvoɾɪ da vˈidɐ eɪn mˈeɪʲʊ dʊ ʒaɾdʒˈĩm"
+ },
+ {
+  "voz": "pt-br",
+  "texto": "E saía de Éden um rio para regar o jardim",
+  "bruto": "i s_ˌa_ˈi__ɐ dʒ_j ˈɛ_d_eɪ_ŋ ũ_n x_ˈi__ʊ p_ˌa_ɾ_ɐ x_e_ɡ_ˈa_ɾ ʊ ʒ_a_ɾ__dʒ_ˈĩ_ŋ",
+  "esperado": "i sˌaˈiʲɐ dʒj ˈɛdeɪŋ ũn xˈiʲʊ pˌaɾɐ xeɡˈaɾ ʊ ʒaɾdʒˈĩm"
+ },
+ {
+  "voz": "pt-br",
+  "texto": "Então o Senhor Deus tomou o homem",
+  "bruto": "ẽ_n_t_ˈɐ̃ʊ̃ ʊ s_e_ɲ_ˈo_ɾ d_ˈeʊ_s t_o_m_ˈo_w ʊ ˈo_m_eɪ_ŋ",
+  "esperado": "ẽntˈɐ̃ʊ̃ ʊ seɲˈoɾ dˈeʊs tomˈow ʊ ˈomeɪm"
+ },
+ {
+  "voz": "pt-br",
+  "texto": "e o pôs no jardim de Éden",
+  "bruto": "i_ ʊ p_ˈo_z n_ʊ ʒ_a_ɾ__dʒ_ˈĩ_n dʒ_j ˈɛ_d_eɪ_ŋ",
+  "esperado": "iʲ ʊ pˈoz nʊ ʒaɾdʒˈĩn dʒj ˈɛdeɪm"
+ },
+ {
+  "voz": "pt-br",
+  "texto": "E mandou o Senhor Deus ao homem",
+  "bruto": "i m_ɐ̃_n_d_ˈo_w ʊ s_e_ɲ_ˈo_ɾ d_ˈeʊ_z aʊ ˈo_m_eɪ_ŋ",
+  "esperado": "i mɐ̃ndˈow ʊ seɲˈoɾ dˈeʊz aʊ ˈomeɪm"
+ },
+ {
+  "voz": "pt-br",
+  "texto": "E da costela que o Senhor Deus tomou do homem",
+  "bruto": "i d_a k_ˌo_s_t_ˈɛ_l_ɐ k_ɪ_ ʊ s_e_ɲ_ˈo_ɾ d_ˈeʊ_s t_o_m_ˈoʊ d_w ˈo_m_eɪ_ŋ",
+  "esperado": "i da kˌostˈɛlɐ kɪʲ ʊ seɲˈoɾ dˈeʊs tomˈoʊ dw ˈomeɪm"
+ },
+ {
+  "voz": "pt-br",
+  "texto": "a ao homem",
+  "bruto": "a aʊ ˈo_m_eɪ_ŋ",
+  "esperado": "a aʊ ˈomeɪm"
+ },
+ {
+  "voz": "pt-br",
+  "texto": "Não comais de toda árvore do jardim",
+  "bruto": "n_ɐ̃ʊ̃ k_o_m_ˈaɪ_z dʒ_ɪ t_ˈo_d_ɐ ˈa_ɾ__v_o_ɾ_ɪ d_ʊ ʒ_a_ɾ__dʒ_ˈĩ_ŋ",
+  "esperado": "nɐ̃ʊ̃ komˈaɪz dʒɪ tˈodɐ ˈaɾvoɾɪ dʊ ʒaɾdʒˈĩm"
+ },
+ {
+  "voz": "pt-br",
+  "texto": "mas do fruto da árvore que está no meio do jardim",
+  "bruto": "m_a_z d_ʊ f__ɾ_ˈu_t_ʊ d_a ˈa_ɾ__v_o_ɾ_ɪ k_ɪ_ e_s_t_ˌa n_ʊ m_ˈeɪ__ʊ d_ʊ ʒ_a_ɾ__dʒ_ˈĩ_ŋ",
+  "esperado": "maz dʊ fɾˈutʊ da ˈaɾvoɾɪ kɪʲ estˌa nʊ mˈeɪʲʊ dʊ ʒaɾdʒˈĩm"
+ },
+ {
+  "voz": "pt-br",
+  "texto": "e a árvore do conhecimento do bem e do mal",
+  "bruto": "i_ a ˈa_ɾ__v_o_ɾ_ɪ d_ʊ k_ˌõ_ɲ_e_s_i_m_ˈẽ_n_t_ʊ d_ʊ b_ˈeɪ_ŋ__ i d_ʊ m_ˈaʊ",
+  "esperado": "iʲ a ˈaɾvoɾɪ dʊ kˌõɲesimˈẽntʊ dʊ bˈeɪm i dʊ mˈaʊ"
+ },
+ {
+  "voz": "pt-br",
+  "texto": "Mas da árvore do conhecimento do bem e do mal não comerás dela",
+  "bruto": "m_a_z d_a ˈa_ɾ__v_o_ɾ_ɪ d_ʊ k_ˌõ_ɲ_e_s_i_m_ˈẽ_n_t_ʊ d_ʊ b_ˈeɪ_ŋ__ i d_ʊ m_ˈaʊ n_ɐ̃ʊ̃ k_ˌo_m_e_ɾ_ˈa_z d_ˈɛ_l_ɐ",
+  "esperado": "maz da ˈaɾvoɾɪ dʊ kˌõɲesimˈẽntʊ dʊ bˈeɪm i dʊ mˈaʊ nɐ̃ʊ̃ kˌomeɾˈaz dˈɛlɐ"
+ },
+ {
+  "voz": "pt-br",
+  "texto": "sabendo o bem e o mal",
+  "bruto": "s_ˌa_b_ˈẽ_n_d_w ʊ b_ˈeɪ_ŋ__ i_ ʊ m_ˈaʊ",
+  "esperado": "sˌabˈẽndw ʊ bˈeɪm iʲ ʊ mˈaʊ"
+ },
+ {
+  "voz": "pt-br",
+  "texto": "e o homem e sua mulher esconderam",
+  "bruto": "i_ w ˈo_m_eɪ_ŋ__ i s_ˌu_ɐ m_u_ʎ_ˈɛ_ɾ ˌe_s_k_õ_n_d_ˈe_ɾ_ɐ̃ʊ̃",
+  "esperado": "iʲ w ˈomeɪm i sˌuɐ muʎˈɛɾ ˌeskõndˈeɾɐ̃ʊ̃"
+ },
+ {
+  "voz": "pt-br",
+  "texto": "E o Senhor Deus fez ao homem e à sua mulher túnicas de peles",
+  "bruto": "i_ ʊ s_e_ɲ_ˈo_ɾ d_ˈeʊ_s f_ˈe_z aʊ ˈo_m_eɪ_ŋ__ i_ ˌaː s_ˌu_ɐ m_u_ʎ_ˈɛ_ɾ t_ˈu_n_i_k_ɐ_z dʒ_ɪ p_ˈɛ_l_ɪ_s",
+  "esperado": "iʲ ʊ seɲˈoɾ dˈeʊs fˈez aʊ ˈomeɪm iʲ ˌaː sˌuɐ muʎˈɛɾ tˈunikɐz dʒɪ pˈɛlɪs"
+ },
+ {
+  "voz": "pt-br",
+  "texto": "Eis que o homem é como um de Nos sabendo o bem e o mal",
+  "bruto": "ˈeɪ_s k_ɪ_ w ˈo_m_eɪ_ŋ ɛ k_ˌo_m_w ũ_n dʒ_ɪ n_ʊ_s s_ˌa_b_ˈẽ_n_d_w ʊ b_ˈeɪ_ŋ__ i_ ʊ m_ˈaʊ",
+  "esperado": "ˈeɪs kɪʲ w ˈomeɪŋ ɛ kˌomw ũn dʒɪ nʊs sˌabˈẽndw ʊ bˈeɪm iʲ ʊ mˈaʊ"
+ },
+ {
+  "voz": "pt-br",
+  "texto": "mas não olhou com bons olhos a Caim e à sua oferta",
+  "bruto": "m_a_z n_ɐ̃ʊ̃ o_ʎ_ˈoʊ k_õ_m b_ˈõ_n_z ˈɔ_ʎ_ʊ_z a k_a_ˈĩ_ŋ__ i_ ˌaː s_ˌu_ɐ ˌo_f_ˈɛ_ɾ__t_ɐ",
+  "esperado": "maz nɐ̃ʊ̃ oʎˈoʊ kõm bˈõnz ˈɔʎʊz a kaˈĩm iʲ ˌaː sˌuɐ ˌofˈɛɾtɐ"
+ },
+ {
+  "voz": "pt-br",
+  "texto": "o qual será por sinal de aliança entre mim e a terra",
+  "bruto": "ʊ k_w_ˈaʊ s_e_ɾ_ˌa p_o_ɾ s_i_n_ˈaʊ dʒ_j ˌa_l_i__ˈɐ̃_n_s_ɐ ˈẽ_n_t__ɾ_ɪ m_ˈĩ_ŋ__ i_ a t_ˈɛ_x_ɐ",
+  "esperado": "ʊ kwˈaʊ seɾˌa poɾ sinˈaʊ dʒj ˌaliʲˈɐ̃nsɐ ˈẽntɾɪ mˈĩm iʲ a tˈɛxɐ"
+ },
+ {
+  "voz": "pt-br",
+  "texto": "que há entre mim e vós e toda alma vivente de toda carne",
+  "bruto": "k_ɪ_ a ˈẽ_n_t__ɾ_ɪ m_ˈĩ_ŋ__ i v_ˈɔ_z i t_ˈo_d_ɐ ˈaʊ_m_ɐ v_ˌi_v_ˈẽ_n_tʃ_ɪ dʒ_ɪ t_ˈo_d_ɐ k_ˈa_ɾ__n_ɪ",
+  "esperado": "kɪʲ a ˈẽntɾɪ mˈĩm i vˈɔz i tˈodɐ ˈaʊmɐ vˌivˈẽntʃɪ dʒɪ tˈodɐ kˈaɾnɪ"
+ },
+ {
+  "voz": "pt-br",
+  "texto": "Então Sem e Jafé tomaram a roupa",
+  "bruto": "ẽ_n_t_ˈɐ̃ʊ̃ s_eɪ_ŋ__ i ʒ_a_f_ˈɛ t_ˌo_m_ˈa_ɾ_ɐ̃ʊ̃ a x_ˈoʊ_p_ɐ",
+  "esperado": "ẽntˈɐ̃ʊ̃ seɪm i ʒafˈɛ tˌomˈaɾɐ̃ʊ̃ a xˈoʊpɐ"
+ },
+ {
+  "voz": "pt-br",
+  "texto": "e os anjos de Deus subirem e descerem sobre o Filho do homem",
+  "bruto": "i_ ʊ_z ˈɐ̃_n_ʒ_ʊ_z dʒ_ɪ d_ˈeʊ_s s_ˌu_b_ˈi_ɾ_eɪ_ŋ__ i d_ˌe_s_ˈe_ɾ_eɪ_n s_ˈo_b__ɾ_i_ ʊ f_ˈi_ʎ_ʊ d_w ˈo_m_eɪ_ŋ",
+  "esperado": "iʲ ʊz ˈɐ̃nʒʊz dʒɪ dˈeʊs sˌubˈiɾeɪm i dˌesˈeɾeɪn sˈobɾiʲ ʊ fˈiʎʊ dw ˈomeɪm"
+ },
+ {
+  "voz": "pt-br",
+  "texto": "não haviam feito bem ou mal",
+  "bruto": "n_ɐ̃ʊ̃ ˌa_v_ˈi__ɐ̃ʊ̃ f_ˈeɪ_t_ʊ b_ˈeɪ_ŋ__ oʊ m_ˈaʊ",
+  "esperado": "nɐ̃ʊ̃ ˌavˈiʲɐ̃ʊ̃ fˈeɪtʊ bˈeɪm oʊ mˈaʊ"
+ },
+ {
+  "voz": "pt-br",
+  "texto": "e eis que era bom em grande maneira",
+  "bruto": "i_ ˈeɪ_s k_ɪ_ ˌɛ_ɾ_ɐ b_ˈõ_w eɪ_ŋ ɡ__ɾ_ˈɐ̃_n_dʒ_ɪ m_ˌɐ_n_ˈeɪ_ɾ_ɐ",
+  "esperado": "iʲ ˈeɪs kɪʲ ˌɛɾɐ bˈõŋ eɪŋ ɡɾˈɐ̃ndʒɪ mˌɐnˈeɪɾɐ"
+ },
+ {
+  "voz": "pt-br",
+  "texto": "O nome de um era Pisom",
+  "bruto": "ʊ n_ˈo_m_ɪ dʒ_j ũ_w ˌɛ_ɾ_ɐ p_i_z_ˈõ_m",
+  "esperado": "ʊ nˈomɪ dʒj ũŋ ˌɛɾɐ pizˈõm"
+ },
+ {
+  "voz": "pt-br",
+  "texto": "e deu também ao seu marido com ela",
+  "bruto": "i d_ˈeʊ t_ɐ̃_m_b_ˈeɪ_ŋ aʊ s_eʊ m_ˌa_ɾ_ˈi_d_ʊ k_õ_w ˈɛ_l_ɐ",
+  "esperado": "i dˈeʊ tɐ̃mbˈeɪŋ aʊ seʊ mˌaɾˈidʊ kõŋ ˈɛlɐ"
+ },
+ {
+  "voz": "pt-br",
+  "texto": "Obtive um homem pelo Senhor",
+  "bruto": "ˌo_b_tʃ_ˈi_v_j ũ_w ˈo_m_eɪ_m p_ˌe_l_ʊ s_e_ɲ_ˈo_ɾ",
+  "esperado": "ˌobtʃˈivj ũŋ ˈomeɪm pˌelʊ seɲˈoɾ"
+ },
+ {
+  "voz": "pt-br",
+  "texto": "E olhou o Senhor com agrado a Abel e à sua oferta",
+  "bruto": "i_ o_ʎ_ˈo_w ʊ s_e_ɲ_ˈo_ɾ k_õ_w ˌa_ɡ__ɾ_ˈa_d_w a a_b_ˈɛ_w__ i_ ˌaː s_ˌu_ɐ ˌo_f_ˈɛ_ɾ__t_ɐ",
+  "esperado": "iʲ oʎˈow ʊ seɲˈoɾ kõŋ ˌaɡɾˈadw a abˈɛw iʲ ˌaː sˌuɐ ˌofˈɛɾtɐ"
+ },
+ {
+  "voz": "pt-br",
+  "texto": "Que matei um homem por ter me ferido",
+  "bruto": "k_ɪ m_a_t_ˈeɪ_ ũ_w ˈo_m_eɪ_m p_o_ɾ t_ˈe_ɾ m_ɪ f_ˌe_ɾ_ˈi_d_ʊ",
+  "esperado": "kɪ matˈeɪʲ ũŋ ˈomeɪm poɾ tˈeɾ mɪ fˌeɾˈidʊ"
+ },
+ {
+  "voz": "pt-br",
+  "texto": "Não brigará meu espírito com o ser humano para sempre",
+  "bruto": "n_ɐ̃ʊ̃ b__ɾ_ˌi_ɡ_a_ɾ_ˈa m_e_w ˌe_s_p_ˈi_ɾ_i_t_ʊ k_õ_w ʊ s_ˈe_ɾ ˌu_m_ˈɐ̃_n_ʊ p_ˌa_ɾ_ɐ s_ˈẽ_m_p__ɾ_ɪ",
+  "esperado": "nɐ̃ʊ̃ bɾˌiɡaɾˈa mew ˌespˈiɾitʊ kõŋ ʊ sˈeɾ ˌumˈɐ̃nʊ pˌaɾɐ sˈẽmpɾɪ"
+ },
+ {
+  "voz": "pt-br",
+  "texto": "e eis que eu os destruirei com a terra",
+  "bruto": "i_ ˈeɪ_s k_ɪ_ ˈe_w ʊ_z d_ˌe_s_t__ɾ_u_i_ɾ_ˈeɪ k_õ_w a t_ˈɛ_x_ɐ",
+  "esperado": "iʲ ˈeɪs kɪʲ ˈew ʊz dˌestɾuiɾˈeɪ kõŋ a tˈɛxɐ"
+ },
+ {
+  "voz": "pt-br",
+  "texto": "e as mulheres de seus filhos com ele à arca",
+  "bruto": "i_ a_z m_ˌu_ʎ_ˈɛ_ɾ_ɪ_z dʒ_ɪ s_eʊ_s f_ˈi_ʎ_ʊ_s k_õ_w ˈe_l_ɪ_ ˌaː ˈa_ɾ__k_ɐ",
+  "esperado": "iʲ az mˌuʎˈɛɾɪz dʒɪ seʊs fˈiʎʊs kõŋ ˈelɪʲ ˌaː ˈaɾkɐ"
+ },
+ {
+  "voz": "pt-br",
+  "texto": "e as três mulheres de seus filhos com ele na arca",
+  "bruto": "i_ a_s t__ɾ_ˈe_z m_ˌu_ʎ_ˈɛ_ɾ_ɪ_z dʒ_ɪ s_eʊ_s f_ˈi_ʎ_ʊ_s k_õ_w ˈe_l_ɪ n_a ˈa_ɾ__k_ɐ",
+  "esperado": "iʲ as tɾˈez mˌuʎˈɛɾɪz dʒɪ seʊs fˈiʎʊs kõŋ ˈelɪ na ˈaɾkɐ"
+ },
+ {
+  "voz": "pt-br",
+  "texto": "e os que com ele estavam na arca",
+  "bruto": "i_ ʊ_s k_ɪ k_õ_w ˈe_l_ɪ_ e_s_t_ˌa_v_ɐ̃ʊ̃ n_a ˈa_ɾ__k_ɐ",
+  "esperado": "iʲ ʊs kɪ kõŋ ˈelɪʲ estˌavɐ̃ʊ̃ na ˈaɾkɐ"
+ },
+ {
+  "voz": "pt-br",
+  "texto": "selvagens e domésticos que estavam com ele na arca",
+  "bruto": "s_ˌɛʊ_v_ˈa_ʒ_eɪ_n_z i d_ˌo_m_ˈɛ_s_tʃ_i_k_ʊ_s k_ɪ_ e_s_t_ˌa_v_ɐ̃ʊ̃ k_õ_w ˈe_l_ɪ n_a ˈa_ɾ__k_ɐ",
+  "esperado": "sˌɛʊvˈaʒeɪnz i dˌomˈɛstʃikʊs kɪʲ estˌavɐ̃ʊ̃ kõŋ ˈelɪ na ˈaɾkɐ"
+ },
+ {
+  "voz": "pt-br",
+  "texto": "E disse Deus",
+  "bruto": "i dʒ_ˈi_s_ɪ d_ˈeʊ_s",
+  "esperado": "i dʒˈisɪ dˈeʊs"
+ },
+ {
+  "voz": "pt-br",
+  "texto": "Haja luz",
+  "bruto": "ˈa_ʒ_ɐ l_ˈu_s",
+  "esperado": "ˈaʒɐ lˈus"
+ },
+ {
+  "voz": "pt-br",
+  "texto": "e separou Deus a luz das trevas",
+  "bruto": "i s_ˌe_p_a_ɾ_ˈoʊ d_ˈeʊ_z a l_ˈu_z d_a_s t__ɾ_ˈɛ_v_ɐ_s",
+  "esperado": "i sˌepaɾˈoʊ dˈeʊz a lˈuz das tɾˈɛvɐs"
+ },
+ {
+  "voz": "pt-br",
+  "texto": "E fez Deus a expansão",
+  "bruto": "i f_ˈe_z d_ˈeʊ_z a ˌe_s_p_ɐ̃_n_s_ˈɐ̃ʊ̃",
+  "esperado": "i fˈez dˈeʊz a ˌespɐ̃nsˈɐ̃ʊ̃"
+ },
+ {
+  "voz": "pt-br",
+  "texto": "E chamou Deus à expansão Céus",
+  "bruto": "i ʃ_ɐ_m_ˈoʊ d_ˈeʊ_z ˌaː ˌe_s_p_ɐ̃_n_s_ˈɐ̃ʊ̃ s_ˈɛʊ_s",
+  "esperado": "i ʃɐmˈoʊ dˈeʊz ˌaː ˌespɐ̃nsˈɐ̃ʊ̃ sˈɛʊs"
+ },
+ {
+  "voz": "pt-br",
+  "texto": "e descubra",
+  "bruto": "i d_ˌe_s_k_ˈu_b__ɾ_ɐ",
+  "esperado": "i dˌeskˈubɾɐ"
+ },
+ {
+  "voz": "pt-br",
+  "texto": "se a porção seca",
+  "bruto": "s_j a p_o_ɾ__s_ˈɐ̃ʊ̃ s_ˈɛ_k_ɐ",
+  "esperado": "sj a poɾsˈɐ̃ʊ̃ sˈɛkɐ"
+ },
+ {
+  "voz": "pt-br",
+  "texto": "E chamou Deus à porção seca Terra",
+  "bruto": "i ʃ_ɐ_m_ˈoʊ d_ˈeʊ_z ˌaː p_o_ɾ__s_ˈɐ̃ʊ̃ s_ˈɛ_k_ɐ t_ˈɛ_x_ɐ",
+  "esperado": "i ʃɐmˈoʊ dˈeʊz ˌaː poɾsˈɐ̃ʊ̃ sˈɛkɐ tˈɛxɐ"
+ },
+ {
+  "voz": "pt-br",
+  "texto": "Produza a terra erva verde",
+  "bruto": "p__ɾ_ˌo_d_ˈu_z_ɐ a t_ˈɛ_x_ɐ ˈɛ_ɾ__v_ɐ v_ˈe_ɾ__dʒ_ɪ",
+  "esperado": "pɾˌodˈuzɐ a tˈɛxɐ ˈɛɾvɐ vˈeɾdʒɪ"
+ },
+ {
+  "voz": "pt-br",
+  "texto": "erva que dê semente",
+  "bruto": "ˈɛ_ɾ__v_ɐ k_ɪ d_ˈe s_ˌe_m_ˈẽ_n_tʃ_ɪ",
+  "esperado": "ˈɛɾvɐ kɪ dˈe sˌemˈẽntʃɪ"
+ },
+ {
+  "voz": "pt-br",
+  "texto": "árvore de fruto que dê fruto segundo a sua espécie",
+  "bruto": "ˈa_ɾ__v_o_ɾ_ɪ dʒ_ɪ f__ɾ_ˈu_t_ʊ k_ɪ d_ˈe f__ɾ_ˈu_t_ʊ s_ˌe_ɡ_ˈũ_n_d_w a s_ˌu_ɐ ˌe_s_p_ˈɛ_s_j_ɪ",
+  "esperado": "ˈaɾvoɾɪ dʒɪ fɾˈutʊ kɪ dˈe fɾˈutʊ sˌeɡˈũndw a sˌuɐ ˌespˈɛsjɪ"
+ },
+ {
+  "voz": "pt-br",
+  "texto": "que sua semente esteja nela",
+  "bruto": "k_ɪ s_ˌu_ɐ s_ˌe_m_ˈẽ_n_tʃ_j ˌe_s_t_ˈe_ʒ_ɐ n_ˈɛ_l_ɐ",
+  "esperado": "kɪ sˌuɐ sˌemˈẽntʃj ˌestˈeʒɐ nˈɛlɐ"
+ },
+ {
+  "voz": "en-us",
+  "texto": "God created the heavens and the earth",
+  "bruto": "ɡ_ˈɑː_d k_ɹ_iː__ˈeɪ_ɾ_ᵻ_d ð_ə h_ˈɛ_v_ə_n_z__ æ_n_d ð_ɪ_ ˈɜː_θ",
+  "esperado": "ɡˈɑːd kɹiːʲˈeɪɾᵻd ðə hˈɛvənz ænd ðɪʲ ˈɜːθ"
+ },
+ {
+  "voz": "en-us",
+  "texto": "The earth was formless and empty",
+  "bruto": "ð_ɪ_ ˈɜː_θ w_ʌ_z f_ˈɔːɹ_m_l_ə_s__ æ_n_d ˈɛ_m_p_t_i",
+  "esperado": "ðɪʲ ˈɜːθ wʌz fˈɔːɹmləs ænd ˈɛmpti"
+ },
+ {
+  "voz": "en-us",
+  "texto": "Let there be an expanse in the middle of the waters",
+  "bruto": "l_ˈɛ_t ð_ɛɹ_b_ˈiː_ ɐ_n ɛ_k_s_p_ˈæ_n_s ɪ_n_ð_ə m_ˈɪ_d_əl ʌ_v_ð_ə w_ˈɔː_ɾ_ɚ_z",
+  "esperado": "lˈɛt ðɛɹbˈiːʲ ɐn ɛkspˈæns ɪnðə mˈɪdəl ʌvðə wˈɔːɾɚz"
+ },
+ {
+  "voz": "en-us",
+  "texto": "God made the expanse",
+  "bruto": "ɡ_ˈɑː_d m_ˌeɪ_d ð_ɪ_ ɛ_k_s_p_ˈæ_n_s",
+  "esperado": "ɡˈɑːd mˌeɪd ðɪʲ ɛkspˈæns"
+ },
+ {
+  "voz": "en-us",
+  "texto": "God called the expanse",
+  "bruto": "ɡ_ˈɑː_d k_ˈɔː_l_d ð_ɪ_ ɛ_k_s_p_ˈæ_n_s",
+  "esperado": "ɡˈɑːd kˈɔːld ðɪʲ ɛkspˈæns"
+ },
+ {
+  "voz": "en-us",
+  "texto": "Let the earth yield grass",
+  "bruto": "l_ˈɛ_t ð_ɪ_ ˈɜː_θ j_ˈiː_l_d ɡ_ɹ_ˈæ_s",
+  "esperado": "lˈɛt ðɪʲ ˈɜːθ jˈiːld ɡɹˈæs"
+ },
+ {
+  "voz": "en-us",
+  "texto": "on the earth",
+  "bruto": "ɔ_n_ð_ɪ_ ˈɜː_θ",
+  "esperado": "ɔnðɪʲ ˈɜːθ"
+ },
+ {
+  "voz": "en-us",
+  "texto": "The earth yielded grass",
+  "bruto": "ð_ɪ_ ˈɜː_θ j_ˈiː_l_d_ᵻ_d ɡ_ɹ_ˈæ_s",
+  "esperado": "ðɪʲ ˈɜːθ jˈiːldᵻd ɡɹˈæs"
+ },
+ {
+  "voz": "en-us",
+  "texto": "He also made the stars",
+  "bruto": "h_iː_ ˈɔː_l_s_oʊ m_ˌeɪ_d ð_ə s_t_ˈɑːɹ_z",
+  "esperado": "hiːʲ ˈɔːlsoʊ mˌeɪd ðə stˈɑːɹz"
+ },
+ {
+  "voz": "en-us",
+  "texto": "God set them in the expanse of the sky to give light to the earth",
+  "bruto": "ɡ_ˈɑː_d s_ˈɛ_t ð_ˌɛ_m ɪ_n_ð_ɪ_ ɛ_k_s_p_ˈæ_n_s ʌ_v_ð_ə s_k_ˈaɪ t_ə ɡ_ˈɪ_v l_ˈaɪ_t t_ə ð_ɪ_ ˈɜː_θ",
+  "esperado": "ɡˈɑːd sˈɛt ðˌɛm ɪnðɪʲ ɛkspˈæns ʌvðə skˈaɪ tə ɡˈɪv lˈaɪt tə ðɪʲ ˈɜːθ"
+ },
+ {
+  "voz": "en-us",
+  "texto": "In the beginning",
+  "bruto": "ɪ_n_ð_ə b_ɪ_ɡ_ˈɪ_n_ɪ_ŋ",
+  "esperado": "ɪnðə bɪɡˈɪnɪŋ"
+ },
+ {
+  "voz": "en-us",
+  "texto": "Yahweh respected Abel and his offering",
+  "bruto": "j_ˈɑː_w_eɪ ɹ_ᵻ_s_p_ˈɛ_k_t_ᵻ_d ˈeɪ_b_əl__ æ_n_d h_ɪ_z ˈɔ_f_ɚ_ɹ_ɪ_ŋ",
+  "esperado": "jˈɑːweɪ ɹᵻspˈɛktᵻd ˈeɪbəl ænd hɪz ˈɔfɚɹɪŋ"
+ },
+ {
+  "voz": "en-us",
+  "texto": "t respect Cain and his offering",
+  "bruto": "t_ˈiː ɹ_ᵻ_s_p_ˈɛ_k_t k_ˈeɪ_n__ æ_n_d h_ɪ_z ˈɔ_f_ɚ_ɹ_ɪ_ŋ",
+  "esperado": "tˈiː ɹᵻspˈɛkt kˈeɪn ænd hɪz ˈɔfɚɹɪŋ"
+ },
+ {
+  "voz": "en-us",
+  "texto": "every creeping thing",
+  "bruto": "ˈɛ_v_ɹ_i k_ɹ_ˈiː_p_ɪ_ŋ θ_ˈɪ_ŋ",
+  "esperado": "ˈɛvɹi kɹˈiːpɪŋ θˈɪŋ"
+ },
+ {
+  "voz": "en-us",
+  "texto": "I will never again strike every living thing",
+  "bruto": "aɪ w_ɪ_l n_ˈɛ_v_ɚ_ɹ ɐ_ɡ_ˈɛ_n s_t_ɹ_ˈaɪ_k ˈɛ_v_ɹ_i l_ˈɪ_v_ɪ_ŋ θ_ˈɪ_ŋ",
+  "esperado": "aɪ wɪl nˈɛvɚɹ ɐɡˈɛn stɹˈaɪk ˈɛvɹi lˈɪvɪŋ θˈɪŋ"
+ },
+ {
+  "voz": "en-us",
+  "texto": "You will be a blessing",
+  "bruto": "j_uː w_ɪ_l b_iː_ ɐ b_l_ˈɛ_s_ɪ_ŋ",
+  "esperado": "juː wɪl biːʲ ɐ blˈɛsɪŋ"
+ },
+ {
+  "voz": "en-us",
+  "texto": "I will give this land to your offspring",
+  "bruto": "aɪ w_ɪ_l ɡ_ˈɪ_v ð_ɪ_s l_ˈæ_n_d t_ə j_ʊ_ɹ ˈɔ_f_s_p_ɹ_ɪ_ŋ",
+  "esperado": "aɪ wɪl ɡˈɪv ðɪs lˈænd tə jʊɹ ˈɔfspɹɪŋ"
+ },
+ {
+  "voz": "en-us",
+  "texto": "and the peoples plot a vain thing",
+  "bruto": "æ_n_d ð_ə p_ˈiː_p_əl_z p_l_ˈɑː_t ɐ v_ˈeɪ_n θ_ˈɪ_ŋ",
+  "esperado": "ænd ðə pˈiːpəlz plˈɑːt ɐ vˈeɪn θˈɪŋ"
+ },
+ {
+  "voz": "en-us",
+  "texto": "and rejoice with trembling",
+  "bruto": "æ_n_d ɹ_ᵻ_dʒ_ˈɔɪ_s w_ɪ_ð t_ɹ_ˈɛ_m_b_l_ɪ_ŋ",
+  "esperado": "ænd ɹᵻdʒˈɔɪs wɪð tɹˈɛmblɪŋ"
+ },
+ {
+  "voz": "en-us",
+  "texto": "They flatter with their tongue",
+  "bruto": "ð_eɪ f_l_ˈæ_ɾ_ɚ w_ɪ_ð ð_ɛɹ t_ˈʌ_ŋ",
+  "esperado": "ðeɪ flˈæɾɚ wɪð ðɛɹ tˈʌŋ"
+ },
+ {
+  "voz": "en-us",
+  "texto": "There was evening and there was morning",
+  "bruto": "ð_ɛɹ_w_ˌʌ_z ˈiː_v_n_ɪ_ŋ__ æ_n_d ð_ɛɹ_w_ˌʌ_z m_ˈɔːɹ_n_ɪ_ŋ",
+  "esperado": "ðɛɹwˌʌz ˈiːvnɪŋ ænd ðɛɹwˌʌz mˈɔːɹnɪŋ"
+ },
+ {
+  "voz": "en-us",
+  "texto": "and between your offspring and her offspring",
+  "bruto": "æ_n_d b_ᵻ_t_w_ˌiː_n j_ʊ_ɹ ˈɔ_f_s_p_ɹ_ɪ_ŋ__ æ_n_d h_ɜː_ɹ ˈɔ_f_s_p_ɹ_ɪ_ŋ",
+  "esperado": "ænd bᵻtwˌiːn jʊɹ ˈɔfspɹɪŋ ænd hɜːɹ ˈɔfspɹɪŋ"
+ },
+ {
+  "voz": "en-us",
+  "texto": "my King and my God",
+  "bruto": "m_aɪ k_ˈɪ_ŋ__ æ_n_d m_aɪ ɡ_ˈɑː_d",
+  "esperado": "maɪ kˈɪŋ ænd maɪ ɡˈɑːd"
+ },
+ {
+  "voz": "en-us",
+  "texto": "and the angels of God ascending and descending on the Son of Man",
+  "bruto": "æ_n_d ð_ɪ_ ˈeɪ_n_dʒ_əl_z ʌ_v ɡ_ˈɑː_d ɐ_s_ˈɛ_n_d_ɪ_ŋ__ æ_n_d d_ᵻ_s_ˈɛ_n_d_ɪ_ŋ ɔ_n_ð_ə s_ˈʌ_n ʌ_v m_ˈæ_n",
+  "esperado": "ænd ðɪʲ ˈeɪndʒəlz ʌv ɡˈɑːd ɐsˈɛndɪŋ ænd dᵻsˈɛndɪŋ ɔnðə sˈʌn ʌv mˈæn"
+ },
+ {
+  "voz": "en-us",
+  "texto": "He was the burning and shining lamp",
+  "bruto": "h_iː w_ʌ_z_ð_ə b_ˈɜː_n_ɪ_ŋ__ æ_n_d ʃ_ˈaɪ_n_ɪ_ŋ l_ˈæ_m_p",
+  "esperado": "hiː wʌzðə bˈɜːnɪŋ ænd ʃˈaɪnɪŋ lˈæmp"
+ },
+ {
+  "voz": "en-us",
+  "texto": "For Jesus knew from the beginning who they were who didn",
+  "bruto": "f_ɔːɹ dʒ_ˈiː_z_ə_s n_ˈuː f_ɹ_ʌ_m_ð_ə b_ɪ_ɡ_ˈɪ_n_ɪ_ŋ__ h_ˌuː ð_eɪ w_ɜː__ h_ˌuː d_ˈɪ_d_ə_n",
+  "esperado": "fɔːɹ dʒˈiːzəs nˈuː fɹʌmðə bɪɡˈɪnɪŋ hˌuː ðeɪ wɜː hˌuː dˈɪdən"
+ },
+ {
+  "voz": "en-us",
+  "texto": "and the Jews weeping who came with her",
+  "bruto": "æ_n_d ð_ə dʒ_ˈuː_z w_ˈiː_p_ɪ_ŋ__ h_ˌuː k_ˈeɪ_m w_ɪ_ð h_ɜː",
+  "esperado": "ænd ðə dʒˈuːz wˈiːpɪŋ hˌuː kˈeɪm wɪð hɜː"
+ },
+ {
+  "voz": "en-us",
+  "texto": "and their thoughts among themselves accusing or else excusing them",
+  "bruto": "æ_n_d ð_ɛɹ θ_ˈɔː_t_s ɐ_m_ˌʌ_ŋ ð_ɛ_m_s_ˈɛ_l_v_z ɐ_k_j_ˈuː_z_ɪ_ŋ__ ɔː_ɹ ˈɛ_l_s ɛ_k_s_k_j_ˈuː_s_ɪ_ŋ ð_ˌɛ_m",
+  "esperado": "ænd ðɛɹ θˈɔːts ɐmˌʌŋ ðɛmsˈɛlvz ɐkjˈuːzɪŋ ɔːɹ ˈɛls ɛkskjˈuːsɪŋ ðˌɛm"
+ },
+ {
+  "voz": "en-us",
+  "texto": "whose mouth is full of cursing and bitterness",
+  "bruto": "h_ˌuː_z m_ˈaʊ_θ ɪ_z f_ˈʊ_l ʌ_v k_ˈɜː_s_ɪ_ŋ__ æ_n_d b_ˈɪ_t_ɚ_n_ə_s",
+  "esperado": "hˌuːz mˈaʊθ ɪz fˈʊl ʌv kˈɜːsɪŋ ænd bˈɪtɚnəs"
+ },
+ {
+  "voz": "en-us",
+  "texto": "Darkness was on the surface of the deep and God",
+  "bruto": "d_ˈɑːɹ_k_n_ə_s w_ʌ_z ɔ_n_ð_ə s_ˈɜː_f_ɪ_s ʌ_v_ð_ə d_ˈiː_p__ æ_n_d ɡ_ˈɑː_d",
+  "esperado": "dˈɑːɹknəs wʌz ɔnðə sˈɜːfɪs ʌvðə dˈiːp ænd ɡˈɑːd"
+ },
+ {
+  "voz": "en-us",
+  "texto": "s Spirit was hovering over the surface of the waters",
+  "bruto": "ˈɛ_s s_p_ˈɪ_ɹ_ɪ_t w_ʌ_z h_ˈʌ_v_ɚ_ɹ_ɪ_ŋ ˌoʊ_v_ɚ ð_ə s_ˈɜː_f_ɪ_s ʌ_v_ð_ə w_ˈɔː_ɾ_ɚ_z",
+  "esperado": "ˈɛs spˈɪɹɪt wʌz hˈʌvɚɹɪŋ ˌoʊvɚ ðə sˈɜːfɪs ʌvðə wˈɔːɾɚz"
+ },
+ {
+  "voz": "en-us",
+  "texto": "God said",
+  "bruto": "ɡ_ˈɑː_d s_ˈɛ_d",
+  "esperado": "ɡˈɑːd sˈɛd"
+ },
+ {
+  "voz": "en-us",
+  "texto": "Let there be light",
+  "bruto": "l_ˈɛ_t ð_ɛɹ_b_ˈiː l_ˈaɪ_t",
+  "esperado": "lˈɛt ðɛɹbˈiː lˈaɪt"
+ },
+ {
+  "voz": "en-us",
+  "texto": "and there was light",
+  "bruto": "æ_n_d ð_ɛɹ_w_ˌʌ_z l_ˈaɪ_t",
+  "esperado": "ænd ðɛɹwˌʌz lˈaɪt"
+ },
+ {
+  "voz": "en-us",
+  "texto": "God saw the light",
+  "bruto": "ɡ_ˈɑː_d s_ˈɔː ð_ə l_ˈaɪ_t",
+  "esperado": "ɡˈɑːd sˈɔː ðə lˈaɪt"
+ },
+ {
+  "voz": "en-us",
+  "texto": "and saw that it was good",
+  "bruto": "æ_n_d s_ˈɔː ð_ˌɐ_ɾ_ɪ_t w_ʌ_z ɡ_ˈʊ_d",
+  "esperado": "ænd sˈɔː ðˌɐɾɪt wʌz ɡˈʊd"
+ },
+ {
+  "voz": "en-us",
+  "texto": "God divided the light from the darkness",
+  "bruto": "ɡ_ˈɑː_d d_ᵻ_v_ˈaɪ_d_ᵻ_d ð_ə l_ˈaɪ_t f_ɹ_ʌ_m_ð_ə d_ˈɑːɹ_k_n_ə_s",
+  "esperado": "ɡˈɑːd dᵻvˈaɪdᵻd ðə lˈaɪt fɹʌmðə dˈɑːɹknəs"
+ },
+ {
+  "voz": "en-us",
+  "texto": "God called the light",
+  "bruto": "ɡ_ˈɑː_d k_ˈɔː_l_d ð_ə l_ˈaɪ_t",
+  "esperado": "ɡˈɑːd kˈɔːld ðə lˈaɪt"
+ },
+ {
+  "voz": "en-us",
+  "texto": "and the darkness he called",
+  "bruto": "æ_n_d ð_ə d_ˈɑːɹ_k_n_ə_s h_iː k_ˈɔː_l_d",
+  "esperado": "ænd ðə dˈɑːɹknəs hiː kˈɔːld"
+ }
+]
