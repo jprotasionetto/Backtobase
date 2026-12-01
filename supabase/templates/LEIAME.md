@@ -7,6 +7,7 @@ arquivo no modelo de mesmo nome e use o assunto abaixo.
 | ---------------- | --------------------- | -------------------------------------------------- |
 | Magic Link       | `magic-link.html`     | `{{ .Token }} é o seu código do Back to Base`      |
 | Confirm signup   | `confirm-signup.html` | `{{ .Token }} é o seu código para criar sua conta` |
+| Reset Password   | `reset-password.html` | `Crie uma senha nova no Back to Base`              |
 
 O que importa em cada modelo:
 
@@ -21,3 +22,8 @@ O que importa em cada modelo:
 
 O Supabase manda "Confirm signup" na primeira vez de um e-mail (quando "Confirm email" está ligado)
 e "Magic Link" nas seguintes. Por isso os dois precisam ter o código.
+
+"Reset Password" é o e-mail de "Esqueci a senha". O link dele usa
+`{{ .SiteURL }}/auth/callback?token_hash={{ .TokenHash }}&type=recovery&voltar=%2Fconta%2Fsenha`:
+abre em qualquer navegador e leva direto à tela de criar a senha nova (`/conta/senha`). Com o
+modelo padrão do Supabase o link caía no app sem lugar para trocar a senha.

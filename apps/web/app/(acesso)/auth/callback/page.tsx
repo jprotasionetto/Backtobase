@@ -11,6 +11,7 @@ import { EXIGIR_CADASTRO } from '@/lib/config';
 import { useIdioma } from '@/lib/i18n';
 import { useLeitor } from '@/lib/leitor';
 import { destinoDepoisDeEntrar, retornoSeguro } from '@/lib/porta';
+import { CHAVE_RECUPERACAO, marcarNaAba } from '@/lib/senha';
 import { supabase } from '@/lib/supabase';
 
 const TIPOS = ['email', 'signup', 'magiclink', 'recovery', 'invite', 'email_change'] as const;
@@ -51,6 +52,16 @@ function Retorno() {
   const tipo = tipoDoLink(params.get('type'));
   const temCode = Boolean(params.get('code'));
   const [fase, setFase] = useState<Fase>({ nome: 'entrando' });
+  // "Esqueci a senha": o link traz type=recovery (token_hash) ou a volta para /conta/senha (PKCE).
+  const [recuperacao, setRecuperacao] = useState(
+    tipo === 'recovery' || voltar.startsWith('/conta/senha'),
+  );
+  useEffect(() => {
+    const { data } = supabase().auth.onAuthStateChange((evento) => {
+      if (evento === 'PASSWORD_RECOVERY') setRecuperacao(true);
+    });
+    return () => data.subscription.unsubscribe();
+  }, []);
   const comecou = useRef(false);
 
   const idConta = sessao?.user.id;
@@ -58,6 +69,12 @@ function Retorno() {
   useEffect(() => {
     if (!pronto || !idConta || !perfilDaConta) return;
     limparPedido();
+    if (recuperacao) {
+      // Vai criar a senha nova antes de qualquer outra tela (mesmo sem cadastro concluído).
+      marcarNaAba(CHAVE_RECUPERACAO, true);
+      router.replace('/conta/senha');
+      return;
+    }
     router.replace(
       destinoDepoisDeEntrar(
         {
@@ -68,7 +85,7 @@ function Retorno() {
         voltar,
       ),
     );
-  }, [pronto, idConta, perfilDaConta, router, voltar]);
+  }, [pronto, idConta, perfilDaConta, router, voltar, recuperacao]);
 
   const entrarComLink = useCallback(async () => {
     if (!tokenHash) return;
