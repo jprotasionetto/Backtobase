@@ -21,11 +21,14 @@ export default function LayoutPastorPublico({ children }: { children: React.Reac
         <nav aria-label="Atalhos" className="flex items-center gap-1 text-[0.875rem]">
           <Link
             href="/explorar"
-            className="min-h-11 content-center px-3 text-ink-suave hover:text-ink"
+            className="hidden min-h-11 content-center px-3 text-ink-suave hover:text-ink sm:block"
           >
             Explorar
           </Link>
-          <Link href="/hoje" className="min-h-11 content-center px-3 font-semibold text-ink">
+          <Link
+            href="/hoje"
+            className="min-h-11 content-center whitespace-nowrap px-3 font-semibold text-ink"
+          >
             Abrir o app
           </Link>
         </nav>

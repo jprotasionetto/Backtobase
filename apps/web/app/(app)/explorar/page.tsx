@@ -107,7 +107,7 @@ export default function Explorar() {
         )}
       </div>
 
-      <aside className="cartao mt-12 flex flex-wrap items-center justify-between gap-4 p-6">
+      <div className="cartao mt-12 flex flex-wrap items-center justify-between gap-4 p-6">
         <p className="m-0 text-ink-suave">
           <strong className="text-ink">É pastor?</strong> Crie o seu perfil de graça, monte o seu
           plano e publique para quem segue você.
@@ -120,7 +120,7 @@ export default function Explorar() {
             Abrir o Estúdio
           </Link>
         </div>
-      </aside>
+      </div>
     </main>
   );
 }

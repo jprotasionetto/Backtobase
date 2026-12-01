@@ -341,7 +341,6 @@ export function useLista<T>(buscar: () => Promise<T[]>, deps: unknown[]) {
       vivo = false;
     };
     // as dependências vêm de quem chama
-    // eslint-disable-next-line
   }, [...deps, volta]);
   return { lista, erro, recarregar: () => setVolta((v) => v + 1) };
 }

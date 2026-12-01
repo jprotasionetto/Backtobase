@@ -23,7 +23,7 @@ export function CamposDocumentos({
   aoMudarTipo: (t: TipoDocumento) => void;
 }) {
   return (
-    <fieldset className="m-0 flex flex-col gap-5 rounded-md border border-line p-5">
+    <fieldset className="m-0 flex min-w-0 flex-col gap-5 rounded-md border border-line p-5">
       <legend className="rotulo-ouro px-2">Verificação</legend>
       <p className="m-0 text-[0.9375rem] text-ink-suave">
         Os dois arquivos ficam em armazenamento privado e só a equipe de verificação do Back to Base
@@ -50,7 +50,7 @@ export function CamposDocumentos({
           type="file"
           required
           accept="application/pdf,image/jpeg,image/png"
-          className="text-ink-suave"
+          className="w-full min-w-0 text-ink-suave"
         />
       </label>
       <label className="flex flex-col gap-2">
@@ -60,7 +60,7 @@ export function CamposDocumentos({
           type="file"
           required
           accept="application/pdf,image/jpeg,image/png"
-          className="text-ink-suave"
+          className="w-full min-w-0 text-ink-suave"
         />
       </label>
     </fieldset>

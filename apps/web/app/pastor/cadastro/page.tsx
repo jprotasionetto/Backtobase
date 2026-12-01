@@ -260,7 +260,13 @@ function FormularioPastor({ aoCriar }: { aoCriar: () => Promise<void> }) {
       </label>
       <label className="flex flex-col gap-2">
         <span className="font-semibold text-ink">Sua foto</span>
-        <input name="foto" type="file" required accept="image/*" className="text-ink-suave" />
+        <input
+          name="foto"
+          type="file"
+          required
+          accept="image/*"
+          className="w-full min-w-0 text-ink-suave"
+        />
         <span className="text-[0.8125rem] text-ink-muted">
           A imagem é reduzida no seu aparelho antes do envio. A capa você põe depois, no Estúdio.
         </span>

@@ -207,7 +207,7 @@ export default function PerfilPublico() {
         {p.capa_url && <img src={p.capa_url} alt="" className="h-full w-full object-cover" />}
       </div>
       <div className="mx-auto max-w-5xl px-4 sm:px-10">
-        <div className="-mt-12 flex flex-wrap items-end gap-4 sm:-mt-14">
+        <div className="relative z-10 -mt-12 flex flex-wrap items-end gap-4 sm:-mt-14">
           <div className="rounded-full border-4 border-[var(--bg)] bg-bg">
             <FotoPastor autor={p} tamanho={112} />
           </div>

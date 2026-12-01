@@ -46,6 +46,7 @@ function LinhaDoTempo() {
         </div>
       ) : (
         <>
+          <h2 className="sr-only">Publicações</h2>
           <div className="mt-8">
             <FiltroTipo valor={tipo} aoMudar={setTipo} />
           </div>
