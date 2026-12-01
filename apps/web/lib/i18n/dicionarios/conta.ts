@@ -46,6 +46,25 @@ export const conta = definirArea({
     exportar: 'Exportar meus dados (JSON)',
     editarEstudos: 'Editar estudos e áudios',
     sair: 'Sair da conta',
+    tom0: 'Mais grave',
+    tom1: 'Grave',
+    tom2: 'Natural',
+    tom3: 'Suave',
+    pararVoz: 'Parar a voz {nome}',
+    ouvirVoz: 'Ouvir a voz {nome}',
+    parar: 'Parar',
+    semVoz: 'Este aparelho não tem voz em português instalada. Veja abaixo como instalar.',
+    voz: 'Voz',
+    tomDaVoz: 'Tom da voz',
+    tom: 'Tom',
+    querVozesMelhores: 'Quer vozes melhores? Veja como instalar no seu aparelho',
+    vozIphone:
+      'iPhone e iPad: Ajustes, Acessibilidade, Conteúdo Falado, Vozes, Português (Brasil). Baixe uma voz "Aprimorada" ou "Premium" (Luciana ou Felipe).',
+    vozAndroid:
+      'Android: Configurações, Sistema, Idiomas, Conversão de texto em voz. No mecanismo do Google, instale os dados de voz de Português (Brasil) e escolha uma das vozes.',
+    vozComputador:
+      'Computador: no navegador Edge aparecem as vozes naturais Francisca, Antonio e Thalita. No Chrome, a voz "Google português do Brasil".',
+    vozDepois: 'Depois de instalar, feche e abra o app: a voz nova aparece nesta lista.',
   },
   en: {
     temaClaro: 'Light',
@@ -92,5 +111,26 @@ export const conta = definirArea({
     exportar: 'Export my data (JSON)',
     editarEstudos: 'Edit studies and audio',
     sair: 'Sign out',
+    tom0: 'Deeper',
+    tom1: 'Deep',
+    tom2: 'Natural',
+    tom3: 'Soft',
+    pararVoz: 'Stop the voice {nome}',
+    ouvirVoz: 'Listen to the voice {nome}',
+    parar: 'Stop',
+    semVoz:
+      'This device has no Portuguese voice installed (the audio is in Portuguese). See below how to install one.',
+    voz: 'Voice',
+    tomDaVoz: 'Voice pitch',
+    tom: 'Pitch',
+    querVozesMelhores: 'Want better voices? See how to install them on your device',
+    vozIphone:
+      'iPhone and iPad: Settings, Accessibility, Spoken Content, Voices, Portuguese (Brazil). Download an "Enhanced" or "Premium" voice (Luciana or Felipe).',
+    vozAndroid:
+      'Android: Settings, System, Languages, Text-to-speech output. In the Google engine, install the voice data for Portuguese (Brazil) and choose one of the voices.',
+    vozComputador:
+      'Computer: the Edge browser offers the natural voices Francisca, Antonio and Thalita. In Chrome, the "Google português do Brasil" voice.',
+    vozDepois:
+      'After installing, close and reopen the app: the new voice will appear in this list.',
   },
 });
