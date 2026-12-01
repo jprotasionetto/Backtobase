@@ -4,8 +4,8 @@ import { definirArea } from '../traduzir';
 export const acesso = definirArea({
   pt: {
     entrarRotulo: 'Entrar',
-    entrarTitulo: 'Bem-vindo de volta à base.',
-    lema: 'Todo dia, de volta à base.',
+    entrarTitulo: 'Bem-vindo de volta à Base.',
+    lema: 'Todo dia, de volta à Base.',
     linkEnviado: 'Link enviado para {email}.',
     linkEnviadoTexto:
       'Abra o e-mail neste aparelho e toque no link para entrar. Pode levar um minutinho.',
@@ -37,8 +37,8 @@ export const acesso = definirArea({
   },
   en: {
     entrarRotulo: 'Sign in',
-    entrarTitulo: 'Welcome back to base.',
-    lema: 'Every day, back to base.',
+    entrarTitulo: 'Welcome back to Base.',
+    lema: 'Every day, back to Base.',
     linkEnviado: 'Link sent to {email}.',
     linkEnviadoTexto:
       'Open the email on this device and tap the link to sign in. It may take a minute to arrive.',

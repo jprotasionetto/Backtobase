@@ -11,7 +11,7 @@ export const metadata: Metadata = {
   metadataBase: new URL(site),
   title: { default: 'Back to Base: a Bíblia em 1 ano', template: '%s · Back to Base' },
   description:
-    'A Bíblia inteira em 365 dias, em dois trilhos: Antigo Testamento todo dia, Novo Testamento e Salmos ao lado. Um estudo para cada leitura. Todo dia, de volta à base.',
+    'A Bíblia inteira em 365 dias, em dois trilhos: Antigo Testamento todo dia, Novo Testamento e Salmos ao lado. Um estudo para cada leitura. Todo dia, de volta à Base.',
   applicationName: 'Back to Base',
   appleWebApp: { capable: true, title: 'Back to Base', statusBarStyle: 'black-translucent' },
   icons: {
@@ -20,7 +20,7 @@ export const metadata: Metadata = {
   },
   openGraph: {
     title: 'Back to Base: a Bíblia em 1 ano',
-    description: 'Todo dia, de volta à base.',
+    description: 'Todo dia, de volta à Base.',
     locale: 'pt_BR',
     type: 'website',
   },

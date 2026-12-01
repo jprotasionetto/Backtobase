@@ -45,7 +45,7 @@ export const leitura = definirArea({
     imagemNoAparelho:
       'A imagem é criada no seu aparelho e leva no rodapé a referência, a tradução {versao} e o nome do app.',
     baixarPng: 'Baixar PNG',
-    festaAno: 'Um ano de volta à base. Glória a Deus.',
+    festaAno: 'Um ano de volta à Base. Glória a Deus.',
     fraseDiaConcluido: 'Leitura de hoje feita. O céu celebra cada passo, família.',
     irParaDiaAtual: 'ir para o dia atual',
     conteudoDoDia: 'Conteúdo do dia',

@@ -4,7 +4,7 @@ import { definirArea } from '../traduzir';
 export const landing = definirArea({
   pt: {
     rotuloTopo: 'A Bíblia inteira em um ano',
-    titulo: 'Volte à base.',
+    titulo: 'Volte à Base.',
     subtitulo:
       'Gênesis ao Apocalipse em 365 dias, um dia de cada vez. Ler, ouvir e orar no mesmo lugar, com o devocional do pastor que você segue.',
     comecarAgora: 'Começar agora',
@@ -124,7 +124,7 @@ export const landing = definirArea({
   },
   en: {
     rotuloTopo: 'The whole Bible in one year',
-    titulo: 'Come back to base.',
+    titulo: 'Come back to Base.',
     subtitulo:
       'Genesis to Revelation in 365 days, one day at a time. Read, listen and pray in one place, with the devotional from the pastor you follow.',
     comecarAgora: 'Start now',
