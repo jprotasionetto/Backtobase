@@ -49,7 +49,7 @@ const URL_USFX = `https://raw.githubusercontent.com/seven1m/open-bibles/${COMMIT
 const DESTINO = join(RAIZ, 'apps', 'web', 'public', 'biblia-en');
 
 /** Marca o lugar de uma nota de rodapé dentro do texto (o número é o índice em `notas`). */
-const NOTA = /\u0001(\d+)\u0002/g;
+const NOTA = /\ue000(\d+)\ue001/g;
 const TRAVESSAO = /\s*—\s*/g;
 
 const semTags = (s: string) => s.replace(/<[^>]+>/g, '');
@@ -69,7 +69,7 @@ function lerLivro(usfm: string, xml: string): Lido {
     // Notas de rodapé: guardadas à parte (servem para os versículos vazios) e tiradas do texto.
     .replace(/<f\b[^>]*>([\s\S]*?)<\/f>/g, (_, n: string) => {
       notas.push(enxugar(semTags(n)));
-      return `\u0001${notas.length - 1}\u0002`;
+      return `\ue000${notas.length - 1}\ue001`;
     })
     // Referências cruzadas e tudo o que não é texto bíblico.
     .replace(/<x\b[^>]*>[\s\S]*?<\/x>/g, '')
@@ -205,7 +205,7 @@ for (const livro of LIVROS) {
       );
     cap.forEach((v, vi) => {
       if (!v) diferencas.push(`${livro.usfm} ${ci + 1}.${vi + 1}: vazio na WEB e sem nota`);
-      if (/[<>{}\\\u0001\u0002¶—]/.test(v))
+      if (/[<>{}\\\ue000\ue001¶—]/.test(v))
         diferencas.push(`${livro.usfm} ${ci + 1}.${vi + 1}: sobrou marcação: "${v}"`);
     });
   });
