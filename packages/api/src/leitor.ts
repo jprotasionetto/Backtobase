@@ -3,8 +3,23 @@ import type { ClienteBB } from './cliente.ts';
 import type { Database } from './database.types.ts';
 import { falhar } from './erros.ts';
 
-export type Perfil = Database['public']['Tables']['perfis']['Row'];
-export type PerfilEditavel = Partial<Omit<Perfil, 'id' | 'criado_em' | 'atualizado_em'>>;
+type LinhaPerfil = Database['public']['Tables']['perfis']['Row'];
+/**
+ * O perfil como o app enxerga. O CPF fica de fora de propósito: ele não entra no estado do app
+ * nem no cache do aparelho (a Conta mostra só o mascarado, por `perfil_cpf_mascarado`).
+ */
+export type Perfil = LinhaPerfil & {
+  nome_completo: string | null;
+  cadastro_concluido_em: string | null;
+  aceite_privacidade_em: string | null;
+  exclusao_pedida_em: string | null;
+};
+/** Preferências que a pessoa grava direto. Nome completo e CPF passam pelas funções do cadastro. */
+export type PerfilEditavel = Partial<Omit<LinhaPerfil, 'id' | 'criado_em' | 'atualizado_em'>>;
+
+// A lista é escrita (em vez de `*`) para o CPF nunca vir junto.
+const COLUNAS_PERFIL =
+  'id, nome, data_inicio, fuso, hora_lembrete, lembrete_ativo, tema, fonte_leitura, origem, criado_em, atualizado_em, nome_completo, cadastro_concluido_em, aceite_privacidade_em, exclusao_pedida_em' as '*';
 
 async function usuarioId(c: ClienteBB): Promise<string> {
   const { data } = await c.auth.getSession();
@@ -16,9 +31,13 @@ async function usuarioId(c: ClienteBB): Promise<string> {
 // ---------------------------------------------------------------- perfil
 export async function lerPerfil(c: ClienteBB): Promise<Perfil | null> {
   const id = await usuarioId(c);
-  const { data, error } = await c.from('perfis').select('*').eq('id', id).maybeSingle();
+  const { data, error } = await c
+    .from('perfis')
+    .select(COLUNAS_PERFIL)
+    .eq('id', id)
+    .maybeSingle();
   if (error) falhar('carregar seu perfil', error);
-  return data;
+  return data as Perfil | null;
 }
 
 export async function salvarPerfil(c: ClienteBB, mudancas: PerfilEditavel): Promise<Perfil> {
@@ -26,10 +45,10 @@ export async function salvarPerfil(c: ClienteBB, mudancas: PerfilEditavel): Prom
   const { data, error } = await c
     .from('perfis')
     .upsert({ id, ...mudancas })
-    .select('*')
+    .select(COLUNAS_PERFIL)
     .single();
   if (error) falhar('salvar suas preferências', error);
-  return data;
+  return data as Perfil;
 }
 
 // ---------------------------------------------------------------- capítulos lidos

@@ -16,3 +16,4 @@ export * from './estudio.ts';
 export * from './cadastro-igreja.ts';
 export * from './repasse.ts';
 export * from './mapa.ts';
+export * from './cadastro-pessoa.ts';
