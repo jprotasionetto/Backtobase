@@ -24,6 +24,7 @@ import {
   useDados,
 } from '@/components/app/Ferramentas';
 import { CabecalhoPagina } from '@/components/app/Hub';
+import { idiomaAtual } from '@/lib/i18n';
 import { carregarLivro } from '@/lib/biblia';
 import { hrefBiblia, type Colecao } from '@/lib/dados';
 
@@ -240,6 +241,8 @@ function Busca() {
       worker.current.postMessage({
         id: meu,
         consulta: q,
+        // O texto pesquisado é o do idioma do app (a interface desta tela ainda está em português).
+        idioma: idiomaAtual(),
         opcoes: {
           limite,
           ...(testamento !== 'todos' ? { testamento } : {}),

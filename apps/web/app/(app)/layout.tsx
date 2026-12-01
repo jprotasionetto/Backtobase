@@ -2,6 +2,7 @@
 
 import { useRouter } from 'next/navigation';
 import { useEffect } from 'react';
+import { AvisoDaRota } from '@/components/app/AvisoSoPortugues';
 import { Carregando, ErroComTentar, FaixaOffline } from '@/components/app/Estados';
 import { Navegacao } from '@/components/app/Navegacao';
 import { MiniPlayer } from '@/components/app/PlayerAudio';
@@ -28,6 +29,7 @@ function Guarda({ children }: { children: React.ReactNode }) {
   return (
     <>
       {!online && <FaixaOffline />}
+      <AvisoDaRota />
       {children}
     </>
   );

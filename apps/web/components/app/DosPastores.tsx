@@ -1,5 +1,6 @@
 'use client';
 
+import { AvisoSoPortugues } from './AvisoSoPortugues';
 import Link from 'next/link';
 import { useCallback, useEffect, useRef, useState } from 'react';
 import { useLeitor } from '@/lib/leitor';
@@ -137,6 +138,7 @@ export function DosPastoresHoje() {
       )}
       {novas.length > 0 && (
         <section aria-labelledby="t-dos-pastores">
+          <AvisoSoPortugues className="mb-2" />
           <div className="flex items-baseline justify-between gap-4">
             <h2 id="t-dos-pastores" className="sobrelinha m-0 text-ink">
               Dos pastores que você segue

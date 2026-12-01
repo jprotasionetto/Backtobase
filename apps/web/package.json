@@ -8,6 +8,7 @@
     "build": "next build --webpack",
     "start": "next start",
     "lint": "eslint app components lib",
+    "test": "vitest run",
     "typecheck": "tsc --noEmit",
     "e2e": "playwright test --trace off"
   },

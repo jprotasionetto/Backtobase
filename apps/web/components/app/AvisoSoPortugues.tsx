@@ -1,5 +1,6 @@
 'use client';
 
+import { usePathname } from 'next/navigation';
 import { useIdioma } from '@/lib/i18n';
 
 /**
@@ -15,4 +16,33 @@ export function AvisoSoPortugues({ className = '' }: { className?: string }) {
       {t('comum.soEmPortugues')}
     </p>
   );
+}
+
+/**
+ * Telas do app cujo conteúdo (ou a tela inteira) ainda só existe em português. Quando o
+ * idioma é inglês, o layout do app mostra o aviso no topo delas. Ao traduzir uma tela que
+ * não depende de conteúdo em português, tire o prefixo dela desta lista.
+ */
+export const ROTAS_SO_EM_PORTUGUES = [
+  '/jornadas',
+  '/explorar',
+  '/seguindo',
+  '/igreja',
+  '/estudio',
+  '/eu',
+  '/oracao',
+  '/busca',
+  '/dicionario',
+  '/enciclopedia',
+  '/ferramentas',
+  '/assinar',
+  '/assinatura',
+  '/admin',
+] as const;
+
+/** Aviso do topo para as rotas da lista acima (usado em app/(app)/layout.tsx). */
+export function AvisoDaRota() {
+  const rota = usePathname();
+  if (!ROTAS_SO_EM_PORTUGUES.some((p) => rota === p || rota.startsWith(`${p}/`))) return null;
+  return <AvisoSoPortugues className="px-5 pt-3 sm:px-10 md:px-12" />;
 }

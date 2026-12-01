@@ -1,5 +1,6 @@
 import type { Metadata } from 'next';
 import Link from 'next/link';
+import { AvisoSoPortugues } from '@/components/app/AvisoSoPortugues';
 import { Provedores } from '@/components/app/Provedores';
 import { Rodape } from '@/components/app/Rodape';
 import { Assinatura } from '@/components/marca/Logo';
@@ -35,6 +36,7 @@ export default function LayoutPastorPublico({ children }: { children: React.Reac
           </Link>
         </nav>
       </header>
+      <AvisoSoPortugues className="px-4 pt-3 sm:px-8" />
       {children}
       <Rodape />
     </Provedores>
