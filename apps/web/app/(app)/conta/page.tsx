@@ -3,6 +3,7 @@
 import { CabecalhoArte } from '@/components/app/HeroArte';
 import { EscolhaDeVoz } from '@/components/app/EscolhaDeVoz';
 import { exportarMeusDados, souAdmin } from '@back-to-base/api';
+import { normalizarCidade, UFS, validarCidade } from '@back-to-base/core';
 import Link from 'next/link';
 import { useRouter } from 'next/navigation';
 import { useEffect, useState } from 'react';
@@ -13,6 +14,7 @@ import { alterarNomeCompleto, lerCpfMascarado, pedirExclusao } from '@/lib/cadas
 import { definirSalmos30, lerSalmos30 } from '@/lib/leituras-avulsas';
 import { dataExtenso, useIdioma, type Chave } from '@/lib/i18n';
 import { useLeitor } from '@/lib/leitor';
+import { CHAVE_SENHA_SALVA, marcadoNaAba, marcarNaAba } from '@/lib/senha';
 import { supabase } from '@/lib/supabase';
 
 const TEMAS = [
@@ -34,6 +36,13 @@ export default function Conta() {
   const [salmos30, setSalmos30] = useState(false);
   const [nomeCompleto, setNomeCompleto] = useState('');
   const [cpfMascarado, setCpfMascarado] = useState<string | null>(null);
+  const [cidade, setCidade] = useState('');
+  // Voltando da tela da senha: confirma que ela foi salva.
+  useEffect(() => {
+    if (!marcadoNaAba(CHAVE_SENHA_SALVA)) return;
+    marcarNaAba(CHAVE_SENHA_SALVA, false);
+    avisar(t('conta.senhaSalva'), 'sucesso');
+  }, [avisar, t]);
   useEffect(() => setSalmos30(lerSalmos30()), []);
   const cadastrado = !local && Boolean(perfil?.cadastro_concluido_em);
   useEffect(() => {
@@ -50,6 +59,7 @@ export default function Conta() {
     if (perfil) {
       setNome(perfil.nome ?? '');
       setNomeCompleto(perfil.nome_completo ?? '');
+      setCidade(perfil.cidade ?? '');
       setFonte(perfil.fonte_leitura);
     }
   }, [perfil]);
@@ -84,8 +94,19 @@ export default function Conta() {
       avisar(t('conta.nomeCompletoAtualizado'), 'sucesso');
     } catch (e) {
       setNomeCompleto(perfil.nome_completo ?? '');
+      setCidade(perfil.cidade ?? '');
       avisar(e instanceof Error ? e.message : t('acesso.erroCadastro'), 'erro');
     }
+  }
+
+  function salvarCidade() {
+    if (!perfil || normalizarCidade(cidade) === (perfil.cidade ?? '')) return;
+    if (!validarCidade(cidade)) {
+      setCidade(perfil.cidade ?? '');
+      avisar(t('conta.erroCidade'), 'erro');
+      return;
+    }
+    void salvar({ cidade: normalizarCidade(cidade) }, t('conta.localAtualizado'));
   }
 
   async function exclusao(pedir: boolean) {
@@ -154,6 +175,35 @@ export default function Conta() {
               />
             </label>
             <label className="block space-y-2">
+              <span className="font-semibold text-ink">{t('conta.estado')}</span>
+              <select
+                className={campo}
+                value={perfil.uf ?? ''}
+                autoComplete="address-level1"
+                onChange={(e) =>
+                  e.target.value && void salvar({ uf: e.target.value }, t('conta.localAtualizado'))
+                }
+              >
+                {!perfil.uf && <option value="" />}
+                {UFS.map((u) => (
+                  <option key={u.sigla} value={u.sigla}>
+                    {u.nome}
+                  </option>
+                ))}
+              </select>
+            </label>
+            <label className="block space-y-2">
+              <span className="font-semibold text-ink">{t('conta.cidade')}</span>
+              <input
+                className={campo}
+                value={cidade}
+                maxLength={80}
+                autoComplete="address-level2"
+                onChange={(e) => setCidade(e.target.value)}
+                onBlur={salvarCidade}
+              />
+            </label>
+            <label className="block space-y-2">
               <span className="font-semibold text-ink">{t('conta.email')}</span>
               <input
                 className={`${campo} text-ink-suave`}
@@ -174,6 +224,24 @@ export default function Conta() {
                 {t('conta.cpfAjuda')}
               </span>
             </label>
+          </section>
+        )}
+
+        {!local && (
+          <section className={cartao} aria-labelledby="t-senha">
+            <h2 id="t-senha" className="font-ui text-h3 font-semibold text-ink">
+              {t('conta.senhaTitulo')}
+            </h2>
+            <p className="text-ink-muted">
+              {sessao?.user.user_metadata.tem_senha === true
+                ? t('conta.senhaCom')
+                : t('conta.senhaSem')}
+            </p>
+            <Link href="/conta/senha" className="botao-secundario text-ink">
+              {sessao?.user.user_metadata.tem_senha === true
+                ? t('conta.senhaTrocar')
+                : t('conta.senhaCriar')}
+            </Link>
           </section>
         )}
 

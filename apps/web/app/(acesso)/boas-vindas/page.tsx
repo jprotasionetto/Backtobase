@@ -5,13 +5,18 @@ import {
   erroNomeCompleto,
   limparCpf,
   mascararCpf,
+  normalizarCidade,
   normalizarNomeCompleto,
+  UFS,
+  validarCidade,
   validarCpf,
+  validarUf,
 } from '@back-to-base/core';
 import { FUSO_PADRAO } from '@back-to-base/data';
 import Link from 'next/link';
 import { useRouter, useSearchParams } from 'next/navigation';
 import { Suspense, useEffect, useRef, useState } from 'react';
+import { CampoSenha } from '@/components/acesso/CampoSenha';
 import { Carregando } from '@/components/app/Estados';
 import { Assinatura } from '@/components/marca/Logo';
 import { SeletorIdioma } from '@/components/SeletorIdioma';
@@ -21,6 +26,14 @@ import { dataExtenso, useIdioma, type Chave } from '@/lib/i18n';
 import { registrar } from '@/lib/eventos';
 import { useLeitor } from '@/lib/leitor';
 import { retornoSeguro } from '@/lib/porta';
+import {
+  CHAVE_ERRO_SENHA,
+  entraPorProvedor,
+  erroSenha,
+  mensagemErroSalvarSenha,
+  precisaEntrarDeNovo,
+} from '@/lib/senha';
+import { supabase } from '@/lib/supabase';
 
 const CAMPO = 'min-h-12 w-full rounded-sm border border-line bg-surface px-4 text-ink';
 
@@ -30,22 +43,53 @@ const ERRO_NOME: Record<'curto' | 'caracteres' | 'longo', Chave> = {
   longo: 'acesso.erroNomeLongo',
 };
 
-/** Passo 1 (com o cadastro obrigatório): nome completo, CPF, e-mail da conta e aceite. */
-function SeusDados({ email, sugestao }: { email: string; sugestao: string }) {
+type CampoCadastro = 'nome' | 'senha' | 'confirmar' | 'cpf' | 'uf' | 'cidade' | 'aceite';
+
+/**
+ * Passo 1 (com o cadastro obrigatório), nesta ordem: nome completo, senha e repetir a senha
+ * (só para quem entrou por e-mail e código; Google e Apple não criam senha), CPF, estado,
+ * cidade, e-mail da conta e aceite. A senha é gravada antes: sem ela salva, o cadastro não conclui.
+ */
+function SeusDados({
+  email,
+  sugestao,
+  pedeSenha,
+}: {
+  email: string;
+  sugestao: string;
+  pedeSenha: boolean;
+}) {
   const { recarregar, sair } = useLeitor();
   const router = useRouter();
   const { t } = useIdioma();
   const [nome, setNome] = useState(sugestao);
+  const [senha, setSenha] = useState('');
+  const [confirmar, setConfirmar] = useState('');
+  const [senhaSalva, setSenhaSalva] = useState(false);
   const [cpf, setCpf] = useState('');
+  const [uf, setUf] = useState('');
+  const [cidade, setCidade] = useState('');
   const [aceite, setAceite] = useState(false);
-  const [erros, setErros] = useState<{ nome?: string; cpf?: string; aceite?: string }>({});
+  const [erros, setErros] = useState<Partial<Record<CampoCadastro, string>>>({});
   const [erroGeral, setErroGeral] = useState('');
-  const semErro = (campo: 'nome' | 'cpf' | 'aceite') =>
+  const semErro = (campo: CampoCadastro) =>
     setErros((atual) => Object.fromEntries(Object.entries(atual).filter(([k]) => k !== campo)));
   const [salvando, setSalvando] = useState(false);
-  const campoNome = useRef<HTMLInputElement>(null);
-  const campoCpf = useRef<HTMLInputElement>(null);
-  const campoAceite = useRef<HTMLInputElement>(null);
+  const campos = {
+    nome: useRef<HTMLInputElement>(null),
+    senha: useRef<HTMLInputElement>(null),
+    confirmar: useRef<HTMLInputElement>(null),
+    cpf: useRef<HTMLInputElement>(null),
+    uf: useRef<HTMLSelectElement>(null),
+    cidade: useRef<HTMLInputElement>(null),
+    aceite: useRef<HTMLInputElement>(null),
+  };
+  const ORDEM: CampoCadastro[] = ['nome', 'senha', 'confirmar', 'cpf', 'uf', 'cidade', 'aceite'];
+  const focar = (e: Partial<Record<CampoCadastro, string>>) => {
+    const primeiro = ORDEM.find((c) => e[c]);
+    if (primeiro) campos[primeiro].current?.focus();
+    return Boolean(primeiro);
+  };
 
   // A sugestão (nome do Google/Apple ou o que a pessoa digitou antes) pode chegar depois.
   const mexeu = useRef(false);
@@ -53,33 +97,67 @@ function SeusDados({ email, sugestao }: { email: string; sugestao: string }) {
     if (!mexeu.current && sugestao) setNome(sugestao);
   }, [sugestao]);
 
+  const faltaSenha = pedeSenha && !senhaSalva;
+
   async function enviar(e: React.FormEvent) {
     e.preventDefault();
     setErroGeral('');
-    const novos: typeof erros = {};
+    const novos: Partial<Record<CampoCadastro, string>> = {};
     const erroNome = erroNomeCompleto(nome);
     if (erroNome) novos.nome = t(ERRO_NOME[erroNome]);
+    if (faltaSenha) {
+      const regra = erroSenha(senha);
+      if (regra) novos.senha = t(CHAVE_ERRO_SENHA[regra]);
+      else if (confirmar !== senha) novos.confirmar = t('acesso.erroSenhaDiferente');
+    }
     if (limparCpf(cpf).length < 11) novos.cpf = t('acesso.erroCpfIncompleto');
     else if (!validarCpf(cpf)) novos.cpf = t('acesso.erroCpfInvalido');
+    if (!validarUf(uf)) novos.uf = t('acesso.erroUf');
+    if (!validarCidade(cidade)) novos.cidade = t('acesso.erroCidade');
     if (!aceite) novos.aceite = t('acesso.erroAceite');
     setErros(novos);
-    if (novos.nome) return campoNome.current?.focus();
-    if (novos.cpf) return campoCpf.current?.focus();
-    if (novos.aceite) return campoAceite.current?.focus();
+    if (focar(novos)) return;
 
     setSalvando(true);
+    // 1. A senha primeiro: se ela não for salva, o cadastro não avança.
+    if (faltaSenha) {
+      const { error } = await supabase().auth.updateUser({
+        password: senha,
+        data: { tem_senha: true },
+      });
+      if (error) {
+        if (precisaEntrarDeNovo(error)) {
+          await sair().catch(() => undefined);
+          router.replace('/entrar?voltar=%2Fboas-vindas');
+          return;
+        }
+        setSalvando(false);
+        const mensagem = mensagemErroSalvarSenha(error, t, navigator.onLine);
+        setErros({ senha: mensagem });
+        campos.senha.current?.focus();
+        return;
+      }
+      setSenhaSalva(true);
+    }
+    // 2. Depois os dados do cadastro.
     try {
-      await concluirCadastro(normalizarNomeCompleto(nome), limparCpf(cpf), true);
+      await concluirCadastro({
+        nome: normalizarNomeCompleto(nome),
+        cpf: limparCpf(cpf),
+        cidade: normalizarCidade(cidade),
+        uf,
+        aceite: true,
+      });
       registrar('cadastro_concluido');
       await recarregar(); // o perfil novo leva ao passo 2 ou ao app
     } catch (err) {
       const mensagem = err instanceof Error ? err.message : '';
       if (mensagem === MENSAGEM_CPF_REPETIDO) {
         setErros({ cpf: t('acesso.erroCpfRepetido') });
-        campoCpf.current?.focus();
+        campos.cpf.current?.focus();
       } else if (/CPF inválido/.test(mensagem)) {
         setErros({ cpf: t('acesso.erroCpfInvalido') });
-        campoCpf.current?.focus();
+        campos.cpf.current?.focus();
       } else setErroGeral(mensagem || t('acesso.erroCadastro'));
       setSalvando(false);
     }
@@ -106,7 +184,7 @@ function SeusDados({ email, sugestao }: { email: string; sugestao: string }) {
           {t('acesso.nomeCompleto')}
         </label>
         <input
-          ref={campoNome}
+          ref={campos.nome}
           id="nome-completo"
           name="nome"
           className={CAMPO}
@@ -129,12 +207,50 @@ function SeusDados({ email, sugestao }: { email: string; sugestao: string }) {
           </span>
         )}
       </div>
+      {faltaSenha && (
+        <>
+          {/* Ajuda o gerenciador de senhas a ligar a senha ao e-mail certo. */}
+          <input type="email" name="email" autoComplete="username" value={email} readOnly hidden />
+          <CampoSenha
+            id="senha"
+            rotulo={t('acesso.criarSenha')}
+            valor={senha}
+            aoMudar={(v) => {
+              setSenha(v);
+              if (erros.senha) semErro('senha');
+            }}
+            autoComplete="new-password"
+            erro={erros.senha}
+            dica={t('acesso.senhaRegra')}
+            desligado={salvando}
+            referencia={campos.senha}
+          />
+          <CampoSenha
+            id="confirmar-senha"
+            rotulo={t('acesso.repetirSenha')}
+            valor={confirmar}
+            aoMudar={(v) => {
+              setConfirmar(v);
+              if (erros.confirmar) semErro('confirmar');
+            }}
+            autoComplete="new-password"
+            erro={erros.confirmar}
+            desligado={salvando}
+            referencia={campos.confirmar}
+          />
+        </>
+      )}
+      {pedeSenha && senhaSalva && (
+        <p role="status" className="text-[0.9375rem] font-semibold text-ink">
+          {t('acesso.senhaJaSalva')}
+        </p>
+      )}
       <div className="flex flex-col gap-2">
         <label htmlFor="cpf" className="font-semibold text-ink">
           {t('acesso.cpf')}
         </label>
         <input
-          ref={campoCpf}
+          ref={campos.cpf}
           id="cpf"
           name="cpf"
           className={CAMPO}
@@ -161,6 +277,57 @@ function SeusDados({ email, sugestao }: { email: string; sugestao: string }) {
         </span>
       </div>
       <div className="flex flex-col gap-2">
+        <label htmlFor="uf" className="font-semibold text-ink">
+          {t('acesso.estado')}
+        </label>
+        <select
+          ref={campos.uf}
+          id="uf"
+          name="uf"
+          className={CAMPO}
+          value={uf}
+          onChange={(e) => {
+            setUf(e.target.value);
+            if (erros.uf) semErro('uf');
+          }}
+          autoComplete="address-level1"
+          required
+          aria-invalid={erros.uf ? true : undefined}
+          aria-describedby={erros.uf ? 'erro-uf' : undefined}
+        >
+          <option value="">{t('acesso.estadoEscolha')}</option>
+          {UFS.map((u) => (
+            <option key={u.sigla} value={u.sigla}>
+              {u.nome}
+            </option>
+          ))}
+        </select>
+        {erroDe('erro-uf', erros.uf)}
+      </div>
+      <div className="flex flex-col gap-2">
+        <label htmlFor="cidade" className="font-semibold text-ink">
+          {t('acesso.cidade')}
+        </label>
+        <input
+          ref={campos.cidade}
+          id="cidade"
+          name="cidade"
+          className={CAMPO}
+          value={cidade}
+          onChange={(e) => {
+            setCidade(e.target.value);
+            if (erros.cidade) semErro('cidade');
+          }}
+          autoComplete="address-level2"
+          autoCapitalize="words"
+          maxLength={80}
+          required
+          aria-invalid={erros.cidade ? true : undefined}
+          aria-describedby={erros.cidade ? 'erro-cidade' : undefined}
+        />
+        {erroDe('erro-cidade', erros.cidade)}
+      </div>
+      <div className="flex flex-col gap-2">
         <label htmlFor="email-conta" className="font-semibold text-ink">
           {t('acesso.emailDaConta')}
         </label>
@@ -179,7 +346,7 @@ function SeusDados({ email, sugestao }: { email: string; sugestao: string }) {
       <div className="flex flex-col gap-2">
         <div className="flex items-start gap-3">
           <input
-            ref={campoAceite}
+            ref={campos.aceite}
             id="aceite"
             type="checkbox"
             checked={aceite}
@@ -355,10 +522,13 @@ function BoasVindas() {
   if (!pronto || carregandoConta || completo || (EXIGIR_CADASTRO && semSessao))
     return <Carregando />;
 
-  const meta = sessao?.user.user_metadata as { full_name?: unknown; name?: unknown } | undefined;
+  const meta = sessao?.user.user_metadata as
+    { full_name?: unknown; name?: unknown; tem_senha?: unknown } | undefined;
   const doProvedor = [meta?.full_name, meta?.name].find(
     (v): v is string => typeof v === 'string' && v.trim().length > 0,
   );
+  // Senha no cadastro: só para quem entrou por e-mail e código e ainda não criou uma.
+  const pedeSenha = Boolean(sessao) && !entraPorProvedor(sessao?.user) && meta?.tem_senha !== true;
   const sugestao = perfil?.nome_completo ?? doProvedor ?? perfil?.nome ?? '';
 
   return (
@@ -368,7 +538,7 @@ function BoasVindas() {
         <SeletorIdioma />
       </div>
       {faltaCadastro ? (
-        <SeusDados email={sessao?.user.email ?? ''} sugestao={sugestao} />
+        <SeusDados email={sessao?.user.email ?? ''} sugestao={sugestao} pedeSenha={pedeSenha} />
       ) : (
         <SeuPlano voltar={voltar} emPassos={EXIGIR_CADASTRO} />
       )}
