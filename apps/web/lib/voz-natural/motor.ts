@@ -112,8 +112,9 @@ export function baixarVoz(v: VozNatural): Promise<void> {
           definir(v.id, { estado: 'baixando', pct });
         }
       }
-      // Arquivo pela metade (conexão caiu) não vale como voz baixada.
-      if (recebido < v.bytes * 0.98) throw new Error('download incompleto');
+      // Arquivo pela metade ou diferente do esperado não vale como voz baixada: o tamanho tem
+      // de ser exatamente o do catálogo (a revisão é fixa, então o arquivo não muda).
+      if (recebido !== v.bytes) throw new Error('download incompleto');
       const modelo = new Blob(partes, { type: 'application/octet-stream' });
       await cache.put(
         urlDaConfig(v),
@@ -166,6 +167,8 @@ interface Resposta {
   ms?: number;
   erro?: string;
 }
+/** Tempo máximo de espera por uma resposta do worker (carregar o modelo ou gerar um trecho). */
+const PRAZO_DO_MOTOR = 90_000;
 let worker: Worker | null = null;
 let proximo = 1;
 const pendentes = new Map<
@@ -208,7 +211,21 @@ function pedir<T>(tipo: string, dados: unknown): Promise<{ resultado: T; ms: num
       return erro(e instanceof Error ? e : new Error(String(e)));
     }
     const id = proximo++;
-    pendentes.set(id, { ok: (r) => ok({ resultado: r.resultado as T, ms: r.ms }), erro });
+    // Worker que morre sem avisar (falta de memória num aparelho fraco) não pode deixar o áudio
+    // esperando para sempre: passado o prazo, o motor é dado como indisponível.
+    const prazo = setTimeout(() => {
+      if (pendentes.has(id)) falhar(new Error('o motor de voz não respondeu'));
+    }, PRAZO_DO_MOTOR);
+    pendentes.set(id, {
+      ok: (r) => {
+        clearTimeout(prazo);
+        ok({ resultado: r.resultado as T, ms: r.ms });
+      },
+      erro: (e) => {
+        clearTimeout(prazo);
+        erro(e);
+      },
+    });
     w.postMessage({ id, tipo, dados });
   });
 }

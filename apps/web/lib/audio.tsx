@@ -325,7 +325,9 @@ export function ProvedorAudio({ children }: { children: React.ReactNode }) {
   useEffect(() => {
     const a = new Audio();
     a.preload = 'auto';
+    // A velocidade muda sem mudar o tom da voz (o Safari antigo usa o nome com prefixo).
     a.preservesPitch = true;
+    (a as HTMLAudioElement & { webkitPreservesPitch?: boolean }).webkitPreservesPitch = true;
     natural.current = a;
     const aoFim = () => {
       if (!falando.current || !chaveNoAr.current) return;
