@@ -199,4 +199,4 @@ memorizar), Jornadas, Minha igreja, Estúdio do pastor, Explorar e Seguindo, per
 pastor (`/pr`), cadastro de pastor, Assinar e Assinatura, Administração, Ferramentas (busca,
 dicionário, enciclopédia, calculadora, imagem), Oração guiada, Sobre. Também ficaram em
 português: os títulos das páginas (`metadata`), os textos alternativos das pinturas
-(`lib/arte.ts`), a escolha de voz e o áudio.
+(`lib/arte.ts`) e o áudio (a voz lê em português).
