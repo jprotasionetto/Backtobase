@@ -4,9 +4,6 @@ import {
   dataPrevista,
   diaCompleto,
   diaDoPlano,
-  formatarDataCurta,
-  formatarNumero,
-  livroPorAb,
   parseReferencia,
   rotuloReferencia,
   separarCapId,
@@ -20,11 +17,25 @@ import { useAviso } from '@/components/app/Avisos';
 import { Celebracao } from '@/components/app/Celebracao';
 import { Carregando } from '@/components/app/Estados';
 import { IconeAvancar, IconeCheck, IconeTocar, IconeVoltar } from '@/components/app/Icones';
-import { arte, ARTE, arteDoLivro, arteDoTopo, ehNovoTestamento, LIVROS, MARCOS } from '@/lib/arte';
+import { arte, ARTE, arteDoLivro, arteDoTopo, ehNovoTestamento, MARCOS } from '@/lib/arte';
 import { useAudio } from '@/lib/audio';
 import { buscarEstudo, partesDoEstudo } from '@/lib/estudos';
 import { useFaixaDoDia } from '@/lib/faixa-dia';
 import { compartilharImagem, gerarImagemVersiculo } from '@/lib/imagem-compartilhar';
+import {
+  dataCurta,
+  nomeDoLivro,
+  numero,
+  percentualNoIdioma,
+  temaDoLivro,
+  tituloDoLivro,
+  useIdioma,
+  type Chave,
+  type Idioma,
+  type Tradutor,
+} from '@/lib/i18n';
+import { carregarLivro } from '@/lib/biblia';
+import { textoDosVersos } from '@/lib/trecho';
 import { useLeitor } from '@/lib/leitor';
 import { DevocionalDoDia } from '@/components/app/DevocionalDoDia';
 import { DosPastoresHoje } from '@/components/app/DosPastores';
@@ -33,12 +44,15 @@ import { SalmoEProverbioDoDia } from '@/components/app/SalmoEProverbio';
 import { useMarcarDia } from '@/lib/marcar-dia';
 import { minutosDeFala, semanaAtual, useMinutosLeitura } from '@/lib/tempo';
 
-const DATA = new Intl.DateTimeFormat('pt-BR', { weekday: 'long', day: 'numeric', month: 'long' });
-const MES_ANO = new Intl.DateTimeFormat('pt-BR', { month: 'long', year: 'numeric' });
 const maiuscula = (s: string) => s.charAt(0).toUpperCase() + s.slice(1);
 
 /** Trechos do dia agrupados por livro. */
-function trechosDoDia(dia: number, lidos: ReadonlyMap<string, string>) {
+function trechosDoDia(
+  dia: number,
+  lidos: ReadonlyMap<string, string>,
+  idioma: Idioma,
+  t: Tradutor,
+) {
   const grupos: { ab: string; caps: number[] }[] = [];
   for (const c of diaDoPlano(dia).chs.map(separarCapId)) {
     const g = grupos.at(-1);
@@ -49,13 +63,14 @@ function trechosDoDia(dia: number, lidos: ReadonlyMap<string, string>) {
     const n = g.caps.length;
     return {
       ab: g.ab,
-      livro: livroPorAb(g.ab)?.nome ?? g.ab,
+      livro: nomeDoLivro(g.ab, idioma),
       caps:
         n === 1
-          ? `Capítulo ${g.caps[0]}`
-          : n === 2
-            ? `Capítulos ${g.caps[0]} e ${g.caps[1]}`
-            : `Capítulos ${g.caps[0]} a ${g.caps.at(-1)}`,
+          ? t('comum.capitulo', { n: g.caps[0] ?? 1 })
+          : t(n === 2 ? 'hoje.capitulosDois' : 'hoje.capitulosFaixa', {
+              a: g.caps[0] ?? 1,
+              b: g.caps.at(-1) ?? 1,
+            }),
       ancora: `cap-${g.ab}-${g.caps[0]}`,
       primeiro: g.caps[0] ?? 1,
       lido: g.caps.every((c) => lidos.has(`${g.ab}.${c}`)),
@@ -91,6 +106,7 @@ function IconeCadeado({ className = '' }: { className?: string }) {
 /** Versículo do dia: o primeiro versículo-chave do estudo, sobre a pintura de Tanner. */
 function VersiculoDoDia({ dia }: { dia: number }) {
   const avisar = useAviso();
+  const { idioma, t } = useIdioma();
   const { local } = useLeitor();
   const [v, setV] = useState<{
     texto: string;
@@ -102,13 +118,29 @@ function VersiculoDoDia({ dia }: { dia: number }) {
   useEffect(() => {
     let vivo = true;
     setV(null);
-    void buscarEstudo('dia', dia).then((t) => {
-      const p = t ? partesDoEstudo(t).versiculo : undefined;
+    void buscarEstudo('dia', dia).then(async (estudo) => {
+      const p = estudo ? partesDoEstudo(estudo).versiculo : undefined;
       const ref = p ? parseReferencia(p.ref) : null;
-      if (vivo && p && ref)
+      if (!p || !ref) return;
+      // O estudo traz o versículo em português; em inglês o texto vem da KJV.
+      let texto = p.texto;
+      if (idioma !== 'pt') {
+        try {
+          const de = ref.versiculoInicio ?? 1;
+          texto = textoDosVersos(
+            await carregarLivro(ref.livro.ab, idioma),
+            ref.capitulo,
+            de,
+            ref.versiculoFim ?? de,
+          );
+        } catch {
+          return;
+        }
+      }
+      if (vivo && texto)
         setV({
-          texto: p.texto,
-          referencia: rotuloReferencia(ref, true),
+          texto,
+          referencia: rotuloReferencia(ref, true, idioma),
           ab: ref.livro.ab,
           cap: ref.capitulo,
           n: ref.versiculoInicio ?? 1,
@@ -117,7 +149,7 @@ function VersiculoDoDia({ dia }: { dia: number }) {
     return () => {
       vivo = false;
     };
-  }, [dia]);
+  }, [dia, idioma]);
   if (!v) return null;
   const fundo = ARTE.tumulo;
 
@@ -127,11 +159,11 @@ function VersiculoDoDia({ dia }: { dia: number }) {
       const r = await compartilharImagem(
         await gerarImagemVersiculo(v),
         `back-to-base-dia-${dia}.png`,
-        `${v.referencia} (BLIVRE)`,
+        `${v.referencia} (${t('comum.siglaVersao')})`,
       );
-      if (r === 'baixado') avisar('Imagem salva no aparelho.', 'sucesso');
+      if (r === 'baixado') avisar(t('hoje.imagemSalva'), 'sucesso');
     } catch {
-      avisar('Não deu para gerar a imagem agora.', 'erro');
+      avisar(t('hoje.erroImagem'), 'erro');
     }
   }
   async function salvar() {
@@ -144,15 +176,15 @@ function VersiculoDoDia({ dia }: { dia: number }) {
       } catch {
         /* sem armazenamento */
       }
-      return avisar('Versículo salvo neste aparelho. Entre para grifar na sua Bíblia.', 'sucesso');
+      return avisar(t('hoje.versiculoSalvoLocal'), 'sucesso');
     }
     try {
       const { grifar } = await import('@back-to-base/api');
       const { supabase } = await import('@/lib/supabase');
       await grifar(supabase(), v.ab, v.cap, [v.n], 'laranja');
-      avisar('Versículo grifado em vinho na sua Bíblia.', 'sucesso');
+      avisar(t('hoje.versiculoGrifado'), 'sucesso');
     } catch {
-      avisar('Não deu para salvar agora.', 'erro');
+      avisar(t('hoje.erroSalvar'), 'erro');
     }
   }
 
@@ -175,7 +207,7 @@ function VersiculoDoDia({ dia }: { dia: number }) {
       />
       <div className="relative ml-auto flex max-w-[560px] flex-col gap-4 p-7 pb-14 sm:p-14 sm:pb-16">
         <h2 id="t-versiculo" className="rotulo-ouro">
-          Versículo do dia
+          {t('hoje.versiculoDoDia')}
         </h2>
         <p className="frase text-[clamp(1.9rem,5vw,2.75rem)] leading-[1.15] text-[#F2EFE8]">
           “{v.texto}”
@@ -187,14 +219,14 @@ function VersiculoDoDia({ dia }: { dia: number }) {
             onClick={() => void compartilhar()}
             className="botao-secundario min-h-11 text-[#F2EFE8]"
           >
-            Compartilhar
+            {t('hoje.compartilhar')}
           </button>
           <button
             type="button"
             onClick={() => void salvar()}
             className="botao-secundario min-h-11 text-[#F2EFE8]"
           >
-            Salvar
+            {t('hoje.salvar')}
           </button>
         </div>
       </div>
@@ -206,6 +238,7 @@ export default function Hoje() {
   const { estado, perfil, lidos, local } = useLeitor();
   const { marcar, desmarcar, festa, fecharFesta } = useMarcarDia();
   const audio = useAudio();
+  const { idioma, locale, t } = useIdioma();
   const [deslocamento, setDeslocamento] = useState(0);
   const D = estado?.D ?? null;
   const dia = Math.min(365, Math.max(1, (D ?? 1) + deslocamento));
@@ -216,14 +249,22 @@ export default function Hoje() {
 
   const p = estado.progresso;
   const feito = diaCompleto(dia, new Set(lidos.keys()));
-  const trechos = trechosDoDia(dia, lidos);
+  const trechos = trechosDoDia(dia, lidos, idioma, t);
   const atual = deslocamento === 0;
-  const livrosDia = trechos.map((t) => t.ab);
+  const livrosDia = trechos.map((x) => x.ab);
   const idArte = arteDoTopo(livrosDia, chs);
   const arteTopo = arte(idArte);
-  const titulo = LIVROS[livrosDia[0] ?? '']?.titulo ?? 'Volte à base.';
-  const frase = `${maiuscula(trechos.map((t) => `${LIVROS[t.ab]?.tema ?? 'a leitura'} em ${t.livro}`).join(' e '))}. ${dia === 1 ? 'O começo de tudo, no primeiro dia do seu ano na Palavra.' : `Dia ${dia} do seu ano na Palavra.`}`;
-  const caracteresFala = faixa?.trechos?.reduce((s, t) => s + t.texto.length, 0) ?? 0;
+  const titulo = tituloDoLivro(livrosDia[0] ?? '', t) ?? t('landing.titulo');
+  const frase = `${maiuscula(
+    trechos
+      .map((x) =>
+        t('hoje.temaEmLivro', { tema: temaDoLivro(x.ab, t) ?? t('hoje.aLeitura'), livro: x.livro }),
+      )
+      .join(t('hoje.e')),
+  )}. ${dia === 1 ? t('hoje.fraseDia1') : t('hoje.fraseDiaN', { dia })}`;
+  const caracteresFala = faixa?.trechos?.reduce((s, x) => s + x.texto.length, 0) ?? 0;
+  const DATA = new Intl.DateTimeFormat(locale, { weekday: 'long', day: 'numeric', month: 'long' });
+  const MES_ANO = new Intl.DateTimeFormat(locale, { month: 'long', year: 'numeric' });
   const ativa = !!audio.faixa && audio.faixa.dia === dia;
   const semana = semanaAtual(lidos);
   const lidasSemana = semana.filter((s) => s.lido).length;
@@ -232,14 +273,11 @@ export default function Hoje() {
   if (D === null)
     return (
       <main className="px-4 pb-16 pt-[max(env(safe-area-inset-top),28px)] sm:px-10">
-        <p className="rotulo-ouro">Bíblia completa</p>
+        <p className="rotulo-ouro">{t('biblia.titulo')}</p>
         <h1 className="frase mt-4 text-[clamp(3rem,10vw,5.5rem)] leading-[0.95] text-ink">
-          Você leu a Bíblia inteira.
+          {t('hoje.leuTudoTitulo')}
         </h1>
-        <p className="mt-6 max-w-[48ch] text-ink-suave">
-          Um ano voltando à base, um dia de cada vez. Para a próxima volta, que tal um plano
-          cronológico ou o M’Cheyne?
-        </p>
+        <p className="mt-6 max-w-[48ch] text-ink-suave">{t('hoje.leuTudoTexto')}</p>
       </main>
     );
 
@@ -273,7 +311,9 @@ export default function Hoje() {
         <div className="relative flex w-full flex-wrap items-end justify-between gap-8 px-5 pb-12 pt-56 sm:px-10 md:px-16 md:pb-16 md:pt-24">
           <div className="entra flex max-w-[600px] flex-col gap-5">
             <p className="rotulo-ouro">
-              {atual ? `Hoje · ${DATA.format(new Date())}` : `Dia ${dia} do plano`}
+              {atual
+                ? t('hoje.hojeData', { data: DATA.format(new Date()) })
+                : t('hoje.diaDoPlano', { dia })}
             </p>
             <h1
               id="t-dia"
@@ -286,7 +326,8 @@ export default function Hoje() {
             </p>
             <div className="mt-2 flex flex-wrap gap-3">
               <Link href={`/leitura?dia=${dia}`} className="botao-principal">
-                {feito ? 'Ler de novo' : 'Começar leitura'} <IconeAvancar className="h-4 w-4" />
+                {feito ? t('hoje.lerDeNovo') : t('hoje.comecarLeitura')}{' '}
+                <IconeAvancar className="h-4 w-4" />
               </Link>
               {faixa && (
                 <button
@@ -297,10 +338,10 @@ export default function Hoje() {
                 >
                   <IconeTocar className="h-4 w-4" />
                   {ativa && audio.tocando
-                    ? 'Pausar'
+                    ? t('comum.pausar')
                     : caracteresFala
-                      ? `Ouvir · ${minutosDeFala(caracteresFala)} min`
-                      : 'Ouvir'}
+                      ? `${t('comum.ouvir')} · ${t('comum.minutos', { n: minutosDeFala(caracteresFala) })}`
+                      : t('comum.ouvir')}
                 </button>
               )}
             </div>
@@ -309,12 +350,15 @@ export default function Hoje() {
           <div className="flex items-center gap-5 rounded-md border border-[rgb(242_239_232/0.14)] bg-[rgb(10_10_10/0.6)] px-6 py-5 backdrop-blur-sm">
             <Anel fracao={p.total / 1189} numero={dia} />
             <div className="flex flex-col gap-1">
-              <span className="sobrelinha text-[#B9B4AA]">Dia</span>
+              <span className="sobrelinha text-[#B9B4AA]">{t('comum.dia')}</span>
               <span className="frase text-[1.875rem] leading-none text-[#F2EFE8]">
-                {dia} de 365
+                {t('hoje.diaDe365', { dia })}
               </span>
               <span className="text-[0.8125rem] text-[#B9B4AA]">
-                {chs.length} capítulos · {p.percentualTexto} da Bíblia lida
+                {t('hoje.capitulosEPercentual', {
+                  n: chs.length,
+                  pct: percentualNoIdioma(p.percentualTexto, idioma),
+                })}
               </span>
             </div>
           </div>
@@ -324,12 +368,12 @@ export default function Hoje() {
       <div className="px-5 sm:px-10 md:px-16">
         {/* ===== Outros dias */}
         <nav
-          aria-label="Outros dias do plano"
+          aria-label={t('hoje.outrosDias')}
           className="flex items-center justify-between gap-2 border-b border-line py-2"
         >
           <button
             type="button"
-            aria-label="Dia anterior"
+            aria-label={t('hoje.diaAnterior')}
             disabled={dia <= 1}
             onClick={() => setDeslocamento((d) => d - 1)}
             className="grid h-11 w-11 place-items-center rounded-full text-ink-muted hover:text-ink disabled:opacity-30"
@@ -337,7 +381,9 @@ export default function Hoje() {
             <IconeVoltar />
           </button>
           <p className="text-center text-[0.8125rem] text-ink-muted">
-            Previsto para {formatarDataCurta(dataPrevista(perfil.data_inicio, dia))}
+            {t('hoje.previstoPara', {
+              data: dataCurta(dataPrevista(perfil.data_inicio, dia), idioma),
+            })}
             {!atual && (
               <>
                 {' · '}
@@ -346,14 +392,14 @@ export default function Hoje() {
                   onClick={() => setDeslocamento(0)}
                   className="min-h-11 text-ink underline underline-offset-4"
                 >
-                  voltar ao dia {D}
+                  {t('hoje.voltarAoDia', { dia: D })}
                 </button>
               </>
             )}
           </p>
           <button
             type="button"
-            aria-label="Próximo dia"
+            aria-label={t('hoje.proximoDia')}
             disabled={dia >= 365}
             onClick={() => setDeslocamento((d) => d + 1)}
             className="grid h-11 w-11 place-items-center rounded-full text-ink-muted hover:text-ink disabled:opacity-30"
@@ -366,20 +412,19 @@ export default function Hoje() {
         <section aria-labelledby="t-ler" className="mt-8 flex flex-col gap-6">
           <div className="flex flex-wrap items-baseline justify-between gap-3">
             <h2 id="t-ler" className="sobrelinha text-ink">
-              Sua leitura de hoje
+              {t('hoje.suaLeitura')}
             </h2>
-            <span className="text-[0.875rem] text-ink-muted">
-              Toque em um card para abrir o capítulo
-            </span>
+            <span className="text-[0.875rem] text-ink-muted">{t('hoje.toqueNumCard')}</span>
           </div>
           <div className="grid gap-6 lg:grid-cols-2">
-            {trechos.map((t) => {
-              const a = arte(arteDoLivro(t.ab, t.primeiro));
-              const nt = ehNovoTestamento(t.ab);
+            {trechos.map((x) => {
+              const a = arte(arteDoLivro(x.ab, x.primeiro));
+              const nt = ehNovoTestamento(x.ab);
+              const min = minutos[x.ab];
               return (
                 <Link
-                  key={t.ancora}
-                  href={`/leitura?dia=${dia}#${t.ancora}`}
+                  key={x.ancora}
+                  href={`/leitura?dia=${dia}#${x.ancora}`}
                   className="group relative flex min-h-[300px] flex-col justify-end overflow-hidden rounded-lg p-7 sm:p-8"
                 >
                   <Image
@@ -397,16 +442,16 @@ export default function Hoje() {
                   <span
                     className={`relative mb-auto self-start rounded-full px-3 py-1.5 font-display text-[0.625rem] font-semibold uppercase tracking-[0.2em] ${nt ? 'bg-[#F2EFE8] text-[#0A0A0A]' : 'bg-vinho text-[#F2EFE8]'}`}
                   >
-                    {nt ? 'Novo Testamento' : 'Antigo Testamento'}
+                    {nt ? t('comum.novoTestamento') : t('comum.antigoTestamento')}
                   </span>
-                  <span className="relative rotulo-ouro mt-10">{t.livro}</span>
+                  <span className="relative rotulo-ouro mt-10">{x.livro}</span>
                   <span className="frase relative mt-1 text-[clamp(2.25rem,7vw,2.875rem)] leading-[1.1] text-[#F2EFE8]">
-                    {t.caps}
+                    {x.caps}
                   </span>
                   <span className="relative mt-1.5 flex items-center gap-2 text-[0.9375rem] text-[#D9D4CA]">
-                    {t.lido && <IconeCheck className="h-4 w-4" />}
-                    {maiuscula(LIVROS[t.ab]?.tema ?? '')}
-                    {minutos[t.ab] ? ` · ${minutos[t.ab]} min` : ''}
+                    {x.lido && <IconeCheck className="h-4 w-4" />}
+                    {maiuscula(temaDoLivro(x.ab, t) ?? '')}
+                    {min ? ` · ${t('comum.minutos', { n: min })}` : ''}
                   </span>
                 </Link>
               );
@@ -415,14 +460,14 @@ export default function Hoje() {
           {feito ? (
             <div className="cartao flex flex-wrap items-center justify-between gap-4 px-6 py-5">
               <p className="flex items-center gap-3 text-ink">
-                <IconeCheck className="h-5 w-5 text-ouro" /> Dia {dia} marcado como lido.
+                <IconeCheck className="h-5 w-5 text-ouro" /> {t('hoje.diaMarcado', { dia })}
               </p>
               <button
                 type="button"
                 onClick={() => void desmarcar(dia)}
                 className="min-h-11 text-[0.875rem] text-ink-muted underline-offset-4 hover:text-ink hover:underline"
               >
-                Desmarcar
+                {t('comum.desmarcar')}
               </button>
             </div>
           ) : (
@@ -431,7 +476,7 @@ export default function Hoje() {
               onClick={() => void marcar(dia).then((ok) => ok && setDeslocamento(0))}
               className="botao-principal w-full"
             >
-              Marcar como lido
+              {t('comum.marcarComoLido')}
             </button>
           )}
         </section>
@@ -441,7 +486,7 @@ export default function Hoje() {
 
         {/* ===== Jornadas em andamento: o dia de cada uma, sem substituir o plano */}
         <div className="mt-14 empty:hidden">
-          <JornadasAtivas titulo="Sua jornada de hoje" />
+          <JornadasAtivas titulo={t('hoje.suaJornada')} />
         </div>
 
         {/* ===== Etapa 5: plano do pastor escolhido e publicações de quem a pessoa segue */}
@@ -452,7 +497,7 @@ export default function Hoje() {
         {/* ===== Ouvir */}
         <section aria-labelledby="t-ouvir" className="mt-14">
           <h2 id="t-ouvir" className="sobrelinha text-ink">
-            Ouvir
+            {t('comum.ouvir')}
           </h2>
           <AudioDia dia={dia} />
         </section>
@@ -464,9 +509,9 @@ export default function Hoje() {
         <section aria-labelledby="t-estudo" className="cartao mt-14 px-6 py-9 sm:px-10">
           <div className="flex items-baseline justify-between gap-4 border-b border-line pb-5">
             <h2 id="t-estudo" className="sobrelinha text-ink">
-              Estudo do dia
+              {t('hoje.estudoDoDia')}
             </h2>
-            <span className="rotulo-ouro">Dia {dia}</span>
+            <span className="rotulo-ouro">{t('comum.diaN', { n: dia })}</span>
           </div>
           <div className="mt-8">
             <DevocionalDoDia dia={dia} />
@@ -477,36 +522,41 @@ export default function Hoje() {
         <section className="mt-14 grid gap-6 lg:grid-cols-3">
           <div className="cartao flex flex-col gap-6 p-7 sm:p-8 lg:col-span-2">
             <div className="flex items-baseline justify-between gap-3">
-              <h2 className="sobrelinha text-ink">Esta semana</h2>
-              <span className="text-[0.875rem] text-ink-muted">{lidasSemana} de 7 leituras</span>
+              <h2 className="sobrelinha text-ink">{t('hoje.estaSemana')}</h2>
+              <span className="text-[0.875rem] text-ink-muted">
+                {t('hoje.leiturasDaSemana', { n: lidasSemana })}
+              </span>
             </div>
             <ol className="grid grid-cols-7 gap-2 sm:gap-3">
-              {semana.map((s) => (
-                <li key={s.nome} className="flex flex-col items-center gap-2.5">
-                  <span className="text-[0.75rem] font-semibold uppercase text-ink-muted">
-                    {s.nome}
-                  </span>
-                  <span
-                    aria-label={`${s.nome}, dia ${s.dia}${s.lido ? ', leitura marcada' : ''}${s.hoje ? ', hoje' : ''}`}
-                    className={`grid h-10 w-10 place-items-center rounded-full text-[0.9375rem] font-semibold sm:h-11 sm:w-11 ${s.lido ? 'bg-[#D4A857] text-[#0A0A0A]' : s.hoje ? 'border border-ink-muted text-ink' : 'border border-line text-ink-muted'}`}
-                  >
-                    {s.dia}
-                  </span>
-                </li>
-              ))}
+              {semana.map((s) => {
+                const nomeDia = t(`comum.sem${s.indice}` as Chave);
+                return (
+                  <li key={s.indice} className="flex flex-col items-center gap-2.5">
+                    <span className="text-[0.75rem] font-semibold uppercase text-ink-muted">
+                      {nomeDia}
+                    </span>
+                    <span
+                      aria-label={`${nomeDia}, ${t('hoje.diaDoMes', { dia: s.dia })}${s.lido ? t('hoje.sufixoLeituraMarcada') : ''}${s.hoje ? t('hoje.sufixoHoje') : ''}`}
+                      className={`grid h-10 w-10 place-items-center rounded-full text-[0.9375rem] font-semibold sm:h-11 sm:w-11 ${s.lido ? 'bg-[#D4A857] text-[#0A0A0A]' : s.hoje ? 'border border-ink-muted text-ink' : 'border border-line text-ink-muted'}`}
+                    >
+                      {s.dia}
+                    </span>
+                  </li>
+                );
+              })}
             </ol>
           </div>
           <div className="flex flex-col justify-center gap-3 rounded-lg bg-vinho p-7 text-[#F2EFE8] sm:p-8">
             <span className="font-display text-[0.6875rem] font-semibold uppercase tracking-[0.25em] text-[#F2D9A0]">
-              Meta do ano
+              {t('hoje.metaDoAno')}
             </span>
             <span className="frase text-[2.25rem] leading-[1.05]">
-              1.189 capítulos até {MES_ANO.format(new Date(`${fim}T12:00:00`))}
+              {t('hoje.metaTexto', { data: MES_ANO.format(new Date(`${fim}T12:00:00`)) })}
             </span>
             <span className="text-[0.875rem] text-[#F2E4E8]">
               {p.total >= 1189
-                ? 'Meta cumprida. Glória a Deus.'
-                : `Faltam ${formatarNumero(1189 - p.total)}. Um dia de cada vez.`}
+                ? t('hoje.metaCumprida')
+                : t('hoje.faltam', { n: numero(1189 - p.total, idioma) })}
             </span>
           </div>
         </section>
@@ -514,13 +564,13 @@ export default function Hoje() {
         {/* ===== Marcos da jornada */}
         <section aria-labelledby="t-marcos" className="mt-14 flex flex-col gap-6">
           <h2 id="t-marcos" className="sobrelinha text-ink">
-            Marcos da sua jornada
+            {t('hoje.marcos')}
           </h2>
           <ul className="grid grid-cols-2 gap-4 sm:gap-5 lg:grid-cols-4">
             {MARCOS.map((m) => {
               const a = arte(m.arte);
               const liberado = lidos.has(m.id);
-              const nome = `${livroPorAb(m.ab)?.nome ?? m.ab} ${m.cap}`;
+              const nome = `${nomeDoLivro(m.ab, idioma)} ${m.cap}`;
               const diaM = diaDoCapitulo(m.id);
               const conteudo = (
                 <>
@@ -540,16 +590,19 @@ export default function Hoje() {
                     {nome}
                   </span>
                   <span className="frase relative mt-1 text-[1.75rem] leading-[1.1] text-[#F2EFE8]">
-                    {m.titulo}
+                    {t(`hoje.marcoArte_${m.arte}` as Chave)}
                   </span>
                   <span className="relative mt-2 flex items-center gap-1.5 text-[0.75rem] text-[#B9B4AA]">
                     {liberado ? (
                       <>
-                        <IconeCheck className="h-3.5 w-3.5" /> Liberado · abrir
+                        <IconeCheck className="h-3.5 w-3.5" /> {t('hoje.liberadoAbrir')}
                       </>
                     ) : (
                       <>
-                        <IconeCadeado /> {diaM ? `Libera no dia ${diaM}` : `Libera ao ler ${nome}`}
+                        <IconeCadeado />{' '}
+                        {diaM
+                          ? t('hoje.liberaNoDia', { dia: diaM })
+                          : t('hoje.liberaAoLer', { nome })}
                       </>
                     )}
                   </span>
@@ -581,12 +634,12 @@ export default function Hoje() {
           className="cartao group mt-14 flex items-center justify-between gap-6 px-7 py-7 transition-colors hover:border-ink-muted"
         >
           <span>
-            <span className="rotulo-ouro block">À noite</span>
+            <span className="rotulo-ouro block">{t('landing.aNoite')}</span>
             <span className="frase mt-2 block text-[2rem] leading-tight text-ink">
-              Oração guiada
+              {t('hoje.oracaoGuiada')}
             </span>
             <span className="mt-2 block text-[0.9375rem] text-ink-muted">
-              Pausa, gratidão, pedido e entrega. Uns cinco minutos.
+              {t('hoje.oracaoTexto')}
             </span>
           </span>
           <IconeAvancar className="h-6 w-6 shrink-0 text-ink transition-transform group-hover:translate-x-1" />
@@ -594,11 +647,11 @@ export default function Hoje() {
 
         {local && (
           <p className="mt-12 text-[0.875rem] text-ink-muted">
-            Seu progresso está guardado neste aparelho.{' '}
+            {t('hoje.progressoNoAparelho')}{' '}
             <Link href="/entrar?voltar=/hoje" className="text-ink underline underline-offset-4">
-              Entre com seu e-mail
+              {t('hoje.entreComEmail')}
             </Link>{' '}
-            para levar para a sua conta e ler em outros aparelhos.
+            {t('hoje.paraLevar')}
           </p>
         )}
       </div>

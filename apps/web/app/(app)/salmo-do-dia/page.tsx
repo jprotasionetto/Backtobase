@@ -13,18 +13,21 @@ import { useSearchParams } from 'next/navigation';
 import { Suspense } from 'react';
 import { Carregando } from '@/components/app/Estados';
 import { CabecalhoPagina } from '@/components/app/Hub';
-import { Leitor, NOTA_COLCHETES } from '@/components/app/Leitor';
+import { Leitor, NotaColchetes } from '@/components/app/Leitor';
 import {
   BotaoMarcarLido,
   CartaoLeituraDoDia,
   ChipsLeitura,
   dataPorExtenso,
   FraseSequencia,
+  salmoNoIdioma,
 } from '@/components/app/SalmoEProverbio';
+import { nomeDoLivro, useIdioma } from '@/lib/i18n';
 import { useAvulsas } from '@/lib/leituras-avulsas';
 
 function Conteudo() {
   const a = useAvulsas();
+  const { idioma, t } = useIdioma();
   const pedido = Number(useSearchParams().get('salmo'));
   if (!a) return <Carregando />;
 
@@ -40,13 +43,13 @@ function Conteudo() {
   const ehDoDia =
     !escolhido ||
     (cinco ? cinco.salmos.includes(escolhido) : escolhido === doDia.salmo && !doDia.de);
-  const titulo = rotuloSalmo(leitura);
+  const titulo = salmoNoIdioma(rotuloSalmo(leitura), idioma);
   const referencia = refSalmo(leitura);
   const lida = a.lidaHoje('salmo', referencia);
   const chips = (salmos: number[]) =>
     salmos.map((s) => ({
       href: `/salmo-do-dia?salmo=${s}`,
-      rotulo: `Salmo ${s}`,
+      rotulo: t('avulsas.salmoN', { n: s }),
       lida: a.lidaHoje('salmo', `Sl.${s}`),
       atual: s === leitura.salmo,
     }));
@@ -54,35 +57,30 @@ function Conteudo() {
   return (
     <main className="mx-auto max-w-3xl px-5 pb-16 pt-[max(env(safe-area-inset-top),32px)] sm:px-10">
       <CabecalhoPagina
-        rotulo={ehDoDia ? `Salmo do dia · ${dataPorExtenso(a.hoje)}` : 'Salmos'}
-        titulo={titulo}
-        texto={
+        rotulo={
           ehDoDia
-            ? 'A mesma leitura para todos hoje, para a igreja comentar a mesma passagem.'
-            : 'Este não é o salmo de hoje.'
+            ? `${t('navegacao.salmoDoDia')} · ${dataPorExtenso(a.hoje, idioma)}`
+            : nomeDoLivro('Sl', idioma)
         }
+        titulo={titulo}
+        texto={ehDoDia ? t('avulsas.salmoTexto') : t('avulsas.naoEOSalmoDeHoje')}
       />
       {!ehDoDia && (
         <p className="mt-4">
           <Link href="/salmo-do-dia" className="text-ink underline underline-offset-4">
-            Ir para o salmo de hoje
+            {t('avulsas.irParaSalmoDeHoje')}
           </Link>
         </p>
       )}
 
       <div className="mt-8 flex flex-col gap-6">
-        {cinco && (
-          <ChipsLeitura titulo="Salmos em 30 dias: os cinco de hoje" itens={chips(cinco.salmos)} />
-        )}
+        {cinco && <ChipsLeitura titulo={t('avulsas.cincoDeHoje')} itens={chips(cinco.salmos)} />}
         {em30 && em30.tambem.length > 0 && (
-          <ChipsLeitura
-            titulo="O mês termina hoje: os salmos dos dias que faltam"
-            itens={chips(em30.tambem)}
-          />
+          <ChipsLeitura titulo={t('avulsas.mesTerminaSalmos')} itens={chips(em30.tambem)} />
         )}
         <CartaoLeituraDoDia
           Titulo="h2"
-          sobrelinha="Destaque"
+          sobrelinha={t('avulsas.destaque')}
           titulo={titulo}
           ab="Sl"
           capitulo={leitura.salmo}
@@ -93,9 +91,7 @@ function Conteudo() {
         />
       </div>
 
-      <p className="mt-10 text-[0.875rem] text-ink-suave">
-        Toque num versículo para destacar, anotar ou criar uma imagem.
-      </p>
+      <p className="mt-10 text-[0.875rem] text-ink-suave">{t('avulsas.toqueNumVersiculo')}</p>
       <div className="mt-6">
         <Leitor
           capitulos={[
@@ -107,7 +103,7 @@ function Conteudo() {
           ]}
         />
       </div>
-      <p className="mt-10 text-[0.8125rem] text-ink-suave">{NOTA_COLCHETES}</p>
+      <NotaColchetes className="mt-10 text-[0.8125rem] text-ink-suave" />
 
       <div className="mt-10 flex flex-col items-start gap-4 border-t border-line pt-8">
         <BotaoMarcarLido
@@ -119,19 +115,15 @@ function Conteudo() {
         />
         <FraseSequencia dias={a.sequencia.dias} />
         <p className="text-[0.875rem] text-ink-suave">
-          Esta sequência é só do Salmo e do Provérbio do dia: não muda o seu plano anual.{' '}
-          {a.salmos30 ? (
-            <>Você está lendo os Salmos em 30 dias. Para voltar a um por dia, abra a </>
-          ) : (
-            <>Quer ler os 150 em um mês? Ative “Salmos em 30 dias” na </>
-          )}
+          {t('avulsas.sequenciaSo')}{' '}
+          {a.salmos30 ? <>{t('avulsas.lendoEm30')} </> : <>{t('avulsas.querLer150')} </>}
           <Link href="/conta#t-salmos" className="text-ink underline underline-offset-4">
-            Conta
+            {t('comum.conta')}
           </Link>
           .
         </p>
         <Link href="/proverbio-do-dia" className="text-ink underline underline-offset-4">
-          Ler o Provérbio do dia
+          {t('avulsas.lerProverbioDoDia')}
         </Link>
       </div>
     </main>

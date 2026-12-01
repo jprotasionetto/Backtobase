@@ -47,7 +47,10 @@ export const minutosDeFala = (caracteres: number) => Math.max(1, Math.round(cara
 const ISO = (d: Date) =>
   `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, '0')}-${String(d.getDate()).padStart(2, '0')}`;
 
-/** Os 7 dias da semana atual (segunda a domingo) e se houve leitura marcada em cada um. */
+/**
+ * Os 7 dias da semana atual (segunda a domingo) e se houve leitura marcada em cada um.
+ * `indice` (0 = segunda) serve para o nome traduzido: t(`comum.sem${indice}`).
+ */
 export function semanaAtual(lidos: ReadonlyMap<string, string>, hoje = new Date()) {
   const comLeitura = new Set([...lidos.values()].map((t) => ISO(new Date(t))));
   const seg = new Date(hoje);
@@ -57,6 +60,12 @@ export function semanaAtual(lidos: ReadonlyMap<string, string>, hoje = new Date(
   return NOMES.map((nome, i) => {
     const d = new Date(seg);
     d.setDate(seg.getDate() + i);
-    return { nome, dia: d.getDate(), lido: comLeitura.has(ISO(d)), hoje: ISO(d) === ISO(hoje) };
+    return {
+      nome,
+      indice: i,
+      dia: d.getDate(),
+      lido: comLeitura.has(ISO(d)),
+      hoje: ISO(d) === ISO(hoje),
+    };
   });
 }

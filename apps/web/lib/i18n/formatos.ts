@@ -59,3 +59,8 @@ export function decimal(n: number, idioma: Idioma, casas = 1): string {
     maximumFractionDigits: casas,
   });
 }
+
+/** Percentual que o core entrega em português ("1,2%") no idioma atual ("1.2%"). */
+export function percentualNoIdioma(textoEmPortugues: string, idioma: Idioma): string {
+  return idioma === 'pt' ? textoEmPortugues : textoEmPortugues.replace(',', '.');
+}
