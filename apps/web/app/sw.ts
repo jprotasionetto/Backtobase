@@ -11,6 +11,8 @@ declare global {
 declare const self: ServiceWorkerGlobalScope;
 
 export const CACHE_BIBLIA = 'biblia-blivre-v1';
+/** Troque o número quando rodar de novo os scripts de importação (scripts/import). */
+export const CACHE_DADOS = 'dados-ferramentas-v1';
 
 const serwist = new Serwist({
   precacheEntries: self.__SW_MANIFEST ?? [],
@@ -25,6 +27,14 @@ const serwist = new Serwist({
       handler: new CacheFirst({
         cacheName: CACHE_BIBLIA,
         plugins: [new ExpirationPlugin({ maxEntries: 80 })],
+      }),
+    },
+    // Dados das ferramentas (referências cruzadas, léxico, pessoas, lugares): por arquivo, sob demanda.
+    {
+      matcher: ({ url }) => url.pathname.startsWith('/dados/'),
+      handler: new CacheFirst({
+        cacheName: CACHE_DADOS,
+        plugins: [new ExpirationPlugin({ maxEntries: 240 })],
       }),
     },
     ...defaultCache,

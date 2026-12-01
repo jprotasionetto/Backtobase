@@ -11,6 +11,21 @@ export interface Ferramenta {
 
 export const FERRAMENTAS: readonly Ferramenta[] = [
   {
+    href: '/busca',
+    rotulo: 'Busca na Bíblia',
+    texto: 'Palavras, referências e coleções de passagens.',
+  },
+  {
+    href: '/dicionario',
+    rotulo: 'Dicionário',
+    texto: 'Palavras da Bíblia e o léxico do hebraico e do grego.',
+  },
+  {
+    href: '/enciclopedia',
+    rotulo: 'Enciclopédia',
+    texto: 'Pessoas, lugares e temas, com as passagens.',
+  },
+  {
     href: '/ferramentas/calculadora',
     rotulo: 'Calculadora bíblica',
     texto: 'Côvados, talentos e denários em metros, quilos e reais.',

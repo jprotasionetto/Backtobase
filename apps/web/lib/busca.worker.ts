@@ -1,5 +1,10 @@
 /// <reference lib="webworker" />
-import { buscarTexto, type VersiculoIndexado } from '@back-to-base/core';
+import {
+  buscarTexto,
+  buscarVersiculos,
+  type OpcoesBusca,
+  type VersiculoIndexado,
+} from '@back-to-base/core';
 import { livros, type TextoLivro } from '@back-to-base/data';
 
 let indice: VersiculoIndexado[] | null = null;
@@ -33,11 +38,20 @@ async function montarIndice(post: (m: unknown) => void): Promise<VersiculoIndexa
   return out;
 }
 
-self.onmessage = async (e: MessageEvent<{ id: number; consulta: string }>) => {
+/**
+ * Sem `opcoes`: busca simples por trecho (barra da Bíblia completa).
+ * Com `opcoes`: Busca na Bíblia (palavra inteira, filtros, contagem por livro, tolerância a erro).
+ */
+self.onmessage = async (
+  e: MessageEvent<{ id: number; consulta: string; opcoes?: OpcoesBusca }>,
+) => {
   const post = (m: unknown) => self.postMessage(m);
   try {
     const idx = await montarIndice(post);
-    post({ tipo: 'resultado', id: e.data.id, ...buscarTexto(idx, e.data.consulta, 60) });
+    const r = e.data.opcoes
+      ? buscarVersiculos(idx, e.data.consulta, e.data.opcoes)
+      : buscarTexto(idx, e.data.consulta, 60);
+    post({ tipo: 'resultado', id: e.data.id, ...r });
   } catch {
     post({
       tipo: 'erro',

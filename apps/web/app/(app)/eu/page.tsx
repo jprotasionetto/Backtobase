@@ -34,7 +34,7 @@ export default function Eu() {
           {
             href: '/ferramentas',
             rotulo: 'Ferramentas',
-            texto: 'Calculadora bíblica e imagem com versículo.',
+            texto: 'Busca, dicionário, enciclopédia, calculadora e imagem com versículo.',
           },
           { href: '/conta', rotulo: 'Conta', texto: 'Entrar, tema e letra, Bíblia sem internet.' },
         ]}

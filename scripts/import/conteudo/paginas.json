@@ -1,0 +1,117 @@
+{
+  "_nota": "Páginas especiais da Enciclopédia, escritas para o app com apoio de IA. Todas com revisado=false (selo Em revisão) até o dono revisar. As datas são aproximadas e seguem a cronologia mais usada; onde os estudiosos divergem, o texto avisa. As coordenadas dos montes vêm do campo `lugar` (id do lugar importado do TIPNR com o Bible Geocoding Data).",
+  "paginas": [
+    {
+      "id": "templos",
+      "titulo": "Templos de Jerusalém",
+      "resumo": "Do Tabernáculo no deserto ao templo de Herodes, em linha do tempo.",
+      "introducao": "A Bíblia conta a história de quatro santuários em sequência: uma tenda no deserto e três fases do templo em Jerusalém. As datas abaixo são aproximadas; a data do êxodo, em especial, é discutida entre os estudiosos.",
+      "itens": [
+        {
+          "titulo": "Tabernáculo",
+          "quando": "Do Sinai até o reinado de Salomão",
+          "texto": "Tenda construída no deserto conforme o modelo mostrado a Moisés. Tinha um pátio com o altar de bronze e a bacia, o Lugar Santo (mesa dos pães, candelabro e altar do incenso) e o Santo dos Santos, com a arca da aliança. Era desmontável e acompanhou Israel pelo deserto. Na terra prometida ficou por muito tempo em Siló.",
+          "passagens": ["Êx 25.8-9", "Êx 40.34-38", "Js 18.1"]
+        },
+        {
+          "titulo": "Templo de Salomão",
+          "quando": "Concluído por volta de 960 a.C.; destruído em 586 a.C.",
+          "texto": "Davi desejou construir uma casa para o SENHOR, mas a obra coube a seu filho Salomão, e levou sete anos. Foi erguido no monte Moriá, em Jerusalém, seguindo a mesma divisão do tabernáculo em escala maior. Na dedicação, a glória do SENHOR encheu a casa. Foi saqueado e queimado pelos babilônios sob Nabucodonosor.",
+          "passagens": ["1Rs 6.1", "1Rs 8.10-11", "2Rs 25.8-9"]
+        },
+        {
+          "titulo": "Templo de Zorobabel (segundo templo)",
+          "quando": "Concluído em 516 a.C.",
+          "texto": "Depois do decreto de Ciro, os que voltaram do exílio reconstruíram o templo sob a liderança de Zorobabel e do sumo sacerdote Jesua, animados pelos profetas Ageu e Zacarias. Era mais simples que o primeiro: os mais velhos, que tinham visto a casa anterior, choraram ao ver os alicerces.",
+          "passagens": ["Ed 3.10-13", "Ed 6.14-15", "Ag 2.9"]
+        },
+        {
+          "titulo": "Templo de Herodes",
+          "quando": "Reforma iniciada por volta de 20 a.C.; destruído em 70 d.C.",
+          "texto": "Herodes, o Grande, reformou e ampliou o segundo templo, e as obras continuaram por décadas. É o templo dos Evangelhos: ali Jesus foi apresentado quando menino, ensinou e expulsou os cambistas. Jesus anunciou que não ficaria pedra sobre pedra. Os romanos o destruíram no ano 70; esse fato não é narrado na Bíblia e é conhecido por outras fontes históricas.",
+          "passagens": ["Jo 2.19-21", "Mc 13.1-2", "Lc 2.46"]
+        },
+        {
+          "titulo": "Depois do templo",
+          "quando": "Novo Testamento",
+          "texto": "O Novo Testamento aplica a figura do templo a Jesus, à igreja e ao corpo de quem crê. Na visão final de Apocalipse, a nova Jerusalém não tem templo, porque o Senhor Deus e o Cordeiro são o seu templo.",
+          "passagens": ["1Co 3.16", "Ef 2.21", "Ap 21.22"]
+        }
+      ]
+    },
+    {
+      "id": "montes",
+      "titulo": "Montes da Bíblia",
+      "resumo": "Sinai, Carmelo, Sião, Moriá, Oliveiras e outros, com a localização.",
+      "introducao": "Muitos dos momentos mais marcantes da Bíblia acontecem em montes. A localização de alguns é bem conhecida; a de outros, como o Sinai, é discutida. Por isso cada monte traz o grau de confiança da identificação.",
+      "itens": [
+        {
+          "titulo": "Monte Ararate",
+          "lugar": "ararat-gen-8-4",
+          "texto": "A arca de Noé pousou sobre os montes de Ararate quando as águas do dilúvio baixaram. O texto fala de uma região montanhosa, não de um pico específico.",
+          "passagens": ["Gn 8.4", "2Rs 19.37", "Jr 51.27"]
+        },
+        {
+          "titulo": "Monte Moriá",
+          "lugar": "moriah-mount-gen-22-2",
+          "texto": "Abraão foi enviado à terra de Moriá para oferecer Isaque, e ali Deus proveu um cordeiro. Séculos depois, Salomão construiu o templo no monte Moriá, em Jerusalém.",
+          "passagens": ["Gn 22.2", "Gn 22.14", "2Cr 3.1"]
+        },
+        {
+          "titulo": "Monte Sinai (Horebe)",
+          "lugar": "sinai-exo-3-1",
+          "texto": "Deus falou a Moisés na sarça ardente e, depois da saída do Egito, fez aliança com Israel e deu os Dez Mandamentos. Elias também fugiu para lá. A Bíblia chama o mesmo monte de Sinai e de Horebe. A localização tradicional fica no sul da península do Sinai, mas é discutida.",
+          "passagens": ["Êx 3.1", "Êx 19.20", "1Rs 19.8"]
+        },
+        {
+          "titulo": "Monte Nebo",
+          "lugar": "nebo-mount-num-27-12",
+          "texto": "Do alto do Nebo, a leste do Jordão, Moisés viu a terra prometida antes de morrer.",
+          "passagens": ["Dt 32.49", "Dt 34.1", "Nm 27.12"]
+        },
+        {
+          "titulo": "Montes Ebal e Gerizim",
+          "lugar": "gerizim-mount-deu-11-29",
+          "texto": "Dois montes vizinhos, junto a Siquém. Ao entrar na terra, Israel proclamou as bênçãos sobre o Gerizim e as maldições sobre o Ebal. Mais tarde, o Gerizim se tornou o lugar de culto dos samaritanos.",
+          "passagens": ["Dt 11.29", "Js 8.33", "Jo 4.20"]
+        },
+        {
+          "titulo": "Monte Tabor",
+          "lugar": "tabor-mount-jos-19-22",
+          "texto": "Monte isolado na Galileia, de onde Baraque desceu com dez mil homens contra Sísera, no tempo de Débora.",
+          "passagens": ["Jz 4.6", "Jz 4.14", "Sl 89.12"]
+        },
+        {
+          "titulo": "Monte Gilboa",
+          "lugar": "gilboa-mount-jdg-7-3",
+          "texto": "Ali Saul e seus filhos, entre eles Jônatas, morreram na batalha contra os filisteus. Davi lamentou a morte deles num cântico.",
+          "passagens": ["1Sm 31.1", "2Sm 1.21", "1Cr 10.8"]
+        },
+        {
+          "titulo": "Monte Carmelo",
+          "lugar": "carmel-mount-1ki-18-19",
+          "texto": "Cadeia de montes junto ao mar Mediterrâneo. No Carmelo, Elias desafiou os profetas de Baal, e o SENHOR respondeu com fogo.",
+          "passagens": ["1Rs 18.19", "1Rs 18.38", "2Rs 4.25"]
+        },
+        {
+          "titulo": "Monte Sião",
+          "lugar": "jerusalem-gen-14-18",
+          "texto": "No início, a fortaleza de Jerusalém que Davi conquistou. O nome passou a indicar o monte do templo, a cidade inteira e, em linguagem poética e profética, o lugar onde Deus habita com o seu povo.",
+          "passagens": ["2Sm 5.7", "Sl 48.2", "Hb 12.22"]
+        },
+        {
+          "titulo": "Monte Hermom",
+          "lugar": "hermon-mount-num-34-7",
+          "texto": "O monte mais alto da região, no extremo norte, coberto de neve boa parte do ano. Marcava o limite norte das conquistas de Israel.",
+          "passagens": ["Dt 3.8", "Sl 133.3", "Js 12.1"]
+        },
+        {
+          "titulo": "Monte das Oliveiras",
+          "lugar": "olives-mount-2sa-15-30",
+          "texto": "Fica a leste de Jerusalém, do outro lado do vale do Cedrom. Davi o subiu chorando ao fugir de Absalão. Jesus ia lá com frequência: ali ensinou sobre o fim, orou no Getsêmani e, segundo Atos, subiu ao céu.",
+          "passagens": ["2Sm 15.30", "Lc 22.39", "At 1.12"]
+        }
+      ]
+    }
+  ]
+}

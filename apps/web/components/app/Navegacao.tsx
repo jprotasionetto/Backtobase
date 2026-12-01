@@ -8,7 +8,7 @@ import { FERRAMENTAS } from '@/lib/ferramentas';
 import { useLeitor } from '@/lib/leitor';
 import { IconeBiblia, IconeEu, IconeIgreja, IconeInicio, IconeJornadas } from './Icones';
 
-/** Menu lateral em cinco grupos (design "Back to Base · Redesign"). */
+/** Menu lateral em grupos (design "Back to Base · Redesign"), mais Ferramentas (Etapa 7). */
 export const GRUPOS = [
   {
     titulo: 'Leitura',
@@ -62,7 +62,16 @@ const BARRA = [
     href: '/eu',
     rotulo: 'Eu',
     Icone: IconeEu,
-    prefixos: ['/eu', '/progresso', '/sorteio', '/conta', '/ferramentas'],
+    prefixos: [
+      '/eu',
+      '/progresso',
+      '/sorteio',
+      '/conta',
+      '/ferramentas',
+      '/busca',
+      '/dicionario',
+      '/enciclopedia',
+    ],
   },
 ] as const;
 
