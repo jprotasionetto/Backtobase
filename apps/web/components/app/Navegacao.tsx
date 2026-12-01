@@ -226,9 +226,9 @@ export function Navegacao() {
       </aside>
 
       {/* Celular: faixa do topo com o seletor de idioma (rola com a página) e o avatar fixo à direita. */}
-      <div className="flex h-[calc(max(env(safe-area-inset-top),12px)+44px)] items-end px-2 md:hidden">
+      <header className="flex h-[calc(max(env(safe-area-inset-top),12px)+44px)] items-end px-2 md:hidden">
         <SeletorIdioma />
-      </div>
+      </header>
       <div
         role="navigation"
         aria-label={t('comum.conta')}
