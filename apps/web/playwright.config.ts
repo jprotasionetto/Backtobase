@@ -1,6 +1,9 @@
 import { defineConfig, devices } from '@playwright/test';
 
-/** Requer Supabase local (npx supabase start) e o build do web (pnpm build). */
+/**
+ * Requer Supabase local (npx supabase start) e o build do web (pnpm build).
+ * O fluxo testa o app sem conta: faça o build com NEXT_PUBLIC_EXIGIR_CADASTRO=false.
+ */
 export default defineConfig({
   testDir: './e2e',
   timeout: 60_000,

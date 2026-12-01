@@ -5,6 +5,7 @@ import { usePathname } from 'next/navigation';
 import { useEffect, useState } from 'react';
 import { Assinatura } from '@/components/marca/Logo';
 import { SeletorIdioma } from '@/components/SeletorIdioma';
+import { EXIGIR_CADASTRO } from '@/lib/config';
 import { FERRAMENTAS } from '@/lib/ferramentas';
 import { useIdioma, type Chave } from '@/lib/i18n';
 import { useLeitor } from '@/lib/leitor';
@@ -114,8 +115,8 @@ function Avatar() {
   if (local)
     return (
       <Link
-        href="/conta"
-        aria-label={t('navegacao.contaEEntrar')}
+        href={EXIGIR_CADASTRO ? '/entrar' : '/conta'}
+        aria-label={EXIGIR_CADASTRO ? t('comum.entrar') : t('navegacao.contaEEntrar')}
         className="sobrelinha grid h-11 min-w-11 place-items-center rounded-full border border-[rgb(242_239_232/0.35)] bg-[rgb(10_10_10/0.72)] px-4 text-[#F2EFE8] backdrop-blur"
       >
         {t('comum.entrar')}
