@@ -1,4 +1,5 @@
 import Link from 'next/link';
+import { T } from '@/lib/i18n';
 import { IconeAvancar } from './Icones';
 
 /** Cabeçalho de página simples (rótulo dourado e título em Cormorant). */
@@ -41,7 +42,7 @@ export function ListaDestinos({
               <span className="mt-1 block text-[0.9375rem] text-ink-muted">{i.texto}</span>
               {i.emBreve && (
                 <span className="mt-2 inline-block rounded-full border border-[var(--btb-gold)] px-2.5 py-0.5 text-[0.75rem] font-semibold text-ouro">
-                  Em breve
+                  <T c="comum.emBreve" />
                 </span>
               )}
             </span>
@@ -67,7 +68,7 @@ export function EmBreve({
     <main className="mx-auto max-w-3xl px-5 pb-16 pt-[max(env(safe-area-inset-top),32px)] sm:px-10">
       <CabecalhoPagina rotulo={rotulo} titulo={titulo} texto={texto} />
       <p className="mt-8 inline-block rounded-full border border-[var(--btb-gold)] px-4 py-1.5 text-[0.875rem] font-semibold text-ouro">
-        Em breve
+        <T c="comum.emBreve" />
       </p>
     </main>
   );

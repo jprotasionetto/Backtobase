@@ -9,6 +9,8 @@ export default defineConfig({
   use: {
     baseURL: 'http://localhost:3100',
     trace: 'off',
+    // O fluxo é escrito em português; sem isto o Chromium do teste (en-US) abriria o app em inglês.
+    locale: 'pt-BR',
     // Opcional: navegador já instalado (ex.: PW_CHROMIUM_PATH=/opt/pw-browsers/chromium).
     ...(process.env.PW_CHROMIUM_PATH
       ? { launchOptions: { executablePath: process.env.PW_CHROMIUM_PATH } }

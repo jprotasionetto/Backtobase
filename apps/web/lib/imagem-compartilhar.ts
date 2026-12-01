@@ -2,6 +2,7 @@
 
 import { ARTE, arteDoCapitulo, type IdArte } from './arte';
 import { IMAGENS_LIVROS } from './arte-livros';
+import { idiomaAtual, type Idioma } from './i18n';
 import { rpc } from './rpc';
 
 /**
@@ -87,6 +88,10 @@ function quebrar(g: CanvasRenderingContext2D, texto: string, largura: number): s
   if (linha) linhas.push(linha);
   return linhas;
 }
+
+/** Nome da tradução no rodapé da imagem, conforme o idioma do app (o texto vem do mesmo idioma). */
+export const versaoDoTexto = (idioma: Idioma = idiomaAtual()) =>
+  idioma === 'en' ? 'King James Version (KJV)' : 'Bíblia Livre (BLIVRE)';
 
 export interface OpcoesImagem {
   texto: string;
@@ -178,7 +183,7 @@ export async function gerarImagemVersiculo(o: OpcoesImagem): Promise<Blob> {
   g.fillText(o.referencia, W / 2, y - alturaLinha + 118);
 
   // Rodapé fixo e pequeno: referência, tradução e a marca do app.
-  const rodape = `${o.referencia}  ·  Bíblia Livre (BLIVRE)  ·  backtobase`;
+  const rodape = `${o.referencia}  ·  ${versaoDoTexto()}  ·  backtobase`;
   let tamanhoRodape = 22;
   do g.font = `400 ${tamanhoRodape}px ${fTitulo}`;
   while (g.measureText(rodape).width > W - 120 && (tamanhoRodape -= 1) > 14);

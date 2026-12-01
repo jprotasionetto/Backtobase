@@ -11,6 +11,8 @@ declare global {
 declare const self: ServiceWorkerGlobalScope;
 
 export const CACHE_BIBLIA = 'biblia-blivre-v1';
+/** Texto em inglês (King James Version), em /biblia-en/. O nome é o mesmo de lib/biblia.ts. */
+export const CACHE_BIBLIA_EN = 'biblia-kjv-v1';
 /** Troque o número quando rodar de novo os scripts de importação (scripts/import). */
 export const CACHE_DADOS = 'dados-ferramentas-v1';
 
@@ -26,6 +28,14 @@ const serwist = new Serwist({
         url.pathname.startsWith('/biblia/') || url.pathname.startsWith('/estudos/'),
       handler: new CacheFirst({
         cacheName: CACHE_BIBLIA,
+        plugins: [new ExpirationPlugin({ maxEntries: 80 })],
+      }),
+    },
+    // Texto bíblico em inglês (KJV) por livro: mesmo esquema, em cache próprio.
+    {
+      matcher: ({ url }) => url.pathname.startsWith('/biblia-en/'),
+      handler: new CacheFirst({
+        cacheName: CACHE_BIBLIA_EN,
         plugins: [new ExpirationPlugin({ maxEntries: 80 })],
       }),
     },

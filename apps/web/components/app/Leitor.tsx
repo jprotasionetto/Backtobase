@@ -1,10 +1,17 @@
 'use client';
 
 import { grifar, lerGrifos } from '@back-to-base/api';
-import { livroPorAb, separarTituloSalmo, textoParaCopiar } from '@back-to-base/core';
+import {
+  livroPorAb,
+  nomeLivro,
+  separarTituloSalmo,
+  textoParaCopiar,
+  type IdiomaBiblia,
+} from '@back-to-base/core';
 import type { TextoLivro } from '@back-to-base/data';
 import { useCallback, useEffect, useRef, useState } from 'react';
 import { carregarLivro } from '@/lib/biblia';
+import { useIdioma } from '@/lib/i18n';
 import { useLeitor } from '@/lib/leitor';
 import {
   alternarDestaquesLocais,
@@ -40,7 +47,7 @@ const ESTILO_DESTAQUE: React.CSSProperties = {
 
 const chaveVerso = (ab: string, cap: number, v: number) => `${ab}.${cap}.${v}`;
 
-function rotuloVersos(ab: string, cap: number, vs: number[]): string {
+function rotuloVersos(ab: string, cap: number, vs: number[], idioma: IdiomaBiblia): string {
   const ord = [...vs].sort((a, b) => a - b);
   const faixas: string[] = [];
   for (let i = 0; i < ord.length;) {
@@ -49,7 +56,9 @@ function rotuloVersos(ab: string, cap: number, vs: number[]): string {
     faixas.push(i === j ? `${ord[i]}` : `${ord[i]}-${ord[j]}`);
     i = j + 1;
   }
-  return `${livroPorAb(ab)?.nome ?? ab} ${cap}.${faixas.join(', ')}`;
+  const livro = livroPorAb(ab);
+  const nome = livro ? nomeLivro(livro, idioma) : ab;
+  return `${nome} ${cap}${idioma === 'en' ? ':' : '.'}${faixas.join(', ')}`;
 }
 
 function IconeNota({ className = '' }: { className?: string }) {
@@ -93,22 +102,24 @@ function Capitulo({
   aoTocar: (v: number) => void;
   aoAbrirNota: (v: number) => void;
 }) {
+  const { idioma, t } = useIdioma();
   const livro = livroPorAb(ab);
+  const nome = livro ? nomeLivro(livro, idioma) : ab;
   return (
     <section
       id={`cap-${ab}-${capitulo}`}
-      data-capitulo={`${livro?.nome ?? ab} ${capitulo}`}
+      data-capitulo={`${nome} ${capitulo}`}
       className="scroll-mt-32"
     >
       <h2 className="mb-6 flex items-end gap-[18px] border-b border-line pb-[18px] text-ink">
         <span className="sr-only">
-          {livro?.nome} {capitulo}
+          {nome} {capitulo}
         </span>
         <span aria-hidden className="frase text-[5.5rem] leading-[0.8]">
           {capitulo}
         </span>
         <span aria-hidden className="flex flex-col gap-1.5 pb-1">
-          <span className="sobrelinha text-ink-muted">{livro?.nome}</span>
+          <span className="sobrelinha text-ink-muted">{nome}</span>
           <span className="soleira block w-8" />
         </span>
       </h2>
@@ -126,8 +137,9 @@ function Capitulo({
               <span
                 role="button"
                 tabIndex={0}
+                data-verso={v}
                 aria-pressed={sel}
-                aria-label={`Versículo ${v}${destacado ? ', destacado' : ''}${temNota ? ', com anotação' : ''}`}
+                aria-label={`${t('biblia.versiculo', { v })}${destacado ? t('biblia.sufixoDestacado') : ''}${temNota ? t('biblia.sufixoComNota') : ''}`}
                 onClick={() => aoTocar(v)}
                 onKeyDown={(e) =>
                   (e.key === 'Enter' || e.key === ' ') && (e.preventDefault(), aoTocar(v))
@@ -152,7 +164,7 @@ function Capitulo({
                 <button
                   type="button"
                   onClick={() => aoAbrirNota(v)}
-                  aria-label={`Abrir anotação do versículo ${v}`}
+                  aria-label={t('biblia.abrirNota', { v })}
                   className="mx-1 inline-grid h-7 w-7 place-items-center rounded-full align-middle hover:bg-surface"
                 >
                   <IconeNota />
@@ -178,6 +190,7 @@ function JanelaNota({
   aoSalvar: (t: string) => void;
   aoFechar: () => void;
 }) {
+  const { t } = useIdioma();
   const ref = useRef<HTMLDialogElement>(null);
   const [texto, setTexto] = useState(inicial);
   useEffect(() => ref.current?.showModal(), []);
@@ -198,19 +211,19 @@ function JanelaNota({
       >
         <div className="flex items-start justify-between gap-4">
           <h2 id="titulo-nota" className="rotulo-ouro">
-            Anotação · {rotulo}
+            {t('biblia.anotacaoDe', { rotulo })}
           </h2>
           <button
             type="button"
             onClick={() => ref.current?.close()}
-            aria-label="Fechar"
+            aria-label={t('comum.fechar')}
             className="-mr-2 -mt-2 grid h-11 w-11 place-items-center text-ink-muted"
           >
             <IconeFechar />
           </button>
         </div>
         <label htmlFor="texto-nota" className="text-[0.875rem] text-ink-suave">
-          Só você vê esta anotação.
+          {t('biblia.soVoceVe')}
         </label>
         <textarea
           id="texto-nota"
@@ -225,7 +238,7 @@ function JanelaNota({
             type="submit"
             className="min-h-11 rounded-full bg-[#F2EFE8] px-6 font-semibold text-[#0A0A0A]"
           >
-            Salvar anotação
+            {t('biblia.salvarAnotacao')}
           </button>
           {inicial && (
             <button
@@ -236,7 +249,7 @@ function JanelaNota({
               }}
               className="min-h-11 px-3 text-ink-muted hover:text-ink"
             >
-              Apagar
+              {t('biblia.apagar')}
             </button>
           )}
         </div>
@@ -254,6 +267,7 @@ export function Leitor({
   aoMudarCapitulo?: (rotulo: string) => void;
 }) {
   const avisar = useAviso();
+  const { idioma, t } = useIdioma();
   const { local } = useLeitor();
   const [livros, setLivros] = useState<Record<string, TextoLivro>>({});
   const [erro, setErro] = useState<string | null>(null);
@@ -304,17 +318,13 @@ export function Leitor({
     setErro(null);
     try {
       const abs = [...new Set(capitulos.map((c) => c.ab))];
-      const textos = await Promise.all(abs.map(carregarLivro));
+      const textos = await Promise.all(abs.map((ab) => carregarLivro(ab, idioma)));
       setLivros(Object.fromEntries(abs.map((ab, i) => [ab, textos[i] as TextoLivro])));
     } catch {
-      setErro(
-        navigator.onLine
-          ? 'Não deu para abrir o texto agora.'
-          : 'Sem internet e este livro ainda não foi guardado no aparelho.',
-      );
+      setErro(navigator.onLine ? t('biblia.erroAbrirTexto') : t('biblia.erroSemInternetLivro'));
     }
     void lerDestaques();
-  }, [chaveCaps, lerDestaques]);
+  }, [chaveCaps, lerDestaques, idioma]);
 
   useEffect(() => {
     void carregar();
@@ -364,7 +374,7 @@ export function Leitor({
     const conteudo = vs
       .map((v) => separarTituloSalmo(texto[v - 1] ?? '').texto.replace(/\[([^\]]+)\]/g, '$1'))
       .join(' ');
-    return { ab, cap, vs, conteudo, rotulo: rotuloVersos(ab, cap, vs) };
+    return { ab, cap, vs, conteudo, rotulo: rotuloVersos(ab, cap, vs, idioma) };
   };
 
   const todosDestacados = !!sel && [...sel.versos].every((v) => destaques[sel.chave]?.has(v));
@@ -387,7 +397,7 @@ export function Leitor({
       await grifar(supabase(), i.ab, i.cap, i.vs, ligar ? 'laranja' : null);
     } catch (e) {
       setDestaques((d) => ({ ...d, [`${i.ab}.${i.cap}`]: antes }));
-      avisar(e instanceof Error ? e.message : 'Não deu para destacar.', 'erro');
+      avisar(e instanceof Error ? e.message : t('biblia.erroDestacar'), 'erro');
     }
   }
 
@@ -397,7 +407,7 @@ export function Leitor({
     const chave =
       chaveVerso(i.ab, i.cap, i.vs[0] ?? 1) + (i.vs.length > 1 ? `-${i.vs.at(-1)}` : '');
     const ligado = alternarMemorizar({ chave, referencia: i.rotulo, texto: i.conteudo });
-    avisar(ligado ? 'Na sua lista para memorizar.' : 'Tirado da lista para memorizar.', 'sucesso');
+    avisar(ligado ? t('biblia.naListaMemorizar') : t('biblia.foraListaMemorizar'), 'sucesso');
     setSel(null);
   }
 
@@ -418,9 +428,9 @@ export function Leitor({
           i.rotulo,
         ),
       );
-      avisar('Copiado com a referência.', 'sucesso');
+      avisar(t('biblia.copiado'), 'sucesso');
     } catch {
-      avisar('Não deu para copiar neste navegador.', 'erro');
+      avisar(t('biblia.erroCopiar'), 'erro');
     }
     setSel(null);
   }
@@ -471,7 +481,7 @@ export function Leitor({
       {sel && iSel && (
         <div
           role="toolbar"
-          aria-label={`Ações para ${iSel.rotulo}`}
+          aria-label={t('biblia.acoesPara', { rotulo: iSel.rotulo })}
           className="entra fixed inset-x-3 bottom-[calc(72px+env(safe-area-inset-bottom))] z-40 mx-auto flex max-w-fit flex-wrap items-center justify-center gap-1 rounded-[20px] border border-line bg-surface-2 p-1.5 text-ink shadow-[0_20px_40px_rgba(0,0,0,0.5)] md:bottom-6"
         >
           <span className="px-2.5 text-[0.75rem] text-ink-muted">{iSel.rotulo}</span>
@@ -480,7 +490,7 @@ export function Leitor({
             onClick={() => void destacar()}
             className={`${acao} ${todosDestacados ? '' : 'text-ouro'}`}
           >
-            {todosDestacados ? 'Tirar destaque' : 'Destacar'}
+            {todosDestacados ? t('biblia.tirarDestaque') : t('biblia.destacar')}
           </button>
           <button
             type="button"
@@ -490,13 +500,13 @@ export function Leitor({
             }}
             className={acao}
           >
-            Anotar
+            {t('biblia.anotar')}
           </button>
           <button type="button" onClick={criarImagem} className={acao}>
-            Criar imagem
+            {t('biblia.criarImagem')}
           </button>
           <button type="button" onClick={memorizar} className={acao}>
-            {selMemorizado ? 'Não memorizar' : 'Memorizar'}
+            {selMemorizado ? t('biblia.naoMemorizar') : t('biblia.memorizar')}
           </button>
           <button
             type="button"
@@ -506,7 +516,7 @@ export function Leitor({
             }}
             className={acao}
           >
-            Relacionadas
+            {t('biblia.relacionadas')}
           </button>
           <button
             type="button"
@@ -521,12 +531,12 @@ export function Leitor({
             }}
             className={acao}
           >
-            Dos pastores
+            {t('biblia.dosPastores')}
           </button>
           <button
             type="button"
             onClick={() => void copiar()}
-            aria-label="Copiar com referência"
+            aria-label={t('biblia.copiarComReferencia')}
             className="grid h-11 w-11 place-items-center rounded-full hover:bg-surface"
           >
             <IconeCopiar />
@@ -534,7 +544,7 @@ export function Leitor({
           <button
             type="button"
             onClick={() => setSel(null)}
-            aria-label="Fechar"
+            aria-label={t('comum.fechar')}
             className="grid h-11 w-11 place-items-center rounded-full hover:bg-surface"
           >
             <IconeFechar />
@@ -555,11 +565,11 @@ export function Leitor({
 
       {nota && (
         <JanelaNota
-          rotulo={rotuloVersos(nota.ab, nota.cap, [nota.v])}
+          rotulo={rotuloVersos(nota.ab, nota.cap, [nota.v], idioma)}
           inicial={notas[chaveVerso(nota.ab, nota.cap, nota.v)]?.texto ?? ''}
-          aoSalvar={(t) => {
-            anotar(chaveVerso(nota.ab, nota.cap, nota.v), t);
-            avisar(t.trim() ? 'Anotação salva.' : 'Anotação apagada.', 'sucesso');
+          aoSalvar={(escrito) => {
+            anotar(chaveVerso(nota.ab, nota.cap, nota.v), escrito);
+            avisar(escrito.trim() ? t('biblia.notaSalva') : t('biblia.notaApagada'), 'sucesso');
           }}
           aoFechar={() => setNota(null)}
         />
@@ -575,6 +585,17 @@ export function Leitor({
       )}
     </>
   );
+}
+
+/** Nota e crédito do texto no idioma atual (a KJV não usa colchetes: em inglês a nota some). */
+export function NotaColchetes({ className = '' }: { className?: string }) {
+  const { idioma, t } = useIdioma();
+  if (idioma !== 'pt') return null;
+  return <p className={className}>{t('biblia.notaColchetes')}</p>;
+}
+export function CreditoTexto({ className = '' }: { className?: string }) {
+  const { t } = useIdioma();
+  return <p className={className}>{t('biblia.creditoTexto')}</p>;
 }
 
 export const NOTA_COLCHETES =

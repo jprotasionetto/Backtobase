@@ -1,5 +1,6 @@
 'use client';
 
+import { AvisoSoPortugues } from './AvisoSoPortugues';
 import Image from 'next/image';
 import Link from 'next/link';
 import { useEffect, useState } from 'react';
@@ -52,6 +53,7 @@ export function JornadasAtivas({ titulo = 'Suas jornadas' }: { titulo?: string }
       <h2 id="t-ativas" className="rotulo-ouro">
         {titulo}
       </h2>
+      <AvisoSoPortugues />
       <div className="grid gap-4 lg:grid-cols-2">
         {lista.map((j) => {
           const p = m[j.id] as Progresso;

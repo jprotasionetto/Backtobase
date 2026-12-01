@@ -8,6 +8,7 @@
     "build": "next build --webpack",
     "start": "next start",
     "lint": "eslint app components lib",
+    "test": "vitest run",
     "typecheck": "tsc --noEmit",
     "e2e": "playwright test --trace off"
   },
@@ -30,6 +31,7 @@
     "@types/node": "22.19.1",
     "@types/react": "19.3.3",
     "@types/react-dom": "19.3.0",
-    "tailwindcss": "4.3.5"
+    "tailwindcss": "4.3.5",
+    "vitest": "5.1.2"
   }
 }

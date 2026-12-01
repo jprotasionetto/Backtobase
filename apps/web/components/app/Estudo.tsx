@@ -1,5 +1,7 @@
 'use client';
 
+import { useIdioma } from '@/lib/i18n';
+import { AvisoSoPortugues } from './AvisoSoPortugues';
 import { ErroBB, gerarEstudo, type TipoEstudo } from '@back-to-base/api';
 import { CREDITO_ESTUDO, secoesEstudo } from '@back-to-base/core';
 import { useCallback, useEffect, useRef, useState } from 'react';
@@ -52,6 +54,7 @@ export function Estudo({
   titulo?: string;
   mostrarAusente?: boolean;
 }) {
+  const { t } = useIdioma();
   const [estado, setEstado] = useState<Estado>({ tipo: 'carregando' });
   const ativo = useRef(true);
 
@@ -66,7 +69,7 @@ export function Estudo({
       if (ativo.current)
         setEstado({
           tipo: 'erro',
-          mensagem: e instanceof ErroBB ? e.message : 'Não deu para preparar o estudo agora.',
+          mensagem: e instanceof ErroBB ? e.message : t('leitura.erroPrepararEstudo'),
         });
     }
   }, [tipo, id]);
@@ -92,7 +95,7 @@ export function Estudo({
   if (!ESTUDOS_IA && estado.tipo === 'ausente') {
     return (
       <p className="text-ink-muted">
-        O estudo deste {tipo === 'dia' ? 'dia' : 'trecho'} chega em breve.
+        {tipo === 'dia' ? t('leitura.estudoDiaEmBreve') : t('leitura.estudoTrechoEmBreve')}
       </p>
     );
   }
@@ -104,14 +107,20 @@ export function Estudo({
         aria-busy={estado.tipo === 'carregando' || estado.tipo === 'escrevendo'}
       >
         {estado.tipo === 'carregando' && <Esqueleto linhas={8} />}
+        {(estado.tipo === 'pronto' || estado.tipo === 'escrevendo') && (
+          <AvisoSoPortugues className="mb-4" />
+        )}
         {estado.tipo === 'ausente' && (
           <div className="flex flex-col items-start gap-4">
             <p className="text-ink">
-              O estudo deste {tipo === 'dia' ? 'dia' : 'trecho'} ainda não foi escrito. Ele é
-              preparado uma vez e fica guardado para sempre.
+              {tipo === 'dia'
+                ? t('leitura.estudoDiaNaoEscrito')
+                : t('leitura.estudoTrechoNaoEscrito')}
             </p>
             <button type="button" onClick={() => void preparar()} className="botao-principal">
-              Preparar o estudo {tipo === 'dia' ? 'deste dia' : 'desta passagem'}
+              {tipo === 'dia'
+                ? t('leitura.prepararEstudoDia')
+                : t('leitura.prepararEstudoPassagem')}
             </button>
           </div>
         )}
@@ -122,7 +131,7 @@ export function Estudo({
                 className="h-2 w-2 animate-pulse rounded-full bg-info motion-reduce:animate-none"
                 aria-hidden
               />
-              Escrevendo o estudo…
+              {t('leitura.escrevendoEstudo')}
             </p>
             {estado.parcial ? <TextoEstudo texto={estado.parcial} /> : <Esqueleto linhas={6} />}
           </div>

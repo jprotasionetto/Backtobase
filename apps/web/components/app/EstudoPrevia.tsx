@@ -4,6 +4,8 @@ import type { TipoEstudo } from '@back-to-base/api';
 import { CREDITO_ESTUDO, secoesEstudo, type SecaoEstudo } from '@back-to-base/core';
 import { useEffect, useState } from 'react';
 import { buscarEstudo } from '@/lib/estudos';
+import { useIdioma } from '@/lib/i18n';
+import { AvisoSoPortugues } from './AvisoSoPortugues';
 import { Esqueleto } from './Estados';
 import { TextoComReferencias } from './TextoComReferencias';
 
@@ -33,11 +35,12 @@ export function EstudoPrevia({
   const chave = tipo === 'dia' ? (dia ?? 1) : (id ?? '');
   const [texto, setTexto] = useState<string | null | undefined>(undefined);
   const [aberto, setAberto] = useState(false);
+  const { t } = useIdioma();
   useEffect(() => {
     let vivo = true;
     setTexto(undefined);
     setAberto(false);
-    void buscarEstudo(tipo, chave).then((t) => vivo && setTexto(t));
+    void buscarEstudo(tipo, chave).then((x) => vivo && setTexto(x));
     return () => {
       vivo = false;
     };
@@ -47,14 +50,15 @@ export function EstudoPrevia({
   if (texto === null)
     return (
       <p className="text-ink-muted">
-        O estudo deste {tipo === 'dia' ? 'dia' : 'trecho'} chega em breve.
+        {tipo === 'dia' ? t('leitura.estudoDiaEmBreve') : t('leitura.estudoTrechoEmBreve')}
       </p>
     );
   const secoes = secoesEstudo(texto);
   const visiveis = aberto ? secoes : secoes.slice(0, 2);
   return (
     <div>
-      <div className="space-y-8">
+      <AvisoSoPortugues className="mb-4" />
+      <div className="space-y-8" lang="pt-BR">
         {visiveis.map((s, i) => (
           <Secao key={i} s={s} />
         ))}
@@ -65,7 +69,7 @@ export function EstudoPrevia({
           onClick={() => setAberto(true)}
           className="botao-secundario mt-8 text-ink"
         >
-          Continuar o estudo
+          {t('leitura.continuarEstudo')}
         </button>
       ) : (
         <p className="mt-8 border-t border-line pt-4 text-[0.8125rem] text-ink-muted">

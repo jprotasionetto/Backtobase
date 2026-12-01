@@ -2,6 +2,7 @@ import type { Metadata } from 'next';
 import Link from 'next/link';
 import { Rodape } from '@/components/app/Rodape';
 import { Assinatura } from '@/components/marca/Logo';
+import { SeletorIdioma } from '@/components/SeletorIdioma';
 
 export const metadata: Metadata = { title: 'Sobre' };
 const MOSTRAR_IGREJA = process.env.NEXT_PUBLIC_MOSTRAR_MARCA_IGREJA === 'true';
@@ -10,9 +11,12 @@ export default function Sobre() {
   return (
     <>
       <main className="mx-auto max-w-2xl px-4 pb-16 pt-[max(env(safe-area-inset-top),24px)] sm:px-8">
-        <Link href="/" className="text-ink">
-          <Assinatura />
-        </Link>
+        <div className="flex items-center justify-between gap-3">
+          <Link href="/" className="text-ink">
+            <Assinatura />
+          </Link>
+          <SeletorIdioma />
+        </div>
         <p className="sobrelinha mt-12 text-accent-text">Sobre</p>
         <h1 className="mt-2 font-ui text-h1 font-extrabold leading-tight text-ink">
           Back to Base: a Bíblia em 1 ano

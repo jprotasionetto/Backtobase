@@ -93,6 +93,9 @@ importers:
       tailwindcss:
         specifier: 4.3.5
         version: 4.3.5
+      vitest:
+        specifier: 5.1.2
+        version: 5.1.2(@opentelemetry/api@1.10.0)(@types/node@22.19.1)(vite@8.4.0(@types/node@22.19.1)(esbuild@0.28.2)(jiti@2.7.0)(tsx@4.23.15))
 
   packages/api:
     dependencies:

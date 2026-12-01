@@ -3,18 +3,9 @@
 import { livroPorAb } from '@back-to-base/core';
 import { secoes } from '@back-to-base/data';
 import { useEffect, useRef } from 'react';
+import { nomeDoGrupo, nomeDoLivro, useIdioma } from '@/lib/i18n';
 import { useLeitor } from '@/lib/leitor';
 import { IconeFechar } from './Icones';
-
-const NOME_GRUPO: Record<string, string> = {
-  'Livros históricos': 'Históricos',
-  'Poéticos e sapienciais': 'Poéticos',
-  'Profetas maiores': 'Profetas Maiores',
-  'Profetas menores': 'Profetas Menores',
-  Histórico: 'Atos',
-  'Cartas gerais': 'Cartas Gerais',
-  Profecia: 'Apocalipse',
-};
 
 /** Seletor de livro: a grade dos 66 livros por grupo, com o progresso de cada um. */
 export function IndiceLivros({
@@ -28,6 +19,7 @@ export function IndiceLivros({
 }) {
   const ref = useRef<HTMLDialogElement>(null);
   const { lidos } = useLeitor();
+  const { idioma, t: tr } = useIdioma();
   useEffect(() => {
     const d = ref.current;
     d?.showModal();
@@ -43,12 +35,12 @@ export function IndiceLivros({
     >
       <div className="sticky top-0 z-10 flex items-center justify-between border-b border-line bg-bg/95 px-5 pb-3 pt-[max(env(safe-area-inset-top),14px)] backdrop-blur md:pt-4">
         <h2 id="titulo-indice" className="rotulo-ouro">
-          Escolha o livro
+          {tr('biblia.escolhaOLivro')}
         </h2>
         <button
           type="button"
           onClick={() => ref.current?.close()}
-          aria-label="Fechar"
+          aria-label={tr('comum.fechar')}
           className="grid h-11 w-11 place-items-center text-ink"
         >
           <IconeFechar />
@@ -56,12 +48,20 @@ export function IndiceLivros({
       </div>
       <div className="flex flex-col gap-7 px-5 pb-[calc(32px+env(safe-area-inset-bottom))] pt-5">
         {secoes.map((t) => (
-          <section key={t.testamento} aria-label={t.titulo} className="flex flex-col gap-5">
-            <p className="sobrelinha border-b border-line pb-2.5 text-ink">{t.titulo}</p>
+          <section
+            key={t.testamento}
+            aria-label={tr(
+              t.testamento === 'at' ? 'comum.antigoTestamento' : 'comum.novoTestamento',
+            )}
+            className="flex flex-col gap-5"
+          >
+            <p className="sobrelinha border-b border-line pb-2.5 text-ink">
+              {tr(t.testamento === 'at' ? 'comum.antigoTestamento' : 'comum.novoTestamento')}
+            </p>
             {t.grupos.map((g) => (
               <div key={g.nome}>
                 <p className="sobrelinha mb-2.5 text-[0.625rem] text-ink-muted">
-                  {NOME_GRUPO[g.nome] ?? g.nome}
+                  {nomeDoGrupo(g.nome, tr)}
                 </p>
                 <ul className="grid grid-cols-2 gap-2 sm:grid-cols-3 lg:grid-cols-4">
                   {g.livros.map((ab) => {
@@ -78,7 +78,9 @@ export function IndiceLivros({
                           aria-current={eAtual ? 'true' : undefined}
                           className={`flex min-h-[52px] w-full items-center justify-between gap-2 rounded-[12px] border px-3.5 text-left transition-colors ${eAtual ? 'border-[#F2EFE8] bg-[#F2EFE8] text-[#0A0A0A]' : 'border-line bg-surface text-ink hover:border-ink-muted'}`}
                         >
-                          <span className="frase text-[1.25rem] leading-tight">{l.nome}</span>
+                          <span className="frase text-[1.25rem] leading-tight">
+                            {nomeDoLivro(ab, idioma)}
+                          </span>
                           <span
                             className={`shrink-0 text-[0.6875rem] tabular-nums ${eAtual ? 'text-[#3D3A35]' : n ? 'text-[var(--btb-gold)]' : 'text-ink-muted'}`}
                           >

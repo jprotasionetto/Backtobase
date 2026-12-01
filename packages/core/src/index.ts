@@ -1,6 +1,7 @@
 export * from './datas.ts';
 export * from './formato.ts';
 export * from './referencias.ts';
+export * from './livros-en.ts';
 export * from './texto.ts';
 export * from './progresso.ts';
 export * from './marcos.ts';

@@ -1,0 +1,176 @@
+import { definirArea } from '../traduzir';
+
+/** Página Para pastores (/pastores, components/landing/ParaPastores.tsx). */
+export const pastores = definirArea({
+  pt: {
+    verificacao: 'Verificação',
+    criarPerfilPastor: 'Criar perfil de pastor',
+    criarPerfil: 'Criar meu perfil grátis',
+    titulo: 'Sua palavra, todos os dias, com quem te segue.',
+    subtitulo:
+      'Crie seu perfil, monte o plano de leitura de 365 dias do jeito que você ensina e publique devocionais, pregações e reflexões. Grátis para pastores. E sua igreja recebe parte da receita de quem a escolhe.',
+    repasse: 'Repasse à igreja',
+    comoTitulo: 'Do cadastro ao devocional do seu povo, em cinco passos.',
+    passo1: 'Crie o perfil',
+    passo1Texto: 'Nome, foto, capa, igreja, cidade e uma breve apresentação.',
+    passo2: 'Envie a credencial',
+    passo2Texto: 'Comprove que é pastor e cadastre sua igreja. Analisamos e liberamos o selo.',
+    passo3: 'Monte seu plano',
+    passo3Texto: '365 dias na ordem em que você ensina, ou parta de um modelo pronto.',
+    passo4: 'Publique',
+    passo4Texto: 'Devocional de cada dia, pregações, palavras e reflexões.',
+    passo5: 'Divulgue seu link',
+    passo5Texto: 'Compartilhe no culto, no Instagram e no WhatsApp. Acompanhe no painel.',
+    publicaRotulo: 'O que você publica',
+    publicaTitulo: 'Tudo o que você já ensina, organizado num só lugar.',
+    pub1Rotulo: 'Plano de leitura',
+    pub1Titulo: '365 dias do seu jeito',
+    pub1Texto: 'Arraste livros e capítulos. O sistema avisa o que faltou e o que repetiu.',
+    pub2Rotulo: 'Devocional',
+    pub2Titulo: 'Um texto por dia',
+    pub2Texto: 'Contexto, aplicação e oração em cada dia do seu plano, com áudio se quiser.',
+    pub3Rotulo: 'Pregações',
+    pub3Titulo: 'Vídeo ou áudio',
+    pub3Texto: 'Link do culto no YouTube ou áudio gravado, ligado ao texto pregado.',
+    pub4Rotulo: 'Palavras e reflexões',
+    pub4Titulo: 'Para o dia a dia',
+    pub4Texto: 'Textos curtos para quem te segue, agendados quando você quiser.',
+    seloRotulo: 'Selo de pastor verificado',
+    seloTitulo: 'Quem lê sabe que está ouvindo um pastor de verdade.',
+    seloTexto:
+      'Antes de publicar, todo pastor passa por uma verificação feita por pessoas. O selo aparece no perfil, em cada devocional e em cada publicação.',
+    conf1: 'Igreja',
+    conf1Texto:
+      'CNPJ ativo como organização religiosa, conferido na base da Receita, ou igreja reconhecida por uma convenção.',
+    conf2: 'Credencial ministerial',
+    conf2Texto:
+      'Credencial da convenção ou denominação, certificado de consagração ou carta da liderança da igreja.',
+    conf3: 'Identidade',
+    conf3Texto:
+      'O nome do perfil confere com o nome da credencial. Em caso de dúvida, falamos com a igreja.',
+    sigilo:
+      'Os documentos ficam guardados em sigilo e são apagados depois da análise. Guardamos só o resultado.',
+    exemploNome: 'Pr. Nome do Pastor',
+    verificado: 'Verificado',
+    exemploIgreja: 'Igreja · Cidade, UF',
+    exemploTexto: 'Exemplo de perfil público, com selo, plano de 365 dias e publicações.',
+    seguir: 'Seguir',
+    repasseTitulo: '30% do líquido de cada assinatura vai para a igreja que o leitor escolher.',
+    repasseTexto:
+      'O Back to Base é gratuito para ler. Quem quiser mais recursos assina o Back to Base+ e escolhe, numa lista de igrejas cadastradas, a igreja que quer abençoar. Todo mês, 30% do valor líquido dessas assinaturas é repassado à igreja.',
+    repasse1: 'Líquido = valor pago menos impostos e taxas de pagamento.',
+    repasse2:
+      'Extrato mensal no painel do pastor, com o total de assinantes que escolheram a igreja (sem nomes).',
+    repasse3:
+      'Cadastro completo da igreja: CNPJ, cartão CNPJ anexado, estatuto ou ata da diretoria, documento do representante legal, conta corrente em nome da igreja e chave PIX (aleatória, telefone ou CNPJ).',
+    repasse4:
+      'Repasse mensal por transferência ou PIX para a chave CNPJ da igreja, com comprovante.',
+    painelRotulo: 'Painel do pastor · Repasse',
+    painelTexto:
+      'Assinantes que escolheram sua igreja, valor líquido do mês e repasse previsto, sempre num só lugar.',
+    perguntasRotulo: 'Perguntas de pastores',
+    perguntasTitulo: 'Antes de criar seu perfil.',
+    p1: 'Quanto custa para o pastor?',
+    r1: 'Nada. Perfil, planos, devocionais, publicações e painel são gratuitos para pastores.',
+    p2: 'Quem pode ter o selo de verificado?',
+    r2: 'Pastores titulares e auxiliares com credencial da igreja, da denominação ou da convenção.',
+    p3: 'Como a igreja recebe o repasse?',
+    r3: 'O representante legal faz o cadastro completo da igreja: CNPJ, cartão CNPJ, estatuto ou ata da diretoria atual, documento pessoal, conta corrente em nome do CNPJ (banco, agência e conta) e chave PIX aleatória, de telefone ou do CNPJ. Assim que o cadastro é enviado e o CNPJ é confirmado automaticamente, a igreja entra na lista e já pode ser escolhida. O repasse de 30% do valor líquido é liberado depois da conferência dos documentos e da conta, com o valor acumulado desde o primeiro mês e extrato no painel.',
+    p4: 'Minha igreja não tem CNPJ. Posso participar?',
+    r4: 'Você pode criar seu perfil de pastor e publicar normalmente. Para aparecer na lista de igrejas e receber repasse, a igreja precisa de CNPJ ativo e conta em nome dela.',
+    p5: 'O app segue alguma linha doutrinária?',
+    r5: 'Não impõe nenhuma. Cada pastor publica o que ensina, dentro das regras de uso da plataforma.',
+    p6: 'Vou saber quem me segue?',
+    r6: 'Você vê o número de seguidores e de leitores do seu plano. A lista de nomes é privada, para proteger quem lê.',
+    p7: 'Posso pedir ofertas nas publicações?',
+    r7: 'Não. As publicações são para ensinar a Palavra. O apoio à igreja acontece pelo repasse das assinaturas.',
+  },
+  en: {
+    verificacao: 'Verification',
+    criarPerfilPastor: 'Create pastor profile',
+    criarPerfil: 'Create my free profile',
+    titulo: 'Your teaching, every day, with those who follow you.',
+    subtitulo:
+      'Create your profile, build the 365-day reading plan the way you teach it, and publish devotionals, sermons and reflections. Free for pastors. And your church receives a share of the revenue from those who choose it.',
+    repasse: 'Church giving share',
+    comoTitulo: "From sign-up to your people's devotional, in five steps.",
+    passo1: 'Create your profile',
+    passo1Texto: 'Name, photo, cover, church, city and a short introduction.',
+    passo2: 'Send your credential',
+    passo2Texto:
+      'Show that you are a pastor and register your church. We review it and grant the badge.',
+    passo3: 'Build your plan',
+    passo3Texto: '365 days in the order you teach, or start from a ready-made template.',
+    passo4: 'Publish',
+    passo4Texto: 'A devotional for each day, sermons, short words and reflections.',
+    passo5: 'Share your link',
+    passo5Texto:
+      'Share it at church, on Instagram and on WhatsApp. Follow the numbers on your dashboard.',
+    publicaRotulo: 'What you publish',
+    publicaTitulo: 'Everything you already teach, organized in one place.',
+    pub1Rotulo: 'Reading plan',
+    pub1Titulo: '365 days, your way',
+    pub1Texto:
+      'Drag books and chapters into place. The system tells you what is missing and what is repeated.',
+    pub2Rotulo: 'Devotional',
+    pub2Titulo: 'One text a day',
+    pub2Texto: 'Context, application and prayer for each day of your plan, with audio if you like.',
+    pub3Rotulo: 'Sermons',
+    pub3Titulo: 'Video or audio',
+    pub3Texto:
+      'A link to the service on YouTube or a recorded audio, tied to the passage preached.',
+    pub4Rotulo: 'Words and reflections',
+    pub4Titulo: 'For everyday life',
+    pub4Texto: 'Short texts for those who follow you, scheduled whenever you want.',
+    seloRotulo: 'Verified pastor badge',
+    seloTitulo: 'Readers know they are hearing from a real pastor.',
+    seloTexto:
+      'Before publishing, every pastor goes through a verification done by people. The badge appears on the profile, on every devotional and on every post.',
+    conf1: 'Church',
+    conf1Texto:
+      'An active CNPJ (Brazilian tax ID) as a religious organization, checked against the federal registry, or a church recognized by a convention.',
+    conf2: 'Ministerial credential',
+    conf2Texto:
+      'A credential from the convention or denomination, an ordination certificate or a letter from the church leadership.',
+    conf3: 'Identity',
+    conf3Texto:
+      'The profile name matches the name on the credential. If in doubt, we contact the church.',
+    sigilo:
+      'Documents are kept confidential and deleted after the review. We keep only the result.',
+    exemploNome: "Pr. Pastor's Name",
+    verificado: 'Verified',
+    exemploIgreja: 'Church · City, State',
+    exemploTexto: 'An example of a public profile, with the badge, a 365-day plan and posts.',
+    seguir: 'Follow',
+    repasseTitulo:
+      '30% of the net value of each subscription goes to the church the reader chooses.',
+    repasseTexto:
+      'Back to Base is free to read. Those who want more features subscribe to Back to Base+ and choose, from a list of registered churches, the church they want to bless. Every month, 30% of the net value of those subscriptions is passed on to the church.',
+    repasse1: 'Net = amount paid minus taxes and payment fees.',
+    repasse2:
+      "A monthly statement on the pastor's dashboard, with the total number of subscribers who chose the church (no names).",
+    repasse3:
+      "Full church registration (Brazil): CNPJ, the CNPJ card attached, bylaws or board minutes, the legal representative's ID, a checking account in the church's name and a PIX key (random, phone or CNPJ).",
+    repasse4:
+      "A monthly transfer by bank transfer or PIX to the church's CNPJ key, with a receipt.",
+    painelRotulo: 'Pastor dashboard · Giving share',
+    painelTexto:
+      "Subscribers who chose your church, the month's net value and the expected transfer, always in one place.",
+    perguntasRotulo: 'Questions from pastors',
+    perguntasTitulo: 'Before you create your profile.',
+    p1: 'How much does it cost for pastors?',
+    r1: 'Nothing. Profile, plans, devotionals, posts and dashboard are free for pastors.',
+    p2: 'Who can get the verified badge?',
+    r2: 'Senior and associate pastors with a credential from their church, denomination or convention.',
+    p3: 'How does the church receive its share?',
+    r3: "The legal representative completes the church's full registration: CNPJ, CNPJ card, bylaws or minutes of the current board, personal ID, a checking account under the CNPJ (bank, branch and account) and a PIX key (random, phone or CNPJ). As soon as the registration is submitted and the CNPJ is confirmed automatically, the church joins the list and can be chosen. The 30% share of the net value is released after the documents and the account are checked, with the amount accumulated since the first month and a statement on the dashboard.",
+    p4: "My church doesn't have a CNPJ. Can I take part?",
+    r4: 'You can create your pastor profile and publish as usual. To appear on the list of churches and receive a share, the church needs an active CNPJ and an account in its own name.',
+    p5: 'Does the app follow a particular doctrinal line?',
+    r5: "It doesn't impose one. Each pastor publishes what he teaches, within the platform's terms of use.",
+    p6: 'Will I know who follows me?',
+    r6: 'You see the number of followers and of readers on your plan. The list of names is private, to protect readers.',
+    p7: 'Can I ask for offerings in my posts?',
+    r7: 'No. Posts are for teaching the Word. Support for the church happens through the subscription share.',
+  },
+});

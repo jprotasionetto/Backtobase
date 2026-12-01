@@ -11,7 +11,7 @@ import { useSearchParams } from 'next/navigation';
 import { Suspense } from 'react';
 import { Carregando } from '@/components/app/Estados';
 import { CabecalhoPagina } from '@/components/app/Hub';
-import { Leitor, NOTA_COLCHETES } from '@/components/app/Leitor';
+import { Leitor, NotaColchetes } from '@/components/app/Leitor';
 import {
   BotaoMarcarLido,
   CartaoLeituraDoDia,
@@ -19,10 +19,12 @@ import {
   dataPorExtenso,
   FraseSequencia,
 } from '@/components/app/SalmoEProverbio';
+import { nomeDoLivro, useIdioma } from '@/lib/i18n';
 import { useAvulsas } from '@/lib/leituras-avulsas';
 
 function Conteudo() {
   const a = useAvulsas();
+  const { idioma, t } = useIdioma();
   const pedido = Number(useSearchParams().get('cap'));
   if (!a) return <Carregando />;
 
@@ -32,25 +34,29 @@ function Conteudo() {
       ? pedido
       : doDia.capitulo;
   const ehDoDia = capitulo === doDia.capitulo;
-  const titulo = `Provérbios ${capitulo}`;
+  const titulo = `${nomeDoLivro('Pv', idioma)} ${capitulo}`;
   const referencia = refProverbio(capitulo);
   const lida = a.lidaHoje('proverbio', referencia);
 
   return (
     <main className="mx-auto max-w-3xl px-5 pb-16 pt-[max(env(safe-area-inset-top),32px)] sm:px-10">
       <CabecalhoPagina
-        rotulo={ehDoDia ? `Provérbio do dia · ${dataPorExtenso(a.hoje)}` : 'Provérbios'}
+        rotulo={
+          ehDoDia
+            ? `${t('navegacao.proverbioDoDia')} · ${dataPorExtenso(a.hoje, idioma)}`
+            : nomeDoLivro('Pv', idioma)
+        }
         titulo={titulo}
         texto={
           ehDoDia
-            ? 'O capítulo do dia é o dia do mês: 31 capítulos, o livro inteiro todo mês.'
-            : `O capítulo de hoje é o ${doDia.capitulo}.`
+            ? t('avulsas.proverbioTexto')
+            : t('avulsas.capituloDeHojeE', { n: doDia.capitulo })
         }
       />
       {!ehDoDia && (
         <p className="mt-4">
           <Link href="/proverbio-do-dia" className="text-ink underline underline-offset-4">
-            Ir para o capítulo de hoje
+            {t('avulsas.irParaCapituloDeHoje')}
           </Link>
         </p>
       )}
@@ -58,7 +64,7 @@ function Conteudo() {
       <div className="mt-8 flex flex-col gap-6">
         <CartaoLeituraDoDia
           Titulo="h2"
-          sobrelinha="Destaque"
+          sobrelinha={t('avulsas.destaque')}
           titulo={titulo}
           ab="Pv"
           capitulo={capitulo}
@@ -70,12 +76,12 @@ function Conteudo() {
         <ChipsLeitura
           titulo={
             doDia.tambem.length === 1
-              ? 'O mês termina hoje e tem um capítulo a mais.'
-              : 'O mês termina hoje: os capítulos que faltam.'
+              ? t('avulsas.mesTerminaUmAMais')
+              : t('avulsas.mesTerminaFaltam')
           }
           itens={doDia.tambem.map((c) => ({
             href: `/proverbio-do-dia?cap=${c}`,
-            rotulo: `Ler também o ${c}`,
+            rotulo: t('avulsas.lerTambem', { n: c }),
             lida: a.lidaHoje('proverbio', refProverbio(c)),
             atual: c === capitulo,
           }))}
@@ -88,7 +94,7 @@ function Conteudo() {
       <div className="mt-6">
         <Leitor capitulos={[{ ab: 'Pv', capitulo }]} />
       </div>
-      <p className="mt-10 text-[0.8125rem] text-ink-suave">{NOTA_COLCHETES}</p>
+      <NotaColchetes className="mt-10 text-[0.8125rem] text-ink-suave" />
 
       <div className="mt-10 flex flex-col items-start gap-4 border-t border-line pt-8">
         <BotaoMarcarLido
@@ -99,11 +105,9 @@ function Conteudo() {
           className="botao-principal"
         />
         <FraseSequencia dias={a.sequencia.dias} />
-        <p className="text-[0.875rem] text-ink-suave">
-          Esta sequência é só do Salmo e do Provérbio do dia: não muda o seu plano anual.
-        </p>
+        <p className="text-[0.875rem] text-ink-suave">{t('avulsas.sequenciaSo')}</p>
         <Link href="/salmo-do-dia" className="text-ink underline underline-offset-4">
-          Ler o Salmo do dia
+          {t('avulsas.lerSalmoDoDia')}
         </Link>
       </div>
     </main>

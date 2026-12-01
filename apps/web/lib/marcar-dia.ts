@@ -1,7 +1,8 @@
 'use client';
 
-import { diaDoPlano, livroPorAb, marcoDoDia, resumoProgresso } from '@back-to-base/core';
+import { diaDoPlano, marcoDoDia, resumoProgresso } from '@back-to-base/core';
 import { useCallback, useState } from 'react';
+import { nomeDoLivro, useIdioma, type Chave } from './i18n';
 import { useLeitor } from './leitor';
 
 export interface Festa {
@@ -13,6 +14,7 @@ export interface Festa {
 /** Marca o dia inteiro e escolhe a celebração (dia, livro concluído, marco ou Bíblia completa). */
 export function useMarcarDia() {
   const { lidos, alternar } = useLeitor();
+  const { idioma, t } = useIdioma();
   const [festa, setFesta] = useState<Festa | null>(null);
 
   const marcar = useCallback(
@@ -28,31 +30,31 @@ export function useMarcarDia() {
       );
       if (rd.total === 1189)
         setFesta({
-          titulo: 'Bíblia completa.',
+          titulo: t('hoje.festaBibliaCompleta'),
           texto: 'Every day, back to the Word.',
           duracao: 2500,
         });
       else if (marco)
         setFesta({
-          titulo: `Marco alcançado: ${marco.descricao}.`,
-          texto: 'A Palavra continua sendo a base.',
+          titulo: t('hoje.festaMarco', { marco: t(`hoje.marco${marco.dia}` as Chave) }),
+          texto: t('hoje.festaMarcoTexto'),
           duracao: 2200,
         });
       else if (novoLivro)
         setFesta({
-          titulo: `Você terminou ${livroPorAb(novoLivro.ab)?.nome}.`,
-          texto: 'Um livro inteiro, um dia de cada vez.',
+          titulo: t('hoje.festaLivro', { livro: nomeDoLivro(novoLivro.ab, idioma) }),
+          texto: t('hoje.festaLivroTexto'),
           duracao: 2000,
         });
       else
         setFesta({
-          titulo: 'Leitura de hoje feita.',
-          texto: 'Amanhã a porta continua aberta.',
+          titulo: t('hoje.festaDia'),
+          texto: t('hoje.festaDiaTexto'),
           duracao: 1500,
         });
       return true;
     },
-    [lidos, alternar],
+    [lidos, alternar, idioma, t],
   );
 
   const desmarcar = useCallback((dia: number) => alternar(diaDoPlano(dia).chs, false), [alternar]);

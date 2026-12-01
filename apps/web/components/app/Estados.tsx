@@ -1,7 +1,10 @@
 'use client';
 
+import { useIdioma } from '@/lib/i18n';
+
 /** Estados obrigatórios em toda tela: carregando, vazio, erro com tentar de novo, offline. */
-export function Carregando({ texto = 'Carregando…' }: { texto?: string }) {
+export function Carregando({ texto }: { texto?: string }) {
+  const { t } = useIdioma();
   return (
     <main className="flex min-h-[40vh] flex-col items-center justify-center gap-4 text-ink-muted">
       <h1 className="sr-only">Back to Base</h1>
@@ -10,7 +13,7 @@ export function Carregando({ texto = 'Carregando…' }: { texto?: string }) {
           className="h-8 w-8 animate-spin rounded-full border-2 border-line border-t-accent motion-reduce:animate-none"
           aria-hidden
         />
-        <span className="text-[0.9375rem]">{texto}</span>
+        <span className="text-[0.9375rem]">{texto ?? t('comum.carregando')}</span>
       </div>
     </main>
   );
@@ -31,15 +34,16 @@ export function Esqueleto({ linhas = 6 }: { linhas?: number }) {
 }
 
 export function ErroComTentar({ mensagem, aoTentar }: { mensagem: string; aoTentar: () => void }) {
+  const { t } = useIdioma();
   return (
     <div
       role="alert"
       className="mx-auto flex max-w-md flex-col items-start gap-4 rounded-md border border-line bg-surface p-6"
     >
-      <p className="sobrelinha text-accent-text">Algo não deu certo</p>
+      <p className="sobrelinha text-accent-text">{t('comum.erroTitulo')}</p>
       <p className="text-ink">{mensagem}</p>
       <button type="button" onClick={aoTentar} className="botao-principal">
-        Tentar de novo
+        {t('comum.tentarDeNovo')}
       </button>
     </div>
   );
@@ -64,9 +68,10 @@ export function Vazio({
 }
 
 export function FaixaOffline() {
+  const { t } = useIdioma();
   return (
     <div role="status" className="bg-surface-2 px-4 py-2 text-center text-[0.8125rem] text-ink">
-      Você está sem internet. O que você marcar será salvo quando a conexão voltar.
+      {t('comum.offlineFaixa')}
     </div>
   );
 }

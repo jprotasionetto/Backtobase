@@ -12,6 +12,11 @@ html {
     scroll-behavior: auto;
   }
 }
+/* Idioma: a página chega em português; se o aparelho está em inglês, o script do <head>
+   esconde o conteúdo até o React trocar os textos (veja lib/i18n/idiomas.ts). */
+html[data-idioma-pendente] body {
+  visibility: hidden;
+}
 body {
   background: var(--bg);
   color: var(--text);
