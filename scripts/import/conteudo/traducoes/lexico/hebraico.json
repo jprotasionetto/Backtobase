@@ -51,6 +51,14 @@
     "glosa_pt": "irmão: irmão de sangue",
     "definicao_pt": "irmão de sangue\n1) irmão\n1a) irmão dos mesmos pais\n1b) meio-irmão (do mesmo pai)\n1c) parente, parentesco, mesma tribo\n1d) um ao outro (relação recíproca)\n1e) (fig.) de semelhança"
   },
+  "H0251H": {
+    "glosa_pt": "irmão: parente",
+    "definicao_pt": "parente\n1) irmão\n1a) irmão dos mesmos pais\n1b) meio-irmão (do mesmo pai)\n1c) parente, parentesco, mesma tribo\n1d) um ao outro (relação recíproca)\n1e) (fig.) de semelhança"
+  },
+  "H0251I": {
+    "glosa_pt": "irmão: compatriota",
+    "definicao_pt": "compatriota\n1) irmão\n1a) irmão dos mesmos pais\n1b) meio-irmão (do mesmo pai)\n1c) parente, parentesco, mesma tribo\n1d) um ao outro (relação recíproca)\n1e) (fig.) de semelhança"
+  },
   "H0259": {
     "glosa_pt": "um",
     "definicao_pt": "1) um (número)\n1a) um (número)\n1b) cada, todo\n1c) um certo\n1d) um (artigo indefinido)\n1e) somente, uma vez, de uma vez por todas\n1f) um...outro, um...o outro, um depois do outro, um a um\n1g) primeiro\n1h) onze (em combinação), décimo primeiro (ordinal)"
@@ -59,9 +67,17 @@
     "glosa_pt": "depois de",
     "definicao_pt": "1) depois, a parte seguinte, atrás (de lugar), parte de trás, depois (de tempo)\n1a) como advérbio\n1a1) atrás (de lugar)\n1a2) depois (de tempo)\n1b) como preposição\n1b1) atrás de, depois de (de lugar)\n1b2) depois de (de tempo)\n1b3) além de\n1c) como conjunção\n1c) depois que\n1d) como substantivo\n1d1) parte de trás\n1e) com outras preposições\n1e1) de trás de\n1e2) de seguir após"
   },
+  "H0312": {
+    "glosa_pt": "outro",
+    "definicao_pt": "1) outro, um outro, seguinte\n1a) seguinte, adicional\n1b) outro, diferente"
+  },
   "H0341": {
     "glosa_pt": "inimigo",
     "definicao_pt": "1) (Qal) inimigo\n1a) pessoal\n1b) nacional"
+  },
+  "H0352A": {
+    "glosa_pt": "carneiro",
+    "definicao_pt": "1) carneiro\n1a) carneiro (como alimento)\n1b) carneiro (como sacrifício)\n1c) carneiro (pele tingida de vermelho, para o tabernáculo)"
   },
   "H0369": {
     "glosa_pt": "nada, não há",
@@ -74,6 +90,10 @@
   "H0376I": {
     "glosa_pt": "homem: qualquer um",
     "definicao_pt": "qualquer um/alguém\n1) homem\n1a) homem, varão (em contraste com mulher, fêmea)\n1b) marido\n1c) ser humano, pessoa (em contraste com Deus)\n1d) servo\n1e) humanidade\n1f) campeão\n1g) grande homem\n2) quem quer que\n3) cada (adjetivo)"
+  },
+  "H0389": {
+    "glosa_pt": "certamente",
+    "definicao_pt": "1) de fato, certamente (enfático)\n2) contudo, somente, mas, todavia (restritivo)"
   },
   "H0398": {
     "glosa_pt": "comer",
@@ -111,6 +131,10 @@
     "glosa_pt": "se",
     "definicao_pt": "se/quer_ou/embora\n1) se\n1a) orações condicionais\n1a1) de situações possíveis\n1a2) de situações impossíveis\n1b) contextos de juramento\n1b1) não\n1c) se...se, quer...quer, quer...ou...ou\n1d) quando, sempre que\n1e) visto que\n1f) partícula interrogativa\n1g) mas antes"
   },
+  "H0518B": {
+    "glosa_pt": "se: exceto",
+    "definicao_pt": "1) exceto se\n1a) mas se"
+  },
   "H0520A": {
     "glosa_pt": "côvado",
     "definicao_pt": "côvado: medida de distância (o antebraço), cerca de 18 polegadas (0,5 m). Há vários côvados usados no AT: o côvado de homem ou côvado comum (Dt 3.11), o côvado legal ou côvado do santuário (Ez 40.5), além de outros. Veja um dicionário bíblico para um tratamento completo.\nEquivalente aramaico: am.mah (אַמָּה \"côvado\" H0521)"
@@ -135,6 +159,10 @@
     "glosa_pt": "ajuntar, recolher",
     "definicao_pt": "1) ajuntar, receber, remover, recolher\n1a) (Qal)\n1a1) ajuntar, coletar\n1a2) reunir (um indivíduo à companhia de outros)\n1a3) fechar a retaguarda\n1a4) ajuntar e levar embora, remover, retirar\n1b) (Nifal)\n1b1) reunir-se, ser ajuntado\n1b2) (pass. de Qal 1a2)\n1b2a) ser reunido a seus pais\n1b2b) ser trazido para (associação com outros)\n1b3) (pass. de Qal 1a4)\n1b3a) ser levado embora, removido, perecer\n1c) (Piel)\n1c1) recolher (colheita)\n1c2) acolher, receber em\n1c3) retaguarda, na retaguarda (subst.)\n1d) (Pual) ser ajuntado\n1e) (Hitpael) ajuntar-se"
   },
+  "H0637": {
+    "glosa_pt": "também",
+    "definicao_pt": "conj. (denotando adição, esp. de algo maior)\n1) também, sim, ainda que, quanto mais\nadv.\n2) além disso, de fato\nEquivalente aramaico: aph (אַף \"também\" H0638)"
+  },
   "H0639G": {
     "glosa_pt": "rosto: ira",
     "definicao_pt": "ira\n1) narina, nariz, rosto\n2) ira"
@@ -146,6 +174,10 @@
   "H0702": {
     "glosa_pt": "quatro",
     "definicao_pt": "quatro"
+  },
+  "H0705": {
+    "glosa_pt": "quarenta",
+    "definicao_pt": "quarenta"
   },
   "H0727": {
     "glosa_pt": "arca",
@@ -170,6 +202,10 @@
   "H0802H": {
     "glosa_pt": "mulher: esposa",
     "definicao_pt": "esposa/viúva\n1) mulher, esposa, fêmea\n1a) mulher (oposto de homem)\n1b) esposa (mulher casada com um homem)\n1c) fêmea (de animais)\n1d) cada uma, toda (pronome)"
+  },
+  "H0804G": {
+    "glosa_pt": "Assíria",
+    "definicao_pt": "§ Assur ou Assíria = \"um passo\"\n  a nação, Assíria\na terra, Assíria ou Assur"
   },
   "H0834A": {
     "glosa_pt": "que, o qual",
@@ -219,6 +255,10 @@
     "glosa_pt": "escolher",
     "definicao_pt": "1) escolher, eleger, decidir-se por\n1a) (Qal) escolher\n1b) (Nifal) ser escolhido\n1c) (Pual) ser escolhido, selecionado"
   },
+  "H0995": {
+    "glosa_pt": "entender",
+    "definicao_pt": "1) discernir, entender, considerar\n1a) (Qal)\n1a1) perceber, discernir\n1a2) entender, saber (com a mente)\n1a3) observar, notar, dar atenção a, distinguir, considerar\n1a4) ter discernimento, percepção, entendimento\n1b) (Nifal) ser perspicaz, inteligente, prudente, ter entendimento\n1c) (Hifil)\n1c1) entender\n1c2) fazer entender, dar entendimento, ensinar\n1d) (Hitpolel) mostrar-se perspicaz ou atento, considerar com diligência\n1e) (Polel) ensinar, instruir\n2) (TWOT) prudente, atentar para"
+  },
   "H0996G": {
     "glosa_pt": "entre",
     "definicao_pt": "entre\n entre, no meio de (com outras preps.), de entre"
@@ -235,6 +275,10 @@
     "glosa_pt": "casa: templo",
     "definicao_pt": "lar/templo/edifício\nsubst. masc.\n1) casa\n1a) casa, habitação, moradia\n1b) abrigo ou morada de animais\n1c) corpos humanos (fig.)\n1d) do Sheol\n1e) da morada da luz e das trevas\n1f) da terra de Efraim\n2) lugar\n3) receptáculo\n4) lar, casa como aquilo que abriga uma família\n5) os da casa, família\n5a) os que pertencem à mesma casa\n5b) família de descendentes, descendentes como corpo organizado\n6) assuntos domésticos\n7) interior (metáf.)\n8) (TWOT) templo\nadv.\n9) do lado de dentro\nprep.\n10) dentro de"
   },
+  "H1008G": {
+    "glosa_pt": "Betel",
+    "definicao_pt": "§ Betel = \"casa de Deus\"\n  lugar antigo e sede de culto em Efraim, na fronteira de Benjamim, identificado com Luz (nome anterior)"
+  },
   "H1121A": {
     "glosa_pt": "filho: criança",
     "definicao_pt": "criança/filho"
@@ -250,6 +294,10 @@
   "H1129": {
     "glosa_pt": "edificar",
     "definicao_pt": "1) edificar, reedificar, estabelecer, fazer continuar\n1a) (Qal)\n1a1) edificar, reedificar\n1a2) edificar uma casa (isto é, estabelecer uma família)\n1b) (Nifal)\n1b1) ser edificado\n1b2) ser reedificado\n1b3) estabelecido (dos exilados restaurados) (fig.)\n1b4) estabelecido (tornado permanente)\n1b5) ser edificada (da esposa sem filhos que se torna mãe de uma família por meio dos filhos de uma concubina)\nEquivalente aramaico: be.nah (בְּנָה \"edificar\" H1124)"
+  },
+  "H1144G": {
+    "glosa_pt": "Benjamim",
+    "definicao_pt": "Um homem da tribo de Benjamim  que viveu no tempo dos Patriarcas, mencionado pela primeira vez em Gn 35.18;\n filho de: Israel (H3478) e Raquel (H7354);\n irmão de: José (H3130);\n meio-irmão de: Rúben (H7205), Simeão (H8095), Levi (H3878), Judá (H3063), Dã (H1835H), Naftali (H5321), Gade (H1410), Aser (H0836), Issacar (H3485), Zebulom (H2074) e Diná (H1783);\n pai de: Belá (H1106A), Bequer (H1071), Asbel (H0788), Gera (H1617), Naamã (H5283), Eí (H0278), Rôs (H7220), Mupim (H4649), Hupim (H2650H), Arde (H0714), Airã (H0297) e Jediael (H3043); também chamado de Jamim em 1Sm 9.1,4; 22.7; 1x\n § Benjamim = \"filho da mão direita\"\n1) o filho mais novo de Jacó e Raquel, irmão de José por parte de pai e mãe\n2) filho de Bilã, bisneto de Benjamim\n3) um benjamita, um dos filhos de Harim, no tempo de Esdras, que havia tomado esposa estrangeira\n4) a tribo descendente de Benjamim, filho de Jacó"
   },
   "H1241": {
     "glosa_pt": "gado",
@@ -279,6 +327,14 @@
     "glosa_pt": "filha",
     "definicao_pt": "filha\n1) filha\n1a) filha, menina, filha adotiva, nora, irmã, netas, criança do sexo feminino, prima\n1a1) como tratamento cortês\n1a2) como designação das mulheres de determinado lugar\n2) moças, mulheres\n1a3) como personificação\n1a4) aldeias-filhas\n1a5) descrição de caráter\nTambém significa: bat (בַּת \": aldeia\" H1323H)"
   },
+  "H1366G": {
+    "glosa_pt": "fronteira: limite",
+    "definicao_pt": "limite\n1) fronteira, território\n1a) fronteira\n1b) território (encerrado dentro de limite)\n1c) região, território (das trevas) (fig.)\nTambém significa: ge.vul (גְּבוּל \": área\" H1366H)"
+  },
+  "H1368": {
+    "glosa_pt": "valente",
+    "definicao_pt": "adj.\n1) forte, poderoso\nsubst. masc.\n2) homem forte, homem valente, guerreiro poderoso"
+  },
   "H1419A": {
     "glosa_pt": "grande: amplo",
     "definicao_pt": "adj.\n1) grande\n1a) grande (em tamanho e extensão)\n1b) em número\n1c) em intensidade\n1d) alto (em som)\n1e) mais velho (em idade)\n1f) em importância\n1f1) coisas importantes\n1f2) grande, ilustre (de homens)\n1f3) o próprio Deus (de Deus)\nsubst.\n1g) grandes coisas\n1h) coisas arrogantes\n1i) grandeza\nTambém significa: ga.dol (גָּדוֹל \": velho\" H1419K)\n § Hagedolim = \"o grande\"\n (CLBL) Hagedolim, o grande homem?, pai de Zabdiel"
@@ -307,6 +363,10 @@
     "glosa_pt": "Davi",
     "definicao_pt": "Um rei da tribo de Judá que viveu no tempo da Monarquia Unida, mencionado pela primeira vez em Rt 4.17;\n filho de: Jessé (H3448) e Naás (H5176I);\n irmão de: Eliabe (H0446I), Abinadabe (H0041I), Simeia (H8093), Zeruia (H6870), Abigail (H0026H)(?), Natanael (H5417H), Radai (H7288), Ozém (H0684) e Eliú (H0453J); casado com Mical (H4324), Abigail (H0026), Ainoã (H0293H), Maaca (H4601I), Hagite (H2294), Abital (H0037), Eglá (H5698) e Bate-Seba (H1339);\n pai de: Amnom (H0550), Quileabe (H3609), Absalão (H0053), Adonias (H0138), Sefatias (H8203), Itreão (H3507), Samua (H8051H), Sobabe (H7727), Natã (H5416), Salomão (H8010), Ibar (H2984), Elisua (H0474), Nefegue (H5298H), Jafia (H3309I), Elisama (H0476H), Eliada (H0450), Elifelete (H0467), Tamar (H8559H), Elpelete (H0467I), Nogá (H5052) e Jerimote (H3406N)\nTambém chamado: Daueid, Dauid, Dabid (Δαυείδ, Δαυίδ, Δαβίδ \"Davi\" G1138)\n § Davi = \"amado\"\n filho mais novo de Jessé e segundo rei de Israel"
   },
+  "H1755": {
+    "glosa_pt": "geração",
+    "definicao_pt": "1) período, geração, habitação, morada\n1a) período, era, geração (período de tempo)\n1b) geração (os que vivem durante um período)\n1c) geração (caracterizada por qualidade, condição, classe de homens)\n1d) lugar de morada, habitação\nEquivalente aramaico: dar (דָּר \"geração\" H1859)"
+  },
   "H1768": {
     "glosa_pt": "que",
     "definicao_pt": "partícula de relação\n1) quem, o qual, que\nmarca de genitivo\n2) o de, que pertence a, que\nconj.\n3) que, porque"
@@ -318,6 +378,18 @@
   "H1870G": {
     "glosa_pt": "caminho: conduta",
     "definicao_pt": "conduta/modo de vida\n1) caminho, estrada, distância, jornada, maneira\n1a) estrada, caminho, vereda\n1b) jornada\n1c) direção\n1d) maneira, hábito, caminho\n1e) do curso da vida (fig.)\n1f) do caráter moral (fig.)"
+  },
+  "H1870K": {
+    "glosa_pt": "caminho: estrada",
+    "definicao_pt": "estrada/rota\n1) caminho, estrada, distância, jornada, maneira\n1a) estrada, caminho, vereda\n1b) jornada\n1c) direção\n1d) maneira, hábito, caminho\n1e) do curso da vida (fig.)\n1f) do caráter moral (fig.)"
+  },
+  "H1870L": {
+    "glosa_pt": "caminho: jornada",
+    "definicao_pt": "jornada\n1) caminho, estrada, distância, jornada, maneira\n1a) estrada, caminho, vereda\n1b) jornada\n1c) direção\n1d) maneira, hábito, caminho\n1e) do curso da vida (fig.)\n1f) do caráter moral (fig.)"
+  },
+  "H1875": {
+    "glosa_pt": "buscar",
+    "definicao_pt": "1) recorrer a, buscar, buscar com cuidado, inquirir, requerer\n1a) (Qal)\n1a1) recorrer a, frequentar (um lugar), (pisar um lugar)\n1a2) consultar, inquirir de, buscar\n1a2a) a Deus\n1a2b) a deuses pagãos, necromantes\n1a3) buscar a divindade em oração e adoração\n1a3a) Deus\n1a3b) divindades pagãs\n1a4) buscar (com exigência), demandar, requerer\n1a5) investigar, inquirir\n1a6) pedir, requerer, demandar\n1a7) praticar, estudar, seguir, buscar com aplicação\n1a8) buscar com cuidado, cuidar de\n1b) (Nifal)\n1b1) deixar-se inquirir, consultar (somente de Deus)\n1b2) ser buscado, ser procurado\n1b3) ser requerido (do sangue)"
   },
   "H1931": {
     "glosa_pt": "ele/ela/isso",
@@ -351,9 +423,21 @@
     "glosa_pt": "montanha: monte",
     "definicao_pt": "monte/colina\n colina, montanha, região montanhosa, monte"
   },
+  "H2026": {
+    "glosa_pt": "matar",
+    "definicao_pt": "1) matar, assassinar, destruir, assassino, matador, de imediato\n1a) (Qal)\n1a1) matar\n1a2) destruir, arruinar\n1b) (Nifal) ser morto\n1c) (Pual) ser morto, ser assassinado"
+  },
   "H2063": {
     "glosa_pt": "esta",
     "definicao_pt": "1) este, este aqui, aqui, o qual, este...aquele, um...o outro, tal\n1a) (sozinho)\n1a1) este\n1a2) este...aquele, um...o outro, outro\n1b) (em aposição a subst.)\n1b1) este\n1c) (como predicado)\n1c1) este, tal\n1d) (encliticamente)\n1d1) então\n1d2) quem, a quem\n1d3) como agora, o que agora\n1d4) o que agora\n1d5) por que agora\n1d6) eis aqui\n1d7) agora mesmo\n1d8) agora, já agora\n1e) (poesia)\n1e1) em que, o qual, aqueles que\n1f) (com prefixos)\n1f1) neste (lugar) aqui, então\n1f2) nestas condições, com isto, assim provido, por, por meio disto, por esta causa, neste assunto\n1f3) assim e assim\n1f4) como segue, coisas como estas, de acordo com isso, nesse sentido, de igual modo, assim e assim\n1f5) daqui, deste lugar, de um lado...do outro lado\n1f6) por esta razão\n1f7) apesar disto, o qual, de onde, como"
+  },
+  "H2076": {
+    "glosa_pt": "sacrificar",
+    "definicao_pt": "1) abater, matar, sacrificar, abater para sacrifício\n1a) (Qal)\n1a1) abater para sacrifício\n1a2) abater para comer\n1a3) abater em juízo divino\n1b) (Piel) sacrificar, oferecer sacrifício\nEquivalente aramaico: de.vach (דְּבַח \"sacrificar\" H1684)"
+  },
+  "H2077": {
+    "glosa_pt": "sacrifício",
+    "definicao_pt": "1) sacrifício\n1a) sacrifícios de justiça\n1b) sacrifícios de contenda\n1c) sacrifícios a coisas mortas\n1d) o sacrifício da aliança\n1e) a páscoa\n1f) sacrifício anual\n1g) oferta de ação de graças"
   },
   "H2088": {
     "glosa_pt": "este",
@@ -375,6 +459,10 @@
     "glosa_pt": "mês",
     "definicao_pt": "mês\n1) a lua nova, mês, mensal\n1a) o primeiro dia do mês\n1b) o mês lunar"
   },
+  "H2351": {
+    "glosa_pt": "fora",
+    "definicao_pt": "fora, para fora, rua, o lado de fora"
+  },
   "H2388G": {
     "glosa_pt": "fortalecer: fortalecer",
     "definicao_pt": "fortalecer/sustentar/encorajar\n1) fortalecer, prevalecer, endurecer, ser forte, tornar-se forte, ser corajoso, ser firme, ficar firme, ser resoluto, ser severo\n1a) (Qal)\n1a1) ser forte, ficar forte\n1a1a) prevalecer, prevalecer sobre\n1a1b) ser firme, ficar preso, estar seguro\n1a1c) pressionar, ser urgente\n1a1d) tornar-se robusto, tornar-se rígido, endurecer-se (mau sentido)\n1a1e) ser severo, ser grave\n1a2) fortalecer\n1b) (Piel)\n1b1) tornar forte\n1b2) restaurar a força, dar força\n1b3) fortalecer, sustentar, encorajar\n1b4) tornar forte, tornar ousado, encorajar\n1b5) tornar firme\n1b6) tornar rígido, endurecer\n1c) (Hifil)\n1c1) tornar forte, fortalecer\n1c2) tornar firme\n1c3) demonstrar força\n1c4) tornar severo\n1c5) apoiar\n1c6) reparar\n1c7) prevalecer, prevalecer sobre\n1c8) ter, tomar ou manter firme, reter, suster, sustentar, apoiar\n1c9) conter, comportar\n1d) (Hitpael)\n1d1) fortalecer-se\n1d2) empregar força, usar a própria força\n1d3) resistir\n1d4) apoiar firmemente"
@@ -383,21 +471,49 @@
     "glosa_pt": "pecar",
     "definicao_pt": "1) pecar, errar, errar o caminho, proceder mal, incorrer em culpa, perder o direito, purificar de impureza\n1a) (Qal)\n1a1) errar\n1a2) pecar, errar o alvo ou o caminho do direito e do dever\n1a3) incorrer em culpa, incorrer em pena pelo pecado, perder o direito\n1b) (Piel)\n1b1) arcar com a perda\n1b2) fazer uma oferta pelo pecado\n1b3) purificar do pecado\n1b4) purificar de impureza\n1c) (Hifil)\n1c1) errar o alvo\n1c2) induzir a pecar, fazer pecar\n1c3) levar à culpa, à condenação ou ao castigo\n1d) (Hitpael)\n1d1) perder-se, extraviar-se, desviar-se do caminho\n1d2) purificar-se de impureza"
   },
+  "H2403B": {
+    "glosa_pt": "pecado",
+    "definicao_pt": "pecado\n1) pecado, oferta pelo pecado\n1a) pecado\n1b) condição de pecado, culpa do pecado\n1c) castigo pelo pecado\n1d) oferta pelo pecado\n1e) purificação de pecados de impureza cerimonial"
+  },
   "H2416A": {
     "glosa_pt": "vivo",
     "definicao_pt": "adj.\n1) vivente, vivo\n1a) verde (da vegetação)\n1b) corrente, fresca (da água)\n1c) vivaz, ativo (do homem)\n1d) que revive (da primavera)\nEquivalente aramaico: chay (חַי \"vivente\" H2417)"
+  },
+  "H2416E": {
+    "glosa_pt": "vida",
+    "definicao_pt": "1) vida (abstrato enfático)\n1a) vida\n1b) sustento, manutenção"
   },
   "H2421": {
     "glosa_pt": "viver",
     "definicao_pt": "1) viver, ter vida, permanecer vivo, sustentar a vida, viver prosperamente, viver para sempre, ser vivificado, estar vivo, ser restaurado à vida ou à saúde\n1a) (Qal)\n1a1) viver\n1a1a) ter vida\n1a1b) continuar em vida, permanecer vivo\n1a1c) sustentar a vida, viver de\n1a1d) viver (prosperamente)\n1a2) reviver, ser vivificado\n1a2a) de doença\n1a2b) de desânimo\n1a2c) de desfalecimento\n1a2d) da morte\n1b) (Piel)\n1b1) preservar com vida, deixar viver\n1b2) dar vida\n1b3) vivificar, reavivar, refrigerar\n1b3a) restaurar à vida\n1b3b) fazer crescer\n1b3c) restaurar\n1b3d) reavivar\n1c) (Hifil)\n1c1) preservar com vida, deixar viver\n1c2) vivificar, reavivar\n1c2a) restaurar (à saúde)\n1c2b) reavivar\n1c2c) restaurar à vida"
   },
+  "H2450": {
+    "glosa_pt": "sábio",
+    "definicao_pt": "1) sábio, (homem) sábio\n1a) hábil (em trabalho técnico)\n1b) sábio (na administração)\n1c) sagaz, astuto, esperto, ardiloso, sutil\n1d) instruído, sagaz (classe de homens)\n1e) prudente\n1f) sábio (ética e religiosamente)"
+  },
+  "H2451": {
+    "glosa_pt": "sabedoria",
+    "definicao_pt": "1) sabedoria\n1a) habilidade (na guerra)\n1b) sabedoria (na administração)\n1c) sagacidade, sabedoria\n1d) sabedoria, prudência (em assuntos religiosos)\n1e) sabedoria (ética e religiosa)"
+  },
   "H2568": {
     "glosa_pt": "cinco",
     "definicao_pt": "1) cinco\n1a) cinco (número cardinal)\n1b) um múltiplo de cinco (com outro número)\n1c) quinto (número ordinal)"
   },
+  "H2572": {
+    "glosa_pt": "cinquenta",
+    "definicao_pt": "1) cinquenta\n1a) cinquenta (número cardinal)\n1b) um múltiplo de cinquenta (com outros números)\n1c) quinquagésimo (número ordinal)"
+  },
+  "H2583": {
+    "glosa_pt": "acampar",
+    "definicao_pt": "1) declinar, inclinar-se, acampar, curvar-se, pôr cerco contra\n1a) (Qal)\n1a1) declinar\n1a2) acampar"
+  },
   "H2617A": {
     "glosa_pt": "bondade, misericórdia",
     "definicao_pt": "bondade, benignidade, fidelidade"
+  },
+  "H2691A": {
+    "glosa_pt": "átrio, pátio",
+    "definicao_pt": "1) átrio, cercado\n1a) cercados\n1b) átrio, pátio"
   },
   "H2719": {
     "glosa_pt": "espada",
@@ -406,6 +522,10 @@
   "H2896A": {
     "glosa_pt": "agradável, bom",
     "definicao_pt": "adj.\n1) bom, agradável, aprazível\n1a) agradável, aprazível (aos sentidos)\n1b) agradável (à natureza superior)\n1c) bom, excelente (em sua espécie)\n1d) bom, rico, valioso em estima\n1e) bom, apropriado, conveniente\n1f) melhor (comparativo)\n1g) alegre, feliz, próspero (da natureza sensível do homem)\n1h) bom entendimento (da natureza intelectual do homem)\n1i) bom, bondoso, benigno\n1j) bom, reto (ético)\nEquivalente aramaico: tav (טָב \"bom\" H2869)"
+  },
+  "H2930A": {
+    "glosa_pt": "tornar impuro, contaminar",
+    "definicao_pt": "1) ser impuro, tornar-se impuro, ficar imundo\n1a) (Qal) ser ou tornar-se impuro\n1a1) sexualmente\n1a2) religiosamente\n1a3) cerimonialmente\n1b) (Nifal)\n1b1) contaminar-se, ser contaminado\n1b1a) sexualmente\n1b1b) por idolatria\n1b1c) cerimonialmente\n1b2) ser considerado impuro\n1c) (Piel)\n1c1) contaminar\n1c1a) sexualmente\n1c1b) religiosamente\n1c1c) cerimonialmente\n1c2) pronunciar impuro, declarar impuro (cerimonialmente)\n1c3) profanar (o nome de Deus)\n1d) (Pual) ser contaminado\n1e) (Hitpael) ser impuro\n1f) (Hotpael) ser contaminado"
   },
   "H3027G": {
     "glosa_pt": "mão",
@@ -435,6 +555,10 @@
     "glosa_pt": "Josué",
     "definicao_pt": "Um homem da tribo de Efraim que viveu no tempo do Egito e do Deserto e de Israel antes da Monarquia, mencionado pela primeira vez em Êx 17.9;\n filho de: Num (H5126); também chamado de Oseias (KJV: Oshea) em Nm 13.8;  Jesua em Ne 8.17;\n § Josué ou Jeosua = \"Jeová é salvação\"\n1) filho de Num, da tribo de Efraim, e sucessor de Moisés como líder dos filhos de Israel; conduziu a conquista de Canaã\n2) um morador de Bete-Semes em cuja terra a Arca da Aliança parou depois que os filisteus a devolveram\n3) filho de Jeozadaque e sumo sacerdote depois da restauração\n4) governador de Jerusalém no reinado de Josias, que deu o seu nome a uma porta da cidade de Jerusalém"
   },
+  "H3097G": {
+    "glosa_pt": "Joabe",
+    "definicao_pt": "Um homem que viveu no tempo da Monarquia Unida, mencionado pela primeira vez em 1Sm 26.6; sua mãe era Zeruia (H6870);\n irmão de: Abisai (H0052) e Asael (H6214)\n § Joabe = \"Jeová é pai\"\n1) filho de Zeruia, irmã de Davi, e general do exército de Davi\n2) um judaíta descendente de Quenaz\n3) uma família pós-exílica"
+  },
   "H3117G": {
     "glosa_pt": "dia",
     "definicao_pt": "dia/quando/tempo/período\n1) dia, tempo, ano\n1a) dia (em oposição a noite)\n1b) dia (período de 24 horas)\n1b1) conforme definido por tarde e manhã em Gênesis 1\n1b2) como divisão do tempo\n1b2a) um dia de trabalho, um dia de viagem\n1c) dias, tempo de vida (pl.)\n1d) tempo, período (geral)\n1e) ano\n1f) referências temporais\n1f1) hoje\n1f2) ontem\n1f3) amanhã"
@@ -446,6 +570,10 @@
   "H3130G": {
     "glosa_pt": "José",
     "definicao_pt": "Um homem que viveu no tempo dos Patriarcas, mencionado pela primeira vez em Gn 30.24;\n filho de: Israel (H3478) e Raquel (H7354);\n irmão de: Benjamim (H1144);\n meio-irmão de: Rúben (H7205), Simeão (H8095), Levi (H3878), Judá (H3063), Dã (H1835H), Naftali (H5321), Gade (H1410), Aser (H0836), Issacar (H3485), Zebulom (H2074) e Diná (H1783); casado com Asenate (H0621);\n pai de: Manassés (H4519) e Efraim (H0669); também chamado de Zafenate-Paneia em Gn 41.45;\n § José = \"Jeová acrescentou\"\n1) o filho mais velho de Jacó com Raquel\n2) pai de Igal, que representou a tribo de Issacar entre os espias\n3) um filho de Asafe\n4) um homem que tomou esposa estrangeira no tempo de Esdras\n5) um sacerdote da família de Sebanias no tempo de Neemias"
+  },
+  "H3196": {
+    "glosa_pt": "vinho",
+    "definicao_pt": "vinho"
   },
   "H3201": {
     "glosa_pt": "poder, ser capaz",
@@ -487,9 +615,17 @@
     "glosa_pt": "Jerusalém",
     "definicao_pt": "§ Jerusalém = \"ensino de paz\"\n a principal cidade da Palestina e capital do reino unido e da nação de Judá depois da divisão"
   },
+  "H3414L": {
+    "glosa_pt": "Jeremias",
+    "definicao_pt": "Um profeta que viveu no tempo da Monarquia Dividida, mencionado pela primeira vez em 2Cr 35.25;\n filho de: Hilquias (H2518M)\nTambém chamado: Hieremias (Ἱερεμίας \"Jeremias\" G2408)\n § Jeremias = \"a quem Jeová designou\"\n1) o profeta maior, filho de Hilquias, da família sacerdotal de Anatote; autor do livro profético que leva o seu nome\n2) um homem de Libna e pai de Hamutal, esposa do rei Josias\n3) um gadita que se juntou a Davi em Ziclague\n4) um manassita, um dos valentes da meia tribo de Manassés da Transjordânia\n5) um gadita e guerreiro de Davi\n6) um guerreiro de Davi\n7) um sacerdote que se uniu a Neemias na cerimônia da aliança\n8) um sacerdote também no tempo de Neemias; talvez o mesmo que 7\n9) pai de Jazanias, dos recabitas"
+  },
   "H3423H": {
     "glosa_pt": "possuir: tomar",
     "definicao_pt": "tomar/conquistar/expulsar\n1) apoderar-se, desapossar, tomar posse de, herdar, deserdar, ocupar, empobrecer, ser herdeiro\n1a) (Qal)\n1a1) tomar posse de\n1a2) herdar\n1a3) empobrecer, cair na pobreza, ser pobre\n1b) (Nifal) ser desapossado, ser empobrecido, cair na pobreza\n1c) (Piel) devorar\n1d) (Hifil)\n1d1) fazer possuir ou herdar\n1d2) fazer outros possuírem ou herdarem\n1d3) empobrecer\n1d4) desapossar\n1d5) destruir, levar à ruína, deserdar"
+  },
+  "H3426": {
+    "glosa_pt": "há, existe",
+    "definicao_pt": "1) ser, existência, substância, há\n1a) substância\n1b) existência\n1c) há, existe(m)\nEquivalente aramaico: i.tay (אִיתַי \"há\" H0383)"
   },
   "H3427": {
     "glosa_pt": "habitar",
@@ -519,6 +655,10 @@
     "glosa_pt": "pois, porque",
     "definicao_pt": "1) que, pois, porque, quando, como se, como, visto que, mas, então, certamente, exceto, seguramente, uma vez que\n1a) que\n1a1) sim, de fato\n1b) quando (de tempo)\n1b1) quando, se, embora (com força concessiva)\n1c) porque, visto que (conexão causal)\n1d) mas (depois de negativa)\n1e) que se, pois se, de fato se, pois embora, mas se\n1f) mas antes, mas\n1g) exceto que\n1h) somente, contudo\n1i) certamente\n1j) isto é\n1k) mas se\n1l) pois embora\n1m) visto que, pois por isso"
   },
+  "H3588B": {
+    "glosa_pt": "que se: exceto",
+    "definicao_pt": "1) exceto se\n1a) mas se\n 1b) ainda que"
+  },
   "H3605": {
     "glosa_pt": "todo",
     "definicao_pt": "1) todo, o todo\n1a) todo, a totalidade de\n1b) qualquer, cada, todo, qualquer coisa\n1c) totalidade, tudo\nEquivalente aramaico: kol (כֹּל \"todo\" H3606)"
@@ -527,13 +667,29 @@
     "glosa_pt": "objeto/utensílio",
     "definicao_pt": "1) objeto, vaso, instrumento, utensílio\n1a) objeto, artigo (geral)\n1b) utensílio, instrumento, aparelho, vaso\n1b1) instrumento (de caça ou de guerra)\n1b2) instrumento (de música)\n1b3) instrumento, ferramenta (de trabalho)\n1b4) equipamento, jugo (de bois)\n1b5) utensílios, mobília\n1c) vaso, recipiente (geral)\n1d) embarcações (barcos) de papiro"
   },
+  "H3644G": {
+    "glosa_pt": "como",
+    "definicao_pt": "adv.\n1) como, tal como, semelhante ao qual\nconj.\n2) quando, conforme, por assim dizer"
+  },
   "H3651C": {
     "glosa_pt": "assim",
     "definicao_pt": "adv.\n1) assim, portanto, deste modo\n1a) deste modo, assim\n1b) exatamente assim\n1c) portanto\n1d) assim...como (em par com adv.)\n1e) então\n1f) visto que (em expressão)\n1g) (com prep.)\n1g1) portanto, sendo assim (específico)\n1g2) até agora\n1g3) portanto, por este motivo (geral)\n1g4) depois\n1g5) em tal caso\nEquivalente aramaico: ken (כֵּן \"assim\" H3652)"
   },
+  "H3680": {
+    "glosa_pt": "cobrir",
+    "definicao_pt": "1) cobrir, ocultar, esconder\n1a) (Qal) ocultar, coberto (particípio)\n1b) (Nifal) ser coberto\n1c) (Piel)\n1c1) cobrir, vestir\n1c2) cobrir, ocultar\n1c3) cobrir (para proteção)\n1c4) recobrir, estender sobre\n1c5) cobrir, submergir\n1d) (Pual)\n1d1) ser coberto\n1d2) ser vestido\n1e) (Hitpael) cobrir-se, vestir-se"
+  },
   "H3701G": {
     "glosa_pt": "prata: dinheiro",
     "definicao_pt": "dinheiro/pagamento/prata\n1) prata, dinheiro\n1a) prata\n1a1) como metal\n1a2) como ornamento\n1a3) como cor\n1b) dinheiro, siclos, talentos"
+  },
+  "H3709G": {
+    "glosa_pt": "palma",
+    "definicao_pt": "palma/mão\n1) palma, mão, planta do pé, palma da mão, concavidade ou parte plana da mão\n1a) palma, concavidade ou parte plana da mão\n1b) poder\n1c) planta (do pé)\n1d) concavidade, objetos, objetos que se curvam, objetos curvos\n1d1) da articulação da coxa\n1d2) panela, vaso (como côncavo)\n1d3) concavidade (da funda)\n1d4) ramos ou folhas em forma de mão (de palmeiras)\n1d5) puxadores (como curvos)"
+  },
+  "H3772I": {
+    "glosa_pt": "cortar: eliminar",
+    "definicao_pt": "eliminar/destruir\n1) cortar, cortar fora, derrubar, cortar uma parte do corpo, recortar, eliminar, matar, fazer (cortar) uma aliança\n1a) (Qal)\n1a1) cortar fora\n1a1a) cortar uma parte do corpo, decapitar\n1a2) derrubar\n1a3) talhar\n1a4) cortar ou fazer uma aliança\n1b) (Nifal)\n1b1) ser cortado, ser eliminado\n1b2) ser derrubado\n1b3) ser mastigado\n1b4) ser cortado, faltar\n1c) (Pual)\n1c1) ser cortado\n1c2) ser derrubado\n1d) (Hifil)\n1d1) cortar, eliminar\n1d2) eliminar, destruir\n1d3) derrubar, destruir\n1d4) tirar\n1d5) deixar perecer\n1e) (Hofal) cortado"
   },
   "H3789": {
     "glosa_pt": "escrever",
@@ -554,6 +710,10 @@
   "H3881": {
     "glosa_pt": "levita",
     "definicao_pt": "Alguém da tribo de Levi  que viveu no tempo dos Patriarcas, mencionado pela primeira vez em Gn 29.34;\n filho de: Israel (H3478) e Lia (H3812);\n irmão de: Rúben (H7205), Simeão (H8095), Judá (H3063), Issacar (H3485), Zebulom (H2074) e Diná (H1783);\n meio-irmão de: Dã (H1835H), Naftali (H5321), Gade (H1410), Aser (H0836), José (H3130) e Benjamim (H1144);\n pai de: Gérson (H1648), Coate (H6955), Merari (H4847) e Joquebede (H3115)\nOutro nome de le.vi (לֵוִי \"Levi\" H3878)\n § Levita, de Levi \"unido a\"\n1) os descendentes de Levi, o 3º filho de Jacó com Lia\n1a) a tribo descendente de Levi, especialmente separada por Deus para o seu serviço"
+  },
+  "H3898A": {
+    "glosa_pt": "lutar, guerrear",
+    "definicao_pt": "1) lutar, combater, fazer guerra\n1a) (Qal) lutar, combater\n1b) (Nifal) travar batalha, guerrear"
   },
   "H3899H": {
     "glosa_pt": "alimento: pão",
@@ -583,9 +743,21 @@
     "glosa_pt": "o quê?",
     "definicao_pt": "pron. interr.\n1) o que, como, de que tipo\n1a) (interrogativo)\n1a1) o quê?\n1a2) de que tipo\n1a3) o quê? (retórico)\n1a4) tudo o que, qualquer coisa que, o que\n1b) (advérbio)\n1b1) como, como agora\n1b2) por que\n1b3) como! (exclamação)\n1c) (com prep.)\n1c1) em quê?, pelo quê?, com quê?, por que meio?\n1c2) por causa de quê?\n1c3) semelhante a quê?\n1c3a) quanto?, quantos?, quantas vezes?\n1c3b) por quanto tempo?\n1c4) por que razão?, por quê?, com que propósito?\n1c5) até quando?, por quanto tempo?, sobre o quê?, por que motivo?\npron. indef.\n2) qualquer coisa, algo, o que quer que"
   },
+  "H4124G": {
+    "glosa_pt": "Moabe",
+    "definicao_pt": "Moabe = \"de seu pai\"\n  a nação descendente do filho de Ló\n\nTambém chamado: mo.a.vi (מוֹאָבִי \"Moabe\" H4125)"
+  },
+  "H4150I": {
+    "glosa_pt": "encontro, reunião",
+    "definicao_pt": "encontro\n1) lugar determinado, tempo determinado, encontro\n1a) tempo determinado\n1a1) tempo determinado (geral)\n1a2) tempo sagrado, festa fixa, época determinada\n1b) encontro marcado, reunião\n1c) lugar determinado\n1d) sinal combinado\n1e) tenda do encontro"
+  },
   "H4191": {
     "glosa_pt": "morrer",
     "definicao_pt": "1) morrer, matar, mandar executar\n1a)(Qal)\n1a1) morrer\n1a2) morrer (como pena), ser morto\n1a3) morrer, perecer (de uma nação)\n1a4) morrer prematuramente (por negligenciar a conduta moral sábia)\n1b) (Polel) matar, executar, dar cabo de\n1c) (Hifil) matar, executar\n1d) (Hofal)\n1d1) ser morto, ser executado\n1d1a) morrer prematuramente"
+  },
+  "H4194": {
+    "glosa_pt": "morte",
+    "definicao_pt": "1) morte, o morrer, Morte (personificada), reino dos mortos\n1a) morte\n1b) morte violenta (como pena)\n1c) estado de morte, lugar de morte\nEquivalente aramaico: mot (מוֹת \"morte\" H4193)"
   },
   "H4196": {
     "glosa_pt": "altar",
@@ -611,6 +783,10 @@
     "glosa_pt": "encher",
     "definicao_pt": "1) encher, estar cheio\n1a) (Qal)\n1a1) estar cheio\n1a1a) plenitude, abundância (particípio)\n1a1b) estar cheio, estar cumprido, estar terminado\n1a2) consagrar, encher a mão\n1b) (Nifal)\n1b1) ser cheio, ser armado, ser satisfeito\n1b2) ser cumprido, ser terminado\n1c) (Piel)\n1c1) encher\n1c2) satisfazer\n1c3) cumprir, realizar, completar\n1c4) confirmar\n1d) (Pual) ser cheio\n1e) (Hitpael) reunir-se em massa contra\nEquivalente aramaico: me.la (מְלָא \"encher\" H4391)"
   },
+  "H4399": {
+    "glosa_pt": "obra, trabalho",
+    "definicao_pt": "1) ocupação, trabalho, negócio\n1a) ocupação, negócio\n1b) propriedade\n1c) obra (algo feito ou fabricado)\n1d) habilidade de artífice, feitura\n1e) serviço, uso\n1f) negócio público\n1f1) político\n1f2) religioso"
+  },
   "H4421": {
     "glosa_pt": "batalha",
     "definicao_pt": "batalha, guerra"
@@ -634,6 +810,14 @@
   "H4503G": {
     "glosa_pt": "oferta",
     "definicao_pt": "oferta/sacrifício\n1) dádiva, tributo, oferta, presente, oblação, sacrifício, oferta de manjares\n1a) dádiva, presente\n1b) tributo\n1c) oferta (a Deus)\n1d) oferta de cereais"
+  },
+  "H4557": {
+    "glosa_pt": "número",
+    "definicao_pt": "1) número, conta\n1a) número\n1a1) número\n1a2) inumerável (com negativa)\n1a3) poucos, contáveis (sozinho)\n1a4) por contagem, em número, segundo o número (com prep.)\n1b) narração, relato"
+  },
+  "H4605": {
+    "glosa_pt": "acima, em cima",
+    "definicao_pt": "subst.\n1) parte mais alta, parte superior\nadv.\n1a) acima, em cima\nprep.\n1b) no topo de, acima de, em terreno mais alto do que\ncom locativo\n1c) para cima, mais alto, acima"
   },
   "H4616": {
     "glosa_pt": "por causa de, para que",
@@ -663,6 +847,10 @@
     "glosa_pt": "Moisés",
     "definicao_pt": "Um homem da tribo de Levi que viveu no tempo do Egito e do Deserto, mencionado pela primeira vez em Êx 2.10;\n filho de: Anrão (H6019) e Joquebede (H3115);\n irmão de: Arão (H0175) e Miriã (H4813); casado com Zípora (H6855);\n pai de: Gérson (H1647) e Eliézer (H0461H); também chamado de Manassés em Jz 18.30(?)\n § Moisés = \"tirado\"\n o profeta e legislador, líder do êxodo"
   },
+  "H4908": {
+    "glosa_pt": "tabernáculo",
+    "definicao_pt": "1) lugar de morada, tabernáculo\n1a) lugar de morada\n1b) moradas\nEquivalente aramaico: mish.kan (מִשְׁכַּן \"habitação\" H4907)"
+  },
   "H4940": {
     "glosa_pt": "família, clã",
     "definicao_pt": "1) clã, família\n1a) clã\n1a1) família\n1a2) tribo\n1a3) povo, nação\n1b) corporação\n1c) espécie, tipo\n1d) aristocratas"
@@ -670,6 +858,10 @@
   "H4941G": {
     "glosa_pt": "justiça: juízo",
     "definicao_pt": "juízo/castigo\n1) juízo, justiça, ordenança\n1a) juízo\n1a1) ato de decidir uma causa\n1a2) lugar, tribunal, sede do juízo\n1a3) processo, procedimento, litígio (diante de juízes)\n1a4) caso, causa (apresentada para julgamento)\n1a5) sentença, decisão (do juízo)\n1a6) execução (do juízo)\n1a7) tempo (do juízo)\n1b) justiça, direito, retidão (atributos de Deus ou do homem)\n1c) ordenança\n1d) decisão (em direito)\n1e) direito, privilégio, o que é devido (legal)\n1f) próprio, conveniente, medida, adequação, costume, maneira, plano"
+  },
+  "H4941H": {
+    "glosa_pt": "justiça",
+    "definicao_pt": "justiça/direito/retidão\n1) juízo, justiça, ordenança\n1a) juízo\n1a1) ato de decidir uma causa\n1a2) lugar, tribunal, sede do juízo\n1a3) processo, procedimento, litígio (diante de juízes)\n1a4) caso, causa (apresentada para julgamento)\n1a5) sentença, decisão (do juízo)\n1a6) execução (do juízo)\n1a7) tempo (do juízo)\n1b) justiça, direito, retidão (atributos de Deus ou do homem)\n1c) ordenança\n1d) decisão (em direito)\n1e) direito, privilégio, o que é devido (legal)\n1f) próprio, conveniente, medida, adequação, costume, maneira, plano"
   },
   "H4994": {
     "glosa_pt": "por favor",
@@ -687,9 +879,29 @@
     "glosa_pt": "contar, anunciar",
     "definicao_pt": "1) ser manifesto, contar, tornar conhecido\n1a) (Hifil) contar, declarar\n1a1) contar, anunciar, relatar\n1a2) declarar, tornar conhecido, expor\n1a3) informar de\n1a4) publicar, declarar, proclamar\n1a5) afirmar, reconhecer, confessar\n1a5a) mensageiro (particípio)\n1b) (Hofal) ser contado, ser anunciado, ser relatado"
   },
+  "H5048": {
+    "glosa_pt": "diante de",
+    "definicao_pt": "subst.\n1) o que é manifesto, o que está à frente de\nadv.\n2) em frente de, em linha reta, diante de, à vista de\n3) em frente de si, em linha reta\n4) diante do teu rosto, à tua vista ou propósito\ncom prep.\n5) o que está em frente de, correspondente a\n6) em frente de, diante de\n7) à vista ou na presença de\n8) paralelo a\n9) sobre, por\n10) em frente, defronte\n11) à distância\nprep.\n12) da frente de, para longe de\n13) de diante dos olhos de, defronte de, à distância de\n14) de diante de, em frente de\n15) até a frente de\nEquivalente aramaico: ne.ged (נֶ֫גֶד \"diante de\" H5049)"
+  },
+  "H5060": {
+    "glosa_pt": "tocar",
+    "definicao_pt": "1) tocar, alcançar, ferir\n1a) (Qal)\n1a1) tocar\n1a2) ferir\n1a3) alcançar, estender-se até\n1a4) ser ferido\n1a4a) ferido (particípio)\n1b) (Nifal) ser ferido, ser derrotado\n1c) (Piel) ferir\n1d) (Pual) ser ferido (por doença)\n1e) (Hifil) fazer tocar, alcançar, aproximar-se, chegar\n1e1) fazer tocar, aplicar\n1e2) alcançar, estender, atingir, chegar, vir\n1e3) aproximar-se (de tempo)\n1e4) sobrevir (do destino)"
+  },
+  "H5117": {
+    "glosa_pt": "descansar, repousar",
+    "definicao_pt": "1) descansar\n1a) (Qal)\n1a1) descansar, pousar e permanecer\n1a2) repousar, ter descanso, estar quieto\n1b) (Hif.)\n1b1) fazer descansar, dar descanso a, aquietar\n1b2) fazer repousar, fazer pousar, pôr no chão\n1b3) depositar ou colocar, deixar ficar, pôr\n1b4) deixar permanecer, deixar\n1b5) deixar, afastar-se de\n1b6) abandonar\n1b7) permitir\n1c) (Hof.)\n1c1) obter descanso, receber descanso\n1c2) ser deixado, ser colocado\n1c3) espaço aberto (subst.)\nTambém significa: ya.nach (יָנַח \"descansar\" H3240)"
+  },
+  "H5127": {
+    "glosa_pt": "fugir",
+    "definicao_pt": "1) fugir, escapar\n1a) (Qal)\n1a1) fugir\n1a2) escapar\n1a3) pôr-se em fuga, partir, desaparecer\n1a4) voar (para o ataque) a cavalo\n1b) (Polel) impelir contra\n1c) (Hitpolel) pôr-se em fuga\n1d) (Hifil)\n1d1) pôr em fuga\n1d2) tocar às pressas\n1d3) fazer desaparecer, esconder\nEquivalente aramaico: nud (נוּד \"fugir\" H5111)"
+  },
   "H5159": {
     "glosa_pt": "herança",
     "definicao_pt": "1) posse, propriedade, herança, patrimônio\n1a) propriedade\n1b) porção, quinhão\n1c) herança, porção"
+  },
+  "H5178A": {
+    "glosa_pt": "bronze",
+    "definicao_pt": "1) cobre, bronze\n1a) cobre (minério), bronze (como liga de cobre)\n1b) grilhões (de cobre ou bronze)\n1c) cobre (como valor)"
   },
   "H5186": {
     "glosa_pt": "estender",
@@ -698,6 +910,10 @@
   "H5221": {
     "glosa_pt": "ferir",
     "definicao_pt": "1) golpear, ferir, atingir, bater, matar\n1a)(Nifal) ser golpeado ou ferido\n1b) (Pual) ser golpeado ou ferido\n1c) (Hifil)\n1c1) ferir, golpear, bater, açoitar, bater palmas, aplaudir, dar uma estocada\n1c2) ferir, matar (homem ou animal)\n1c3) ferir, atacar, atacar e destruir, conquistar, subjugar, devastar\n1c4) ferir, castigar, enviar juízo sobre, punir, destruir\n1d) (Hofal) ser ferido\n1d1) receber um golpe\n1d2) ser machucado\n1d3) ser espancado\n1d4) ser ferido (mortalmente), ser morto\n1d5) ser atacado e capturado\n1d6) ser ferido (de doença)\n1d7) ser crestado (de plantas)"
+  },
+  "H5265": {
+    "glosa_pt": "partir, pôr-se a caminho",
+    "definicao_pt": "1) arrancar, puxar para cima, partir, viajar, remover, pôr-se em marcha, retirar-se\n1a) (Qal)\n1a1) arrancar ou puxar para cima\n1a2) pôr-se a caminho, partir\n1a3) viajar, marchar\n1a4) soprar (do vento)\n1b) (Nifal) ser arrancado, ser removido, ser desarraigado\n1c) (Hifil)\n1c1) fazer partir, conduzir para fora, fazer levantar-se\n1c2) remover, extrair (pedras)"
   },
   "H5288": {
     "glosa_pt": "jovem, moço",
@@ -715,13 +931,25 @@
     "glosa_pt": "alma: vida",
     "definicao_pt": "1) alma, o próprio eu, vida, criatura, pessoa, apetite, mente, ser vivente, desejo, emoção, paixão\n1a) aquilo que respira, a substância ou ser que respira, alma, o ser interior do homem\n1b) ser vivente\n1c) ser vivente (com a vida no sangue)\n1d) o próprio homem, o eu, pessoa ou indivíduo\n1e) sede dos apetites\n1f) sede das emoções e paixões\n1g) atividade da mente\n1g1) incerto\n1h) atividade da vontade\n1h1) incerto\n1i) atividade do caráter\n1i1) incerto"
   },
+  "H5315I": {
+    "glosa_pt": "alma: eu mesmo",
+    "definicao_pt": "1) alma, o próprio eu, vida, criatura, pessoa, apetite, mente, ser vivente, desejo, emoção, paixão\n1a) aquilo que respira, a substância ou ser que respira, alma, o ser interior do homem\n1b) ser vivente\n1c) ser vivente (com a vida no sangue)\n1d) o próprio homem, o eu, pessoa ou indivíduo\n1e) sede dos apetites\n1f) sede das emoções e paixões\n1g) atividade da mente\n1g1) incerto\n1h) atividade da vontade\n1h1) incerto\n1i) atividade do caráter\n1i1) incerto"
+  },
   "H5337": {
     "glosa_pt": "livrar, resgatar",
     "definicao_pt": "1) arrebatar, livrar, resgatar, salvar, despojar, saquear\n1a)(Nifal)\n1a1) arrancar-se, livrar-se\n1a2) ser arrancado ou tirado, ser livrado\n1b) (Piel)\n1b1) despojar, espoliar\n1b2) livrar\n1c) (Hifil)\n1c1) tirar, arrebatar\n1c2) resgatar, recuperar\n1c3) livrar (de inimigos, de aflições ou da morte)\n1c4) livrar do pecado e da culpa\n1d) (Hofal) ser arrancado\n1e) (Hitpael) despojar-se\nEquivalente aramaico: ne.tsal (נְצַל \"livrar\" H5338)"
   },
+  "H5375G": {
+    "glosa_pt": "levantar: erguer",
+    "definicao_pt": "erguer/tomar\n1) levantar, suportar, carregar, tomar\n1a) (Qal)\n1a1) levantar, erguer\n1a2) levar, carregar, sustentar, suportar, aguentar\n1a3) tomar, tirar, levar embora, perdoar\n1b) (Nifal)\n1b1) ser levantado, ser exaltado\n1b2) levantar-se, erguer-se\n1b3) ser levado, ser carregado\n1b4) ser tirado, ser levado embora, ser arrastado\n1c) (Piel)\n1c1) levantar, exaltar, sustentar, auxiliar, ajudar\n1c2) desejar, anelar (fig.)\n1c3) carregar, levar continuamente\n1c4) tomar, tirar\n1d) (Hitpael) levantar-se, exaltar-se\n1e) (Hifil)\n1e1) fazer alguém levar (iniquidade)\n1e2) fazer trazer, mandar trazer"
+  },
   "H5375H": {
     "glosa_pt": "levantar: levar",
     "definicao_pt": "olhar/levantar(os olhos)\n1) levantar, suportar, carregar, tomar\n1a) (Qal)\n1a1) levantar, erguer\n1a2) levar, carregar, sustentar, suportar, aguentar\n1a3) tomar, tirar, levar embora, perdoar\n1b) (Nifal)\n1b1) ser levantado, ser exaltado\n1b2) levantar-se, erguer-se\n1b3) ser levado, ser carregado\n1b4) ser tirado, ser levado embora, ser arrastado\n1c) (Piel)\n1c1) levantar, exaltar, sustentar, auxiliar, ajudar\n1c2) desejar, anelar (fig.)\n1c3) carregar, levar continuamente\n1c4) tomar, tirar\n1d) (Hitpael) levantar-se, exaltar-se\n1e) (Hifil)\n1e1) fazer alguém levar (iniquidade)\n1e2) fazer trazer, mandar trazer"
+  },
+  "H5387A": {
+    "glosa_pt": "príncipe, líder",
+    "definicao_pt": "alguém elevado, chefe, príncipe, capitão, líder"
   },
   "H5414G": {
     "glosa_pt": "dar: dar",
@@ -735,6 +963,22 @@
     "glosa_pt": "ao redor",
     "definicao_pt": "ao redor/borda\nsubst.\n1) lugares ao redor, circuito, arredores\nadv.\n2) em circuito, em volta, ao redor\nprep.\n3) no circuito, de todos os lados"
   },
+  "H5483M": {
+    "glosa_pt": "cavalo",
+    "definicao_pt": "1) cavalo\n1a) cavalos de carros de guerra"
+  },
+  "H5493G": {
+    "glosa_pt": "desviar-se: remover",
+    "definicao_pt": "remover\n1) desviar-se, afastar-se\n1a) (Qal)\n1a1) desviar-se, entrar em (casa de alguém)\n1a2) afastar-se, apartar-se do caminho, evitar\n1a3) ser removido\n1a4) chegar ao fim\n1b) (Polel) desviar\n1c) (Hifil)\n1c1) fazer desviar-se, fazer afastar-se, remover, tirar, pôr de lado, depor\n1c2) pôr de lado, deixar por fazer, retratar, rejeitar, abolir\n1d) (Hofal) ser tirado, ser removido"
+  },
+  "H5612H": {
+    "glosa_pt": "rolo: livro",
+    "definicao_pt": "livro\n1) missiva, documento, escrito, livro\n1a) missiva\n1a1) carta (de instrução), ordem escrita, comissão, pedido, decreto escrito\n1b) documento legal, certidão de divórcio, escritura de compra, acusação, sinal\n1c) livro, rolo\n1c1) livro de profecias\n1c2) registro genealógico\n1c3) livro da lei\n1c4) livro (de poemas)\n1c5) livro (dos reis)\n1c6) livros do cânon, escritura\n1c7) livro de registro (de Deus)\n1d) instrução livresca, escrita\n1d1) saber ler (depois do verbo 'saber')"
+  },
+  "H5647H": {
+    "glosa_pt": "servir: ministrar",
+    "definicao_pt": "ministrar/servir[Deus/tabernáculo/templo]/adorar\n1) trabalhar, servir\n1a) (Qal)\n1a1) labutar, trabalhar, fazer trabalho\n1a2) trabalhar para outro, servir a outro com trabalho\n1a3) servir como súditos\n1a4) servir (a Deus)\n1a5) servir (com serviço levítico)\n1b) (Nifal)\n1b1) ser trabalhada, ser lavrada (da terra)\n1b2) fazer-se servo\n1c) (Pual) ser trabalhado\n1d) (Hifil)\n1d1) obrigar a labutar ou trabalhar, fazer labutar, fazer servir\n1d2) fazer servir como súditos\n1e) (Hofal) ser levado ou induzido a servir"
+  },
   "H5650": {
     "glosa_pt": "servo/escravo",
     "definicao_pt": "1) escravo, servo\n1a) escravo, servo, criado\n1b) súditos\n1c) servos, adoradores (de Deus)\n1d) servo (em sentido especial, como profetas, levitas etc.)\n1e) servo (de Israel)\n1f) servo (como forma de tratamento entre iguais)\nEquivalente aramaico: a.vad (עֲבַד \"servo/escravo\" H5649)"
@@ -746,6 +990,10 @@
   "H5704": {
     "glosa_pt": "até",
     "definicao_pt": "prep.\n1) até, até mesmo, até que, enquanto, até onde\n1a) de espaço\n1a1) até, até mesmo\n1b) em combinação\n1b1) desde...até, tanto...como (com 'min', de)\n1c) de tempo\n1c1) até mesmo, até, até que, durante, fim\n1d) de grau\n1d1) até mesmo, a ponto de, até como\nconj.\n2) até que, enquanto, a ponto de, de modo que até\nEquivalente aramaico: ad (עַד \"até\" H5705)"
+  },
+  "H5712": {
+    "glosa_pt": "congregação",
+    "definicao_pt": "congregação, ajuntamento"
   },
   "H5750": {
     "glosa_pt": "ainda",
@@ -771,6 +1019,10 @@
     "glosa_pt": "olho: vista",
     "definicao_pt": "vista\n1) olho\n1a) olho\n1a1) do olho físico\n1a2) como aquilo que mostra qualidades mentais\n1a3) das faculdades mentais e espirituais (fig.)"
   },
+  "H5869I": {
+    "glosa_pt": "olho: aparência",
+    "definicao_pt": "aparência\n1) olho\n1a) olho\n1a1) do olho físico\n1a2) como aquilo que mostra qualidades mentais\n1a3) das faculdades mentais e espirituais (fig.)"
+  },
   "H5892B": {
     "glosa_pt": "cidade",
     "definicao_pt": "1) cidade, povoado (lugar de vigília, guardado)\n1a) cidade, povoado (lugar de vigília, guardado)\n1a) cidade, povoado"
@@ -782,6 +1034,10 @@
   "H5927G": {
     "glosa_pt": "subir: elevar-se",
     "definicao_pt": "elevar-se/ir\n1) subir, ascender, escalar\n1a) (Qal)\n1a1) subir, ascender\n1a2) ir ao encontro, visitar, seguir, partir, retirar-se, recuar\n1a3) subir (de animais)\n1a4) brotar, crescer, despontar (da vegetação)\n1a5) subir, passar por cima, elevar-se (de fenômeno natural)\n1a6) subir (diante de Deus)\n1a7) subir, passar por cima, estender-se (de fronteira)\n1a8) sobressair, ser superior a\n1b) (Nifal)\n1b1) ser levado para cima, ser trazido para cima, ser levado embora\n1b2) retirar-se\n1b3) ser exaltado\n1c) (Hifil)\n1c1) fazer subir, fazer ascender ou escalar, levar para cima\n1c2) trazer para cima, trazer contra, levar embora\n1c3) fazer subir, puxar para cima, criar\n1c4) fazer ascender\n1c5) despertar, incitar (mentalmente)\n1c6) oferecer, apresentar (de ofertas)\n1c7) exaltar\n1c8) fazer subir, oferecer\n1d) (Hofal)\n1d1) ser levado embora, ser conduzido para cima\n1d2) ser incluído em, ser inserido em\n1d3) ser oferecido\n1e) (Hitpael) levantar-se"
+  },
+  "H5927H": {
+    "glosa_pt": "subir: estabelecer",
+    "definicao_pt": "estabelecer/levantar/trazer\n1) subir, ascender, escalar\n1a) (Qal)\n1a1) subir, ascender\n1a2) ir ao encontro, visitar, seguir, partir, retirar-se, recuar\n1a3) subir (de animais)\n1a4) brotar, crescer, despontar (da vegetação)\n1a5) subir, passar por cima, elevar-se (de fenômeno natural)\n1a6) subir (diante de Deus)\n1a7) subir, passar por cima, estender-se (de fronteira)\n1a8) sobressair, ser superior a\n1b) (Nifal)\n1b1) ser levado para cima, ser trazido para cima, ser levado embora\n1b2) retirar-se\n1b3) ser exaltado\n1c) (Hifil)\n1c1) fazer subir, fazer ascender ou escalar, levar para cima\n1c2) trazer para cima, trazer contra, levar embora\n1c3) fazer subir, puxar para cima, criar\n1c4) fazer ascender\n1c5) despertar, incitar (mentalmente)\n1c6) oferecer, apresentar (de ofertas)\n1c7) exaltar\n1c8) fazer subir, oferecer\n1d) (Hofal)\n1d1) ser levado embora, ser conduzido para cima\n1d2) ser incluído em, ser inserido em\n1d3) ser oferecido\n1e) (Hitpael) levantar-se"
   },
   "H5930A": {
     "glosa_pt": "holocausto",
@@ -802,6 +1058,18 @@
   "H6030B": {
     "glosa_pt": "responder",
     "definicao_pt": "1) responder, replicar, testemunhar, falar, gritar\n1a) (Qal)\n1a1) responder, replicar a\n1a2) testemunhar, responder como testemunha\n1b) (Nifal)\n1b1) dar resposta\n1b2) ser respondido, receber resposta\nEquivalente aramaico: a.nah (עֲנָה \"responder\" H6032)"
+  },
+  "H6086G": {
+    "glosa_pt": "árvore: madeira",
+    "definicao_pt": "madeira\n1) árvore, madeira, lenho, tronco, tábua, haste, vara, forca\n1a) árvore, árvores\n1b) madeira, pedaços de madeira, forca, lenha, madeira de cedro, linho lenhoso"
+  },
+  "H6086H": {
+    "glosa_pt": "árvore",
+    "definicao_pt": "árvore\n1) árvore, madeira, lenho, tronco, tábua, haste, vara, forca\n1a) árvore, árvores\n1b) madeira, pedaços de madeira, forca, lenha, madeira de cedro, linho lenhoso"
+  },
+  "H6153": {
+    "glosa_pt": "tarde, entardecer",
+    "definicao_pt": "1) tarde, noite, pôr do sol\n1a) tarde, pôr do sol\n1b) noite"
   },
   "H6213A": {
     "glosa_pt": "fazer: realizar",
@@ -839,6 +1107,14 @@
     "glosa_pt": "filisteu",
     "definicao_pt": "Filisteu = \"imigrantes\"\n um habitante da Filístia; descendentes de Mizraim que imigraram de Caftor (Creta?) para o litoral ocidental de Canaã\nOutra grafia de pe.le.shet (פְּלֶ֫שֶׁת \"Filístia\" H6429)"
   },
+  "H6435": {
+    "glosa_pt": "para que não",
+    "definicao_pt": "conj.\n1) para que não, não, cuidado para que não\nadv.\n2) para que não"
+  },
+  "H6437G": {
+    "glosa_pt": "voltar-se",
+    "definicao_pt": "1) voltar-se, virar\n1a) (Qal)\n1a1) voltar-se para, de ou para longe\n1a2) voltar-se e fazer\n1a3) virar, declinar (do dia)\n1a4) voltar-se para, aproximar-se (da tarde)\n1a5) voltar-se e olhar, olhar, olhar para trás, para, por ou em busca de\n1b) (Piel) afastar, tirar do caminho, desobstruir, remover\n1c) (Hifil)\n1c1) voltar, virar\n1c2) dar meia-volta, dar sinais de voltar, voltar atrás\n1d) (Hofal) ser feito voltar"
+  },
   "H6440G": {
     "glosa_pt": "face: diante de",
     "definicao_pt": "diante de/para/frente\n1) face, rosto\n1a) face, faces\n1b) presença, pessoa\n1c) face (de serafins ou querubins)\n1d) face (de animais)\n1e) face, superfície (do solo)\n1f) como adv. de lugar/tempo\n1f1) adiante e atrás, em direção a, em frente de, para a frente, outrora, desde tempos antigos, antes\n1g) com prep.\n1g1) em frente de, diante de, para a frente de, na presença de, em face de, na face ou frente de, da presença de, de diante de, de diante da face de"
@@ -847,9 +1123,25 @@
     "glosa_pt": "face",
     "definicao_pt": "face\n1) face, rosto\n1a) face, faces\n1b) presença, pessoa\n1c) face (de serafins ou querubins)\n1d) face (de animais)\n1e) face, superfície (do solo)\n1f) como adv. de lugar/tempo\n1f1) adiante e atrás, em direção a, em frente de, para a frente, outrora, desde tempos antigos, antes\n1g) com prep.\n1g1) em frente de, diante de, para a frente de, na presença de, em face de, na face ou frente de, da presença de, de diante de, de diante da face de"
   },
+  "H6499": {
+    "glosa_pt": "novilho",
+    "definicao_pt": "touro novo, novilho, bezerro"
+  },
+  "H6605A": {
+    "glosa_pt": "abrir",
+    "definicao_pt": "1) abrir\n1a) (Qal) abrir\n1b) (Nifal) ser aberto, ser solto, ser escancarado\n1c) (Piel)\n1c1) libertar\n1c2) soltar\n1c3) abrir, abrir-se\n1d) (Hitpael) soltar-se\nEquivalente aramaico: pe.tach (פְּתַח \"abrir\" H6606)"
+  },
+  "H6607": {
+    "glosa_pt": "entrada",
+    "definicao_pt": "abertura, vão da porta, entrada"
+  },
   "H6629G": {
     "glosa_pt": "rebanho",
     "definicao_pt": "1) gado miúdo, ovelhas, ovelhas e cabras, rebanho, rebanhos\n1a) gado miúdo (geralmente de ovelhas e cabras)\n1b) de multidão (símile)\n1c) de multidão (metáfora)"
+  },
+  "H6635A": {
+    "glosa_pt": "exército",
+    "definicao_pt": "exército\n1) aquilo que sai, exército, guerra, combate, hoste\n1a) exército, hoste\n1a1) hoste (de exército organizado)\n1a2) hoste (de anjos)\n1a3) do sol, da lua e das estrelas\n1a4) de toda a criação\n1b) guerra, combate, serviço, sair para a guerra\n1c) serviço"
   },
   "H6635B": {
     "glosa_pt": "Exércitos",
@@ -859,9 +1151,25 @@
     "glosa_pt": "justo",
     "definicao_pt": "1) justo, lícito, reto\n1a) justo, reto (no governo)\n1b) justo, que tem razão (em sua causa)\n1c) justo, reto (em conduta e caráter)\n1d) justo (como justificado e vindicado por Deus)\n1e) certo, correto, lícito"
   },
+  "H6666": {
+    "glosa_pt": "justiça",
+    "definicao_pt": "1) justiça, retidão\n1a) justiça (no governo)\n1a1) de juiz, governante, rei\n1a2) da lei\n1a3) do rei davídico, o Messias\n1b) justiça (como atributo de Deus)\n1c) justiça (em um caso ou causa)\n1d) retidão, veracidade\n1e) justiça (como o eticamente correto)\n1f) justiça (como vindicada), justificação, salvação\n1f1) de Deus\n1f2) prosperidade (do povo)\n1g) atos de justiça\nEquivalente aramaico: tsid.qah (צִדְקָה \"justiça\" H6665)"
+  },
   "H6680": {
     "glosa_pt": "ordenar",
     "definicao_pt": "1) ordenar, encarregar, dar ordens, incumbir, dar incumbência a, mandar\n1a)(Piel)\n1a1) impor um encargo a\n1a2) dar incumbência a, dar ordem a\n1a3) dar encargo a\n1a4) dar autoridade sobre, designar\n1a5) encarregar, ordenar\n1a6) incumbir, ordenar\n1a7) incumbir, comissionar\n1a8) ordenar, designar, estabelecer (de ato divino)\n1b) (Pual) ser ordenado"
+  },
+  "H6726": {
+    "glosa_pt": "Sião",
+    "definicao_pt": "Sião = \"lugar ressequido\"\n outro nome de Jerusalém, especialmente nos livros proféticos\nOutro nome de ye.ru.sha.laim (יְרוּשָׁלִַ֫ם, יְרוּשְׁלֵם \"Jerusalém\" H3389)"
+  },
+  "H6828G": {
+    "glosa_pt": "norte",
+    "definicao_pt": "1) norte (de direção), para o norte\n1a) norte\n1b) para o norte"
+  },
+  "H6912": {
+    "glosa_pt": "sepultar",
+    "definicao_pt": "1) sepultar\n1a) (Qal) sepultar\n1b) (Nifal) ser sepultado\n1c) (Piel) sepultar, sepultar (em massa)\n1d) (Pual) ser sepultado"
   },
   "H6944G": {
     "glosa_pt": "santidade",
@@ -870,6 +1178,10 @@
   "H6963A": {
     "glosa_pt": "voz",
     "definicao_pt": "voz/grito/alto\n1) voz, som, ruído\n1a) voz\n1b) som (de instrumento)"
+  },
+  "H6963H": {
+    "glosa_pt": "voz: som",
+    "definicao_pt": "som/ruído\n1) voz, som, ruído\n1a) voz\n1b) som (de instrumento)"
   },
   "H6965B": {
     "glosa_pt": "levantar-se: erguer-se",
@@ -886,6 +1198,10 @@
   "H7121H": {
     "glosa_pt": "chamar: chamar por",
     "definicao_pt": "chamar por/nomear\n1) chamar, clamar, recitar, ler, gritar, proclamar\n1a) (Qal)\n1a1) chamar, clamar, emitir som alto\n1a2) chamar a, clamar (por socorro), invocar (com o nome de Deus)\n1a3) proclamar\n1a4) ler em voz alta, ler (para si mesmo), ler\n1a5) convocar, convidar, mandar chamar, chamar e comissionar, designar, chamar e dotar\n1a6) chamar, dar nome a, chamar por\n1b) (Nifal)\n1b1) chamar-se\n1b2) ser chamado, ser proclamado, ser lido em voz alta, ser convocado, ser nomeado\n1c) (Pual) ser chamado, ser nomeado, ser convocado, ser escolhido"
+  },
+  "H7126H": {
+    "glosa_pt": "apresentar: trazer",
+    "definicao_pt": "trazer/oferecer\n1) chegar perto, aproximar-se, entrar em, achegar-se\n1a) (Qal) aproximar-se, achegar-se\n1b) (Nifal) ser trazido para perto\n1c) (Piel) fazer aproximar-se, trazer para perto, fazer achegar-se\n1d) (Hifil) trazer para perto, trazer, apresentar"
   },
   "H7130G": {
     "glosa_pt": "entranhas: entre",
@@ -907,6 +1223,10 @@
     "glosa_pt": "muitos",
     "definicao_pt": "adj.\n1) muito, muitos, grande\n1a) muito\n1b) muitos\n1c) que abunda em\n1d) mais numeroso do que\n1e) abundante, bastante\n1f) grande\n1g) forte\n1h) maior do que\nadv.\n1i) muito, extremamente"
   },
+  "H7230": {
+    "glosa_pt": "abundância",
+    "definicao_pt": "1) multidão, abundância, grandeza\n1a) multidão\n1a1) abundância, abundantemente\n1a2) numeroso\n1b) grandeza"
+  },
   "H7235A": {
     "glosa_pt": "multiplicar",
     "definicao_pt": "1) ser ou tornar-se grande, ser ou tornar-se muitos, ser ou tornar-se muito, ser ou tornar-se numeroso\n1a) (Qal)\n1a1) tornar-se muitos, tornar-se numeroso, multiplicar-se (de pessoas, animais, coisas)\n1a2) ser ou ficar grande\n1b) (Piel) tornar grande, alargar, aumentar, tornar-se muitos\n1c) (Hifil)\n1c1) fazer muito, fazer muitos, ter muitos\n1c1a) multiplicar, aumentar\n1c1b) fazer muito, fazer muito com respeito a, transgredir grandemente\n1c1c) aumentar grandemente ou em extremo\n1c2) tornar grande, alargar, fazer muito\nEquivalente aramaico: re.vah (רְבָה \"tornar-se grande\" H7236)"
@@ -915,21 +1235,41 @@
     "glosa_pt": "pé",
     "definicao_pt": "1) pé\n1a) pé, perna\n1b) de Deus (antropomórfico)\n1c) de serafins, querubins, ídolos, animais, mesa\n1d) conforme o passo de (com prep.)\n1e) três vezes (pés, passos)\nEquivalente aramaico: re.gal (רְגַל \"pé\" H7271)"
   },
+  "H7291": {
+    "glosa_pt": "perseguir",
+    "definicao_pt": "1) estar atrás, seguir após, perseguir, correr atrás de\n1a) (Qal)\n1a1) perseguir, pôr em fuga, dar caça a, seguir de perto, acompanhar de perto\n1a2) perseguir, molestar (fig.)\n1a3) seguir após, procurar alcançar (fig.)\n1a4) correr atrás de (suborno) (fig.)\n1b) (Nifal)\n1b1) ser perseguido\n1b2) alguém perseguido (particípio)\n1c) (Piel) perseguir com ardor, procurar avidamente alcançar, perseguir\n1d) (Pual) ser perseguido, ser afugentado\n1e) (Hifil) perseguir, dar caça a"
+  },
   "H7307G": {
     "glosa_pt": "espírito",
     "definicao_pt": "espírito\n1) vento, sopro, mente, espírito\n1a) sopro, fôlego\n1b) vento\n1b1) do céu\n1b2) lado (do vento), direção\n1b3) sopro de ar\n1b4) ar, gás\n1b5) coisa vã, vazia\n1c) espírito (como aquilo que respira depressa em animação ou agitação)\n1c1) espírito, animação, vivacidade, vigor\n1c2) coragem\n1c3) temperamento, ira\n1c4) impaciência, paciência\n1c5) espírito, disposição (como perturbado, amargo, descontente)\n1c6) disposição (de vários tipos), impulso inexplicável ou incontrolável\n1c7) espírito profético\n1d) espírito (do ser vivente, que respira, no homem e nos animais)\n1d1) como dom, preservado por Deus, espírito de Deus, que parte na morte, ser desencarnado\n1e) espírito (como sede da emoção)\n1e1) desejo\n1e2) tristeza, aflição\n1f) espírito\n1f1) como sede ou órgão dos atos mentais\n1f2) raramente da vontade\n1f3) como sede especialmente do caráter moral\n1g) Espírito de Deus, a terceira pessoa do Deus triúno, o Espírito Santo, coigual e coeterno com o Pai e o Filho\n1g1) como aquele que inspira o estado extático de profecia\n1g2) como aquele que impele o profeta a proferir instrução ou advertência\n1g3) que comunica energia guerreira e poder executivo e administrativo\n1g4) como aquele que dota os homens de vários dons\n1g5) como energia de vida\n1g6) como manifesto na glória da Shekiná\n1g7) nunca mencionado como uma força despersonalizada"
+  },
+  "H7307H": {
+    "glosa_pt": "espírito: sopro",
+    "definicao_pt": "sopro/vento\n1) vento, sopro, mente, espírito\n1a) sopro, fôlego\n1b) vento\n1b1) do céu\n1b2) lado (do vento), direção\n1b3) sopro de ar\n1b4) ar, gás\n1b5) coisa vã, vazia\n1c) espírito (como aquilo que respira depressa em animação ou agitação)\n1c1) espírito, animação, vivacidade, vigor\n1c2) coragem\n1c3) temperamento, ira\n1c4) impaciência, paciência\n1c5) espírito, disposição (como perturbado, amargo, descontente)\n1c6) disposição (de vários tipos), impulso inexplicável ou incontrolável\n1c7) espírito profético\n1d) espírito (do ser vivente, que respira, no homem e nos animais)\n1d1) como dom, preservado por Deus, espírito de Deus, que parte na morte, ser desencarnado\n1e) espírito (como sede da emoção)\n1e1) desejo\n1e2) tristeza, aflição\n1f) espírito\n1f1) como sede ou órgão dos atos mentais\n1f2) raramente da vontade\n1f3) como sede especialmente do caráter moral\n1g) Espírito de Deus, a terceira pessoa do Deus triúno, o Espírito Santo, coigual e coeterno com o Pai e o Filho\n1g1) como aquele que inspira o estado extático de profecia\n1g2) como aquele que impele o profeta a proferir instrução ou advertência\n1g3) que comunica energia guerreira e poder executivo e administrativo\n1g4) como aquele que dota os homens de vários dons\n1g5) como energia de vida\n1g6) como manifesto na glória da Shekiná\n1g7) nunca mencionado como uma força despersonalizada"
   },
   "H7311A": {
     "glosa_pt": "exaltar",
     "definicao_pt": "1) levantar-se, erguer-se, ser alto, ser elevado, ser exaltado\n1a) (Qal)\n1a1) ser alto, ser posto no alto\n1a2) ser levantado, ser erguido, ser exaltado\n1a3) ser levantado, subir\n1b) (Polel)\n1b1) criar ou educar (filhos), fazer crescer\n1b2) levantar, erguer, exaltar\n1b3) exaltar, enaltecer\n1c) (Polal) ser levantado\n1d) (Hifil)\n1d1) levantar, erguer, tomar, estabelecer, erigir, exaltar, pôr no alto\n1d2) levantar (e levar embora), remover\n1d3) tirar e apresentar, contribuir, oferecer, contribuir\n1e) (Hofal) ser tirado, ser abolido\n1f) (Hitpolel) exaltar-se, engrandecer-se\nEquivalente aramaico: rum (רוּם \"levantar-se\" H7313)"
   },
+  "H7451C": {
+    "glosa_pt": "aflição: dano",
+    "definicao_pt": "dano\n1) mal, miséria, aflição, dano\n1a) mal, miséria, aflição\n1b) mal, dano, injustiça\n1c) mal (ético)"
+  },
   "H7451H": {
     "glosa_pt": "mau: mal",
     "definicao_pt": "mal\nadj.\n1) mau, ruim\n1a) mau, desagradável, maligno\n1b) mau, desagradável, ruim (que causa dor, infelicidade, miséria)\n1c) mau, que desagrada\n1d) ruim (em sua espécie: terra, água, etc.)\n1e) ruim (de valor)\n1f) pior do que, o pior (comparação)\n1g) triste, infeliz\n1h) mau (nocivo)\n1i) mau, cruel (de índole perversa)\n1j) mau, perverso, ímpio (eticamente)\n1j1) em geral, de pessoas, de pensamentos\n1j2) atos, ações"
   },
+  "H7451I": {
+    "glosa_pt": "aflição: mal",
+    "definicao_pt": "dano\n1) mal, miséria, aflição, dano\n1a) mal, miséria, aflição\n1b) mal, dano, injustiça\n1c) mal (ético)"
+  },
   "H7453": {
     "glosa_pt": "próximo, companheiro",
     "definicao_pt": "1) amigo, companheiro, colega, outra pessoa\n1a) amigo, íntimo\n1b) companheiro, concidadão, outra pessoa (sentido mais fraco)\n1c) outro, um ao outro (expressão recíproca)"
+  },
+  "H7462B": {
+    "glosa_pt": "apascentar",
+    "definicao_pt": "1) apascentar, cuidar de, pastar, alimentar\n1a) (Qal)\n1a1) cuidar de, apascentar\n1a1a) pastorear\n1a1b) de governante, mestre (fig.)\n1a1c) do povo como rebanho (fig.)\n1a1d) pastor, boiadeiro (subst.)\n1a2) alimentar-se, pastar\n1a2a) de vacas, ovelhas etc. (literal)\n1a2b) do idólatra, de Israel como rebanho (fig.)\n1b) (Hifil) pastor, pastora\nTambém significa: ro.i (רֹעִי \"pastorear\" H7473)"
   },
   "H7563": {
     "glosa_pt": "ímpio, perverso",
@@ -943,6 +1283,14 @@
     "glosa_pt": "pedir, perguntar",
     "definicao_pt": "1) pedir, perguntar, tomar emprestado, mendigar\n1a) (Qal)\n1a1) pedir, pedir por\n1a2) pedir (como favor), tomar emprestado\n1a3) perguntar, indagar a\n1a4) indagar a, consultar (divindade, oráculo)\n1a5) buscar\n1b) (Nifal) pedir para si, pedir licença para ausentar-se\n1c) (Piel)\n1c1) perguntar, perguntar com cuidado\n1c2) mendigar, praticar a mendicância\n1d) (Hifil)\n1d1) ser dado a pedido\n1d2) conceder, transferir para, deixar (alguém) pedir (com êxito) ou dar ou emprestar a pedido (e então) conceder ou transferir para\nEquivalente aramaico: she.el (שְׁאֵל \"pedir\" H7593)"
   },
+  "H7604": {
+    "glosa_pt": "restar, ficar",
+    "definicao_pt": "1) restar, sobrar, ficar para trás\n1a) (Qal) restar\n1b) (Nifal)\n1b1) sobrar, ser deixado com vida, sobreviver\n1b1a) restante, remanescente (particípio)\n1b2) ser deixado para trás\n1c) (Hifil)\n1c1) deixar sobrar, poupar\n1c2) deixar ou guardar de sobra\n1c3) ter de resto\n1c4) deixar (como dádiva)"
+  },
+  "H7626H": {
+    "glosa_pt": "tribo",
+    "definicao_pt": "tribo\n1) vara, bordão, ramo, rebento, cajado, cetro, tribo\n1a) vara, bordão\n1b) haste (de lança, dardo)\n1c) cajado (instrumento de pastor)\n1d) bastão, cetro (marca de autoridade)\n1e) clã, tribo"
+  },
   "H7650": {
     "glosa_pt": "jurar",
     "definicao_pt": "1) jurar, conjurar\n1a) (Qal) jurado (particípio)\n1b) (Nifal)\n1b1) jurar, fazer juramento\n1b2) jurar (de Jeová por si mesmo)\n1b3) amaldiçoar\n1c) (Hifil)\n1c1) fazer prestar juramento\n1c2) conjurar"
@@ -950,6 +1298,10 @@
   "H7651": {
     "glosa_pt": "sete",
     "definicao_pt": "1) sete (número cardinal)\n1a) como número ordinal\n1b) em combinação: 17, 700 etc.\nEquivalente aramaico: shiv.ah (שִׁבְעָה \"sete\" H7655)"
+  },
+  "H7665": {
+    "glosa_pt": "quebrar",
+    "definicao_pt": "1) quebrar, despedaçar\n1a) (Qal)\n1a1) quebrar, arrombar ou derrubar, rasgar com violência, destroçar, esmagar, apagar\n1a2) quebrar, romper (fig.)\n1b) (Nifal)\n1b1) ser quebrado, ser mutilado, ser aleijado, ser destroçado\n1b2) ser quebrado, ser esmagado (fig.)\n1c) (Piel) despedaçar, quebrar\n1d) (Hifil) fazer romper, levar ao parto\n1e) (Hofal) ser quebrado, ser despedaçado\nEquivalente aramaico: te.var (תְּבַר \"quebrar\" H8406)"
   },
   "H7704G": {
     "glosa_pt": "campo: região",
@@ -970,6 +1322,14 @@
   "H7812": {
     "glosa_pt": "prostrar-se, adorar",
     "definicao_pt": "1) curvar-se, prostrar-se\n1a) (Qal) curvar-se\n1b)(Hifil) abater (fig.)\n1c) (Hitpael)\n1c1) curvar-se, prostrar-se\n1c1a) diante de um superior, em homenagem\n1c1b) diante de Deus, em adoração\n1c1c) diante de falsos deuses\n1c1d) diante de anjo"
+  },
+  "H7843": {
+    "glosa_pt": "arruinar, corromper",
+    "definicao_pt": "1) destruir, corromper, ir à ruína, deteriorar-se\n1a) (Nifal) ser estragado, ser arruinado, ser corrompido, estar corrompido, ser danificado, ser destruído, ser apodrecido\n1b) (Piel)\n1b1) estragar, arruinar\n1b2) perverter, corromper, agir de modo corrupto (moralmente)\n1c) (Hifil)\n1c1) estragar, arruinar, destruir\n1c2) perverter, corromper (moralmente)\n1c3) destruidor (particípio)\n1d) (Hofal) estragado, arruinado (particípio)\nEquivalente aramaico: she.chat (שְׁחַת \"corromper\" H7844)"
+  },
+  "H7965G": {
+    "glosa_pt": "paz",
+    "definicao_pt": "paz\n1) inteireza, integridade, bem-estar, paz\n1a) inteireza (em número)\n1b) segurança, integridade (no corpo)\n1c) bem-estar, saúde, prosperidade\n1d) paz, sossego, tranquilidade, contentamento\n1e) paz, amizade\n1e1) de relações humanas\n1e2) com Deus, especialmente em relação de aliança\n1f) paz (em oposição a guerra)\n1g) paz (como adjetivo)"
   },
   "H7969": {
     "glosa_pt": "três",
@@ -995,6 +1355,14 @@
     "glosa_pt": "nome",
     "definicao_pt": "1) nome\n1a) nome\n1b) reputação, fama, glória\n1c) o Nome (como designação de Deus)\n1d) memorial, monumento\nEquivalente aramaico: shum (שֻׁם \"nome\" H8036)"
   },
+  "H8050G": {
+    "glosa_pt": "Samuel",
+    "definicao_pt": "Um homem da tribo de Levi que viveu no tempo da Monarquia Unida, mencionado pela primeira vez em 1Sm 1.20;\n filho de: Elcana (H0511H) e Ana (H2584);\n pai de: Joel (H3100) e Abias (H0029)\nTambém chamado: Samouēl (Σαμουήλ \"Samuel\" G4545)\n § Samuel = \"seu nome é El\"\n1) filho de Elcana com sua esposa Ana, e juiz ou profeta de Israel nos dias de Saul e Davi\n2) filho de Amiúde e príncipe da tribo de Simeão, escolhido para repartir a terra de Canaã entre as tribos. Grafado 'Semuel'\n3) filho de Tola e neto de Issacar. Grafado 'Semuel'"
+  },
+  "H8055": {
+    "glosa_pt": "alegrar-se",
+    "definicao_pt": "1) alegrar-se, estar contente\n1a) (Qal)\n1a1) alegrar-se\n1a2) alegrar-se (com arrogância), exultar (com)\n1a3) alegrar-se (religiosamente)\n1b) (Piel) fazer alegrar-se, alegrar, tornar contente\n1c) (Hifil) fazer alegrar-se, alegrar, tornar contente"
+  },
   "H8064": {
     "glosa_pt": "céu",
     "definicao_pt": "1) céu, céus, firmamento\n1a) céus visíveis, firmamento\n1a1) como morada das estrelas\n1a2) como o universo visível, o céu, a atmosfera, etc.\n1b) Céu (como morada de Deus)\nEquivalente aramaico: sha.ma.yin (שָׁמַ֫יִן \"céu\" H8065)"
@@ -1007,13 +1375,33 @@
     "glosa_pt": "ouvir: ouvir",
     "definicao_pt": "ouvir\nverbo\n1) ouvir, escutar, obedecer\n1a) (Qal)\n1a1) ouvir (perceber pelo ouvido)\n1a2) ouvir falar de ou a respeito de\n1a3) ouvir (ter capacidade de ouvir)\n1a4) ouvir com atenção ou interesse, escutar\n1a5) entender (língua)\n1a6) ouvir (de causas judiciais)\n1a7) escutar, dar atenção\n1a7a) consentir, concordar\n1a7b) atender a um pedido\n1a8) dar ouvidos a, ceder a\n1a9) obedecer, ser obediente\n1b) (Nifal)\n1b1) ser ouvido (de voz ou som)\n1b2) ser ouvido a respeito de\n1b3) ser levado em conta, ser obedecido\n1c) (Piel) fazer ouvir, chamar para ouvir, convocar\n1d) (Hifil)\n1d1) fazer ouvir, contar, proclamar, emitir um som\n1d2) soar alto (termo musical)\n1d3) fazer proclamação, convocar\n1d4) fazer com que seja ouvido\nsubst. masc.\n2) som"
   },
+  "H8085H": {
+    "glosa_pt": "ouvir: obedecer",
+    "definicao_pt": "obedecer\nverbo\n1) ouvir, escutar, obedecer\n1a) (Qal)\n1a1) ouvir (perceber pelo ouvido)\n1a2) ouvir falar de ou a respeito de\n1a3) ouvir (ter capacidade de ouvir)\n1a4) ouvir com atenção ou interesse, escutar\n1a5) entender (língua)\n1a6) ouvir (de causas judiciais)\n1a7) escutar, dar atenção\n1a7a) consentir, concordar\n1a7b) atender a um pedido\n1a8) dar ouvidos a, ceder a\n1a9) obedecer, ser obediente\n1b) (Nifal)\n1b1) ser ouvido (de voz ou som)\n1b2) ser ouvido a respeito de\n1b3) ser levado em conta, ser obedecido\n1c) (Piel) fazer ouvir, chamar para ouvir, convocar\n1d) (Hifil)\n1d1) fazer ouvir, contar, proclamar, emitir um som\n1d2) soar alto (termo musical)\n1d3) fazer proclamação, convocar\n1d4) fazer com que seja ouvido\nsubst. masc.\n2) som"
+  },
   "H8104G": {
     "glosa_pt": "guardar: obedecer",
     "definicao_pt": "obedecer/observar\n1) guardar, vigiar, observar, dar atenção\n1a) (Qal)\n1a1) guardar, ter a seu cargo\n1a2) guardar, vigiar, montar guarda, proteger, salvar a vida\n1a2a) vigia, sentinela (particípio)\n1a3) estar à espreita de, esperar por\n1a4) vigiar, observar\n1a5) guardar, reter, entesourar (na memória)\n1a6) manter (dentro de limites), refrear\n1a7) observar, celebrar, guardar (sábado, aliança ou mandamentos), cumprir (voto)\n1a8) guardar, preservar, proteger\n1a9) guardar, reservar\n1b) (Nifal)\n1b1) estar de sobreaviso, tomar cuidado, ter cuidado, acautelar-se\n1b2) guardar-se, refrear-se, abster-se\n1b3) ser guardado, ser vigiado\n1c) (Piel) guardar, dar atenção a\n1d) (Hitpael) guardar-se de"
   },
+  "H8104H": {
+    "glosa_pt": "guardar: vigiar",
+    "definicao_pt": "vigiar\n1) guardar, vigiar, observar, dar atenção\n1a) (Qal)\n1a1) guardar, ter a seu cargo\n1a2) guardar, vigiar, montar guarda, proteger, salvar a vida\n1a2a) vigia, sentinela (particípio)\n1a3) estar à espreita de, esperar por\n1a4) vigiar, observar\n1a5) guardar, reter, entesourar (na memória)\n1a6) manter (dentro de limites), refrear\n1a7) observar, celebrar, guardar (sábado, aliança ou mandamentos), cumprir (voto)\n1a8) guardar, preservar, proteger\n1a9) guardar, reservar\n1b) (Nifal)\n1b1) estar de sobreaviso, tomar cuidado, ter cuidado, acautelar-se\n1b2) guardar-se, refrear-se, abster-se\n1b3) ser guardado, ser vigiado\n1c) (Piel) guardar, dar atenção a\n1d) (Hitpael) guardar-se de"
+  },
+  "H8121": {
+    "glosa_pt": "sol",
+    "definicao_pt": "1) sol\n1a) sol\n1b) nascer do sol, nascente, leste, pôr do sol, oeste (de direção)\n1c) sol (como objeto de culto ilícito)\n1d) abertamente, publicamente (em outras expressões)\n1e) pináculos, ameias, escudos (como cintilantes ou brilhantes)"
+  },
+  "H8130": {
+    "glosa_pt": "odiar",
+    "definicao_pt": "1) odiar, ser odioso\n1a) (Qal) odiar\n1a1) do homem\n1a2) de Deus\n1a3) o que odeia, aquele que odeia, inimigo (particípio) (subst.)\n1b) (Nifal) ser odiado\n1c) (Piel) o que odeia (particípio)\n1c1) de pessoas, nações, Deus, sabedoria\nEquivalente aramaico: se.ne (שְׂנָא \"odiar\" H8131)"
+  },
   "H8141": {
     "glosa_pt": "ano",
     "definicao_pt": "1) ano\n1a) como divisão do tempo\n1b) como medida de tempo\n1c) como indicação de idade\n1d) o tempo de uma vida (dos anos de vida)\nEquivalente aramaico: she.nah (שְׁנָה \"ano\" H8140)"
+  },
+  "H8145": {
+    "glosa_pt": "segundo",
+    "definicao_pt": "1) segundo\n1a) segundo (o número ordinal)\n1b) de novo (uma segunda vez)\n1c) outro, um outro (algo como distinto de outra coisa)"
   },
   "H8147": {
     "glosa_pt": "dois",
@@ -1078,6 +1466,10 @@
   "H9006": {
     "glosa_pt": "de (origem)",
     "definicao_pt": "Prefixo mem: de, desde"
+  },
+  "H9007": {
+    "glosa_pt": "que",
+    "definicao_pt": "Prefixo shin: de, que"
   },
   "H9008": {
     "glosa_pt": "[?]",
@@ -1155,6 +1547,10 @@
     "glosa_pt": "seu (deles)",
     "definicao_pt": "Pronome pessoal possessivo - sufixo para substantivos, adjetivos e particípios passivos:  3ª pessoa masculina plural"
   },
+  "H9029": {
+    "glosa_pt": "seu (delas)",
+    "definicao_pt": "Pronome pessoal possessivo - sufixo para substantivos, adjetivos e particípios passivos:  3ª pessoa feminina plural"
+  },
   "H9030": {
     "glosa_pt": "me",
     "definicao_pt": "Pronome pessoal objeto -  sufixo para preposições e verbos sem objeto: 1ª pessoa singular"
@@ -1190,6 +1586,10 @@
   "H9040": {
     "glosa_pt": "eu",
     "definicao_pt": "Pronome pessoal sujeito -  sufixo para alguns advérbios e infinitivos:  1ª pessoa singular"
+  },
+  "H9041": {
+    "glosa_pt": "tu, você",
+    "definicao_pt": "Pronome pessoal sujeito -  sufixo para alguns advérbios e infinitivos:  2ª pessoa masculina singular"
   },
   "H9043": {
     "glosa_pt": "ele",
