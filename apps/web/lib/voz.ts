@@ -156,23 +156,111 @@ export async function trechosDoDia(dia: number, estudo: string | null): Promise<
   return t;
 }
 
-/** Melhor voz em português disponível no aparelho (null: a padrão do sistema). */
-export function escolherVoz(): SpeechSynthesisVoice | null {
-  const vs = speechSynthesis.getVoices();
-  const br = vs.filter((v) => /pt[-_]?br/i.test(v.lang));
-  const pt = br.length ? br : vs.filter((v) => /^pt/i.test(v.lang));
-  const nota = (v: SpeechSynthesisVoice) =>
-    /natural|online|neural/i.test(v.name)
-      ? 4
-      : /google/i.test(v.name)
-        ? 3
-        : /luciana|francisca|thalita|antonio/i.test(v.name)
-          ? 2
-          : v.localService
-            ? 1
-            : 0;
-  return [...pt].sort((a, b) => nota(b) - nota(a))[0] ?? null;
+/* ---------- escolha de voz: as vozes são as do aparelho (mudam de celular para celular) */
+const CHAVE_VOZ = 'bb-voz';
+const EVENTO_VOZ = 'bb-voz';
+export interface PreferenciaVoz {
+  /** Nome da voz escolhida (voiceURI); vazio = a melhor voz brasileira do aparelho. */
+  voz: string;
+  /** Tom: 1 é o normal da voz; menor é mais grave, maior é mais agudo. */
+  tom: number;
 }
+export const TONS: { valor: number; rotulo: string }[] = [
+  { valor: 0.8, rotulo: 'Mais grave' },
+  { valor: 0.9, rotulo: 'Grave' },
+  { valor: 1, rotulo: 'Natural' },
+  { valor: 1.1, rotulo: 'Suave' },
+];
+export function lerPreferenciaVoz(): PreferenciaVoz {
+  try {
+    const p = JSON.parse(localStorage.getItem(CHAVE_VOZ) ?? '{}') as Partial<PreferenciaVoz>;
+    return { voz: p.voz ?? '', tom: typeof p.tom === 'number' ? p.tom : 1 };
+  } catch {
+    return { voz: '', tom: 1 };
+  }
+}
+export function guardarPreferenciaVoz(p: PreferenciaVoz) {
+  try {
+    localStorage.setItem(CHAVE_VOZ, JSON.stringify(p));
+    window.dispatchEvent(new Event(EVENTO_VOZ));
+  } catch {
+    /* sem armazenamento: vale só nesta sessão */
+  }
+}
+export const aoMudarVoz = (f: () => void) => {
+  window.addEventListener(EVENTO_VOZ, f);
+  return () => window.removeEventListener(EVENTO_VOZ, f);
+};
+
+const ehBrasileira = (v: SpeechSynthesisVoice) => /pt[-_]?br/i.test(v.lang);
+const nota = (v: SpeechSynthesisVoice) =>
+  (ehBrasileira(v) ? 10 : 0) +
+  (/natural|online|neural|enhanced|premium|aprimorad/i.test(v.name)
+    ? 4
+    : /google/i.test(v.name)
+      ? 3
+      : /luciana|felipe|francisca|thalita|antonio|fernanda|daniel/i.test(v.name)
+        ? 2
+        : v.localService
+          ? 1
+          : 0);
+
+/** "Microsoft Francisca Online (Natural) - Portuguese (Brazil)" -> "Francisca"; "Google português do Brasil" -> "Voz do Google". */
+function nomeAmigavel(v: SpeechSynthesisVoice): string {
+  const marca = /^(Microsoft|Google|Apple)\b/i.exec(v.name)?.[1];
+  const limpo = v.name
+    .replace(/^(Microsoft|Google|Apple)\s+/i, '')
+    .replace(/\s*(Online\s*)?\(Natural\)/i, '')
+    .replace(/\s*-\s*Portuguese.*$/i, '')
+    .replace(/\s*\(.*\)\s*$/, '')
+    .trim();
+  if (!limpo || /^portugu[eê]s/i.test(limpo)) return marca ? `Voz do ${marca}` : 'Voz do aparelho';
+  return limpo;
+}
+
+export interface OpcaoVoz {
+  id: string;
+  /** Nome para mostrar, sem o texto técnico do sistema. */
+  nome: string;
+  detalhe: string;
+  brasileira: boolean;
+  voz: SpeechSynthesisVoice;
+}
+/** Vozes em português do aparelho: primeiro as brasileiras, da melhor para a mais simples. */
+export function vozesDisponiveis(): OpcaoVoz[] {
+  if (typeof window === 'undefined' || !('speechSynthesis' in window)) return [];
+  const vistos = new Set<string>();
+  return speechSynthesis
+    .getVoices()
+    .filter((v) => /^pt/i.test(v.lang))
+    .sort((a, b) => nota(b) - nota(a) || a.name.localeCompare(b.name))
+    .filter((v) => (vistos.has(v.voiceURI) ? false : (vistos.add(v.voiceURI), true)))
+    .map((v) => {
+      const br = ehBrasileira(v);
+      const melhor = /natural|online|neural|enhanced|premium|aprimorad/i.test(v.name);
+      return {
+        id: v.voiceURI,
+        nome: nomeAmigavel(v),
+        detalhe: [
+          br ? 'Português do Brasil' : 'Português de Portugal',
+          melhor ? 'voz natural' : null,
+          v.localService ? 'funciona sem internet' : 'precisa de internet',
+        ]
+          .filter(Boolean)
+          .join(' · '),
+        brasileira: br,
+        voz: v,
+      };
+    });
+}
+
+/** Voz escolhida pela pessoa; sem escolha, a melhor voz brasileira do aparelho (null: a do sistema). */
+export function escolherVoz(): SpeechSynthesisVoice | null {
+  const vs = vozesDisponiveis();
+  const pref = lerPreferenciaVoz().voz;
+  return (vs.find((v) => v.id === pref) ?? vs[0])?.voz ?? null;
+}
+export const tomDaVoz = () => lerPreferenciaVoz().tom;
 
 /** WAV de 1 s de silêncio (8 kHz, 8 bits): toca em loop durante a fala para abrir a sessão de mídia
  *  (Bluetooth, tela apagada e controles na tela bloqueada). */

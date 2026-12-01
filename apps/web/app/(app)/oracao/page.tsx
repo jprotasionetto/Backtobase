@@ -17,7 +17,7 @@ import {
 import { buscarDevocional } from '@/lib/devocional';
 import { buscarEstudo, partesDoEstudo, type PartesEstudo } from '@/lib/estudos';
 import { useLeitor } from '@/lib/leitor';
-import { escolherVoz, vozSuportada } from '@/lib/voz';
+import { escolherVoz, tomDaVoz, vozSuportada } from '@/lib/voz';
 
 interface Passo {
   nome: string;
@@ -118,6 +118,7 @@ function Oracao() {
     );
     u.lang = 'pt-BR';
     u.voice = escolherVoz();
+    u.pitch = tomDaVoz();
     u.onend = () => setFalando(false);
     u.onerror = () => setFalando(false);
     speechSynthesis.cancel();
