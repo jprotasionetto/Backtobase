@@ -19,7 +19,6 @@ import { AudioDia } from '@/components/app/AudioDia';
 import { useAviso } from '@/components/app/Avisos';
 import { Celebracao } from '@/components/app/Celebracao';
 import { Carregando } from '@/components/app/Estados';
-import { EstudoPrevia } from '@/components/app/EstudoPrevia';
 import { IconeAvancar, IconeCheck, IconeTocar, IconeVoltar } from '@/components/app/Icones';
 import { arte, ARTE, arteDoLivro, arteDoTopo, ehNovoTestamento, LIVROS, MARCOS } from '@/lib/arte';
 import { useAudio } from '@/lib/audio';
@@ -27,6 +26,8 @@ import { buscarEstudo, partesDoEstudo } from '@/lib/estudos';
 import { useFaixaDoDia } from '@/lib/faixa-dia';
 import { compartilharImagem, gerarImagemVersiculo } from '@/lib/imagem-compartilhar';
 import { useLeitor } from '@/lib/leitor';
+import { DevocionalDoDia } from '@/components/app/DevocionalDoDia';
+import { JornadasAtivas } from '@/components/app/JornadasAtivas';
 import { useMarcarDia } from '@/lib/marcar-dia';
 import { minutosDeFala, semanaAtual, useMinutosLeitura } from '@/lib/tempo';
 
@@ -433,6 +434,11 @@ export default function Hoje() {
           )}
         </section>
 
+        {/* ===== Jornadas em andamento: o dia de cada uma, sem substituir o plano */}
+        <div className="mt-14 empty:hidden">
+          <JornadasAtivas titulo="Sua jornada de hoje" />
+        </div>
+
         {/* ===== Ouvir */}
         <section aria-labelledby="t-ouvir" className="mt-14">
           <h2 id="t-ouvir" className="sobrelinha text-ink">
@@ -453,7 +459,7 @@ export default function Hoje() {
             <span className="rotulo-ouro">Dia {dia}</span>
           </div>
           <div className="mt-8">
-            <EstudoPrevia dia={dia} />
+            <DevocionalDoDia dia={dia} />
           </div>
         </section>
 

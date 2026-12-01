@@ -82,3 +82,27 @@ export async function listarGrifos(
   if (error) falhar('carregar seus destaques', error);
   return data;
 }
+
+/* ---------- progresso nas jornadas (privado) */
+export interface ProgressoJornadaConta {
+  jornada_id: string;
+  entrou_em: string;
+  concluidos: number[];
+  concluida_em: string | null;
+}
+export async function lerProgressoJornadas(c: ClienteBB): Promise<ProgressoJornadaConta[]> {
+  const { data, error } = await c
+    .from('progresso_jornadas')
+    .select('jornada_id, entrou_em, concluidos, concluida_em');
+  if (error) falhar('carregar suas jornadas', error);
+  return data;
+}
+export async function salvarProgressoJornadas(c: ClienteBB, l: ProgressoJornadaConta[]) {
+  if (!l.length) return;
+  const { error } = await c.from('progresso_jornadas').upsert(l);
+  if (error) falhar('salvar sua jornada', error);
+}
+export async function apagarProgressoJornada(c: ClienteBB, jornadaId: string) {
+  const { error } = await c.from('progresso_jornadas').delete().eq('jornada_id', jornadaId);
+  if (error) falhar('sair da jornada', error);
+}

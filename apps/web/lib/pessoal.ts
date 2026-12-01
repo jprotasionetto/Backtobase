@@ -42,7 +42,7 @@ let comConta = false;
 export const definirConta = (v: boolean) => {
   comConta = v;
 };
-async function naConta(
+export async function naConta(
   f: (
     c: ReturnType<typeof import('./supabase').supabase>,
     api: typeof import('@back-to-base/api'),

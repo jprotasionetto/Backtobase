@@ -377,6 +377,120 @@ export type Database = {
         };
         Relationships: [];
       };
+      progresso_jornadas: {
+        Row: {
+          user_id: string;
+          jornada_id: string;
+          entrou_em: string;
+          concluidos: number[];
+          concluida_em: string | null;
+        };
+        Insert: {
+          user_id?: string;
+          jornada_id: string;
+          entrou_em?: string;
+          concluidos?: number[];
+          concluida_em?: string | null;
+        };
+        Update: {
+          user_id?: string;
+          jornada_id?: string;
+          entrou_em?: string;
+          concluidos?: number[];
+          concluida_em?: string | null;
+        };
+        Relationships: [];
+      };
+      devocionais: {
+        Row: {
+          plano_id: string;
+          dia: number;
+          leituras: string;
+          titulo: string;
+          contexto: string;
+          o_que_o_texto_diz: string;
+          cristo_em_toda_a_biblia: string;
+          para_hoje: string;
+          oracao: string;
+          audio_url: string | null;
+          autor: string;
+          revisor: string | null;
+          status: string;
+          publicado: boolean;
+          atualizado_em: string;
+          atualizado_por: string | null;
+        };
+        Insert: {
+          plano_id?: string;
+          dia: number;
+          leituras: string;
+          titulo: string;
+          contexto: string;
+          o_que_o_texto_diz: string;
+          cristo_em_toda_a_biblia: string;
+          para_hoje: string;
+          oracao: string;
+          audio_url?: string | null;
+          autor: string;
+          revisor?: string | null;
+          status?: string;
+          publicado?: boolean;
+          atualizado_em?: string;
+          atualizado_por?: string | null;
+        };
+        Update: {
+          plano_id?: string;
+          dia?: number;
+          leituras?: string;
+          titulo?: string;
+          contexto?: string;
+          o_que_o_texto_diz?: string;
+          cristo_em_toda_a_biblia?: string;
+          para_hoje?: string;
+          oracao?: string;
+          audio_url?: string | null;
+          autor?: string;
+          revisor?: string | null;
+          status?: string;
+          publicado?: boolean;
+          atualizado_em?: string;
+          atualizado_por?: string | null;
+        };
+        Relationships: [];
+      };
+      devocionais_historico: {
+        Row: {
+          id: number;
+          plano_id: string;
+          dia: number;
+          alterado_por: string | null;
+          alterado_em: string;
+          acao: string;
+          antes: Json | null;
+          depois: Json | null;
+        };
+        Insert: {
+          id?: number;
+          plano_id: string;
+          dia: number;
+          alterado_por?: string | null;
+          alterado_em?: string;
+          acao: string;
+          antes?: Json | null;
+          depois?: Json | null;
+        };
+        Update: {
+          id?: number;
+          plano_id?: string;
+          dia?: number;
+          alterado_por?: string | null;
+          alterado_em?: string;
+          acao?: string;
+          antes?: Json | null;
+          depois?: Json | null;
+        };
+        Relationships: [];
+      };
       perfis: {
         Row: {
           atualizado_em: string;

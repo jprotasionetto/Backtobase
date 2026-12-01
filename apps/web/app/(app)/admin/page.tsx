@@ -81,6 +81,11 @@ export default function Admin() {
     <main className="mx-auto max-w-3xl px-4 pb-16 pt-[max(env(safe-area-inset-top),28px)] sm:px-8">
       <p className="sobrelinha text-ink-muted">Administração</p>
       <h1 className="titulo-marca mt-3 text-[1.375rem] text-ink">Estudos do plano</h1>
+      <p className="mt-3">
+        <Link href="/admin/devocionais" className="text-ink underline underline-offset-4">
+          Devocional diário: importar planilha e publicar
+        </Link>
+      </p>
       <form onSubmit={salvar} className="mt-8 space-y-6">
         <label className="block space-y-2">
           <span className="font-medium text-ink">Dia</span>
@@ -120,7 +125,11 @@ export default function Admin() {
             Em branco, vale o estudo que já vem no app. O texto salvo aqui passa a valer para todos.
           </span>
         </label>
-        <button type="submit" disabled={salvando || carregando} className="botao-principal disabled:opacity-60">
+        <button
+          type="submit"
+          disabled={salvando || carregando}
+          className="botao-principal disabled:opacity-60"
+        >
           {salvando ? 'Salvando…' : `Salvar dia ${dia}`}
         </button>
       </form>
