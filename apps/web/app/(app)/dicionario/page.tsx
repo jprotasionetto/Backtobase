@@ -235,7 +235,7 @@ function EntradaStrong({ strong }: { strong: string }) {
         {traducao ? (
           <>
             <Paragrafos texto={traducao.pt} />
-            {!traducao.revisado && <AvisoRevisao />}
+            {!traducao.revisado && <AvisoRevisao traducao />}
             <details>
               <summary className="min-h-11 cursor-pointer content-center text-[0.875rem] font-semibold text-ink-suave">
                 Ver o original em inglês
@@ -348,7 +348,10 @@ function Lexico({ strong }: { strong: string | null }) {
               </li>
             ))}
           </ul>
-          <AvisoTraducao oQue="As definições e as glosas" />
+          <p className="text-[0.875rem] text-ink-muted">
+            As palavras mais usadas da Bíblia já estão em português, com o selo “Tradução em
+            revisão”. As demais definições aparecem no original em inglês.
+          </p>
         </div>
       )}
       {filtro.trim().length >= 2 && dados && (

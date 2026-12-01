@@ -13,7 +13,7 @@
  *   indice.json    [[id, tituloPt, tituloEn, tipo, pessoaId, lugarId], ...]
  *   {letra}.json   { id: { pt, en, tipo, texto_en, texto_pt, revisado, pessoa?, lugar? } }
  */
-import { existsSync, readFileSync } from 'node:fs';
+import { existsSync, readdirSync, readFileSync } from 'node:fs';
 import { join } from 'node:path';
 import { baixar, DADOS, gravar, kb, lerConteudo, registrarFonte, slug } from './_comum.ts';
 
@@ -83,6 +83,18 @@ const grupos: [Tipo, Record<string, string>][] = [
   ['lugar', lista.lugares],
   ['tema', lista.temas],
 ];
+const traducoes = new Map<string, string>();
+const PASTA_TRADUCOES = new URL('./conteudo/traducoes/easton/', import.meta.url);
+if (existsSync(PASTA_TRADUCOES))
+  for (const arq of readdirSync(PASTA_TRADUCOES).filter((a) => a.endsWith('.json')))
+    for (const [id, t] of Object.entries(
+      JSON.parse(readFileSync(new URL(arq, PASTA_TRADUCOES), 'utf8')) as Record<
+        string,
+        { texto_pt: string }
+      >,
+    ))
+      if (t.texto_pt.trim()) traducoes.set(id, t.texto_pt);
+
 for (const [tipo, itens] of grupos)
   for (const [en, pt] of Object.entries(itens)) {
     const texto = verbetes.get(GRAFIA[en] ?? en);
@@ -97,7 +109,8 @@ for (const [tipo, itens] of grupos)
       en,
       tipo,
       texto_en: texto,
-      texto_pt: null,
+      // Tradução feita para o app (scripts/import/conteudo/traducoes/easton); entra sem revisão.
+      texto_pt: traducoes.get(slug(en)) ?? null,
       revisado: false,
       ...(pessoa ? { pessoa } : {}),
       ...(lugar ? { lugar } : {}),
