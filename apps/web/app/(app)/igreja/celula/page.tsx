@@ -1,5 +1,6 @@
 'use client';
 
+import { useIdioma } from '@/lib/i18n';
 import Link from 'next/link';
 import { useCallback, useEffect, useState } from 'react';
 import { useAviso } from '@/components/app/Avisos';
@@ -247,9 +248,12 @@ function Celula({ m, recarregar }: { m: MinhaIgreja; recarregar: () => Promise<v
 }
 
 export default function MinhaCelula() {
+  const { t } = useIdioma();
   return (
     <PortaIgreja
-      titulo="Minha célula"
+      arte="celula"
+      rotulo="Minha célula"
+      titulo={t('artes.celulaTitulo')}
       texto="Quem já leu hoje, sem cobrança. Só aparece quem aceitou."
     >
       {(m, recarregar) => <Celula m={m} recarregar={recarregar} />}

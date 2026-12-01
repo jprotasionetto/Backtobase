@@ -1,5 +1,6 @@
 'use client';
 
+import { CabecalhoArte } from '@/components/app/HeroArte';
 import {
   calcularExemplo,
   CATEGORIAS_UNIDADE,
@@ -16,7 +17,6 @@ import {
   type Unidade,
 } from '@back-to-base/core';
 import { useState } from 'react';
-import { CabecalhoPagina } from '@/components/app/Hub';
 
 const PADRAO: Record<CategoriaUnidade, { de: string; para: string }> = {
   comprimento: { de: 'covado', para: 'm' },
@@ -140,197 +140,202 @@ export default function Calculadora() {
   }
 
   return (
-    <main className="mx-auto max-w-4xl px-5 pb-16 pt-[max(env(safe-area-inset-top),32px)] sm:px-10">
-      <CabecalhoPagina
+    <main>
+      <CabecalhoArte
+        arte="calculadora"
         rotulo="Ferramentas"
         titulo="Calculadora bíblica"
         texto="Pesos, medidas e moedas da Bíblia no sistema de hoje. Todo valor é aproximado: as medidas antigas mudavam conforme a época e a região."
       />
-
-      <section aria-labelledby="t-exemplos" className="mt-10">
-        <h2 id="t-exemplos" className="sobrelinha text-ink">
-          Exemplos em 1 clique
-        </h2>
-        <ul className="mt-4 flex flex-wrap gap-2">
-          {EXEMPLOS_CALCULADORA.map((e) => (
-            <li key={e.id}>
-              <button
-                type="button"
-                aria-pressed={exemploId === e.id}
-                onClick={() => abrirExemplo(e.id)}
-                className={chip(exemploId === e.id)}
-              >
-                {e.titulo}
-              </button>
-            </li>
-          ))}
-        </ul>
-        <div aria-live="polite">
-          {exemplo && (
-            <div className="cartao mt-4 p-6 sm:p-8">
-              <p className="rotulo-ouro">{exemplo.referencia}</p>
-              <h3 className="frase mt-2 text-[1.75rem] leading-tight text-ink">
-                {exemplo.titulo}: {exemplo.texto}
-              </h3>
-              <dl className="mt-5 grid gap-4 sm:grid-cols-2">
-                {calcularExemplo(exemplo, { diaria }).map((m) => (
-                  <div key={m.rotulo}>
-                    <dt className="text-[0.8125rem] font-semibold text-ink-suave">{m.rotulo}</dt>
-                    {m.resultados.map((r) => (
-                      <dd key={r.unidade.id} className="mt-1 text-[1.25rem] font-semibold text-ink">
-                        cerca de{' '}
-                        {r.ate
-                          ? `${formatarMedida(r.de.valor, r.unidade.id === 'real')} a ${escrever(r.unidade, r.ate.valor)}`
-                          : escrever(r.unidade, r.de.valor)}
-                      </dd>
-                    ))}
-                  </div>
-                ))}
-              </dl>
-              {exemplo.nota && (
-                <p className="mt-4 text-[0.875rem] text-ink-suave">{exemplo.nota}</p>
-              )}
-              <p className="mt-4 text-[0.8125rem] text-ink-suave">Valor aproximado.</p>
-            </div>
-          )}
-        </div>
-      </section>
-
-      <section aria-labelledby="t-converter" className="mt-12">
-        <h2 id="t-converter" className="sobrelinha text-ink">
-          Converter
-        </h2>
-        <div role="group" aria-label="Categoria" className="mt-4 flex flex-wrap gap-2">
-          {CATEGORIAS_UNIDADE.map((c) => (
-            <button
-              key={c.id}
-              type="button"
-              aria-pressed={categoria === c.id}
-              onClick={() => mudarCategoria(c.id)}
-              className={chip(categoria === c.id)}
-            >
-              {c.nome}
-            </button>
-          ))}
-        </div>
-
-        <form
-          className="cartao mt-4 grid gap-4 p-6 sm:grid-cols-[1fr_1.4fr_auto_1.4fr] sm:items-end sm:p-8"
-          onSubmit={(ev) => ev.preventDefault()}
-        >
-          <div>
-            <label htmlFor="calc-1" className={rotuloCampo}>
-              Quantidade
-            </label>
-            <input
-              id="calc-1"
-              className={campo}
-              inputMode="decimal"
-              value={quantidade}
-              onChange={(ev) => setQuantidade(ev.target.value)}
-            />
-          </div>
-          <div>
-            <label htmlFor="calc-2" className={rotuloCampo}>
-              De
-            </label>
-            <select
-              id="calc-2"
-              className={campo}
-              value={de}
-              onChange={(ev) => setDe(ev.target.value)}
-            >
-              <Opcoes categoria={categoria} />
-            </select>
-          </div>
-          <button
-            type="button"
-            onClick={() => {
-              setDe(para);
-              setPara(de);
-            }}
-            className="min-h-11 rounded-full border border-line px-4 text-[0.875rem] font-semibold text-ink hover:border-ink-muted"
-          >
-            Inverter
-          </button>
-          <div>
-            <label htmlFor="calc-3" className={rotuloCampo}>
-              Para
-            </label>
-            <select
-              id="calc-3"
-              className={campo}
-              value={para}
-              onChange={(ev) => setPara(ev.target.value)}
-            >
-              <Opcoes categoria={categoria} />
-            </select>
-          </div>
-
-          {categoria === 'moedas' && (
-            <div className="sm:col-span-4">
-              <label htmlFor="calc-4" className={rotuloCampo}>
-                Sua diária em reais (opcional)
-              </label>
-              <input
-                id="calc-4"
-                className={`${campo} sm:max-w-[240px]`}
-                inputMode="decimal"
-                placeholder={formatarMedida(diariaPadrao(), true)}
-                value={diariaTexto}
-                onChange={(ev) => setDiariaTexto(ev.target.value)}
-              />
-              <span className="mt-2 block text-[0.8125rem] text-ink-suave">
-                Um denário era o pagamento de um dia de trabalho. Sem a sua diária, a conta usa o
-                salário mínimo ({formatarMedida(SALARIO_MINIMO_REAIS, true)}) dividido por{' '}
-                {DIAS_UTEIS_NO_MES} dias úteis: {formatarMedida(diariaPadrao(), true)} por dia.
-              </span>
-            </div>
-          )}
-
-          <div
-            aria-live="polite"
-            className="border-t border-line pt-5 sm:col-span-4"
-            data-teste="resultado"
-          >
-            {resultado && uDe && uPara && q !== null ? (
-              <>
-                <p className="rotulo-ouro">Valor aproximado</p>
-                <p className="mt-2 text-[0.9375rem] text-ink-suave">{escrever(uDe, q)} =</p>
-                <p className="frase text-[2.25rem] leading-tight text-ink">
-                  cerca de {escrever(uPara, resultado.valor)}
-                </p>
-                <Faixa c={resultado} unidade={uPara} />
-              </>
-            ) : (
-              <p className="text-ink-suave">Digite uma quantidade para converter.</p>
-            )}
-          </div>
-        </form>
-      </section>
-
-      <section aria-labelledby="t-unidades" className="mt-12">
-        <h2 id="t-unidades" className="sobrelinha text-ink">
-          {CATEGORIAS_UNIDADE.find((c) => c.id === categoria)?.nome}: unidades da Bíblia
-        </h2>
-        <ul className="mt-4 grid gap-3 sm:grid-cols-2">
-          {unidadesDaCategoria(categoria)
-            .filter((u) => !u.atual)
-            .map((u) => (
-              <li key={u.id} className="cartao p-5">
-                <p className="flex flex-wrap items-baseline justify-between gap-x-3">
-                  <span className="font-semibold text-ink">{u.nome}</span>
-                  <span className="text-[0.8125rem] italic text-ink-suave">{u.original}</span>
-                </p>
-                <p className="mt-1 text-ink">cerca de {emUnidadeDeHoje(u, diaria)}</p>
-                <p className="mt-1 text-[0.8125rem] text-ink-suave">
-                  {u.nota ? `${u.nota} ` : ''}
-                  {u.exemplo}
-                </p>
+      <div className="mx-auto max-w-4xl px-5 pb-16 sm:px-10">
+        <section aria-labelledby="t-exemplos" className="mt-10">
+          <h2 id="t-exemplos" className="sobrelinha text-ink">
+            Exemplos em 1 clique
+          </h2>
+          <ul className="mt-4 flex flex-wrap gap-2">
+            {EXEMPLOS_CALCULADORA.map((e) => (
+              <li key={e.id}>
+                <button
+                  type="button"
+                  aria-pressed={exemploId === e.id}
+                  onClick={() => abrirExemplo(e.id)}
+                  className={chip(exemploId === e.id)}
+                >
+                  {e.titulo}
+                </button>
               </li>
             ))}
-        </ul>
-      </section>
+          </ul>
+          <div aria-live="polite">
+            {exemplo && (
+              <div className="cartao mt-4 p-6 sm:p-8">
+                <p className="rotulo-ouro">{exemplo.referencia}</p>
+                <h3 className="frase mt-2 text-[1.75rem] leading-tight text-ink">
+                  {exemplo.titulo}: {exemplo.texto}
+                </h3>
+                <dl className="mt-5 grid gap-4 sm:grid-cols-2">
+                  {calcularExemplo(exemplo, { diaria }).map((m) => (
+                    <div key={m.rotulo}>
+                      <dt className="text-[0.8125rem] font-semibold text-ink-suave">{m.rotulo}</dt>
+                      {m.resultados.map((r) => (
+                        <dd
+                          key={r.unidade.id}
+                          className="mt-1 text-[1.25rem] font-semibold text-ink"
+                        >
+                          cerca de{' '}
+                          {r.ate
+                            ? `${formatarMedida(r.de.valor, r.unidade.id === 'real')} a ${escrever(r.unidade, r.ate.valor)}`
+                            : escrever(r.unidade, r.de.valor)}
+                        </dd>
+                      ))}
+                    </div>
+                  ))}
+                </dl>
+                {exemplo.nota && (
+                  <p className="mt-4 text-[0.875rem] text-ink-suave">{exemplo.nota}</p>
+                )}
+                <p className="mt-4 text-[0.8125rem] text-ink-suave">Valor aproximado.</p>
+              </div>
+            )}
+          </div>
+        </section>
+
+        <section aria-labelledby="t-converter" className="mt-12">
+          <h2 id="t-converter" className="sobrelinha text-ink">
+            Converter
+          </h2>
+          <div role="group" aria-label="Categoria" className="mt-4 flex flex-wrap gap-2">
+            {CATEGORIAS_UNIDADE.map((c) => (
+              <button
+                key={c.id}
+                type="button"
+                aria-pressed={categoria === c.id}
+                onClick={() => mudarCategoria(c.id)}
+                className={chip(categoria === c.id)}
+              >
+                {c.nome}
+              </button>
+            ))}
+          </div>
+
+          <form
+            className="cartao mt-4 grid gap-4 p-6 sm:grid-cols-[1fr_1.4fr_auto_1.4fr] sm:items-end sm:p-8"
+            onSubmit={(ev) => ev.preventDefault()}
+          >
+            <div>
+              <label htmlFor="calc-1" className={rotuloCampo}>
+                Quantidade
+              </label>
+              <input
+                id="calc-1"
+                className={campo}
+                inputMode="decimal"
+                value={quantidade}
+                onChange={(ev) => setQuantidade(ev.target.value)}
+              />
+            </div>
+            <div>
+              <label htmlFor="calc-2" className={rotuloCampo}>
+                De
+              </label>
+              <select
+                id="calc-2"
+                className={campo}
+                value={de}
+                onChange={(ev) => setDe(ev.target.value)}
+              >
+                <Opcoes categoria={categoria} />
+              </select>
+            </div>
+            <button
+              type="button"
+              onClick={() => {
+                setDe(para);
+                setPara(de);
+              }}
+              className="min-h-11 rounded-full border border-line px-4 text-[0.875rem] font-semibold text-ink hover:border-ink-muted"
+            >
+              Inverter
+            </button>
+            <div>
+              <label htmlFor="calc-3" className={rotuloCampo}>
+                Para
+              </label>
+              <select
+                id="calc-3"
+                className={campo}
+                value={para}
+                onChange={(ev) => setPara(ev.target.value)}
+              >
+                <Opcoes categoria={categoria} />
+              </select>
+            </div>
+
+            {categoria === 'moedas' && (
+              <div className="sm:col-span-4">
+                <label htmlFor="calc-4" className={rotuloCampo}>
+                  Sua diária em reais (opcional)
+                </label>
+                <input
+                  id="calc-4"
+                  className={`${campo} sm:max-w-[240px]`}
+                  inputMode="decimal"
+                  placeholder={formatarMedida(diariaPadrao(), true)}
+                  value={diariaTexto}
+                  onChange={(ev) => setDiariaTexto(ev.target.value)}
+                />
+                <span className="mt-2 block text-[0.8125rem] text-ink-suave">
+                  Um denário era o pagamento de um dia de trabalho. Sem a sua diária, a conta usa o
+                  salário mínimo ({formatarMedida(SALARIO_MINIMO_REAIS, true)}) dividido por{' '}
+                  {DIAS_UTEIS_NO_MES} dias úteis: {formatarMedida(diariaPadrao(), true)} por dia.
+                </span>
+              </div>
+            )}
+
+            <div
+              aria-live="polite"
+              className="border-t border-line pt-5 sm:col-span-4"
+              data-teste="resultado"
+            >
+              {resultado && uDe && uPara && q !== null ? (
+                <>
+                  <p className="rotulo-ouro">Valor aproximado</p>
+                  <p className="mt-2 text-[0.9375rem] text-ink-suave">{escrever(uDe, q)} =</p>
+                  <p className="frase text-[2.25rem] leading-tight text-ink">
+                    cerca de {escrever(uPara, resultado.valor)}
+                  </p>
+                  <Faixa c={resultado} unidade={uPara} />
+                </>
+              ) : (
+                <p className="text-ink-suave">Digite uma quantidade para converter.</p>
+              )}
+            </div>
+          </form>
+        </section>
+
+        <section aria-labelledby="t-unidades" className="mt-12">
+          <h2 id="t-unidades" className="sobrelinha text-ink">
+            {CATEGORIAS_UNIDADE.find((c) => c.id === categoria)?.nome}: unidades da Bíblia
+          </h2>
+          <ul className="mt-4 grid gap-3 sm:grid-cols-2">
+            {unidadesDaCategoria(categoria)
+              .filter((u) => !u.atual)
+              .map((u) => (
+                <li key={u.id} className="cartao p-5">
+                  <p className="flex flex-wrap items-baseline justify-between gap-x-3">
+                    <span className="font-semibold text-ink">{u.nome}</span>
+                    <span className="text-[0.8125rem] italic text-ink-suave">{u.original}</span>
+                  </p>
+                  <p className="mt-1 text-ink">cerca de {emUnidadeDeHoje(u, diaria)}</p>
+                  <p className="mt-1 text-[0.8125rem] text-ink-suave">
+                    {u.nota ? `${u.nota} ` : ''}
+                    {u.exemplo}
+                  </p>
+                </li>
+              ))}
+          </ul>
+        </section>
+      </div>
     </main>
   );
 }

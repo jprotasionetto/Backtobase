@@ -156,7 +156,8 @@ export function SituacaoVerificacao({
           publicar vai para quem segue você.
         </p>
         <p className="m-0 mt-2 text-[0.8125rem] text-ink-muted">
-          Se você trocar o nome ou a igreja, o perfil volta para análise até a equipe conferir.
+          Se você trocar o nome ou a igreja, a equipe confere a mudança. Seu conteúdo continua no ar
+          enquanto isso.
         </p>
       </div>
     ) : null;

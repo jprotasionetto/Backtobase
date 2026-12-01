@@ -6,16 +6,27 @@ import {
   type VersiculoIndexado,
 } from '@back-to-base/core';
 import { livros, type TextoLivro } from '@back-to-base/data';
+import { biblia } from './i18n/dicionarios/biblia';
+import type { Idioma } from './i18n/idiomas';
+import { traduzir } from './i18n/traduzir';
 
-let indice: VersiculoIndexado[] | null = null;
+/** Onde fica o texto de cada idioma (o mesmo de lib/biblia.ts). */
+const PASTA: Record<Idioma, string> = { pt: '/biblia', en: '/biblia-en' };
 
-async function montarIndice(post: (m: unknown) => void): Promise<VersiculoIndexado[]> {
-  if (indice) return indice;
+/** Um índice por idioma, montado na primeira busca. */
+const indices: Partial<Record<Idioma, VersiculoIndexado[]>> = {};
+
+async function montarIndice(
+  idioma: Idioma,
+  post: (m: unknown) => void,
+): Promise<VersiculoIndexado[]> {
+  const pronto = indices[idioma];
+  if (pronto) return pronto;
   const out: VersiculoIndexado[] = [];
   let feitos = 0;
   const textos = await Promise.all(
     livros.map(async (l) => {
-      const r = await fetch(`/biblia/${l.usfm}.json`);
+      const r = await fetch(`${PASTA[idioma]}/${l.usfm}.json`);
       if (!r.ok) throw new Error('falha');
       const t = (await r.json()) as TextoLivro;
       post({ tipo: 'progresso', feitos: ++feitos, total: livros.length });
@@ -34,7 +45,7 @@ async function montarIndice(post: (m: unknown) => void): Promise<VersiculoIndexa
       ),
     ),
   );
-  indice = out;
+  indices[idioma] = out;
   return out;
 }
 
@@ -43,11 +54,12 @@ async function montarIndice(post: (m: unknown) => void): Promise<VersiculoIndexa
  * Com `opcoes`: Busca na Bíblia (palavra inteira, filtros, contagem por livro, tolerância a erro).
  */
 self.onmessage = async (
-  e: MessageEvent<{ id: number; consulta: string; opcoes?: OpcoesBusca }>,
+  e: MessageEvent<{ id: number; consulta: string; opcoes?: OpcoesBusca; idioma?: Idioma }>,
 ) => {
   const post = (m: unknown) => self.postMessage(m);
+  const idioma = e.data.idioma ?? 'pt';
   try {
-    const idx = await montarIndice(post);
+    const idx = await montarIndice(idioma, post);
     const r = e.data.opcoes
       ? buscarVersiculos(idx, e.data.consulta, e.data.opcoes)
       : buscarTexto(idx, e.data.consulta, 60);
@@ -56,9 +68,11 @@ self.onmessage = async (
     post({
       tipo: 'erro',
       id: e.data.id,
-      mensagem: navigator.onLine
-        ? 'Não deu para carregar a Bíblia para a busca.'
-        : 'Para buscar sem internet, baixe a Bíblia inteira na sua conta.',
+      mensagem: traduzir(
+        { biblia },
+        idioma,
+        navigator.onLine ? 'biblia.erroCarregarBusca' : 'biblia.erroBuscaOffline',
+      ),
     });
   }
 };

@@ -57,7 +57,7 @@ export default function Telao() {
         {c.capitulos_mes === 1 ? 'capítulo lido' : 'capítulos lidos'} pela igreja neste mês
       </p>
       <p className="m-0 text-[clamp(0.8125rem,1.2vw,1.125rem)] text-[#B9B4AA]">
-        Volte à base. Um dia de cada vez.
+        Volte à BASE. Um dia de cada vez.
       </p>
     </main>
   );

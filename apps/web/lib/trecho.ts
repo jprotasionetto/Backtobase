@@ -1,9 +1,10 @@
 'use client';
 
-import { livroPorAb, separarTituloSalmo } from '@back-to-base/core';
+import { livroPorAb, nomeLivro, separarTituloSalmo, type IdiomaBiblia } from '@back-to-base/core';
 import type { TextoLivro } from '@back-to-base/data';
 import { useEffect, useState } from 'react';
 import { carregarLivro } from './biblia';
+import { useIdioma } from './i18n';
 
 /** Texto corrido de um trecho, sem o título do salmo e sem os colchetes dos tradutores. */
 export function textoDosVersos(livro: TextoLivro, capitulo: number, de: number, ate: number) {
@@ -17,20 +18,29 @@ export function textoDosVersos(livro: TextoLivro, capitulo: number, de: number, 
     .join(' ');
 }
 
-/** "Salmos 23.1-2", "Provérbios 1.7". */
-export function rotuloTrecho(ab: string, capitulo: number, de: number, ate: number) {
-  return `${livroPorAb(ab)?.nome ?? ab} ${capitulo}.${de === ate ? de : `${de}-${ate}`}`;
+/** "Salmos 23.1-2", "Provérbios 1.7". Em inglês: "Psalms 23:1-2". */
+export function rotuloTrecho(
+  ab: string,
+  capitulo: number,
+  de: number,
+  ate: number,
+  idioma: IdiomaBiblia = 'pt',
+) {
+  const livro = livroPorAb(ab);
+  const nome = livro ? nomeLivro(livro, idioma) : ab;
+  return `${nome} ${capitulo}${idioma === 'en' ? ':' : '.'}${de === ate ? de : `${de}-${ate}`}`;
 }
 
-/** Carrega o texto de um trecho. `null` enquanto carrega; `erro` quando não deu. */
+/** Carrega o texto de um trecho no idioma atual. `null` enquanto carrega; `erro` quando não deu. */
 export function useTrecho(ab: string, capitulo: number, de: number, ate: number) {
+  const { idioma } = useIdioma();
   const [estado, setEstado] = useState<{ chave: string; texto: string; erro: boolean } | null>(
     null,
   );
-  const chave = `${ab}.${capitulo}.${de}-${ate}`;
+  const chave = `${idioma}:${ab}.${capitulo}.${de}-${ate}`;
   useEffect(() => {
     let vivo = true;
-    carregarLivro(ab)
+    carregarLivro(ab, idioma)
       .then((l) => {
         if (vivo) setEstado({ chave, texto: textoDosVersos(l, capitulo, de, ate), erro: false });
       })
@@ -38,6 +48,6 @@ export function useTrecho(ab: string, capitulo: number, de: number, ate: number)
     return () => {
       vivo = false;
     };
-  }, [ab, capitulo, de, ate, chave]);
+  }, [ab, capitulo, de, ate, chave, idioma]);
   return estado?.chave === chave ? estado : null;
 }

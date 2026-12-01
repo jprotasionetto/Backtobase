@@ -1,0 +1,55 @@
+{
+  "files": [
+    {
+      "filename": "/usr/share/espeak-ng-data/phontab",
+      "start": 0,
+      "end": 63700
+    },
+    {
+      "filename": "/usr/share/espeak-ng-data/phonindex",
+      "start": 63700,
+      "end": 112284
+    },
+    {
+      "filename": "/usr/share/espeak-ng-data/phondata",
+      "start": 112284,
+      "end": 706748
+    },
+    {
+      "filename": "/usr/share/espeak-ng-data/intonations",
+      "start": 706748,
+      "end": 709332
+    },
+    {
+      "filename": "/usr/share/espeak-ng-data/pt_dict",
+      "start": 709332,
+      "end": 849951
+    },
+    {
+      "filename": "/usr/share/espeak-ng-data/en_dict",
+      "start": 849951,
+      "end": 1018245
+    },
+    {
+      "filename": "/usr/share/espeak-ng-data/lang/roa/pt-BR",
+      "start": 1018245,
+      "end": 1018428
+    },
+    {
+      "filename": "/usr/share/espeak-ng-data/lang/roa/pt",
+      "start": 1018428,
+      "end": 1018523
+    },
+    {
+      "filename": "/usr/share/espeak-ng-data/lang/gmw/en-US",
+      "start": 1018523,
+      "end": 1018780
+    },
+    {
+      "filename": "/usr/share/espeak-ng-data/lang/gmw/en",
+      "start": 1018780,
+      "end": 1018920
+    }
+  ],
+  "remote_package_size": 1018920
+}

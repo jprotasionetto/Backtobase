@@ -20,11 +20,10 @@ export function ListaFontes({ iniciais }: { iniciais: Fonte[] }) {
     rpc<Fonte[]>('fontes_listar')
       .then((r) => {
         if (!vivo || !Array.isArray(r) || r.length === 0) return;
-        // Fonte que já vai com o app mas ainda não está na tabela continua aparecendo.
-        const noBanco = new Set(r.map((f) => f.id));
-        setFontes(
-          [...r, ...iniciais.filter((f) => !noBanco.has(f.id))].sort((a, b) => a.ordem - b.ordem),
-        );
+        // Fonte que já vai com o app mas ainda não está na tabela (ex.: WEB) continua aparecendo.
+        const ids = new Set(r.map((f) => f.id));
+        const soLocais = iniciais.filter((f) => !ids.has(f.id));
+        setFontes([...r, ...soLocais].sort((a, b) => a.ordem - b.ordem));
       })
       .catch(() => undefined);
     return () => {

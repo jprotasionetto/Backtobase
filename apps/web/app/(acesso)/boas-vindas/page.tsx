@@ -1,11 +1,13 @@
 'use client';
 
-import { dataNoFuso, formatarDataExtenso } from '@back-to-base/core';
+import { dataNoFuso } from '@back-to-base/core';
 import { FUSO_PADRAO } from '@back-to-base/data';
 import { useRouter } from 'next/navigation';
 import { useEffect, useState } from 'react';
 import { Carregando } from '@/components/app/Estados';
 import { Assinatura } from '@/components/marca/Logo';
+import { SeletorIdioma } from '@/components/SeletorIdioma';
+import { dataExtenso, useIdioma } from '@/lib/i18n';
 import { registrar } from '@/lib/eventos';
 import { useLeitor } from '@/lib/leitor';
 
@@ -13,6 +15,7 @@ import { useLeitor } from '@/lib/leitor';
 export default function BoasVindas() {
   const { pronto, perfil, local, atualizarPerfil } = useLeitor();
   const router = useRouter();
+  const { idioma, t } = useIdioma();
   const hoje = dataNoFuso(new Date(), FUSO_PADRAO);
   const [nome, setNome] = useState('');
   const [inicio, setInicio] = useState(hoje);
@@ -47,31 +50,31 @@ export default function BoasVindas() {
   const campo = 'min-h-12 w-full rounded-sm border border-line bg-surface px-4 text-ink';
   return (
     <main className="mx-auto flex min-h-[100svh] max-w-md flex-col px-4 pb-10 pt-[max(env(safe-area-inset-top),24px)]">
-      <Assinatura className="text-ink" />
+      <div className="flex items-center justify-between gap-3">
+        <Assinatura className="text-ink" />
+        <SeletorIdioma />
+      </div>
       <form onSubmit={comecar} className="mt-12 flex flex-1 flex-col gap-6">
         <div>
-          <p className="rotulo-ouro">Primeiro passo</p>
+          <p className="rotulo-ouro">{t('acesso.primeiroPasso')}</p>
           <h1 className="mt-3 frase text-[2rem] leading-tight text-ink">
-            Vamos montar o seu plano.
+            {t('acesso.boasVindasTitulo')}
           </h1>
-          <p className="mt-2 text-ink-muted">
-            O plano é seu: ele só avança quando você marca a leitura. A data de início serve de
-            referência para o calendário.
-          </p>
+          <p className="mt-2 text-ink-muted">{t('acesso.boasVindasTexto')}</p>
         </div>
         <label className="flex flex-col gap-2">
-          <span className="font-semibold text-ink">Como podemos te chamar?</span>
+          <span className="font-semibold text-ink">{t('acesso.comoChamar')}</span>
           <input
             className={campo}
             value={nome}
             onChange={(e) => setNome(e.target.value)}
             autoComplete="given-name"
             maxLength={80}
-            placeholder="Seu nome"
+            placeholder={t('acesso.seuNome')}
           />
         </label>
         <label className="flex flex-col gap-2">
-          <span className="font-semibold text-ink">Quando você começa?</span>
+          <span className="font-semibold text-ink">{t('acesso.quandoComeca')}</span>
           <input
             className={campo}
             type="date"
@@ -80,11 +83,11 @@ export default function BoasVindas() {
             onChange={(e) => setInicio(e.target.value)}
           />
           <span className="text-[0.8125rem] text-ink-muted">
-            Dia 1 em {formatarDataExtenso(inicio || hoje)}. Dá para mudar depois na sua conta.
+            {t('acesso.dia1Em', { data: dataExtenso(inicio || hoje, idioma) })}
           </span>
         </label>
         <label className="flex flex-col gap-2">
-          <span className="font-semibold text-ink">Horário do lembrete</span>
+          <span className="font-semibold text-ink">{t('acesso.horarioLembrete')}</span>
           <input
             className={campo}
             type="time"
@@ -92,22 +95,15 @@ export default function BoasVindas() {
             value={hora}
             onChange={(e) => setHora(e.target.value)}
           />
-          <span className="text-[0.8125rem] text-ink-muted">
-            O lembrete diário chega numa próxima versão.
-          </span>
+          <span className="text-[0.8125rem] text-ink-muted">{t('acesso.lembreteDepois')}</span>
         </label>
-        {local && (
-          <p className="text-[0.8125rem] text-ink-muted">
-            Sem login, seu progresso fica guardado neste aparelho. Quando entrar com seu e-mail, ele
-            vai junto para a sua conta.
-          </p>
-        )}
+        {local && <p className="text-[0.8125rem] text-ink-muted">{t('acesso.semLogin')}</p>}
         <button
           type="submit"
           disabled={salvando}
           className="botao-principal mt-auto disabled:opacity-60"
         >
-          {salvando ? 'Salvando…' : 'Começar no dia 1'}
+          {salvando ? t('comum.salvando') : t('acesso.comecar')}
         </button>
       </form>
     </main>

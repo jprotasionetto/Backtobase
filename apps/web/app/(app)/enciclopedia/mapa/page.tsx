@@ -6,7 +6,7 @@ import { useRouter, useSearchParams } from 'next/navigation';
 import { Suspense, useMemo, useRef, useState } from 'react';
 import { Carregando, ErroComTentar } from '@/components/app/Estados';
 import { CampoBusca, CreditoFonte, useDados } from '@/components/app/Ferramentas';
-import { CabecalhoPagina } from '@/components/app/Hub';
+import { CabecalhoArte } from '@/components/app/HeroArte';
 import {
   LegendaConfianca,
   MapaBiblico,
@@ -94,17 +94,6 @@ function Mapa() {
 
   return (
     <>
-      <Link
-        href="/enciclopedia"
-        className="inline-flex min-h-11 items-center self-start text-[0.875rem] font-semibold text-ink-suave hover:text-ink"
-      >
-        ← Enciclopédia
-      </Link>
-      <CabecalhoPagina
-        rotulo="Enciclopédia"
-        titulo="Mapa da Bíblia"
-        texto="Os lugares da Bíblia que têm localização conhecida. De longe aparecem os mais citados; aproxime para ver os outros."
-      />
       <section aria-labelledby="t-mapa" className="flex flex-col gap-3">
         <h2 id="t-mapa" className="sr-only">
           Mapa
@@ -266,10 +255,24 @@ function Mapa() {
 
 export default function PaginaMapa() {
   return (
-    <main className="mx-auto flex max-w-5xl flex-col gap-6 px-5 pb-16 pt-[max(env(safe-area-inset-top),32px)] sm:px-10">
-      <Suspense fallback={<Carregando />}>
-        <Mapa />
-      </Suspense>
+    <main>
+      <CabecalhoArte
+        arte="mapa"
+        rotulo="Enciclopédia"
+        titulo="Mapa da Bíblia"
+        texto="Os lugares da Bíblia que têm localização conhecida. De longe aparecem os mais citados; aproxime para ver os outros."
+      />
+      <div className="mx-auto flex max-w-5xl flex-col gap-6 px-5 pb-16 pt-6 sm:px-10">
+        <Link
+          href="/enciclopedia"
+          className="inline-flex min-h-11 items-center self-start text-[0.875rem] font-semibold text-ink-suave hover:text-ink"
+        >
+          ← Enciclopédia
+        </Link>
+        <Suspense fallback={<Carregando />}>
+          <Mapa />
+        </Suspense>
+      </div>
     </main>
   );
 }

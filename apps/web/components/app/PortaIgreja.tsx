@@ -4,6 +4,7 @@ import Link from 'next/link';
 import { useEffect, useState } from 'react';
 import { useAviso } from '@/components/app/Avisos';
 import { Carregando } from '@/components/app/Estados';
+import { CabecalhoArte, type ArteDePagina } from '@/components/app/HeroArte';
 import { CabecalhoPagina } from '@/components/app/Hub';
 import { api, useIgreja, type MinhaIgreja } from '@/lib/igreja';
 import { useLeitor } from '@/lib/leitor';
@@ -185,49 +186,61 @@ export function PortaIgreja({
   rotulo = 'Minha igreja',
   titulo,
   texto,
+  arte,
   children,
 }: {
   rotulo?: string;
   titulo: string;
   texto?: string;
+  /** Foto de topo: com ela o título da página aparece sobre a imagem, com ou sem igreja. */
+  arte?: ArteDePagina;
   children: (m: MinhaIgreja, recarregar: () => Promise<void>) => React.ReactNode;
 }) {
   const { local, minha, recarregar } = useIgreja();
   if (minha === undefined) return <Carregando />;
+  const textoSemIgreja =
+    'Sermão de domingo, sua célula e os pedidos de oração da igreja, num só lugar.';
+  const CORPO = 'mx-auto max-w-3xl px-4 pb-16 sm:px-10';
   return (
-    <main className="mx-auto max-w-3xl px-4 pb-16 pt-[max(env(safe-area-inset-top),32px)] sm:px-10">
-      {minha ? (
-        <>
-          <CabecalhoPagina
-            rotulo={`${rotulo} · ${minha.igreja.nome}`}
-            titulo={titulo}
-            {...(texto ? { texto } : {})}
-          />
-          {children(minha, recarregar)}
-        </>
+    <main className={arte ? '' : `${CORPO} pt-[max(env(safe-area-inset-top),32px)]`}>
+      {arte ? (
+        <CabecalhoArte
+          arte={arte}
+          rotulo={minha ? `${rotulo} · ${minha.igreja.nome}` : rotulo}
+          titulo={titulo}
+          {...(minha ? (texto ? { texto } : {}) : { texto: textoSemIgreja })}
+        />
+      ) : minha ? (
+        <CabecalhoPagina
+          rotulo={`${rotulo} · ${minha.igreja.nome}`}
+          titulo={titulo}
+          {...(texto ? { texto } : {})}
+        />
       ) : (
-        <>
-          <CabecalhoPagina
-            rotulo={rotulo}
-            titulo="Juntos na Palavra."
-            texto="Sermão de domingo, sua célula e os pedidos de oração da igreja, num só lugar."
-          />
-          {local ? (
-            <div className="cartao mt-8 flex flex-col gap-4 p-6 sm:p-7">
-              <p className="m-0 text-ink-suave">
-                Para participar com a sua igreja é preciso entrar com o seu e-mail. O que você já
-                leu e guardou neste aparelho vai junto para a sua conta.
-              </p>
-              <Link href="/entrar?voltar=/igreja" className="botao-principal self-start">
-                Entrar com e-mail
-              </Link>
-              <TermoConsentimento />
-            </div>
-          ) : (
-            <Entrada aoEntrar={recarregar} />
-          )}
-        </>
+        <CabecalhoPagina rotulo={rotulo} titulo="Juntos na Palavra." texto={textoSemIgreja} />
       )}
+      <div className={arte ? CORPO : ''}>
+        {minha ? (
+          children(minha, recarregar)
+        ) : (
+          <>
+            {local ? (
+              <div className="cartao mt-8 flex flex-col gap-4 p-6 sm:p-7">
+                <p className="m-0 text-ink-suave">
+                  Para participar com a sua igreja é preciso entrar com o seu e-mail. O que você já
+                  leu e guardou neste aparelho vai junto para a sua conta.
+                </p>
+                <Link href="/entrar?voltar=/igreja" className="botao-principal self-start">
+                  Entrar com e-mail
+                </Link>
+                <TermoConsentimento />
+              </div>
+            ) : (
+              <Entrada aoEntrar={recarregar} />
+            )}
+          </>
+        )}
+      </div>
     </main>
   );
 }

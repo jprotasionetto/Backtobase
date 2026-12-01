@@ -2,6 +2,7 @@
 
 import { ARTE, arteDoCapitulo, type IdArte } from './arte';
 import { IMAGENS_LIVROS } from './arte-livros';
+import { idiomaAtual, type Idioma } from './i18n';
 import { rpc } from './rpc';
 
 /**
@@ -50,6 +51,10 @@ const CLARO = '#F2EFE8';
 const PRETO = '#0A0A0A';
 const VINHO = '#7A1E3A';
 
+/** Contorno do símbolo da marca (o mesmo de public/brand/svg/simbolo-*.svg, viewBox 449 x 540). */
+const SIMBOLO =
+  'M 0 0 H 239 C 340 0 405 46 405 114 C 405 182 351 229 279 237 C 378 241 449 301 449 386 C 449 478 389 540 289 540 H 0 V 537 C 45 522 60 499 60 443 V 98 C 60 42 44 18 0 4 Z M 168 17 H 190 C 260 17 295 48 295 102 C 295 157 258 186 190 186 H 168 Z M 168 527 V 346.80 A 53 53 0 0 1 274 346.80 V 527 Z';
+
 function carregarImagem(src: string): Promise<HTMLImageElement | null> {
   return new Promise((ok) => {
     const img = new Image();
@@ -87,6 +92,10 @@ function quebrar(g: CanvasRenderingContext2D, texto: string, largura: number): s
   if (linha) linhas.push(linha);
   return linhas;
 }
+
+/** Nome da tradução no rodapé da imagem, conforme o idioma do app (o texto vem do mesmo idioma). */
+export const versaoDoTexto = (idioma: Idioma = idiomaAtual()) =>
+  idioma === 'en' ? 'World English Bible (WEB)' : 'Bíblia Livre (BLIVRE)';
 
 export interface OpcoesImagem {
   texto: string;
@@ -145,7 +154,10 @@ export async function gerarImagemVersiculo(o: OpcoesImagem): Promise<Blob> {
   const margem = 110;
   const yRodape = formato.id === 'stories' ? H - 170 : H - 64;
   const topo = formato.id === 'stories' ? 250 : 110;
-  const base = yRodape - 90;
+  // Símbolo do app, centralizado logo acima do rodapé.
+  const alturaSimbolo = formato.id === 'stories' ? 78 : 64;
+  const ySimbolo = yRodape - 54 - alturaSimbolo;
+  const base = ySimbolo - 56;
   const larguraTexto = W - margem * 2;
   const alturaReferencia = 150;
 
@@ -177,8 +189,19 @@ export async function gerarImagemVersiculo(o: OpcoesImagem): Promise<Blob> {
   while (g.measureText(o.referencia).width > larguraTexto && (tamanhoRef -= 2) > 20);
   g.fillText(o.referencia, W / 2, y - alturaLinha + 118);
 
+  // Símbolo "B com a porta", desenhado direto no canvas (não depende de carregar arquivo).
+  {
+    const escala = alturaSimbolo / 540;
+    g.save();
+    g.translate((W - 449 * escala) / 2, ySimbolo);
+    g.scale(escala, escala);
+    g.fillStyle = tinta;
+    g.fill(new Path2D(SIMBOLO), 'evenodd');
+    g.restore();
+  }
+
   // Rodapé fixo e pequeno: referência, tradução e a marca do app.
-  const rodape = `${o.referencia}  ·  Bíblia Livre (BLIVRE)  ·  backtobase`;
+  const rodape = `${o.referencia}  ·  ${versaoDoTexto()}  ·  backtobase`;
   let tamanhoRodape = 22;
   do g.font = `400 ${tamanhoRodape}px ${fTitulo}`;
   while (g.measureText(rodape).width > W - 120 && (tamanhoRodape -= 1) > 14);

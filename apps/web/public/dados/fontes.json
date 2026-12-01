@@ -11,6 +11,17 @@
   "importado_em": "2026-12-01"
  },
  {
+  "id": "web",
+  "nome": "World English Bible (WEB)",
+  "url": "https://github.com/seven1m/open-bibles",
+  "licenca": "Domínio público (public domain)",
+  "atribuicao": "Bible text in English: World English Bible (WEB), public domain.",
+  "commit": "3c3298f0e12b14f279c3080851e07745d8403d0a",
+  "uso": "Texto bíblico em inglês (quando o idioma do app é inglês): 66 livros, 1189 capítulos e 31102 versículos, com a mesma numeração da Bíblia Livre (conferido por script).",
+  "ordem": 11,
+  "importado_em": "2026-12-01"
+ },
+ {
   "id": "openbible-cruzadas",
   "nome": "OpenBible.info · Referências cruzadas",
   "url": "https://www.openbible.info/labs/cross-references/",
@@ -85,6 +96,94 @@
   "commit": "não se aplica (nenhum dado do mapa é copiado para o app)",
   "uso": "Enciclopédia: o botão \"Ver no mapa\" de cada lugar abre o OpenStreetMap na coordenada. Parte das geometrias do Bible Geocoding Data também vem do OpenStreetMap.",
   "ordem": 50,
+  "importado_em": "2026-12-01"
+ },
+ {
+  "id": "piper-vozes",
+  "nome": "Piper · vozes naturais (rhasspy/piper-voices)",
+  "url": "https://huggingface.co/rhasspy/piper-voices",
+  "licenca": "MIT (repositório das vozes). Cada voz tem a licença dos dados com que foi treinada, listada abaixo.",
+  "atribuicao": "Vozes naturais: modelos do projeto Piper (Open Home Foundation e colaboradores), publicados em rhasspy/piper-voices.",
+  "commit": "a2a2ad2739cb8a08e4fca97d6d08cd635d8333b7 (rhasspy/piper-voices). O arquivo de cada voz é baixado pelo navegador direto do Hugging Face, com esta revisão fixa no endereço.",
+  "uso": "Áudio falado do app (leitura do dia, Bíblia e estudo): modelos neurais VITS em formato ONNX, de qualidade média (22,05 kHz), que rodam no próprio aparelho. Cada voz tem cerca de 60 MB, é baixada uma vez quando a pessoa pede e fica guardada para funcionar sem internet. Nenhum texto é enviado a servidores.",
+  "ordem": 60,
+  "importado_em": "2026-12-01"
+ },
+ {
+  "id": "piper-voz-faber",
+  "nome": "Voz Faber (pt_BR-faber-medium)",
+  "url": "https://huggingface.co/rhasspy/piper-voices/blob/a2a2ad2739cb8a08e4fca97d6d08cd635d8333b7/pt/pt_BR/faber/medium/MODEL_CARD",
+  "licenca": "CC0 (dados de treino, conforme o cartão do modelo)",
+  "atribuicao": "Voz Faber: modelo Piper pt_BR-faber-medium. Dados de treino: OHF-Voice/voice-datasets (CC0).",
+  "commit": "a2a2ad2739cb8a08e4fca97d6d08cd635d8333b7, pt/pt_BR/faber/medium/pt_BR-faber-medium.onnx (63.221.984 bytes)",
+  "uso": "Voz natural em português do Brasil. É a voz padrão para quem ainda não escolheu.",
+  "ordem": 61,
+  "importado_em": "2026-12-01"
+ },
+ {
+  "id": "piper-voz-cadu",
+  "nome": "Voz Cadu (pt_BR-cadu-medium)",
+  "url": "https://huggingface.co/rhasspy/piper-voices/blob/a2a2ad2739cb8a08e4fca97d6d08cd635d8333b7/pt/pt_BR/cadu/medium/MODEL_CARD",
+  "licenca": "CC0 (dados de treino, conforme o cartão do modelo)",
+  "atribuicao": "Voz Cadu: modelo Piper pt_BR-cadu-medium. Dados de treino: OHF-Voice/voice-datasets (CC0).",
+  "commit": "a2a2ad2739cb8a08e4fca97d6d08cd635d8333b7, pt/pt_BR/cadu/medium/pt_BR-cadu-medium.onnx (63.221.984 bytes)",
+  "uso": "Voz natural em português do Brasil.",
+  "ordem": 62,
+  "importado_em": "2026-12-01"
+ },
+ {
+  "id": "piper-voz-jeff",
+  "nome": "Voz Jeff (pt_BR-jeff-medium)",
+  "url": "https://huggingface.co/rhasspy/piper-voices/blob/a2a2ad2739cb8a08e4fca97d6d08cd635d8333b7/pt/pt_BR/jeff/medium/MODEL_CARD",
+  "licenca": "CC0 (dados de treino, conforme o cartão do modelo)",
+  "atribuicao": "Voz Jeff: modelo Piper pt_BR-jeff-medium. Dados de treino: OHF-Voice/voice-datasets (CC0).",
+  "commit": "a2a2ad2739cb8a08e4fca97d6d08cd635d8333b7, pt/pt_BR/jeff/medium/pt_BR-jeff-medium.onnx (63.221.984 bytes)",
+  "uso": "Voz natural em português do Brasil.",
+  "ordem": 63,
+  "importado_em": "2026-12-01"
+ },
+ {
+  "id": "piper-voz-kristin",
+  "nome": "Voz Kristin (en_US-kristin-medium)",
+  "url": "https://huggingface.co/rhasspy/piper-voices/blob/a2a2ad2739cb8a08e4fca97d6d08cd635d8333b7/en/en_US/kristin/medium/MODEL_CARD",
+  "licenca": "Domínio público (gravações do LibriVox, conforme o cartão do modelo)",
+  "atribuicao": "Voz Kristin: modelo Piper en_US-kristin-medium, treinado por Bryce Beattie (brycebeattie.com/files/tts) com gravações em domínio público do LibriVox.",
+  "commit": "a2a2ad2739cb8a08e4fca97d6d08cd635d8333b7, en/en_US/kristin/medium/en_US-kristin-medium.onnx (63.531.379 bytes)",
+  "uso": "Voz natural em inglês (quando o idioma do app é inglês). É a voz padrão em inglês.",
+  "ordem": 64,
+  "importado_em": "2026-12-01"
+ },
+ {
+  "id": "piper-voz-norman",
+  "nome": "Voz Norman (en_US-norman-medium)",
+  "url": "https://huggingface.co/rhasspy/piper-voices/blob/a2a2ad2739cb8a08e4fca97d6d08cd635d8333b7/en/en_US/norman/medium/MODEL_CARD",
+  "licenca": "Domínio público (gravações do LibriVox, conforme o cartão do modelo)",
+  "atribuicao": "Voz Norman: modelo Piper en_US-norman-medium, treinado por Bryce Beattie (brycebeattie.com/files/tts) com gravações em domínio público do LibriVox.",
+  "commit": "a2a2ad2739cb8a08e4fca97d6d08cd635d8333b7, en/en_US/norman/medium/en_US-norman-medium.onnx (63.531.379 bytes)",
+  "uso": "Voz natural em inglês (quando o idioma do app é inglês).",
+  "ordem": 65,
+  "importado_em": "2026-12-01"
+ },
+ {
+  "id": "espeak-ng",
+  "nome": "eSpeak NG (texto para fonemas)",
+  "url": "https://github.com/espeak-ng/espeak-ng",
+  "licenca": "GPL-3.0-or-later",
+  "atribuicao": "Conversão de texto em fonemas: eSpeak NG (GPL-3.0-or-later), compilado para WebAssembly pelo projeto Echogarden (@echogarden/espeak-ng-emscripten), com os dados de pronúncia distribuídos com o Piper (OHF-Voice/piper1-gpl).",
+  "commit": "@echogarden/espeak-ng-emscripten 0.3.5 (npm); dados espeak-ng-data do pacote piper-tts 1.8.0 (PyPI), só português do Brasil e inglês (1.018.920 bytes)",
+  "uso": "A voz natural precisa transformar o texto em fonemas antes de gerar o som. O programa roda no aparelho, num arquivo separado do app (/voz/espeak-ng.js e /voz/espeak-ng.data), só quando a pessoa usa a voz natural. Código-fonte: github.com/echogarden-project/espeak-ng (ramo fork) e github.com/OHF-Voice/piper1-gpl.",
+  "ordem": 66,
+  "importado_em": "2026-12-01"
+ },
+ {
+  "id": "onnxruntime-web",
+  "nome": "ONNX Runtime Web",
+  "url": "https://github.com/microsoft/onnxruntime",
+  "licenca": "MIT",
+  "atribuicao": "ONNX Runtime Web, Copyright (c) Microsoft Corporation, licença MIT.",
+  "commit": "onnxruntime-web 1.18.0 (npm)",
+  "uso": "Roda os modelos de voz no navegador com WebAssembly (/voz/ort.wasm.min.js e /voz/ort-wasm-simd.wasm), só quando a pessoa usa a voz natural.",
+  "ordem": 67,
   "importado_em": "2026-12-01"
  }
 ]

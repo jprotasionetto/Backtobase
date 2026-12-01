@@ -1,28 +1,31 @@
 'use client';
 
-import {
-  diaDoPlano,
-  formatarNumero,
-  livroPorAb,
-  resumoProgresso,
-  type StatusLivro,
-} from '@back-to-base/core';
+import { diaDoPlano, livroPorAb, resumoProgresso, type StatusLivro } from '@back-to-base/core';
 import { secoes } from '@back-to-base/data';
-import Image from 'next/image';
+import { HeroArte } from '@/components/app/HeroArte';
 import Link from 'next/link';
 import { useEffect, useMemo, useRef, useState } from 'react';
 import { Carregando } from '@/components/app/Estados';
 import { Anel } from '@/components/app/Anel';
 import { ARTE } from '@/lib/arte';
 import { IconeFechar } from '@/components/app/Icones';
+import {
+  abDoLivro,
+  nomeDoGrupo,
+  nomeDoLivro,
+  numero,
+  percentualNoIdioma,
+  useIdioma,
+  type Chave,
+} from '@/lib/i18n';
 import { useLeitor } from '@/lib/leitor';
 
 type Filtro = 'todos' | StatusLivro;
-const FILTROS: { id: Filtro; rotulo: string }[] = [
-  { id: 'todos', rotulo: 'Todos' },
-  { id: 'em-andamento', rotulo: 'Em andamento' },
-  { id: 'nao-iniciado', rotulo: 'Não iniciados' },
-  { id: 'concluido', rotulo: 'Concluídos' },
+const FILTROS: { id: Filtro; rotulo: Chave }[] = [
+  { id: 'todos', rotulo: 'progresso.filtroTodos' },
+  { id: 'em-andamento', rotulo: 'progresso.filtroEmAndamento' },
+  { id: 'nao-iniciado', rotulo: 'progresso.filtroNaoIniciados' },
+  { id: 'concluido', rotulo: 'progresso.filtroConcluidos' },
 ];
 
 function Bloco({
@@ -38,20 +41,21 @@ function Bloco({
   status: StatusLivro;
   aoAbrir: () => void;
 }) {
-  const nome = livroPorAb(ab)?.nome ?? ab;
+  const { idioma, t } = useIdioma();
+  const nome = nomeDoLivro(ab, idioma);
   const pct = (lidos / total) * 100;
   const concluido = status === 'concluido';
   return (
     <button
       type="button"
       onClick={aoAbrir}
-      aria-label={`${nome}: ${lidos} de ${total} capítulos${concluido ? ', concluído' : ''}`}
+      aria-label={`${t('progresso.blocoRotulo', { nome, lidos, total })}${concluido ? t('progresso.sufixoConcluido') : ''}`}
       className={`relative flex min-h-[84px] flex-col items-start justify-between overflow-hidden rounded-md p-3.5 text-left transition-colors ${
         concluido ? 'bg-[var(--btb-gold)] text-[#0A0A0A]' : 'cartao text-ink hover:border-ink-muted'
       }`}
     >
       <span className="font-display text-[0.8125rem] font-semibold uppercase tracking-[0.18em]">
-        {ab}
+        {abDoLivro(ab, idioma)}
       </span>
       <span
         className={`line-clamp-1 text-[0.75rem] ${concluido ? 'opacity-70' : 'text-ink-muted'}`}
@@ -67,18 +71,9 @@ function Bloco({
   );
 }
 
-const NOME_GRUPO: Record<string, string> = {
-  'Livros históricos': 'Históricos',
-  'Poéticos e sapienciais': 'Poéticos',
-  'Profetas maiores': 'Profetas Maiores',
-  'Profetas menores': 'Profetas Menores',
-  Histórico: 'Atos',
-  'Cartas gerais': 'Cartas Gerais',
-  Profecia: 'Apocalipse',
-};
-
 function FolhaLivro({ ab, aoFechar }: { ab: string; aoFechar: () => void }) {
   const { lidos, alternar, estado } = useLeitor();
+  const { idioma, t } = useIdioma();
   const livro = livroPorAb(ab);
   const ref = useRef<HTMLDialogElement>(null);
   useEffect(() => {
@@ -100,16 +95,16 @@ function FolhaLivro({ ab, aoFechar }: { ab: string; aoFechar: () => void }) {
         <div className="flex items-start justify-between">
           <div>
             <h2 id="titulo-livro" className="titulo-marca text-[1.25rem] leading-tight">
-              {livro.nome}
+              {nomeDoLivro(ab, idioma)}
             </h2>
             <p className="mt-1 text-[0.9375rem] text-ink-muted">
-              {n} de {livro.caps} capítulos lidos
+              {t('biblia.capitulosLidos', { lidos: n, total: livro.caps })}
             </p>
           </div>
           <button
             type="button"
             onClick={() => ref.current?.close()}
-            aria-label="Fechar"
+            aria-label={t('comum.fechar')}
             className="grid h-11 w-11 place-items-center rounded-full hover:bg-surface-2"
           >
             <IconeFechar />
@@ -123,7 +118,7 @@ function FolhaLivro({ ab, aoFechar }: { ab: string; aoFechar: () => void }) {
                 key={c}
                 type="button"
                 aria-pressed={lido}
-                aria-label={`Capítulo ${i + 1}${doDia.has(c) ? ', leitura de hoje' : ''}`}
+                aria-label={`${t('comum.capitulo', { n: i + 1 })}${doDia.has(c) ? t('progresso.sufixoLeituraDeHoje') : ''}`}
                 onClick={() => void alternar([c], !lido)}
                 className={`grid h-11 place-items-center rounded-sm text-[0.9375rem] font-semibold tabular-nums ${
                   lido ? 'bg-[var(--btb-gold)] text-[#0A0A0A]' : 'border border-line text-ink'
@@ -135,13 +130,11 @@ function FolhaLivro({ ab, aoFechar }: { ab: string; aoFechar: () => void }) {
           })}
         </div>
         {doDia.size > 0 && caps.some((c) => doDia.has(c)) && (
-          <p className="mt-3 text-[0.8125rem] text-ink-muted">
-            Contorno vinho: capítulos da leitura de hoje.
-          </p>
+          <p className="mt-3 text-[0.8125rem] text-ink-muted">{t('progresso.contornoVinho')}</p>
         )}
         <div className="mt-6 flex flex-wrap gap-3">
           <Link href={`/biblia?livro=${encodeURIComponent(ab)}&cap=1`} className="botao-principal">
-            Abrir texto
+            {t('progresso.abrirTexto')}
           </Link>
           {n < livro.caps && (
             <button
@@ -149,7 +142,7 @@ function FolhaLivro({ ab, aoFechar }: { ab: string; aoFechar: () => void }) {
               onClick={() => void alternar(caps, true)}
               className="botao-secundario text-ink"
             >
-              Marcar livro inteiro
+              {t('progresso.marcarLivroInteiro')}
             </button>
           )}
           {n > 0 && (
@@ -158,7 +151,7 @@ function FolhaLivro({ ab, aoFechar }: { ab: string; aoFechar: () => void }) {
               onClick={() => void alternar(caps, false)}
               className="min-h-11 px-2 font-semibold text-ink-muted hover:text-ink"
             >
-              Desmarcar livro
+              {t('progresso.desmarcarLivro')}
             </button>
           )}
         </div>
@@ -169,6 +162,7 @@ function FolhaLivro({ ab, aoFechar }: { ab: string; aoFechar: () => void }) {
 
 export default function Progresso() {
   const { lidos, pronto } = useLeitor();
+  const { idioma, t } = useIdioma();
   const [filtro, setFiltro] = useState<Filtro>('todos');
   const [aberto, setAberto] = useState<string | null>(null);
   const p = useMemo(() => resumoProgresso(new Set(lidos.keys())), [lidos]);
@@ -177,65 +171,58 @@ export default function Progresso() {
   return (
     <main className="pb-10">
       {/* Topo: a pintura da caminhada e o anel dourado */}
-      <section
-        aria-labelledby="t-progresso"
-        className="relative flex min-h-[420px] items-end overflow-hidden"
+      <HeroArte
+        src={ARTE.criacao.arquivo}
+        alt={ARTE.criacao.alt}
+        rotuladoPor="t-progresso"
+        sizes="(min-width: 768px) calc(100vw - 260px), 100vw"
+        classeImagem=""
       >
-        <Image
-          src={ARTE.criacao.arquivo}
-          alt={ARTE.criacao.alt}
-          fill
-          priority
-          sizes="(min-width: 768px) calc(100vw - 260px), 100vw"
-          className="object-cover"
-        />
-        <div
-          aria-hidden
-          className="absolute inset-0 bg-[linear-gradient(0deg,#0a0a0a_0%,rgb(10_10_10/0.85)_45%,rgb(10_10_10/0.3)_100%)] md:bg-[linear-gradient(90deg,rgb(10_10_10/0.96)_0%,rgb(10_10_10/0.75)_45%,rgb(10_10_10/0.15)_100%)]"
-        />
-        <div
-          aria-hidden
-          className="absolute inset-0 bg-[linear-gradient(0deg,#0a0a0a_0%,rgb(10_10_10/0)_45%)]"
-        />
         <div className="relative flex w-full flex-wrap items-end justify-between gap-8 px-5 pb-10 pt-40 sm:px-10 md:px-16 md:pt-24">
           <div className="entra">
-            <p className="rotulo-ouro">Meu progresso</p>
+            <p className="rotulo-ouro">{t('navegacao.meuProgresso')}</p>
             <h1
               id="t-progresso"
               className="frase mt-4 text-[clamp(3.25rem,11vw,5.5rem)] leading-[0.95] text-[#F2EFE8]"
             >
-              {formatarNumero(p.total)} de 1.189
+              {t('progresso.totalDe', {
+                lidos: numero(p.total, idioma),
+                total: numero(1189, idioma),
+              })}
             </h1>
             <p className="mt-3 text-[1.0625rem] text-[#D9D4CA]">
-              capítulos lidos, um dia de cada vez.
+              {t('progresso.capitulosLidosUmDia')}
             </p>
           </div>
           <div className="flex items-center gap-5 rounded-md border border-[rgb(242_239_232/0.14)] bg-[rgb(10_10_10/0.6)] px-6 py-5 backdrop-blur-sm">
-            <Anel fracao={p.total / 1189} numero={p.percentualTexto.replace(/,0%$/, '%')} />
+            <Anel
+              fracao={p.total / 1189}
+              numero={percentualNoIdioma(p.percentualTexto.replace(/,0%$/, '%'), idioma)}
+            />
             <div className="flex flex-col gap-1">
-              <span className="sobrelinha text-[#B9B4AA]">Livros</span>
+              <span className="sobrelinha text-[#B9B4AA]">{t('progresso.livros')}</span>
               <span className="frase text-[1.875rem] leading-none text-[#F2EFE8]">
-                {p.livrosConcluidos} de 66
+                {t('progresso.nDe', { a: p.livrosConcluidos, b: 66 })}
               </span>
-              <span className="text-[0.8125rem] text-[#B9B4AA]">concluídos</span>
+              <span className="text-[0.8125rem] text-[#B9B4AA]">{t('progresso.concluidos')}</span>
             </div>
           </div>
         </div>
-      </section>
+      </HeroArte>
 
       <div className="px-5 sm:px-10 md:px-16">
         <dl className="mt-6 grid gap-4 sm:grid-cols-3">
           {[
-            { rotulo: 'Antigo Testamento', valor: p.at, total: 929 },
-            { rotulo: 'Novo Testamento', valor: p.nt, total: 260 },
-            { rotulo: 'Livros concluídos', valor: p.livrosConcluidos, total: 66 },
+            { rotulo: t('comum.antigoTestamento'), valor: p.at, total: 929 },
+            { rotulo: t('comum.novoTestamento'), valor: p.nt, total: 260 },
+            { rotulo: t('progresso.livrosConcluidos'), valor: p.livrosConcluidos, total: 66 },
           ].map((m) => (
             <div key={m.rotulo} className="cartao px-6 py-5">
               <dt className="sobrelinha text-ink-muted">{m.rotulo}</dt>
               <dd className="mt-3 text-ink">
-                <span className="frase text-[2.25rem] leading-none">{formatarNumero(m.valor)}</span>
+                <span className="frase text-[2.25rem] leading-none">{numero(m.valor, idioma)}</span>
                 <span className="ml-1.5 text-[0.875rem] text-ink-muted">
-                  de {formatarNumero(m.total)}
+                  {t('progresso.deTotal', { total: numero(m.total, idioma) })}
                 </span>
               </dd>
               <dd
@@ -252,7 +239,7 @@ export default function Progresso() {
         </dl>
         <div
           role="group"
-          aria-label="Filtrar livros"
+          aria-label={t('progresso.filtrarLivros')}
           className="-mx-4 mt-8 flex gap-2 overflow-x-auto px-4 pb-2"
         >
           {FILTROS.map((f) => (
@@ -263,15 +250,17 @@ export default function Progresso() {
               onClick={() => setFiltro(f.id)}
               className={`min-h-11 shrink-0 rounded-full px-5 text-[0.875rem] font-medium ${filtro === f.id ? 'bg-ink text-bg' : 'border border-line text-ink-muted'}`}
             >
-              {f.rotulo}
+              {t(f.rotulo)}
             </button>
           ))}
         </div>
 
-        {secoes.map((t) => (
-          <section key={t.testamento} className="mt-10">
-            <h2 className="rotulo-ouro border-b border-line pb-3">{t.titulo}</h2>
-            {t.grupos.map((g) => {
+        {secoes.map((s) => (
+          <section key={s.testamento} className="mt-10">
+            <h2 className="rotulo-ouro border-b border-line pb-3">
+              {t(s.testamento === 'at' ? 'comum.antigoTestamento' : 'comum.novoTestamento')}
+            </h2>
+            {s.grupos.map((g) => {
               const livros = g.livros.filter(
                 (ab) => filtro === 'todos' || p.porLivro[ab]?.status === filtro,
               );
@@ -279,12 +268,12 @@ export default function Progresso() {
               return (
                 <div key={g.nome} className="mt-5">
                   <h3 className="mb-3 flex items-baseline justify-between gap-3">
-                    <span className="sobrelinha text-ink-muted">
-                      {NOME_GRUPO[g.nome] ?? g.nome}
-                    </span>
+                    <span className="sobrelinha text-ink-muted">{nomeDoGrupo(g.nome, t)}</span>
                     <span className="text-[0.75rem] tabular-nums text-ink-muted">
-                      {g.livros.filter((ab) => p.porLivro[ab]?.status === 'concluido').length} de{' '}
-                      {g.livros.length} concluídos
+                      {t('progresso.grupoConcluidos', {
+                        a: g.livros.filter((ab) => p.porLivro[ab]?.status === 'concluido').length,
+                        b: g.livros.length,
+                      })}
                     </span>
                   </h3>
                   <div className="grid grid-cols-3 gap-2 sm:grid-cols-5 lg:grid-cols-7">

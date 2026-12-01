@@ -83,6 +83,11 @@ const grupos: [Tipo, Record<string, string>][] = [
   ['lugar', lista.lugares],
   ['tema', lista.temas],
 ];
+const EM_REVISAO = new Set<string>(
+  JSON.parse(
+    readFileSync(new URL('./conteudo/easton-em-revisao.json', import.meta.url), 'utf8'),
+  ) as string[],
+);
 const traducoes = new Map<string, string>();
 const PASTA_TRADUCOES = new URL('./conteudo/traducoes/easton/', import.meta.url);
 if (existsSync(PASTA_TRADUCOES))
@@ -97,6 +102,8 @@ if (existsSync(PASTA_TRADUCOES))
 
 for (const [tipo, itens] of grupos)
   for (const [en, pt] of Object.entries(itens)) {
+    // Verbetes que ficam fora do app até a revisão do pastor (conteudo/easton-em-revisao.json).
+    if (EM_REVISAO.has(slug(en))) continue;
     const texto = verbetes.get(GRAFIA[en] ?? en);
     if (!texto) {
       faltando.push(en);

@@ -1,9 +1,35 @@
 'use client';
 
 import { diaDoPlano, livroPorAb, secoesEstudo, separarCapId } from '@back-to-base/core';
+import { useEffect, useState } from 'react';
 import { carregarLivro } from './biblia';
+import { nomeDoLivro, type Idioma } from './i18n';
+import { vozNaturalEscolhida, type VozNatural } from './voz-natural/catalogo';
+import { naturalSuportada } from './voz-natural/motor';
+import { NOMES_FALADOS as NOMES } from './voz-natural/nomes';
+import {
+  interpretarPreferenciaVoz,
+  motorDaPreferencia,
+  PREFERENCIA_VAZIA,
+  type PreferenciaVoz,
+} from './voz-natural/preferencia';
+import { normalizarParaFala } from './voz-natural/texto';
 
-/** Um pedaço curto de fala (o Chrome corta falas longas) e a seção a que pertence. */
+export {
+  interpretarPreferenciaVoz,
+  motorDaPreferencia,
+  type MotorDeVoz,
+  type PreferenciaVoz,
+} from './voz-natural/preferencia';
+
+// O áudio é falado no idioma do app: em português, a Bíblia Livre e o estudo do dia; em inglês,
+// a World English Bible (o estudo só existe em português e fica de fora do áudio em inglês).
+// O MP3 gravado, quando existe, é sempre em português.
+
+/**
+ * Um pedaço curto de fala e a seção a que pertence. Curto porque o Chrome corta falas longas da
+ * voz do aparelho e porque a voz natural gera um trecho por vez (trecho menor começa mais cedo).
+ */
 export interface Trecho {
   /** Nome falado da seção (aparece no player e na tela bloqueada). */
   secao: string;
@@ -12,94 +38,46 @@ export interface Trecho {
   ref: string;
 }
 
-// Nomes como são falados (o mesmo roteiro de dados/audio_dia.py).
-const NOMES: Record<string, string> = {
-  Gn: 'Gênesis',
-  Êx: 'Êxodo',
-  Lv: 'Levítico',
-  Nm: 'Números',
-  Dt: 'Deuteronômio',
-  Js: 'Josué',
-  Jz: 'Juízes',
-  Rt: 'Rute',
-  '1Sm': 'Primeiro Samuel',
-  '2Sm': 'Segundo Samuel',
-  '1Rs': 'Primeiro Reis',
-  '2Rs': 'Segundo Reis',
-  '1Cr': 'Primeiro Crônicas',
-  '2Cr': 'Segundo Crônicas',
-  Ed: 'Esdras',
-  Ne: 'Neemias',
-  Et: 'Ester',
-  Jó: 'Jó',
-  Sl: 'Salmo',
-  Pv: 'Provérbios',
-  Ec: 'Eclesiastes',
-  Ct: 'Cantares',
-  Is: 'Isaías',
-  Jr: 'Jeremias',
-  Lm: 'Lamentações',
-  Ez: 'Ezequiel',
-  Dn: 'Daniel',
-  Os: 'Oseias',
-  Jl: 'Joel',
-  Am: 'Amós',
-  Ob: 'Obadias',
-  Jn: 'Jonas',
-  Mq: 'Miqueias',
-  Na: 'Naum',
-  Hc: 'Habacuque',
-  Sf: 'Sofonias',
-  Ag: 'Ageu',
-  Zc: 'Zacarias',
-  Ml: 'Malaquias',
-  Mt: 'Mateus',
-  Mc: 'Marcos',
-  Lc: 'Lucas',
-  Jo: 'João',
-  At: 'Atos',
-  Rm: 'Romanos',
-  '1Co': 'Primeira Coríntios',
-  '2Co': 'Segunda Coríntios',
-  Gl: 'Gálatas',
-  Ef: 'Efésios',
-  Fp: 'Filipenses',
-  Cl: 'Colossenses',
-  '1Ts': 'Primeira Tessalonicenses',
-  '2Ts': 'Segunda Tessalonicenses',
-  '1Tm': 'Primeira Timóteo',
-  '2Tm': 'Segunda Timóteo',
-  Tt: 'Tito',
-  Fm: 'Filemom',
-  Hb: 'Hebreus',
-  Tg: 'Tiago',
-  '1Pe': 'Primeira Pedro',
-  '2Pe': 'Segunda Pedro',
-  '1Jo': 'Primeira João',
-  '2Jo': 'Segunda João',
-  '3Jo': 'Terceira João',
-  Jd: 'Judas',
-  Ap: 'Apocalipse',
-};
+const MAX = 160;
 
-const MAX = 260;
+// A limpeza do texto (colchetes, SENHOR, referências, aspas) é a mesma para a voz natural e
+// para a voz do aparelho: lib/voz-natural/texto.ts.
+const limparVerso = (v: string, idioma: Idioma) => normalizarParaFala(v, idioma);
+const limparEstudo = (t: string) => normalizarParaFala(t, 'pt');
 
-function limparVerso(v: string): string {
-  return v
-    .replace(/〔(.*?)〕\s*/g, '$1. ')
-    .replace(/[[\]]/g, '')
-    .replace(/SENHOR/g, 'Senhor');
+/** Como o capítulo é anunciado: "Gênesis, capítulo 1." / "Salmo 23." / "Genesis, chapter 1.". */
+function anuncio(ab: string, capitulo: number, idioma: Idioma): { nome: string; texto: string } {
+  if (idioma === 'en') {
+    const nome = ab === 'Sl' ? 'Psalm' : nomeDoLivro(ab, 'en');
+    return { nome, texto: ab === 'Sl' ? `Psalm ${capitulo}.` : `${nome}, chapter ${capitulo}.` };
+  }
+  const nome = NOMES[ab] ?? ab;
+  return { nome, texto: ab === 'Sl' ? `${nome} ${capitulo}.` : `${nome}, capítulo ${capitulo}.` };
 }
 
-function limparEstudo(t: string): string {
-  return t
-    .replace(/https?:\/\/\S+/g, '')
-    .replace(/(\d+)\.(\d+)/g, '$1, versículo $2')
-    .replace(/SENHOR/g, 'Senhor')
-    .replace(/[“”"]/g, '');
+/** Os versículos de um capítulo em trechos de até ~160 caracteres. */
+async function trechosDosVersos(
+  ab: string,
+  capitulo: number,
+  idioma: Idioma,
+  secao: string,
+  ref: string,
+): Promise<Trecho[]> {
+  const t: Trecho[] = [];
+  const versos = (await carregarLivro(ab, idioma))[capitulo - 1] ?? [];
+  let bloco = '';
+  for (const v of versos.map((x) => limparVerso(x, idioma))) {
+    if (bloco && (bloco + ' ' + v).length > MAX) {
+      picotar(bloco).forEach((p) => t.push({ secao, ref, texto: p }));
+      bloco = '';
+    }
+    bloco = bloco ? `${bloco} ${v}` : v;
+  }
+  if (bloco) picotar(bloco).forEach((p) => t.push({ secao, ref, texto: p }));
+  return t;
 }
 
-/** Junta frases até ~260 caracteres, sem quebrar no meio de uma frase. */
+/** Junta frases até ~160 caracteres, sem quebrar no meio de uma frase. */
 function picotar(texto: string): string[] {
   const frases =
     texto
@@ -120,51 +98,46 @@ function picotar(texto: string): string[] {
 }
 
 /** Roteiro falado do dia: os capítulos e depois o estudo (mesma ordem do MP3). */
-export async function trechosDoDia(dia: number, estudo: string | null): Promise<Trecho[]> {
+export async function trechosDoDia(
+  dia: number,
+  estudo: string | null,
+  idioma: Idioma = 'pt',
+): Promise<Trecho[]> {
   const t: Trecho[] = [
-    { secao: 'Leitura', texto: `Dia ${dia}. Leitura bíblica do dia.`, ref: 'Início' },
+    {
+      secao: idioma === 'en' ? 'Reading' : 'Leitura',
+      texto:
+        idioma === 'en'
+          ? `Day ${dia}. Today's Bible reading.`
+          : `Dia ${dia}. Leitura bíblica do dia.`,
+      ref: 'Início',
+    },
   ];
   for (const id of diaDoPlano(dia).chs) {
     const { ab, capitulo } = separarCapId(id);
-    const nome = NOMES[ab] ?? ab;
+    const { nome, texto } = anuncio(ab, capitulo, idioma);
     const secao = `${nome} ${capitulo}`;
+    // A âncora é sempre o nome em português: é por ela que o leitor acha onde começar.
     const ref = `${livroPorAb(ab)?.nome ?? ab} ${capitulo}`;
-    t.push({
-      secao,
-      ref,
-      texto: ab === 'Sl' ? `${nome} ${capitulo}.` : `${nome}, capítulo ${capitulo}.`,
-    });
-    const versos = (await carregarLivro(ab))[capitulo - 1] ?? [];
-    let bloco = '';
-    for (const v of versos.map(limparVerso)) {
-      if (bloco && (bloco + ' ' + v).length > MAX) {
-        picotar(bloco).forEach((p) => t.push({ secao, ref, texto: p }));
-        bloco = '';
-      }
-      bloco = bloco ? `${bloco} ${v}` : v;
-    }
-    if (bloco) picotar(bloco).forEach((p) => t.push({ secao, ref, texto: p }));
+    t.push({ secao, ref, texto });
+    t.push(...(await trechosDosVersos(ab, capitulo, idioma, secao, ref)));
   }
-  if (estudo) {
+  if (estudo && idioma === 'pt') {
     t.push({ secao: 'Estudo', ref: 'Estudo', texto: 'Agora, o estudo do dia.' });
     for (const s of secoesEstudo(estudo)) {
       const secao = s.titulo ? `Estudo: ${s.titulo}` : 'Estudo';
-      if (s.titulo) t.push({ secao, ref: 'Estudo', texto: `${s.titulo}.` });
+      if (s.titulo) t.push({ secao, ref: 'Estudo', texto: `${limparEstudo(s.titulo)}.` });
       picotar(limparEstudo(s.corpo)).forEach((p) => t.push({ secao, ref: 'Estudo', texto: p }));
     }
   }
   return t;
 }
 
-/* ---------- escolha de voz: as vozes são as do aparelho (mudam de celular para celular) */
+/* ---------- escolha de voz
+ * Dois motores: a voz natural (modelo neural baixado uma vez, lib/voz-natural) e a voz do
+ * aparelho (Web Speech; as vozes mudam de celular para celular). A escolha fica no aparelho. */
 const CHAVE_VOZ = 'bb-voz';
 const EVENTO_VOZ = 'bb-voz';
-export interface PreferenciaVoz {
-  /** Nome da voz escolhida (voiceURI); vazio = a melhor voz brasileira do aparelho. */
-  voz: string;
-  /** Tom: 1 é o normal da voz; menor é mais grave, maior é mais agudo. */
-  tom: number;
-}
 export const TONS: { valor: number; rotulo: string }[] = [
   { valor: 0.8, rotulo: 'Mais grave' },
   { valor: 0.9, rotulo: 'Grave' },
@@ -173,24 +146,43 @@ export const TONS: { valor: number; rotulo: string }[] = [
 ];
 export function lerPreferenciaVoz(): PreferenciaVoz {
   try {
-    const p = JSON.parse(localStorage.getItem(CHAVE_VOZ) ?? '{}') as Partial<PreferenciaVoz>;
-    return { voz: p.voz ?? '', tom: typeof p.tom === 'number' ? p.tom : 1 };
+    return interpretarPreferenciaVoz(localStorage.getItem(CHAVE_VOZ));
   } catch {
-    return { voz: '', tom: 1 };
+    return PREFERENCIA_VAZIA;
   }
 }
 export function guardarPreferenciaVoz(p: PreferenciaVoz) {
   try {
     localStorage.setItem(CHAVE_VOZ, JSON.stringify(p));
-    window.dispatchEvent(new Event(EVENTO_VOZ));
   } catch {
     /* sem armazenamento: vale só nesta sessão */
   }
+  window.dispatchEvent(new Event(EVENTO_VOZ));
 }
 export const aoMudarVoz = (f: () => void) => {
   window.addEventListener(EVENTO_VOZ, f);
   return () => window.removeEventListener(EVENTO_VOZ, f);
 };
+
+/** A preferência de voz na tela: atualiza quando a pessoa troca em qualquer lugar do app. */
+export function usePreferenciaVoz(): PreferenciaVoz {
+  const [p, setP] = useState<PreferenciaVoz>(PREFERENCIA_VAZIA);
+  useEffect(() => {
+    const ler = () => setP(lerPreferenciaVoz());
+    ler();
+    return aoMudarVoz(ler);
+  }, []);
+  return p;
+}
+
+/**
+ * A voz natural que a pessoa quer ouvir neste idioma, ou null quando ela escolheu a voz do
+ * aparelho ou o navegador não roda a voz natural. Não diz se o modelo já foi baixado.
+ */
+export function vozNaturalDesejada(idioma: Idioma, p = lerPreferenciaVoz()): VozNatural | null {
+  if (motorDaPreferencia(p) !== 'natural' || !naturalSuportada()) return null;
+  return vozNaturalEscolhida(idioma, p.naturais[idioma]);
+}
 
 const ehBrasileira = (v: SpeechSynthesisVoice) => /pt[-_]?br/i.test(v.lang);
 const nota = (v: SpeechSynthesisVoice) =>
@@ -226,10 +218,30 @@ export interface OpcaoVoz {
   brasileira: boolean;
   voz: SpeechSynthesisVoice;
 }
-/** Vozes em português do aparelho: primeiro as brasileiras, da melhor para a mais simples. */
-export function vozesDisponiveis(): OpcaoVoz[] {
+/**
+ * Vozes do aparelho no idioma do app: em português, primeiro as brasileiras, da melhor para a
+ * mais simples; em inglês, primeiro as dos Estados Unidos.
+ */
+export function vozesDisponiveis(idioma: Idioma = 'pt'): OpcaoVoz[] {
   if (typeof window === 'undefined' || !('speechSynthesis' in window)) return [];
   const vistos = new Set<string>();
+  if (idioma === 'en')
+    return speechSynthesis
+      .getVoices()
+      .filter((v) => /^en/i.test(v.lang))
+      .sort(
+        (a, b) =>
+          Number(/en[-_]?us/i.test(b.lang)) - Number(/en[-_]?us/i.test(a.lang)) ||
+          a.name.localeCompare(b.name),
+      )
+      .filter((v) => (vistos.has(v.voiceURI) ? false : (vistos.add(v.voiceURI), true)))
+      .map((v) => ({
+        id: v.voiceURI,
+        nome: v.name.replace(/^(Microsoft|Google|Apple)\s+/i, '').replace(/\s*-\s*English.*$/i, ''),
+        detalhe: [v.lang, v.localService ? 'works offline' : 'needs internet'].join(' · '),
+        brasileira: false,
+        voz: v,
+      }));
   return speechSynthesis
     .getVoices()
     .filter((v) => /^pt/i.test(v.lang))
@@ -254,9 +266,9 @@ export function vozesDisponiveis(): OpcaoVoz[] {
     });
 }
 
-/** Voz escolhida pela pessoa; sem escolha, a melhor voz brasileira do aparelho (null: a do sistema). */
-export function escolherVoz(): SpeechSynthesisVoice | null {
-  const vs = vozesDisponiveis();
+/** Voz do aparelho escolhida pela pessoa; sem escolha, a melhor do idioma (null: a do sistema). */
+export function escolherVoz(idioma: Idioma = 'pt'): SpeechSynthesisVoice | null {
+  const vs = vozesDisponiveis(idioma);
   const pref = lerPreferenciaVoz().voz;
   return (vs.find((v) => v.id === pref) ?? vs[0])?.voz ?? null;
 }
@@ -302,22 +314,13 @@ export function inicioDasSecoes(ts: Trecho[]): { ref: string; indice: number }[]
 }
 
 /** Roteiro falado de um capítulo avulso (botão de ouvir da Bíblia completa). */
-export async function trechosDoCapitulo(ab: string, capitulo: number): Promise<Trecho[]> {
-  const nome = NOMES[ab] ?? ab;
+export async function trechosDoCapitulo(
+  ab: string,
+  capitulo: number,
+  idioma: Idioma = 'pt',
+): Promise<Trecho[]> {
+  const { nome, texto } = anuncio(ab, capitulo, idioma);
   const secao = `${nome} ${capitulo}`;
   const ref = `${livroPorAb(ab)?.nome ?? ab} ${capitulo}`;
-  const t: Trecho[] = [
-    { secao, ref, texto: ab === 'Sl' ? `${nome} ${capitulo}.` : `${nome}, capítulo ${capitulo}.` },
-  ];
-  const versos = (await carregarLivro(ab))[capitulo - 1] ?? [];
-  let bloco = '';
-  for (const v of versos.map(limparVerso)) {
-    if (bloco && (bloco + ' ' + v).length > MAX) {
-      picotar(bloco).forEach((p) => t.push({ secao, ref, texto: p }));
-      bloco = '';
-    }
-    bloco = bloco ? `${bloco} ${v}` : v;
-  }
-  if (bloco) picotar(bloco).forEach((p) => t.push({ secao, ref, texto: p }));
-  return t;
+  return [{ secao, ref, texto }, ...(await trechosDosVersos(ab, capitulo, idioma, secao, ref))];
 }

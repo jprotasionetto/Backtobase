@@ -1,0 +1,136 @@
+import { definirArea } from '../traduzir';
+
+/** Conta (/conta). */
+export const conta = definirArea({
+  pt: {
+    temaClaro: 'Claro',
+    temaEscuro: 'Escuro',
+    temaAuto: 'Automático',
+    bibliaBaixada: 'Bíblia inteira guardada no aparelho. Pode ler sem internet.',
+    downloadParou: 'O download parou no meio. Toque de novo para continuar.',
+    erroExportar: 'Não deu para exportar agora.',
+    soNesteAparelho: 'Seu progresso está guardado só neste aparelho.',
+    entreParaLevar:
+      'Entre com seu e-mail para levar o progresso para a sua conta, usar grifos e anotações e ler em outros aparelhos.',
+    entrarComEmail: 'Entrar com e-mail',
+    seuPlano: 'Seu plano',
+    nome: 'Nome',
+    dataDeInicio: 'Data de início',
+    dataAtualizada: 'Data de início atualizada.',
+    dia1Em: 'Dia 1 em {data}. Mudar a data não apaga nada: o plano continua de onde você parou.',
+    aDefinir: 'a definir',
+    leitura: 'Leitura',
+    tema: 'Tema',
+    temaAtualizado: 'Tema atualizado.',
+    tamanhoDaLetra: 'Tamanho da letra: {fonte}px',
+    versiculoExemplo: 'Tua palavra é lâmpada para os meus pés e luz para o meu caminho.',
+    salmos30Ligado: 'Salmos em 30 dias ligado: cinco salmos por dia.',
+    salmos30Desligado: 'Voltou para um salmo por dia.',
+    salmos30: 'Salmos em 30 dias',
+    salmos30Texto:
+      'Cinco salmos por dia (o do dia do mês e os de 30 em 30), para ler os 150 em um mês. Desligado, você vê um salmo por dia, o mesmo para todos. Vale neste aparelho.',
+    vozDoAudio: 'Voz do áudio',
+    vozTexto:
+      'Escolha quem lê para você: uma voz natural (baixada uma vez) ou a voz do aparelho. Vale para a leitura do dia, a Bíblia e a oração da noite.',
+    semInternet: 'Sem internet',
+    semInternetTexto:
+      'Os livros que você abre ficam guardados. Para ler tudo sem internet, baixe a Bíblia inteira (cerca de 4 MB).',
+    livrosBaixados: '{a} de {b} livros',
+    bibliaGuardada: 'Bíblia inteira guardada · baixar de novo',
+    baixarBiblia: 'Baixar a Bíblia inteira para ler offline',
+    maisTexto:
+      'Assine para sustentar a plataforma e destinar 30% do valor líquido à igreja que você escolher. Ler, ouvir e acompanhar o progresso continuam grátis.',
+    conhecerMais: 'Conhecer o Back to Base+',
+    minhaAssinatura: 'Minha assinatura',
+    seusDados: 'Seus dados',
+    exportar: 'Exportar meus dados (JSON)',
+    editarEstudos: 'Editar estudos e áudios',
+    sair: 'Sair da conta',
+    tom0: 'Mais grave',
+    tom1: 'Grave',
+    tom2: 'Natural',
+    tom3: 'Suave',
+    pararVoz: 'Parar a voz {nome}',
+    ouvirVoz: 'Ouvir a voz {nome}',
+    parar: 'Parar',
+    semVoz: 'Este aparelho não tem voz em português instalada. Veja abaixo como instalar.',
+    voz: 'Voz',
+    tomDaVoz: 'Tom da voz',
+    tom: 'Tom',
+    querVozesMelhores: 'Quer vozes melhores? Veja como instalar no seu aparelho',
+    vozIphone:
+      'iPhone e iPad: Ajustes, Acessibilidade, Conteúdo Falado, Vozes, Português (Brasil). Baixe uma voz "Aprimorada" ou "Premium" (Luciana ou Felipe).',
+    vozAndroid:
+      'Android: Configurações, Sistema, Idiomas, Conversão de texto em voz. No mecanismo do Google, instale os dados de voz de Português (Brasil) e escolha uma das vozes.',
+    vozComputador:
+      'Computador: no navegador Edge aparecem as vozes naturais Francisca, Antonio e Thalita. No Chrome, a voz "Google português do Brasil".',
+    vozDepois: 'Depois de instalar, feche e abra o app: a voz nova aparece nesta lista.',
+  },
+  en: {
+    temaClaro: 'Light',
+    temaEscuro: 'Dark',
+    temaAuto: 'Automatic',
+    bibliaBaixada: 'The whole Bible is saved on your device. You can read offline.',
+    downloadParou: 'The download stopped partway. Tap again to continue.',
+    erroExportar: "We couldn't export right now.",
+    soNesteAparelho: 'Your progress is saved only on this device.',
+    entreParaLevar:
+      'Sign in with your email to move your progress to your account, use highlights and notes, and read on other devices.',
+    entrarComEmail: 'Sign in with email',
+    seuPlano: 'Your plan',
+    nome: 'Name',
+    dataDeInicio: 'Start date',
+    dataAtualizada: 'Start date updated.',
+    dia1Em:
+      'Day 1 on {data}. Changing the date deletes nothing: the plan continues from where you left off.',
+    aDefinir: 'to be set',
+    leitura: 'Reading',
+    tema: 'Theme',
+    temaAtualizado: 'Theme updated.',
+    tamanhoDaLetra: 'Text size: {fonte}px',
+    versiculoExemplo: 'Thy word is a lamp unto my feet, and a light unto my path.',
+    salmos30Ligado: 'Psalms in 30 days is on: five psalms a day.',
+    salmos30Desligado: 'Back to one psalm a day.',
+    salmos30: 'Psalms in 30 days',
+    salmos30Texto:
+      'Five psalms a day (the one for the day of the month and every 30th after it), to read all 150 in a month. When off, you see one psalm a day, the same for everyone. Applies to this device.',
+    vozDoAudio: 'Audio voice',
+    vozTexto:
+      "Choose who reads to you: a natural voice (downloaded once) or your device's voice. Applies to the daily reading, the Bible and the evening prayer.",
+    semInternet: 'Offline',
+    semInternetTexto:
+      'The books you open are saved. To read everything offline, download the whole Bible (about 4 MB).',
+    livrosBaixados: '{a} of {b} books',
+    bibliaGuardada: 'Whole Bible saved · download again',
+    baixarBiblia: 'Download the whole Bible to read offline',
+    maisTexto:
+      'Subscribe to support the platform and direct 30% of the net value to the church you choose. Reading, listening and tracking your progress remain free.',
+    conhecerMais: 'Learn about Back to Base+',
+    minhaAssinatura: 'My subscription',
+    seusDados: 'Your data',
+    exportar: 'Export my data (JSON)',
+    editarEstudos: 'Edit studies and audio',
+    sair: 'Sign out',
+    tom0: 'Deeper',
+    tom1: 'Deep',
+    tom2: 'Natural',
+    tom3: 'Soft',
+    pararVoz: 'Stop the voice {nome}',
+    ouvirVoz: 'Listen to the voice {nome}',
+    parar: 'Stop',
+    semVoz:
+      'This device has no Portuguese voice installed (the audio is in Portuguese). See below how to install one.',
+    voz: 'Voice',
+    tomDaVoz: 'Voice pitch',
+    tom: 'Pitch',
+    querVozesMelhores: 'Want better voices? See how to install them on your device',
+    vozIphone:
+      'iPhone and iPad: Settings, Accessibility, Spoken Content, Voices, Portuguese (Brazil). Download an "Enhanced" or "Premium" voice (Luciana or Felipe).',
+    vozAndroid:
+      'Android: Settings, System, Languages, Text-to-speech output. In the Google engine, install the voice data for Portuguese (Brazil) and choose one of the voices.',
+    vozComputador:
+      'Computer: the Edge browser offers the natural voices Francisca, Antonio and Thalita. In Chrome, the "Google português do Brasil" voice.',
+    vozDepois:
+      'After installing, close and reopen the app: the new voice will appear in this list.',
+  },
+});

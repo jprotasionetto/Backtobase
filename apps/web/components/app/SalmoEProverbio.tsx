@@ -14,18 +14,19 @@ import {
 import Link from 'next/link';
 import { useState } from 'react';
 import { marcarAvulsa, useAvulsas } from '@/lib/leituras-avulsas';
+import { formatarData, nomeDoLivro, useIdioma, type Idioma } from '@/lib/i18n';
 import { rotuloTrecho, useTrecho } from '@/lib/trecho';
 import { useAviso } from './Avisos';
 import { JanelaImagem } from './CriarImagem';
 import { IconeAvancar, IconeCheck } from './Icones';
 
-const DIA_MES = new Intl.DateTimeFormat('pt-BR', {
-  day: 'numeric',
-  month: 'long',
-  timeZone: 'UTC',
-});
-/** "1 de dezembro" a partir de yyyy-mm-dd. */
-export const dataPorExtenso = (iso: string) => DIA_MES.format(new Date(`${iso}T12:00:00Z`));
+/** "1 de dezembro" | "December 1" a partir de yyyy-mm-dd. */
+export const dataPorExtenso = (iso: string, idioma: Idioma = 'pt') =>
+  formatarData(iso, idioma, { day: 'numeric', month: 'long' });
+
+/** "Salmo 23", "Salmo 119.1-8" (do core, em português) no idioma: "Psalm 23", "Psalm 119:1-8". */
+export const salmoNoIdioma = (rotulo: string, idioma: Idioma) =>
+  idioma === 'pt' ? rotulo : rotulo.replace(/^Salmo /, 'Psalm ').replace('.', ':');
 
 const botaoLinha =
   'inline-flex min-h-11 items-center justify-center gap-2 rounded-full border border-line px-4 text-[0.875rem] font-semibold text-ink transition-colors hover:border-ink-muted';
@@ -46,18 +47,19 @@ export function BotaoMarcarLido({
   className?: string;
 }) {
   const avisar = useAviso();
+  const { t } = useIdioma();
   return (
     <button
       type="button"
       aria-pressed={lida}
       onClick={() => {
         marcarAvulsa(tipo, referencia, !lida);
-        avisar(lida ? `${rotulo} desmarcado.` : `${rotulo} marcado como lido.`, 'sucesso');
+        avisar(t(lida ? 'avulsas.desmarcado' : 'avulsas.marcado', { rotulo }), 'sucesso');
       }}
       className={className}
     >
       {lida && <IconeCheck className={`h-4 w-4 ${className === botaoLinha ? 'text-ouro' : ''}`} />}
-      {lida ? 'Lido hoje' : 'Marcar como lido'}
+      {lida ? t('avulsas.lidoHoje') : t('comum.marcarComoLido')}
     </button>
   );
 }
@@ -92,9 +94,10 @@ export function CartaoLeituraDoDia({
   Titulo?: 'h2' | 'h3';
   children?: React.ReactNode;
 }) {
+  const { idioma, t } = useIdioma();
   const trecho = useTrecho(ab, capitulo, destaque.de, destaque.ate);
   const [imagem, setImagem] = useState(false);
-  const rotulo = rotuloTrecho(ab, capitulo, destaque.de, destaque.ate);
+  const rotulo = rotuloTrecho(ab, capitulo, destaque.de, destaque.ate, idioma);
   return (
     <article className="cartao flex flex-col gap-5 p-6 sm:p-8">
       <div className="flex items-baseline justify-between gap-3">
@@ -103,13 +106,15 @@ export function CartaoLeituraDoDia({
       </div>
       {trecho?.erro ? (
         <p className="text-ink-suave">
-          {navigator.onLine
-            ? 'Não deu para abrir o texto agora.'
-            : 'Sem internet e este livro ainda não foi guardado no aparelho.'}
+          {navigator.onLine ? t('biblia.erroAbrirTexto') : t('biblia.erroSemInternetLivro')}
         </p>
       ) : (
         <blockquote className="frase min-h-[3.5em] text-[1.5rem] leading-[1.3] text-ink sm:text-[1.75rem]">
-          {trecho ? `“${trecho.texto}”` : <span className="sr-only">Carregando o texto…</span>}
+          {trecho ? (
+            `“${trecho.texto}”`
+          ) : (
+            <span className="sr-only">{t('avulsas.carregandoTexto')}</span>
+          )}
           {trecho && (
             <footer className="mt-3 font-ui text-[0.875rem] not-italic text-ink-suave">
               {rotulo}
@@ -133,7 +138,7 @@ export function CartaoLeituraDoDia({
           onClick={() => setImagem(true)}
           className={`${botaoLinha} disabled:opacity-50`}
         >
-          Criar imagem
+          {t('biblia.criarImagem')}
         </button>
         <BotaoMarcarLido tipo={tipo} referencia={referencia} lida={lida} rotulo={titulo} />
       </div>
@@ -155,6 +160,7 @@ export function ChipsLeitura({
   titulo: string;
   itens: { href: string; rotulo: string; lida?: boolean; atual?: boolean }[];
 }) {
+  const { t } = useIdioma();
   if (!itens.length) return null;
   return (
     <div>
@@ -169,7 +175,7 @@ export function ChipsLeitura({
             >
               {i.lida && <IconeCheck className={`h-4 w-4 ${i.atual ? '' : 'text-ouro'}`} />}
               {i.rotulo}
-              {i.lida && <span className="sr-only"> (lido hoje)</span>}
+              {i.lida && <span className="sr-only">{t('avulsas.sufixoLidoHoje')}</span>}
             </Link>
           </li>
         ))}
@@ -179,11 +185,11 @@ export function ChipsLeitura({
 }
 
 export function FraseSequencia({ dias }: { dias: number }) {
+  const { t } = useIdioma();
   if (!dias) return null;
   return (
     <p className="text-[0.875rem] text-ink-suave">
-      <strong className="text-ink">{dias}</strong> {dias === 1 ? 'dia seguido' : 'dias seguidos'} de
-      Salmo e Provérbio.
+      <strong className="text-ink">{dias}</strong> {t('avulsas.diasSeguidos', { n: dias })}
     </p>
   );
 }
@@ -191,6 +197,7 @@ export function FraseSequencia({ dias }: { dias: number }) {
 /** Tela Hoje: os cards do Salmo do dia e do Provérbio do dia, iguais para todos na mesma data. */
 export function SalmoEProverbioDoDia() {
   const a = useAvulsas();
+  const { idioma, t } = useIdioma();
   if (!a) return null;
   const salmo = salmoDoDia(a.hoje);
   const em30 = a.salmos30 ? salmosEm30Dias(a.hoje) : null;
@@ -201,19 +208,19 @@ export function SalmoEProverbioDoDia() {
     <section aria-labelledby="t-salmo-proverbio" className="mt-14 flex flex-col gap-6">
       <div className="flex flex-wrap items-baseline justify-between gap-x-4 gap-y-1">
         <h2 id="t-salmo-proverbio" className="sobrelinha text-ink">
-          Salmo e Provérbio do dia
+          {t('avulsas.titulo')}
         </h2>
         <FraseSequencia dias={a.sequencia.dias} />
       </div>
       <div className="grid gap-6 lg:grid-cols-2">
         <CartaoLeituraDoDia
-          sobrelinha={cinco ? 'Salmos do dia' : 'Salmo do dia'}
-          titulo={rotuloSalmo(primeiro)}
+          sobrelinha={cinco ? t('avulsas.salmosDoDia') : t('navegacao.salmoDoDia')}
+          titulo={salmoNoIdioma(rotuloSalmo(primeiro), idioma)}
           ab="Sl"
           capitulo={primeiro.salmo}
           destaque={destaqueDoSalmo(primeiro)}
           href={cinco ? `/salmo-do-dia?salmo=${primeiro.salmo}` : '/salmo-do-dia'}
-          textoLer="Ler o salmo inteiro"
+          textoLer={t('avulsas.lerSalmoInteiro')}
           tipo="salmo"
           referencia={refSalmo(primeiro)}
           lida={a.lidaHoje('salmo', refSalmo(primeiro))}
@@ -223,33 +230,31 @@ export function SalmoEProverbioDoDia() {
               titulo="Salmos em 30 dias: os cinco de hoje"
               itens={cinco.salmos.map((s) => ({
                 href: `/salmo-do-dia?salmo=${s}`,
-                rotulo: `Salmo ${s}`,
+                rotulo: t('avulsas.salmoN', { n: s }),
                 lida: a.lidaHoje('salmo', `Sl.${s}`),
               }))}
             />
           )}
         </CartaoLeituraDoDia>
         <CartaoLeituraDoDia
-          sobrelinha="Provérbio do dia"
-          titulo={`Provérbios ${prov.capitulo}`}
+          sobrelinha={t('navegacao.proverbioDoDia')}
+          titulo={`${nomeDoLivro('Pv', idioma)} ${prov.capitulo}`}
           ab="Pv"
           capitulo={prov.capitulo}
           destaque={prov.destaque}
           href="/proverbio-do-dia"
-          textoLer="Ler o capítulo inteiro"
+          textoLer={t('avulsas.lerCapituloInteiro')}
           tipo="proverbio"
           referencia={refProverbio(prov.capitulo)}
           lida={a.lidaHoje('proverbio', refProverbio(prov.capitulo))}
         >
           <ChipsLeitura
             titulo={
-              prov.tambem.length === 1
-                ? 'O mês termina hoje.'
-                : 'O mês termina hoje: os capítulos que faltam.'
+              prov.tambem.length === 1 ? t('avulsas.mesTermina') : t('avulsas.mesTerminaFaltam')
             }
             itens={prov.tambem.map((c) => ({
               href: `/proverbio-do-dia?cap=${c}`,
-              rotulo: `Ler também o ${c}`,
+              rotulo: t('avulsas.lerTambem', { n: c }),
               lida: a.lidaHoje('proverbio', refProverbio(c)),
             }))}
           />
