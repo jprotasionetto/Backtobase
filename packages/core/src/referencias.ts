@@ -68,14 +68,24 @@ export interface Referencia {
   versiculoFim?: number;
 }
 
-const RE_REF = /^\s*(.+?)\s*(\d+)(?:\s*[.:]\s*(\d+)(?:\s*[-–]\s*(\d+))?)?\s*$/u;
+const RE_REF = /^\s*(.+?)\s*(\d+)(?:\s*[.:,]\s*(\d+)(?:\s*(?:[-–]|a|até)\s*(\d+))?)?\s*$/u;
+const ROMANOS: Record<string, string> = { i: '1', ii: '2', iii: '3' };
+
+/** "I Coríntios" e "1ª Pedro" viram "1 Coríntios" e "1 Pedro"; tira o ponto final. */
+function arrumarEntrada(entrada: string): string {
+  return entrada
+    .trim()
+    .replace(/[.;,]+$/, '')
+    .replace(/^(i{1,3})\s+(?=\p{L})/iu, (_, r: string) => `${ROMANOS[r.toLowerCase()] ?? r} `)
+    .replace(/^([1-3])\s*[ªºao]\.?\s+(?=\p{L})/u, '$1 ');
+}
 
 /**
- * "Jo 3.16", "jo 3:16-18", "Sl 23", "1 Coríntios 13", "1co13".
+ * "Jo 3.16", "jo 3:16-18", "Sl 23", "1 Coríntios 13", "1co13", "I Co 13", "Mt 5.3 a 12".
  * Devolve null se o livro não existe ou o capítulo está fora do livro.
  */
 export function parseReferencia(entrada: string): Referencia | null {
-  const m = RE_REF.exec(entrada);
+  const m = RE_REF.exec(arrumarEntrada(entrada));
   if (!m) return null;
   const livro = acharLivro(m[1] ?? '');
   if (!livro) return null;

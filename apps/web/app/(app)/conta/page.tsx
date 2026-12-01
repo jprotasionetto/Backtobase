@@ -236,6 +236,9 @@ export default function Conta() {
           <Link href="/sobre" className="botao-secundario text-ink">
             Sobre o Back to Base
           </Link>
+          <Link href="/creditos" className="botao-secundario text-ink">
+            Créditos e licenças
+          </Link>
           {admin && (
             <Link href="/admin" className="botao-secundario text-ink">
               Editar estudos e áudios

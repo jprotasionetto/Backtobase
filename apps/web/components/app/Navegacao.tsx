@@ -7,7 +7,7 @@ import { Assinatura } from '@/components/marca/Logo';
 import { useLeitor } from '@/lib/leitor';
 import { IconeBiblia, IconeEu, IconeIgreja, IconeInicio, IconeJornadas } from './Icones';
 
-/** Menu lateral em quatro grupos (design "Back to Base · Redesign"). */
+/** Menu lateral em grupos (design "Back to Base · Redesign"), mais Ferramentas (Etapa 7). */
 export const GRUPOS = [
   {
     titulo: 'Leitura',
@@ -23,6 +23,14 @@ export const GRUPOS = [
     itens: [
       { href: '/jornadas#temas', rotulo: 'Temas da vida' },
       { href: '/jornadas#trilhas', rotulo: 'Trilhas de dias' },
+    ],
+  },
+  {
+    titulo: 'Ferramentas',
+    itens: [
+      { href: '/busca', rotulo: 'Busca na Bíblia' },
+      { href: '/dicionario', rotulo: 'Dicionário' },
+      { href: '/enciclopedia', rotulo: 'Enciclopédia' },
     ],
   },
   {
@@ -52,7 +60,7 @@ const BARRA = [
     href: '/eu',
     rotulo: 'Eu',
     Icone: IconeEu,
-    prefixos: ['/eu', '/progresso', '/sorteio', '/conta'],
+    prefixos: ['/eu', '/progresso', '/sorteio', '/conta', '/busca', '/dicionario', '/enciclopedia'],
   },
 ] as const;
 

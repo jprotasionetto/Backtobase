@@ -20,6 +20,7 @@ import { supabase } from '@/lib/supabase';
 import { useAviso } from './Avisos';
 import { ErroComTentar, Esqueleto } from './Estados';
 import { IconeCopiar, IconeFechar } from './Icones';
+import { Relacionadas } from './Relacionadas';
 
 export interface CapituloRef {
   ab: string;
@@ -252,6 +253,10 @@ export function Leitor({
   const [notas, setNotas] = useState<Record<string, { texto: string }>>({});
   const [sel, setSel] = useState<{ chave: string; versos: Set<number> } | null>(null);
   const [nota, setNota] = useState<{ ab: string; cap: number; v: number } | null>(null);
+  /** Versículo com a janela de passagens relacionadas aberta. */
+  const [relacionadas, setRelacionadas] = useState<{ ab: string; cap: number; v: number } | null>(
+    null,
+  );
   const chaveCaps = capitulos.map((c) => `${c.ab}.${c.capitulo}`).join('|');
 
   const lerDestaques = useCallback(async () => {
@@ -483,6 +488,16 @@ export function Leitor({
           </button>
           <button
             type="button"
+            onClick={() => {
+              setRelacionadas({ ab: iSel.ab, cap: iSel.cap, v: iSel.vs[0] ?? 1 });
+              setSel(null);
+            }}
+            className={acao}
+          >
+            Relacionadas
+          </button>
+          <button
+            type="button"
             onClick={() => void copiar()}
             aria-label="Copiar com referência"
             className="grid h-11 w-11 place-items-center rounded-full hover:bg-[#1E1E1E]"
@@ -509,6 +524,15 @@ export function Leitor({
             avisar(t.trim() ? 'Anotação salva.' : 'Anotação apagada.', 'sucesso');
           }}
           aoFechar={() => setNota(null)}
+        />
+      )}
+
+      {relacionadas && (
+        <Relacionadas
+          ab={relacionadas.ab}
+          capitulo={relacionadas.cap}
+          versiculo={relacionadas.v}
+          aoFechar={() => setRelacionadas(null)}
         />
       )}
     </>

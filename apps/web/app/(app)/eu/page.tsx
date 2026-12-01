@@ -31,6 +31,21 @@ export default function Eu() {
             rotulo: 'Diário de oração',
             texto: 'Pedidos, agradecimentos e o que Deus já respondeu.',
           },
+          {
+            href: '/busca',
+            rotulo: 'Busca na Bíblia',
+            texto: 'Palavras, referências e coleções de passagens.',
+          },
+          {
+            href: '/dicionario',
+            rotulo: 'Dicionário',
+            texto: 'Palavras da Bíblia e o léxico do hebraico e do grego.',
+          },
+          {
+            href: '/enciclopedia',
+            rotulo: 'Enciclopédia',
+            texto: 'Pessoas, lugares e temas, com as passagens.',
+          },
           { href: '/conta', rotulo: 'Conta', texto: 'Entrar, tema e letra, Bíblia sem internet.' },
         ]}
       />
