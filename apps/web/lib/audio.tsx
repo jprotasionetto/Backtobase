@@ -351,6 +351,16 @@ export function ProvedorAudio({ children }: { children: React.ReactNode }) {
         };
         u.onerror = (e) => {
           if (e.error === 'interrupted' || e.error === 'canceled') return;
+          // A voz do aparelho falhou (aparelho sem voz neste idioma) e a natural está a caminho
+          // ou pronta: em vez de parar com erro, a leitura espera por ela e segue sozinha.
+          const q = vozQuerida(f);
+          if (q && ger === geracao.current && estadoDaVoz(q.id).estado !== 'erro') {
+            definirMotor(null);
+            if (vozNaturalPronta(q.id)) return falarDe(i);
+            esperando.current = true;
+            setCarregando(true);
+            return;
+          }
           setErro(true);
           falando.current = false;
           setTocando(false);
