@@ -261,15 +261,14 @@ export default function PaginaMapa() {
         rotulo="Enciclopédia"
         titulo="Mapa da Bíblia"
         texto="Os lugares da Bíblia que têm localização conhecida. De longe aparecem os mais citados; aproxime para ver os outros."
-      >
+      />
+      <div className="mx-auto flex max-w-5xl flex-col gap-6 px-5 pb-16 pt-6 sm:px-10">
         <Link
           href="/enciclopedia"
-          className="mb-3 inline-flex min-h-11 items-center text-[0.875rem] font-semibold text-[#D9D4CA] hover:text-[#F2EFE8]"
+          className="inline-flex min-h-11 items-center self-start text-[0.875rem] font-semibold text-ink-suave hover:text-ink"
         >
           ← Enciclopédia
         </Link>
-      </CabecalhoArte>
-      <div className="mx-auto flex max-w-5xl flex-col gap-6 px-5 pb-16 pt-8 sm:px-10">
         <Suspense fallback={<Carregando />}>
           <Mapa />
         </Suspense>

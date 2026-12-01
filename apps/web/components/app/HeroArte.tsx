@@ -10,7 +10,13 @@ const ARTES = {
   igreja: ['/arte/igreja.webp', 'artes.igrejaAlt'],
   sermao: ['/arte/igreja-sermao.webp', 'artes.sermaoAlt'],
   celula: ['/arte/igreja-celula.webp', 'artes.celulaAlt'],
-  pedidos: ['/arte/igreja-pedidos.webp', 'artes.pedidosAlt'],
+  // No celular as velas e as mãos iluminadas ficam atrás do rótulo dourado: o recorte vai
+  // mais à direita e a foto escurece um pouco, para o rótulo manter o contraste de 4,5:1.
+  pedidos: [
+    '/arte/igreja-pedidos.webp',
+    'artes.pedidosAlt',
+    'object-[85%_center] brightness-75 md:object-center md:brightness-100',
+  ],
   explorar: ['/arte/explorar.webp', 'artes.explorarAlt'],
   seguindo: ['/arte/seguindo.webp', 'artes.seguindoAlt'],
   busca: ['/arte/busca.webp', 'artes.buscaAlt'],
@@ -22,7 +28,7 @@ const ARTES = {
   destaques: ['/arte/eu-destaques.webp', 'artes.destaquesAlt'],
   diario: ['/arte/eu-diario.webp', 'artes.diarioAlt'],
   conta: ['/arte/conta.webp', 'artes.contaAlt'],
-} as const satisfies Record<string, readonly [string, Chave]>;
+} as const satisfies Record<string, readonly [string, Chave, string?]>;
 export type ArteDePagina = keyof typeof ARTES;
 
 /** Máscara escura do topo (a mesma do Progresso): sobe do preto no celular, vem da esquerda no computador. */
@@ -102,27 +108,24 @@ export function CabecalhoArte({
   rotulo,
   titulo,
   texto,
-  children,
 }: {
   arte: ArteDePagina;
   rotulo: string;
   titulo: string;
   texto?: string;
-  /** Algo antes do rótulo (um link de voltar, por exemplo). */
-  children?: React.ReactNode;
 }) {
   const { t } = useIdioma();
-  const [src, alt] = ARTES[arte];
+  const [src, alt, classeImagem] = ARTES[arte] as readonly [string, Chave, string?];
   return (
     <HeroArte
       src={src}
       alt={t(alt)}
       rotuladoPor="t-pagina"
+      {...(classeImagem ? { classeImagem } : {})}
       className="min-h-[340px] md:min-h-[400px]"
     >
       <div className="relative w-full px-5 pb-9 pt-32 sm:px-10 md:px-16 md:pb-12 md:pt-24">
         <div className="entra max-w-[640px]">
-          {children}
           <p className="rotulo-ouro m-0 text-[#D4A857]">{rotulo}</p>
           <h1
             id="t-pagina"
