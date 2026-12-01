@@ -36,7 +36,7 @@ import {
   vozesConferidas,
   vozNaturalPronta,
 } from './voz-natural/motor';
-import { quemFalaOTrecho } from './voz-natural/preparo';
+import { passoDaPassagem, quemFalaOTrecho } from './voz-natural/preparo';
 
 /**
  * Uma faixa: MP3 publicado (url) ou leitura falada (trechos), pela voz natural quando ela já
@@ -151,6 +151,8 @@ export function ProvedorAudio({ children }: { children: React.ReactNode }) {
   const desistiu = useRef(false);
   /** Quem está falando a leitura em curso (para a passagem da voz do aparelho para a natural). */
   const motorRef = useRef<'natural' | 'aparelho' | null>(null);
+  /** Passagem da voz do aparelho para a natural: há um trecho-alvo sendo gerado; e a distância dele. */
+  const passagem = useRef({ gerando: false, passo: 1 });
   /** Sem voz do aparelho: a leitura espera a voz natural ficar pronta. */
   const esperando = useRef(false);
   const definirMotor = useCallback((m: 'natural' | 'aparelho' | null) => {
@@ -250,24 +252,43 @@ export function ProvedorAudio({ children }: { children: React.ReactNode }) {
     const v = vozNaturalEmUso(f);
     if (!v) return;
     const i = indice.current;
-    descartar(
-      trechosADescartar(
-        [...new Set([...guardados.current.keys(), ...urls.current.keys()])],
-        idFaixa(f),
-        v.id,
-        i,
-      ),
-    );
+    const guardadosAgora = [...new Set([...guardados.current.keys(), ...urls.current.keys()])];
+    if (motorRef.current === 'aparelho') {
+      // A voz natural ficou pronta com a leitura andando pela voz do aparelho: gera um
+      // trecho-alvo por vez. Quando a leitura chega a um alvo já gerado, passa para a natural.
+      const p = passagem.current;
+      descartar(trechosADescartar(guardadosAgora, idFaixa(f), v.id, i, Math.max(2, p.passo)));
+      const alvo = i + p.passo;
+      if (p.gerando || alvo >= f.trechos.length) return;
+      p.gerando = true;
+      const fim = (deuCerto: boolean) => {
+        p.gerando = false;
+        if (motorRef.current !== 'aparelho' || faixaRef.current !== f) return;
+        if (!deuCerto) {
+          // Motor ou modelo falhou: a leitura fica na voz do aparelho, com aviso.
+          desistiu.current = true;
+          setAviso('falhou');
+        } else if (indice.current >= alvo) {
+          // A leitura passou do alvo antes de ele ficar pronto: mira mais à frente.
+          p.passo = passoDaPassagem(i, indice.current);
+          adiantarRef.current();
+        }
+      };
+      obter(f, alvo, v).then(
+        () => fim(true),
+        () => fim(false),
+      );
+      return;
+    }
+    descartar(trechosADescartar(guardadosAgora, idFaixa(f), v.id, i));
     planoDeSintese(i + 1, f.trechos.length, 1).forEach((n) => {
-      void obter(f, n, v).catch(() => {
-        // Na passagem da voz do aparelho para a natural ninguém mais pede este áudio: se o motor
-        // falhou, a leitura fica na voz do aparelho, com aviso, em vez de tentar a cada trecho.
-        if (motorRef.current !== 'aparelho' || desistiu.current) return;
-        desistiu.current = true;
-        setAviso('falhou');
-      });
+      void obter(f, n, v).catch(() => undefined);
     });
   }, [vozNaturalEmUso, descartar, obter]);
+  const adiantarRef = useRef(adiantar);
+  useEffect(() => {
+    adiantarRef.current = adiantar;
+  }, [adiantar]);
 
   const anunciar = useCallback((f: Faixa, t: Trecho | undefined) => {
     if ('mediaSession' in navigator && t)
@@ -511,6 +532,7 @@ export function ProvedorAudio({ children }: { children: React.ReactNode }) {
       pararVoz();
       chaveNoAr.current = '';
       faixaRef.current = f;
+      passagem.current.passo = 1;
       setFaixa(f);
       definirMotor(null);
       setErro(false);

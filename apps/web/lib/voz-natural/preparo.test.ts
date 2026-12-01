@@ -4,6 +4,7 @@ import {
   decidirPreparoAntecipado,
   espacoNecessario,
   esperaDaTentativa,
+  passoDaPassagem,
   ESPERAS_DAS_TENTATIVAS,
   pctDoAviso,
   pontoDeRetomada,
@@ -124,6 +125,19 @@ describe('quem fala cada trecho', () => {
     expect(falas).toEqual(['0:aparelho', '1:aparelho', '2:aparelho', '3:natural', '4:natural']);
     // Depois da troca, um trecho ainda sem áudio espera a voz natural (não volta para a do aparelho).
     expect(quemFalaOTrecho({ ...t, pronta: true, vindoDoAparelho: false })).toBe('natural');
+  });
+});
+
+describe('alvo da passagem para a voz natural', () => {
+  it('alvo gerado a tempo: continua mirando o trecho seguinte', () => {
+    expect(passoDaPassagem(4, 4)).toBe(1);
+  });
+  it('a leitura andou durante a geração: mira mais à frente, com teto', () => {
+    expect(passoDaPassagem(4, 5)).toBe(2);
+    expect(passoDaPassagem(4, 7)).toBe(4);
+    expect(passoDaPassagem(4, 40)).toBe(6);
+    // Voltou no texto durante a geração: nunca menos de um trecho.
+    expect(passoDaPassagem(9, 2)).toBe(1);
   });
 });
 

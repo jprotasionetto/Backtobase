@@ -119,3 +119,15 @@ export function pontoDeRetomada(partes: number[], total: number): number {
   const soma = partes.reduce((s, n) => s + n, 0);
   return soma > 0 && soma < total ? soma : 0;
 }
+
+/** Até quantos trechos à frente a passagem para a voz natural mira. */
+export const PASSO_MAXIMO = 6;
+/**
+ * Na passagem da voz do aparelho para a natural, um trecho por vez é gerado como alvo. Se a
+ * leitura passou do alvo antes de ele ficar pronto (aparelho lento, velocidade alta, modelo ainda
+ * carregando), o próximo alvo fica mais à frente: tantos trechos quantos a leitura andou durante
+ * a geração, mais um.
+ */
+export function passoDaPassagem(trechoAoPedir: number, trechoAoFicarPronto: number): number {
+  return Math.max(1, Math.min(PASSO_MAXIMO, trechoAoFicarPronto - trechoAoPedir + 1));
+}

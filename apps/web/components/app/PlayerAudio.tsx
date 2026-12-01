@@ -59,8 +59,8 @@ function Barra({ compacta = false }: { compacta?: boolean }) {
         {voz ? (
           <>
             <span className="truncate pr-3">{secao}</span>
-            <span className="shrink-0">
-              {tempo + 1} de {duracao}
+            <span className="shrink-0" data-posicao-da-voz>
+              {t('leitura.tempoDe', { a: tempo + 1, b: duracao })}
             </span>
           </>
         ) : (

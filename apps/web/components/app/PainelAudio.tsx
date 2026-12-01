@@ -174,12 +174,12 @@ function Folha({ pedido }: { pedido: PedidoDeAudio }) {
               ? gravado
                 ? t('leitura.erroTocar')
                 : t('leitura.vozParou')
-              : ativa && a.carregando
-                ? gravado
-                  ? t('comum.carregando')
-                  : t('leitura.preparandoVoz')
-                : avisoDePreparo
-                  ? avisoDePreparo
+              : avisoDePreparo
+                ? avisoDePreparo
+                : ativa && a.carregando
+                  ? gravado
+                    ? t('comum.carregando')
+                    : t('leitura.preparandoVoz')
                   : gravado
                     ? t('leitura.audioGravado')
                     : ativa && a.motor === 'aparelho'
