@@ -24,7 +24,9 @@ export function ConclusaoJornada({ id }: { id: string }) {
     return (
       <main className="mx-auto max-w-2xl px-4 pb-16 pt-[max(env(safe-area-inset-top),32px)] sm:px-10">
         <div className="cartao p-7">
-          <p className="frase m-0 text-[1.75rem] text-ink">Esta jornada ainda está em andamento.</p>
+          <h1 className="frase m-0 text-[1.75rem] text-ink">
+            Esta jornada ainda está em andamento.
+          </h1>
           <Link href={`/jornadas/${j.id}`} className="botao-principal mt-5 inline-flex">
             Continuar
           </Link>

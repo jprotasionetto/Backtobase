@@ -132,9 +132,9 @@ export function DiaDaJornada({ id, n }: { id: string; n: number }) {
       <main className="mx-auto flex max-w-2xl flex-col gap-4 px-4 pb-16 pt-[max(env(safe-area-inset-top),24px)] sm:px-10">
         {voltar}
         <div className="cartao p-7">
-          <p className="frase m-0 text-[1.75rem] text-ink">
+          <h1 className="frase m-0 text-[1.75rem] text-ink">
             {p ? 'Este dia ainda não abriu.' : 'Entre na jornada para abrir este dia.'}
-          </p>
+          </h1>
           <p className="m-0 mt-2 text-ink-suave">
             {p
               ? 'Ele abre quando você concluir o dia anterior ou, na jornada da igreja, no dia dele.'
