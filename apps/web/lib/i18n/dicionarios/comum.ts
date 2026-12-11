@@ -14,6 +14,11 @@ export const comum = definirArea({
     offlineTexto:
       'Os livros que você já abriu continuam disponíveis. Quando a internet voltar, tudo sincroniza.',
     offlineVoltar: 'Voltar para o início',
+    naoEncontradaRotulo: 'Página não encontrada',
+    naoEncontradaTitulo: 'Este endereço não existe no Back to Base.',
+    naoEncontradaTexto: 'O link pode estar errado ou a página mudou de lugar.',
+    erroTelaTexto:
+      'Esta tela encontrou um problema. Tente de novo; se continuar, volte para o início. O que você já marcou está guardado.',
     creditoTextoBiblico:
       'Texto bíblico: Bíblia Livre (BLIVRE), Copyright Diego Santos, Mario Sérgio e Marco Teles, licença Creative Commons Atribuição 3.0 Brasil.',
     creditosELicencas: 'Créditos e licenças',
@@ -60,6 +65,11 @@ export const comum = definirArea({
     offlineTexto:
       "The books you've already opened are still available. Everything syncs when you're back online.",
     offlineVoltar: 'Back to home',
+    naoEncontradaRotulo: 'Page not found',
+    naoEncontradaTitulo: "This address doesn't exist on Back to Base.",
+    naoEncontradaTexto: 'The link may be wrong or the page may have moved.',
+    erroTelaTexto:
+      "This screen ran into a problem. Try again; if it keeps happening, go back to home. What you've already marked is saved.",
     creditoTextoBiblico: 'Scripture text: World English Bible (WEB), public domain.',
     creditosELicencas: 'Credits and licenses',
     emBreve: 'Coming soon',
