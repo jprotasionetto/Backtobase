@@ -388,20 +388,41 @@ export function ProvedorLeitor({ children }: { children: React.ReactNode }) {
     [lidos, perfil, fuso, agora],
   );
 
-  const valor: ContextoLeitor = {
-    pronto,
-    local: !sessao,
-    sessao,
-    perfil,
-    lidos,
-    estado,
-    sequencia,
-    online,
-    erro,
-    recarregar: async () => carregar((await supabase().auth.getSession()).data.session),
-    alternar,
-    atualizarPerfil,
-    sair,
-  };
+  const recarregar = useCallback(
+    async () => carregar((await supabase().auth.getSession()).data.session),
+    [carregar],
+  );
+  // O mesmo objeto enquanto nada muda: quem usa o contexto não redesenha à toa.
+  const valor = useMemo<ContextoLeitor>(
+    () => ({
+      pronto,
+      local: !sessao,
+      sessao,
+      perfil,
+      lidos,
+      estado,
+      sequencia,
+      online,
+      erro,
+      recarregar,
+      alternar,
+      atualizarPerfil,
+      sair,
+    }),
+    [
+      pronto,
+      sessao,
+      perfil,
+      lidos,
+      estado,
+      sequencia,
+      online,
+      erro,
+      recarregar,
+      alternar,
+      atualizarPerfil,
+      sair,
+    ],
+  );
   return <Ctx.Provider value={valor}>{children}</Ctx.Provider>;
 }

@@ -8,6 +8,7 @@ import {
   rotuloReferencia,
   separarCapId,
 } from '@back-to-base/core';
+import dynamic from 'next/dynamic';
 import Image from 'next/image';
 import { HeroArte } from '@/components/app/HeroArte';
 import Link from 'next/link';
@@ -40,10 +41,15 @@ import { textoDosVersos } from '@/lib/trecho';
 import { useLeitor } from '@/lib/leitor';
 import { DevocionalDoDia } from '@/components/app/DevocionalDoDia';
 import { DosPastoresHoje } from '@/components/app/DosPastores';
-import { JornadasAtivas } from '@/components/app/JornadasAtivas';
 import { SalmoEProverbioDoDia } from '@/components/app/SalmoEProverbio';
 import { useMarcarDia } from '@/lib/marcar-dia';
 import { minutosDeFala, semanaAtual, useMinutosLeitura } from '@/lib/tempo';
+
+// O conteúdo das jornadas (cerca de 190 KB) só entra depois de a tela abrir.
+const JornadasAtivas = dynamic(
+  () => import('@/components/app/JornadasAtivas').then((m) => m.JornadasAtivas),
+  { ssr: false },
+);
 
 const maiuscula = (s: string) => s.charAt(0).toUpperCase() + s.slice(1);
 

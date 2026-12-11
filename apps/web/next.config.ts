@@ -13,6 +13,11 @@ const config: NextConfig = {
   reactStrictMode: true,
   transpilePackages: ['@back-to-base/core', '@back-to-base/data', '@back-to-base/api'],
   typedRoutes: false,
+  experimental: {
+    // As telas do app são cascas estáticas (os dados vêm depois, pelo navegador): a rota buscada
+    // com antecedência vale por meia hora, em vez de 5 minutos, e a troca de aba não volta à rede.
+    staleTimes: { static: 1800 },
+  },
 };
 
 export default withSerwist(config);
