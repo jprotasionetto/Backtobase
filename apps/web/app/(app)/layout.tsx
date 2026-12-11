@@ -1,7 +1,7 @@
 'use client';
 
 import { usePathname, useRouter } from 'next/navigation';
-import { useEffect } from 'react';
+import { useEffect, useRef } from 'react';
 import { AvisoDaRota } from '@/components/app/AvisoSoPortugues';
 import {
   Carregando,
@@ -19,37 +19,67 @@ import { EXIGIR_CADASTRO } from '@/lib/config';
 import { useIdioma } from '@/lib/i18n';
 import { useLeitor } from '@/lib/leitor';
 import { decidirPorta } from '@/lib/porta';
-import { destinoDoClique, encerrarTroca, iniciarTroca, useTroca } from '@/lib/troca-de-pagina';
+import {
+  destinoDoClique,
+  encerrarTroca,
+  iniciarTroca,
+  lerTroca,
+  ouvirTroca,
+} from '@/lib/troca-de-pagina';
 
 /**
  * Enquanto a página de destino não chega (primeira visita, rede lenta), mostra o esqueleto dela
  * com o título, em vez de deixar a tela anterior parada. A tela anterior fica guardada (só
  * escondida), então nada se perde se a troca não acontecer.
+ *
+ * O esqueleto já está montado e é ligado direto no DOM, sem estado do React: uma atualização de
+ * estado no meio da troca faria o React recomeçar o desenho da página nova, e a troca das telas
+ * pesadas ficava mais lenta do que sem esqueleto.
  */
 function TrocaDePagina({ children }: { children: React.ReactNode }) {
   const caminho = usePathname();
-  const troca = useTroca();
   const { t } = useIdioma();
+  const esqueleto = useRef<HTMLDivElement>(null);
+  const pagina = useRef<HTMLDivElement>(null);
+  const traduzir = useRef(t);
+  traduzir.current = t;
 
   useEffect(() => {
+    const aplicar = () => {
+      const troca = lerTroca();
+      const esperando = Boolean(troca?.visivel && troca.destino !== window.location.pathname);
+      if (esqueleto.current) {
+        const chave = esperando && troca ? chaveDaRota(troca.destino) : null;
+        const titulo = esqueleto.current.querySelector('[data-titulo]');
+        if (titulo) titulo.textContent = chave ? traduzir.current(chave) : '';
+        esqueleto.current.hidden = !esperando;
+      }
+      if (pagina.current) pagina.current.style.display = esperando ? 'none' : '';
+    };
     const aoClicar = (e: MouseEvent) => {
       const destino = destinoDoClique(e, window.location.origin, window.location.pathname);
       if (destino) iniciarTroca(destino);
     };
     document.addEventListener('click', aoClicar);
-    return () => document.removeEventListener('click', aoClicar);
+    const parar = ouvirTroca(aplicar);
+    return () => {
+      document.removeEventListener('click', aoClicar);
+      parar();
+    };
   }, []);
   // A rota mudou (ou a pessoa voltou pelo navegador): a troca acabou.
   useEffect(() => {
     encerrarTroca();
   }, [caminho]);
 
-  const esperando = Boolean(troca?.visivel && troca.destino !== caminho);
-  const chave = esperando && troca ? chaveDaRota(troca.destino) : null;
   return (
     <>
-      {esperando && <EsqueletoDePagina titulo={chave ? t(chave) : undefined} />}
-      <div className={esperando ? 'hidden' : 'contents'}>{children}</div>
+      <div ref={esqueleto} hidden>
+        <EsqueletoDePagina />
+      </div>
+      <div ref={pagina} className="contents">
+        {children}
+      </div>
     </>
   );
 }

@@ -15,7 +15,7 @@ interface Troca {
 }
 
 /** Espera antes de mostrar o esqueleto (ms). */
-const ESPERA_ESQUELETO = 60;
+const ESPERA_ESQUELETO = 120;
 /** Se a navegação não acontecer (link cancelado por quem o desenhou), a tela anterior volta. */
 const DESISTE_EM = 8000;
 
@@ -46,7 +46,8 @@ export function iniciarTroca(destino: string) {
   ];
 }
 
-const assinar = (f: () => void) => {
+/** Avisa a cada mudança (início, esqueleto visível, fim). Devolve como parar de ouvir. */
+export const ouvirTroca = (f: () => void) => {
   ouvintes.add(f);
   return () => {
     ouvintes.delete(f);
@@ -56,8 +57,14 @@ const assinar = (f: () => void) => {
 export const lerTroca = () => atual;
 const noServidor = () => null;
 
-export function useTroca(): Troca | null {
-  return useSyncExternalStore(assinar, lerTroca, noServidor);
+const lerDestino = () => atual?.destino ?? null;
+
+/**
+ * Destino da troca em andamento (para marcar a aba tocada na hora). Só muda no toque e no fim da
+ * troca: não redesenha nada no meio dela, o que faria o React recomeçar a página nova.
+ */
+export function useDestinoDaTroca(): string | null {
+  return useSyncExternalStore(ouvirTroca, lerDestino, noServidor);
 }
 
 /**

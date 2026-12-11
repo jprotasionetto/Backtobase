@@ -9,7 +9,7 @@ import { EXIGIR_CADASTRO } from '@/lib/config';
 import { FERRAMENTAS } from '@/lib/ferramentas';
 import { useIdioma, type Chave } from '@/lib/i18n';
 import { useLeitor } from '@/lib/leitor';
-import { useTroca } from '@/lib/troca-de-pagina';
+import { useDestinoDaTroca } from '@/lib/troca-de-pagina';
 import { IconeBiblia, IconeEu, IconeIgreja, IconeInicio, IconeJornadas } from './Icones';
 
 interface GrupoMenu {
@@ -197,7 +197,7 @@ function Chama() {
 export function Navegacao() {
   const rotaReal = usePathname();
   // A aba tocada fica marcada na hora, antes de a página nova chegar.
-  const rota = useTroca()?.destino ?? rotaReal;
+  const rota = useDestinoDaTroca() ?? rotaReal;
   useAnteciparRotas();
   const { sequencia } = useLeitor();
   const { t } = useIdioma();

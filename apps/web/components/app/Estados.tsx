@@ -34,27 +34,28 @@ export function Esqueleto({ linhas = 6 }: { linhas?: number }) {
 }
 
 /**
- * Tela de espera de uma página que ainda não chegou: o título de destino (quando conhecido) e
- * linhas de esqueleto no lugar do conteúdo.
+ * Tela de espera de uma página que ainda não chegou: o título de destino (preenchido por quem
+ * mostra o esqueleto, em [data-titulo]) e linhas de esqueleto no lugar do conteúdo.
  */
-export function EsqueletoDePagina({ titulo }: { titulo?: string | undefined }) {
+export function EsqueletoDePagina() {
   const { t } = useIdioma();
   return (
-    <main
+    <div
       aria-busy
       className="mx-auto max-w-3xl px-5 pb-16 pt-[max(env(safe-area-inset-top),32px)] sm:px-10"
     >
-      <header className="pr-28 md:pr-0">
+      <div className="pr-28 md:pr-0">
         <p className="rotulo-ouro">Back to Base</p>
-        <h1 className="frase mt-3 text-[clamp(2.75rem,8vw,3.5rem)] leading-[1.02] text-ink">
-          {titulo ?? <span className="sr-only">{t('comum.carregando')}</span>}
-        </h1>
-      </header>
+        <p
+          data-titulo
+          className="frase mt-3 min-h-[1em] text-[clamp(2.75rem,8vw,3.5rem)] leading-[1.02] text-ink"
+        />
+      </div>
       <div role="status" className="mt-10">
         <span className="sr-only">{t('comum.carregando')}</span>
         <Esqueleto linhas={8} />
       </div>
-    </main>
+    </div>
   );
 }
 

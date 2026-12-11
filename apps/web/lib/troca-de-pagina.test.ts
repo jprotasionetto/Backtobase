@@ -17,7 +17,7 @@ describe('troca de página', () => {
   it('marca o destino na hora e só mostra o esqueleto depois de um instante', async () => {
     iniciarTroca('/biblia');
     expect(await estado()).toEqual({ destino: '/biblia', visivel: false });
-    vi.advanceTimersByTime(59);
+    vi.advanceTimersByTime(119);
     expect((await estado())?.visivel).toBe(false);
     vi.advanceTimersByTime(2);
     expect(await estado()).toEqual({ destino: '/biblia', visivel: true });
