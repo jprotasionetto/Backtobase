@@ -5,6 +5,7 @@ import { CACHE_VOZES, urlDaConfig, urlDoModelo, VOZES_NATURAIS, type VozNatural 
 import { fatorTempoReal } from './fila';
 import { corrigirFonemas, fonemasParaIds, juntarEncontros, montarFrases } from './fonemas';
 import { juntarFrases, normalizarPico, pcmParaWav } from './som';
+import { esperaDaTentativa, pontoDeRetomada, TAMANHO_DA_PARTE } from './preparo';
 import { dividirEmOracoes, normalizarParaFala } from './texto';
 
 /** Onde está o modelo de cada voz neste aparelho. */
@@ -31,7 +32,7 @@ const assinar = (f: () => void) => {
     ouvintes.delete(f);
   };
 };
-/** Avisa quando o estado de alguma voz muda (download, erro, motor indisponível). */
+/** Avisa quando o estado de alguma voz muda (preparo, erro, motor indisponível). */
 export const aoMudarVozesNaturais = assinar;
 export const estadoDaVoz = (id: string): EstadoVoz => estados[id] ?? AUSENTE;
 export const vozNaturalPronta = (id: string) => estadoDaVoz(id).estado === 'pronta';
@@ -47,7 +48,7 @@ export function naturalSuportada(): boolean {
   );
 }
 
-/** Estados das vozes para a tela (atualiza sozinho durante o download). */
+/** Estados das vozes para a tela (atualiza sozinho durante o preparo). */
 export function useVozesNaturais(): Record<string, EstadoVoz> {
   return useSyncExternalStore(
     assinar,
@@ -56,7 +57,7 @@ export function useVozesNaturais(): Record<string, EstadoVoz> {
   );
 }
 
-/** Olha no aparelho quais vozes já foram baixadas. Não baixa nada. */
+/** Olha no aparelho quais vozes já estão preparadas. Não baixa nada. */
 export async function conferirVozes(): Promise<void> {
   if (!naturalSuportada()) return;
   try {
@@ -69,6 +70,7 @@ export async function conferirVozes(): Promise<void> {
         ]);
         const atual = estadoDaVoz(v.id).estado;
         if (modelo && config) {
+          pedirPersistencia();
           if (atual !== 'pronta') definir(v.id, { estado: 'pronta' });
         } else if (atual === 'pronta') definir(v.id, AUSENTE);
       }),
@@ -80,66 +82,183 @@ export async function conferirVozes(): Promise<void> {
 }
 export const vozesConferidas = () => conferido;
 
-const baixando = new Map<string, Promise<void>>();
+/** Pede ao navegador para não apagar as vozes quando faltar espaço (uma vez por sessão). */
+let persistenciaPedida = false;
+function pedirPersistencia() {
+  if (persistenciaPedida) return;
+  persistenciaPedida = true;
+  try {
+    void navigator.storage?.persist?.().catch(() => false);
+  } catch {
+    /* navegador sem a API: segue sem */
+  }
+}
 
-/** Baixa o modelo do Hugging Face, mostrando o progresso, e guarda no aparelho. */
-export function baixarVoz(v: VozNatural): Promise<void> {
-  const emCurso = baixando.get(v.id);
+/** Onde cada parte de um download em curso fica guardada (mesmo cache dos modelos). */
+const urlDaParte = (v: VozNatural, n: number) => `/voz-parte/${v.id}/${n}`;
+
+async function apagarPartes(cache: Cache, v: VozNatural) {
+  const prefixo = urlDaParte(v, 0).slice(0, -1);
+  const chaves = await cache.keys();
+  await Promise.all(
+    chaves.filter((c) => new URL(c.url).pathname.startsWith(prefixo)).map((c) => cache.delete(c)),
+  );
+}
+
+/**
+ * Uma tentativa de download do modelo. O que chega vai sendo guardado em partes: se a rede cair
+ * (ou o app fechar), a tentativa seguinte pede só o que falta (cabeçalho Range).
+ */
+async function baixarUmaVez(v: VozNatural, aoAvancar: (pct: number) => void): Promise<void> {
+  const cache = await caches.open(CACHE_VOZES);
+  const config = await fetch(urlDaConfig(v));
+  if (!config.ok) throw new Error(`config ${config.status}`);
+  const textoConfig = await config.text();
+  JSON.parse(textoConfig); // resposta que não é JSON (página de erro) não entra no cache
+
+  let partes: Blob[] = [];
+  for (let n = 0; ; n++) {
+    const r = await cache.match(urlDaParte(v, n));
+    if (!r) break;
+    partes.push(await r.blob());
+  }
+  let recebido = pontoDeRetomada(
+    partes.map((p) => p.size),
+    v.bytes,
+  );
+  const recomecar = async () => {
+    await apagarPartes(cache, v);
+    partes = [];
+    recebido = 0;
+  };
+  if (!recebido && partes.length) await recomecar();
+
+  let resposta: Response | null = null;
+  if (recebido) {
+    // Servidor ou navegador que não aceita continuar (sem 206): começa do zero.
+    resposta = await fetch(urlDoModelo(v), { headers: { Range: `bytes=${recebido}-` } }).catch(
+      () => null,
+    );
+    if (resposta?.status !== 206) {
+      await resposta?.body?.cancel().catch(() => undefined);
+      resposta = null;
+      await recomecar();
+    }
+  }
+  resposta ??= await fetch(urlDoModelo(v));
+  if (!resposta.ok || !resposta.body) throw new Error(`modelo ${resposta.status}`);
+
+  aoAvancar(Math.min(99, Math.floor((recebido / v.bytes) * 100)));
+  const leitor = resposta.body.getReader();
+  let pendente: Uint8Array<ArrayBuffer>[] = [];
+  let tamanhoPendente = 0;
+  for (;;) {
+    const { done, value } = await leitor.read();
+    if (done) break;
+    pendente.push(value);
+    tamanhoPendente += value.length;
+    recebido += value.length;
+    if (recebido > v.bytes) break;
+    if (tamanhoPendente >= TAMANHO_DA_PARTE) {
+      const parte = new Blob(pendente, { type: 'application/octet-stream' });
+      // Falta de espaço ao guardar a parte não impede o download: só não dá para retomar.
+      await cache.put(urlDaParte(v, partes.length), new Response(parte)).catch(() => undefined);
+      partes.push(parte);
+      pendente = [];
+      tamanhoPendente = 0;
+    }
+    aoAvancar(Math.min(99, Math.floor((recebido / v.bytes) * 100)));
+  }
+  // Arquivo diferente do esperado não vale como voz preparada: o tamanho tem de ser exatamente
+  // o do catálogo (a revisão é fixa, então o arquivo não muda).
+  if (recebido > v.bytes) {
+    await leitor.cancel().catch(() => undefined);
+    await recomecar();
+    throw new Error('download maior que o esperado');
+  }
+  if (recebido !== v.bytes) throw new Error('download incompleto');
+  const modelo = new Blob([...partes, ...pendente], { type: 'application/octet-stream' });
+  await cache.put(
+    urlDaConfig(v),
+    new Response(textoConfig, { headers: { 'content-type': 'application/json' } }),
+  );
+  await cache.put(
+    urlDoModelo(v),
+    new Response(modelo, {
+      headers: {
+        'content-type': 'application/octet-stream',
+        'content-length': String(modelo.size),
+      },
+    }),
+  );
+  await apagarPartes(cache, v);
+}
+
+/** Espera `ms`, ou menos se a internet voltar antes. */
+function esperar(ms: number): Promise<void> {
+  return new Promise((ok) => {
+    const fim = () => {
+      clearTimeout(prazo);
+      window.removeEventListener('online', fim);
+      ok();
+    };
+    const prazo = setTimeout(fim, ms);
+    window.addEventListener('online', fim);
+  });
+}
+
+const preparando = new Map<string, Promise<void>>();
+let ouvindoAVolta = false;
+
+/** Quando a internet volta, tenta de novo as vozes que não deu para preparar. */
+function tentarQuandoVoltar() {
+  if (ouvindoAVolta) return;
+  ouvindoAVolta = true;
+  window.addEventListener('online', () => {
+    for (const v of VOZES_NATURAIS)
+      if (estadoDaVoz(v.id).estado === 'erro') void prepararVoz(v).catch(() => undefined);
+  });
+}
+
+/**
+ * Deixa a voz pronta no aparelho, sozinha: baixa o modelo (do Hugging Face), mostrando o
+ * progresso, retoma de onde parou se a rede cair e tenta de novo algumas vezes. Se não der,
+ * a voz fica em "erro" (a leitura segue pela voz do aparelho) e uma nova tentativa acontece
+ * quando a internet voltar ou quando a pessoa ouvir de novo.
+ */
+export function prepararVoz(v: VozNatural): Promise<void> {
+  if (vozNaturalPronta(v.id)) return Promise.resolve();
+  const emCurso = preparando.get(v.id);
   if (emCurso) return emCurso;
   const p = (async () => {
-    definir(v.id, { estado: 'baixando', pct: 0 });
+    let pct = 0;
+    definir(v.id, { estado: 'baixando', pct });
     try {
-      const cache = await caches.open(CACHE_VOZES);
-      const config = await fetch(urlDaConfig(v));
-      if (!config.ok) throw new Error(`config ${config.status}`);
-      const textoConfig = await config.text();
-      JSON.parse(textoConfig); // resposta que não é JSON (página de erro) não entra no cache
-      const resposta = await fetch(urlDoModelo(v));
-      if (!resposta.ok || !resposta.body) throw new Error(`modelo ${resposta.status}`);
-      const total = Number(resposta.headers.get('content-length')) || v.bytes;
-      const leitor = resposta.body.getReader();
-      const partes: BlobPart[] = [];
-      let recebido = 0;
-      let ultimo = 0;
-      for (;;) {
-        const { done, value } = await leitor.read();
-        if (done) break;
-        partes.push(value);
-        recebido += value.length;
-        const pct = Math.min(99, Math.floor((recebido / total) * 100));
-        if (pct !== ultimo) {
-          ultimo = pct;
-          definir(v.id, { estado: 'baixando', pct });
+      for (let falhas = 0; ;) {
+        try {
+          await baixarUmaVez(v, (novo) => {
+            if (novo === pct) return;
+            pct = novo;
+            definir(v.id, { estado: 'baixando', pct });
+          });
+          break;
+        } catch (e) {
+          const espera = esperaDaTentativa(++falhas);
+          if (espera === null) throw e;
+          await esperar(espera);
         }
       }
-      // Arquivo pela metade ou diferente do esperado não vale como voz baixada: o tamanho tem
-      // de ser exatamente o do catálogo (a revisão é fixa, então o arquivo não muda).
-      if (recebido !== v.bytes) throw new Error('download incompleto');
-      const modelo = new Blob(partes, { type: 'application/octet-stream' });
-      await cache.put(
-        urlDaConfig(v),
-        new Response(textoConfig, { headers: { 'content-type': 'application/json' } }),
-      );
-      await cache.put(
-        urlDoModelo(v),
-        new Response(modelo, {
-          headers: {
-            'content-type': 'application/octet-stream',
-            'content-length': String(modelo.size),
-          },
-        }),
-      );
-      // Pede ao navegador para não apagar o que foi baixado quando faltar espaço.
-      void navigator.storage?.persist?.().catch(() => false);
+      pedirPersistencia();
       definir(v.id, { estado: 'pronta' });
     } catch (e) {
       definir(v.id, { estado: 'erro' });
+      tentarQuandoVoltar();
       throw e;
     } finally {
-      baixando.delete(v.id);
+      preparando.delete(v.id);
     }
   })();
-  baixando.set(v.id, p);
+  preparando.set(v.id, p);
   return p;
 }
 
@@ -148,6 +267,7 @@ export async function apagarVoz(v: VozNatural): Promise<void> {
   try {
     const cache = await caches.open(CACHE_VOZES);
     await Promise.all([cache.delete(urlDoModelo(v)), cache.delete(urlDaConfig(v))]);
+    await apagarPartes(cache, v);
   } finally {
     definir(v.id, AUSENTE);
   }
@@ -235,7 +355,7 @@ const pedidoDeCarga = (voz: VozNatural) => ({
   cache: CACHE_VOZES,
 });
 
-/** Deixa o motor e o modelo carregados antes de a pessoa tocar em "Tocar" (voz já baixada). */
+/** Deixa o motor e o modelo carregados antes de a pessoa tocar em "Tocar" (voz já preparada). */
 export function aquecerVoz(voz: VozNatural): void {
   if (!naturalSuportada() || !vozNaturalPronta(voz.id)) return;
   void pedir('carregar', pedidoDeCarga(voz)).catch(() => undefined);
@@ -254,7 +374,7 @@ export interface Fala {
   fator: number;
 }
 
-/** Texto para áudio com uma voz já baixada. Rejeita se o motor ou o modelo falharem. */
+/** Texto para áudio com uma voz já preparada. Rejeita se o motor ou o modelo falharem. */
 export async function sintetizar(texto: string, voz: VozNatural): Promise<Fala> {
   const oracoes = dividirEmOracoes(normalizarParaFala(texto, voz.idioma));
   const { resultado: config } = await pedir<ConfigDoModelo>('carregar', pedidoDeCarga(voz));

@@ -97,7 +97,7 @@ function NesteCapitulo({ ab, cap }: { ab: string; cap: number }) {
   );
 }
 
-/** Ouvir o capítulo: abre o painel de áudio (tocar ou pausar, velocidade e voz). */
+/** Ouvir o capítulo: começa a ler na hora e abre o painel de áudio (pausar, velocidade e voz). */
 function BotaoOuvirCapitulo({ ab, cap }: { ab: string; cap: number }) {
   const a = useAudio();
   const { idioma, t } = useIdioma();
@@ -109,15 +109,22 @@ function BotaoOuvirCapitulo({ ab, cap }: { ab: string; cap: number }) {
       aria-haspopup="dialog"
       aria-label={ativa && a.tocando ? t('leitura.controlesDoAudio') : t('biblia.ouvirCapitulo')}
       onClick={() => {
-        if (ativa && (a.faixa?.idioma ?? 'pt') === idioma) return a.abrirPainel();
-        void trechosDoCapitulo(ab, cap, idioma).then((trechos) =>
-          a.abrirPainel({
+        if (ativa && (a.faixa?.idioma ?? 'pt') === idioma) {
+          if (!a.tocando) a.tocar();
+          return a.abrirPainel();
+        }
+        // O roteiro ainda vai ser montado: libera o som dentro do toque (iPhone) e toca em seguida.
+        a.destravar();
+        void trechosDoCapitulo(ab, cap, idioma).then((trechos) => {
+          const faixa = {
             dia: idDia,
             titulo: `${nomeDoLivro(ab, idioma)} ${cap}`,
             trechos,
             idioma,
-          }),
-        );
+          };
+          a.tocar(faixa);
+          a.abrirPainel(faixa);
+        });
       }}
       className="grid h-[50px] w-[50px] shrink-0 place-items-center rounded-full bg-vinho text-[#F2EFE8]"
     >

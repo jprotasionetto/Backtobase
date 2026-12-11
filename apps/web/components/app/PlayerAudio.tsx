@@ -59,8 +59,8 @@ function Barra({ compacta = false }: { compacta?: boolean }) {
         {voz ? (
           <>
             <span className="truncate pr-3">{secao}</span>
-            <span className="shrink-0">
-              {tempo + 1} de {duracao}
+            <span className="shrink-0" data-posicao-da-voz>
+              {t('leitura.tempoDe', { a: tempo + 1, b: duracao })}
             </span>
           </>
         ) : (
@@ -95,7 +95,12 @@ export function PlayerAudio({ faixa, pronta = true }: { faixa: Faixa; pronta?: b
       <div className="flex items-center gap-2">
         <button
           type="button"
-          onClick={() => (ativa ? a.alternar() : a.abrirPainel(faixa))}
+          onClick={() => {
+            if (ativa) return a.alternar();
+            // Um toque só: a leitura começa na hora e o painel (velocidade e voz) abre junto.
+            a.tocar(faixa);
+            a.abrirPainel(faixa);
+          }}
           disabled={!pronta}
           aria-haspopup={ativa ? undefined : 'dialog'}
           aria-label={tocando ? t('comum.pausar') : t('comum.ouvir')}

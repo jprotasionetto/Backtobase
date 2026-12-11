@@ -2,8 +2,8 @@ import type { IdiomaVoz } from './texto';
 
 /**
  * Vozes naturais do projeto Piper (https://github.com/OHF-Voice/piper1-gpl), modelos VITS em
- * ONNX publicados em https://huggingface.co/rhasspy/piper-voices. O navegador baixa o modelo
- * uma vez (cerca de 60 MB), direto do Hugging Face, e guarda no aparelho.
+ * ONNX publicados em https://huggingface.co/rhasspy/piper-voices. O navegador busca o modelo
+ * sozinho, uma vez (cerca de 60 MB), direto do Hugging Face, e guarda no aparelho (motor.ts).
  *
  * A revisão (commit) fica fixa no endereço: o arquivo não muda sem alguém trocar este valor.
  */
