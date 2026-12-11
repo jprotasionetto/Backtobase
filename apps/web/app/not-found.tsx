@@ -1,9 +1,12 @@
 import Link from 'next/link';
-import { Rodape } from '@/components/app/Rodape';
 import { FaixaIdioma } from '@/components/SeletorIdioma';
 import { T } from '@/lib/i18n';
 
-/** Endereço que não existe (no lugar da página 404 padrão, que era branca e em inglês). */
+/**
+ * Endereço que não existe (no lugar da página 404 padrão, que era branca e em inglês).
+ * Esta tela entra no pacote de todas as páginas (é a reserva do layout raiz): por isso só usa
+ * o que a landing já carrega, sem o rodapé do app, que traria junto o cliente do banco.
+ */
 export default function NaoEncontrada() {
   return (
     <>
@@ -22,7 +25,6 @@ export default function NaoEncontrada() {
           <T c="comum.offlineVoltar" />
         </Link>
       </main>
-      <Rodape />
     </>
   );
 }
