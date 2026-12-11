@@ -26,7 +26,7 @@ import { useLeitor } from '@/lib/leitor';
 type Aba = 'leitura' | 'estudo' | 'anotacoes';
 
 function LeituraDoDia() {
-  const { estado, lidos, alternar } = useLeitor();
+  const { estado, lidos, alternar, local } = useLeitor();
   const { idioma, t } = useIdioma();
   const params = useSearchParams();
   const router = useRouter();
@@ -108,7 +108,10 @@ function LeituraDoDia() {
     <main>
       <header className="sticky top-0 z-20 border-b border-line bg-bg/95 pt-[env(safe-area-inset-top)] backdrop-blur">
         <div className="mx-auto max-w-3xl px-4 sm:px-8">
-          <div className="flex items-center justify-between gap-3 py-3 pr-28 md:pr-0">
+          {/* À direita fica o avatar (44 px, fixo): reserva só o espaço dele, para o título caber em 360 px. */}
+          <div
+            className={`flex items-center justify-between gap-3 py-3 md:pr-0 ${local ? 'pr-28' : 'pr-[4.25rem]'}`}
+          >
             <div className="min-w-0">
               <h1 className="truncate font-ui text-[1.0625rem] font-semibold text-ink">
                 {aba === 'leitura' ? titulo : leitura}

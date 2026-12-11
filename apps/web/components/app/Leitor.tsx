@@ -127,6 +127,13 @@ function Capitulo({
         {texto.map((bruto, i) => {
           const v = i + 1;
           if (v < de || v > ate) return null;
+          // Versículo sem texto próprio: a tradução juntou o conteúdo ao versículo anterior (na
+          // Bíblia Livre, Marcos 5.19 está dentro do 5.18). O anterior aparece como "18-19" e
+          // este fica só como âncora, para os links que apontam para ele.
+          if (!bruto.trim()) return <span key={v} data-verso={v} />;
+          let fim = v;
+          while (fim < texto.length && !(texto[fim] ?? '').trim()) fim++;
+          const numero = fim > v ? `${v}-${fim}` : String(v);
           const { titulo, texto: corpo } = separarTituloSalmo(bruto);
           const destacado = destaques.has(v);
           const sel = selecionados.has(v);
@@ -139,7 +146,7 @@ function Capitulo({
                 tabIndex={0}
                 data-verso={v}
                 aria-pressed={sel}
-                aria-label={`${t('biblia.versiculo', { v })}${destacado ? t('biblia.sufixoDestacado') : ''}${temNota ? t('biblia.sufixoComNota') : ''}`}
+                aria-label={`${t('biblia.versiculo', { v: numero })}${destacado ? t('biblia.sufixoDestacado') : ''}${temNota ? t('biblia.sufixoComNota') : ''}`}
                 onClick={() => aoTocar(v)}
                 onKeyDown={(e) =>
                   (e.key === 'Enter' || e.key === ' ') && (e.preventDefault(), aoTocar(v))
@@ -148,7 +155,7 @@ function Capitulo({
                 style={destacado ? ESTILO_DESTAQUE : undefined}
               >
                 <sup className="mr-1 select-none font-ui text-[0.6875rem] font-semibold not-italic text-ouro">
-                  {v}
+                  {numero}
                 </sup>
                 {corpo.split(/(\[[^\]]+\])/g).map((p, k) =>
                   p.startsWith('[') ? (
