@@ -11,6 +11,7 @@ import { useAviso } from '@/components/app/Avisos';
 import { Carregando } from '@/components/app/Estados';
 import { baixarBibliaInteira, bibliaJaBaixada } from '@/lib/biblia';
 import { alterarNomeCompleto, lerCpfMascarado, pedirExclusao } from '@/lib/cadastro';
+import { CONTATO } from '@/lib/config';
 import { definirSalmos30, lerSalmos30 } from '@/lib/leituras-avulsas';
 import { dataExtenso, useIdioma, type Chave } from '@/lib/i18n';
 import { useLeitor } from '@/lib/leitor';
@@ -222,6 +223,16 @@ export default function Conta() {
               />
               <span id="ajuda-cpf" className="block text-[0.8125rem] text-ink-muted">
                 {t('conta.cpfAjuda')}
+                {CONTATO.email && (
+                  <>
+                    {' '}
+                    {t('conta.cpfAjudaSuporte')}{' '}
+                    <a href={`mailto:${CONTATO.email}`} className="text-ink underline">
+                      {CONTATO.email}
+                    </a>
+                    .
+                  </>
+                )}
               </span>
             </label>
           </section>
@@ -483,6 +494,24 @@ export default function Conta() {
             </button>
           )}
         </section>
+
+        {CONTATO.email && (
+          <section aria-labelledby="t-ajuda" className="space-y-2">
+            <h2 id="t-ajuda" className="font-ui text-h3 font-semibold text-ink">
+              {t('conta.suporteTitulo')}
+            </h2>
+            <p className="text-ink-suave">
+              {t('conta.suporteTexto')}{' '}
+              <a
+                href={`mailto:${CONTATO.email}`}
+                className="font-semibold text-ink underline underline-offset-4"
+              >
+                {CONTATO.email}
+              </a>
+              .
+            </p>
+          </section>
+        )}
       </div>
     </main>
   );

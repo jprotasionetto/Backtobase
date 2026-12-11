@@ -47,8 +47,10 @@ export const conta = definirArea({
     nomeCompletoAtualizado: 'Nome completo atualizado.',
     email: 'E-mail',
     cpf: 'CPF',
-    cpfAjuda:
-      'Só você vê o seu CPF, e ele aparece mascarado. Ele não pode ser alterado aqui: para corrigir, fale com o suporte.',
+    cpfAjuda: 'Só você vê o seu CPF, e ele aparece mascarado. Ele não pode ser alterado aqui.',
+    cpfAjudaSuporte: 'Para corrigir, escreva para',
+    suporteTitulo: 'Precisa de ajuda?',
+    suporteTexto: 'Escreva para',
     excluirConta: 'Pedir a exclusão da minha conta',
     excluirConfirmar:
       'Pedir a exclusão da conta? Sua conta e seus dados pessoais serão apagados pela nossa equipe. Enquanto isso você pode desistir aqui mesmo.',
@@ -137,8 +139,10 @@ export const conta = definirArea({
     nomeCompletoAtualizado: 'Full name updated.',
     email: 'Email',
     cpf: 'CPF',
-    cpfAjuda:
-      'Only you can see your CPF, and it is shown masked. It cannot be changed here: to correct it, contact support.',
+    cpfAjuda: 'Only you can see your CPF, and it is shown masked. It cannot be changed here.',
+    cpfAjudaSuporte: 'To correct it, write to',
+    suporteTitulo: 'Need help?',
+    suporteTexto: 'Write to',
     excluirConta: 'Ask to delete my account',
     excluirConfirmar:
       'Ask to delete your account? Your account and personal data will be erased by our team. Until then you can change your mind right here.',

@@ -1,5 +1,6 @@
 import Link from 'next/link';
 import { SeletorIdioma } from '@/components/SeletorIdioma';
+import { CONTATO } from '@/lib/config';
 import { T, type Chave } from '@/lib/i18n';
 
 export const metadata = { title: 'Privacidade · Back to Base' };
@@ -58,6 +59,18 @@ export default function Privacidade() {
           ))}
         </section>
       ))}
+      {CONTATO.email && (
+        <p className="mt-10 text-ink-suave">
+          <T c="institucional.privContato" />{' '}
+          <a
+            href={`mailto:${CONTATO.email}`}
+            className="font-semibold text-ink underline underline-offset-4"
+          >
+            {CONTATO.email}
+          </a>
+          .
+        </p>
+      )}
       <p className="mt-10">
         <Link href="/conta" className="font-semibold underline underline-offset-4">
           <T c="institucional.privIrParaConta" />
