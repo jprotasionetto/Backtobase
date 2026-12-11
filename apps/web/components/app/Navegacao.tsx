@@ -1,7 +1,7 @@
 'use client';
 
 import Link from 'next/link';
-import { usePathname } from 'next/navigation';
+import { usePathname, useRouter } from 'next/navigation';
 import { useEffect, useState } from 'react';
 import { Assinatura } from '@/components/marca/Logo';
 import { SeletorIdioma } from '@/components/SeletorIdioma';
@@ -9,6 +9,7 @@ import { EXIGIR_CADASTRO } from '@/lib/config';
 import { FERRAMENTAS } from '@/lib/ferramentas';
 import { useIdioma, type Chave } from '@/lib/i18n';
 import { useLeitor } from '@/lib/leitor';
+import { useTroca } from '@/lib/troca-de-pagina';
 import { IconeBiblia, IconeEu, IconeIgreja, IconeInicio, IconeJornadas } from './Icones';
 
 interface GrupoMenu {
@@ -109,6 +110,49 @@ const BARRA = [
   prefixos: readonly string[];
 }[];
 
+/** Título de uma rota do menu (para o esqueleto da troca de página). */
+export function chaveDaRota(caminho: string): Chave | null {
+  if (caminho === '/conta') return 'comum.conta';
+  for (const g of GRUPOS)
+    for (const i of g.itens) if (!i.href.includes('#') && i.href === caminho) return i.chave;
+  return BARRA.find((b) => b.href === caminho)?.chave ?? null;
+}
+
+/**
+ * Rotas buscadas com antecedência, com o navegador ocioso: todas as do menu, inclusive as que
+ * estão fora da tela (o menu lateral rola e fica escondido no celular), mais as centrais. Sem
+ * isto, o primeiro toque em cada uma esperava a rede.
+ */
+const ROTAS_ANTECIPADAS = [
+  ...new Set([
+    ...BARRA.map((b) => b.href as string),
+    ...GRUPOS.flatMap((g) => g.itens.map((i) => i.href.split('#')[0] ?? i.href)),
+    '/leitura',
+    '/ferramentas',
+    '/eu/memorizar',
+    '/conta',
+  ]),
+];
+
+function useAnteciparRotas() {
+  const router = useRouter();
+  useEffect(() => {
+    const conexao = (navigator as Navigator & { connection?: { saveData?: boolean } }).connection;
+    if (conexao?.saveData) return;
+    let i = 0;
+    let relogio: ReturnType<typeof setTimeout>;
+    const passo = () => {
+      const rota = ROTAS_ANTECIPADAS[i++];
+      if (!rota) return;
+      if (navigator.onLine) router.prefetch(rota);
+      relogio = setTimeout(passo, 120);
+    };
+    // Depois de a tela atual assentar, uma rota por vez, para não disputar com ela.
+    relogio = setTimeout(passo, 1200);
+    return () => clearTimeout(relogio);
+  }, [router]);
+}
+
 function Avatar() {
   const { perfil, sessao, local } = useLeitor();
   const { t } = useIdioma();
@@ -151,7 +195,10 @@ function Chama() {
 
 /** Navegação: lateral no desktop (5 grupos), barra de 5 itens no celular; Conta pelo avatar. */
 export function Navegacao() {
-  const rota = usePathname();
+  const rotaReal = usePathname();
+  // A aba tocada fica marcada na hora, antes de a página nova chegar.
+  const rota = useTroca()?.destino ?? rotaReal;
+  useAnteciparRotas();
   const { sequencia } = useLeitor();
   const { t } = useIdioma();
   const [hash, setHash] = useState('');
@@ -160,7 +207,7 @@ export function Navegacao() {
     ler();
     window.addEventListener('hashchange', ler);
     return () => window.removeEventListener('hashchange', ler);
-  }, [rota]);
+  }, [rotaReal]);
   const ativoLateral = (href: string) => {
     const [caminho = '', ancora] = href.split('#');
     if (rota !== caminho && !rota.startsWith(`${caminho}/`)) return false;

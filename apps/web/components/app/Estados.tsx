@@ -33,6 +33,31 @@ export function Esqueleto({ linhas = 6 }: { linhas?: number }) {
   );
 }
 
+/**
+ * Tela de espera de uma página que ainda não chegou: o título de destino (quando conhecido) e
+ * linhas de esqueleto no lugar do conteúdo.
+ */
+export function EsqueletoDePagina({ titulo }: { titulo?: string | undefined }) {
+  const { t } = useIdioma();
+  return (
+    <main
+      aria-busy
+      className="mx-auto max-w-3xl px-5 pb-16 pt-[max(env(safe-area-inset-top),32px)] sm:px-10"
+    >
+      <header className="pr-28 md:pr-0">
+        <p className="rotulo-ouro">Back to Base</p>
+        <h1 className="frase mt-3 text-[clamp(2.75rem,8vw,3.5rem)] leading-[1.02] text-ink">
+          {titulo ?? <span className="sr-only">{t('comum.carregando')}</span>}
+        </h1>
+      </header>
+      <div role="status" className="mt-10">
+        <span className="sr-only">{t('comum.carregando')}</span>
+        <Esqueleto linhas={8} />
+      </div>
+    </main>
+  );
+}
+
 export function ErroComTentar({ mensagem, aoTentar }: { mensagem: string; aoTentar: () => void }) {
   const { t } = useIdioma();
   return (

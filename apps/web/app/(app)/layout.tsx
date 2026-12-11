@@ -3,16 +3,56 @@
 import { usePathname, useRouter } from 'next/navigation';
 import { useEffect } from 'react';
 import { AvisoDaRota } from '@/components/app/AvisoSoPortugues';
-import { Carregando, ErroComTentar, FaixaOffline } from '@/components/app/Estados';
-import { Navegacao } from '@/components/app/Navegacao';
+import {
+  Carregando,
+  ErroComTentar,
+  EsqueletoDePagina,
+  FaixaOffline,
+} from '@/components/app/Estados';
+import { chaveDaRota, Navegacao } from '@/components/app/Navegacao';
 import { PainelAudio } from '@/components/app/PainelAudio';
 import { MiniPlayer } from '@/components/app/PlayerAudio';
 import { Provedores } from '@/components/app/Provedores';
 import { Rodape } from '@/components/app/Rodape';
 import { ProvedorAudio } from '@/lib/audio';
 import { EXIGIR_CADASTRO } from '@/lib/config';
+import { useIdioma } from '@/lib/i18n';
 import { useLeitor } from '@/lib/leitor';
 import { decidirPorta } from '@/lib/porta';
+import { destinoDoClique, encerrarTroca, iniciarTroca, useTroca } from '@/lib/troca-de-pagina';
+
+/**
+ * Enquanto a página de destino não chega (primeira visita, rede lenta), mostra o esqueleto dela
+ * com o título, em vez de deixar a tela anterior parada. A tela anterior fica guardada (só
+ * escondida), então nada se perde se a troca não acontecer.
+ */
+function TrocaDePagina({ children }: { children: React.ReactNode }) {
+  const caminho = usePathname();
+  const troca = useTroca();
+  const { t } = useIdioma();
+
+  useEffect(() => {
+    const aoClicar = (e: MouseEvent) => {
+      const destino = destinoDoClique(e, window.location.origin, window.location.pathname);
+      if (destino) iniciarTroca(destino);
+    };
+    document.addEventListener('click', aoClicar);
+    return () => document.removeEventListener('click', aoClicar);
+  }, []);
+  // A rota mudou (ou a pessoa voltou pelo navegador): a troca acabou.
+  useEffect(() => {
+    encerrarTroca();
+  }, [caminho]);
+
+  const esperando = Boolean(troca?.visivel && troca.destino !== caminho);
+  const chave = esperando && troca ? chaveDaRota(troca.destino) : null;
+  return (
+    <>
+      {esperando && <EsqueletoDePagina titulo={chave ? t(chave) : undefined} />}
+      <div className={esperando ? 'hidden' : 'contents'}>{children}</div>
+    </>
+  );
+}
 
 function Guarda({ children }: { children: React.ReactNode }) {
   const { pronto, perfil, sessao, erro, online, recarregar } = useLeitor();
@@ -59,8 +99,10 @@ function Guarda({ children }: { children: React.ReactNode }) {
   return (
     <>
       {!online && <FaixaOffline />}
-      <AvisoDaRota />
-      {children}
+      <TrocaDePagina>
+        <AvisoDaRota />
+        {children}
+      </TrocaDePagina>
     </>
   );
 }
