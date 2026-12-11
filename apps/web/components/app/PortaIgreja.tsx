@@ -3,7 +3,7 @@
 import Link from 'next/link';
 import { useEffect, useState } from 'react';
 import { useAviso } from '@/components/app/Avisos';
-import { Carregando } from '@/components/app/Estados';
+import { Carregando, ErroComTentar } from '@/components/app/Estados';
 import { CabecalhoArte, type ArteDePagina } from '@/components/app/HeroArte';
 import { CabecalhoPagina } from '@/components/app/Hub';
 import { api, useIgreja, type MinhaIgreja } from '@/lib/igreja';
@@ -196,8 +196,17 @@ export function PortaIgreja({
   arte?: ArteDePagina;
   children: (m: MinhaIgreja, recarregar: () => Promise<void>) => React.ReactNode;
 }) {
-  const { local, minha, recarregar } = useIgreja();
+  const { local, minha, erro, recarregar } = useIgreja();
   if (minha === undefined) return <Carregando />;
+  // Não deu para saber se a pessoa tem igreja (servidor fora do ar): avisa, em vez de oferecer
+  // "entrar numa igreja" a quem já está em uma.
+  if (!minha && erro)
+    return (
+      <main className="px-4 pb-16 pt-[max(env(safe-area-inset-top),64px)]">
+        <h1 className="sr-only">{rotulo}</h1>
+        <ErroComTentar mensagem={erro} aoTentar={() => void recarregar()} />
+      </main>
+    );
   const textoSemIgreja =
     'Sermão de domingo, sua célula e os pedidos de oração da igreja, num só lugar.';
   const CORPO = 'mx-auto max-w-3xl px-4 pb-16 sm:px-10';
