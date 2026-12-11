@@ -1,7 +1,7 @@
 /// <reference lib="webworker" />
 import { defaultCache } from '@serwist/next/worker';
 import type { PrecacheEntry, SerwistGlobalConfig } from 'serwist';
-import { CacheFirst, ExpirationPlugin, NetworkOnly, Serwist } from 'serwist';
+import { CacheFirst, ExpirationPlugin, NetworkFirst, NetworkOnly, Serwist } from 'serwist';
 
 declare global {
   interface WorkerGlobalScope extends SerwistGlobalConfig {
@@ -28,12 +28,59 @@ export const CACHE_DADOS = 'dados-ferramentas-v1';
  */
 export const CACHE_VOZ_MOTOR = 'voz-motor-v1';
 
+/**
+ * Páginas do app (o HTML de cada tela). Troque o número se a lista ou o formato mudar.
+ * As telas são cascas iguais para todo mundo (os dados vêm depois, pelo navegador), então a
+ * busca da URL ("?dia=3", "?livro=Jo") não muda o HTML e é ignorada na hora de achar a cópia.
+ */
+export const CACHE_PAGINAS = 'paginas-app-v1';
+/**
+ * Telas guardadas assim que o app é instalado, para ele abrir sem internet já na segunda vez
+ * (antes só abria offline a tela que a pessoa tivesse recarregado com internet).
+ */
+const PAGINAS_DO_APP = [
+  '/hoje',
+  '/leitura',
+  '/biblia',
+  '/jornadas',
+  '/igreja',
+  '/eu',
+  '/eu/destaques',
+  '/eu/diario',
+  '/eu/memorizar',
+  '/progresso',
+  '/sorteio',
+  '/salmo-do-dia',
+  '/proverbio-do-dia',
+  '/oracao',
+  '/busca',
+  '/dicionario',
+  '/enciclopedia',
+  '/enciclopedia/mapa',
+  '/ferramentas',
+  '/ferramentas/calculadora',
+  '/ferramentas/imagem',
+  '/conta',
+];
+
 const serwist = new Serwist({
   precacheEntries: self.__SW_MANIFEST ?? [],
   skipWaiting: true,
   clientsClaim: true,
   navigationPreload: true,
   runtimeCaching: [
+    // Abrir ou recarregar uma tela: primeiro a rede (para pegar a versão nova depois de uma
+    // publicação); sem resposta em 4 s, ou sem internet, vale a cópia guardada.
+    {
+      matcher: ({ request, sameOrigin, url }) =>
+        sameOrigin && request.mode === 'navigate' && !url.pathname.startsWith('/auth/'),
+      handler: new NetworkFirst({
+        cacheName: CACHE_PAGINAS,
+        networkTimeoutSeconds: 4,
+        matchOptions: { ignoreSearch: true },
+        plugins: [new ExpirationPlugin({ maxEntries: 120 })],
+      }),
+    },
     // Texto bíblico por livro: guardado conforme é aberto, e não muda.
     {
       matcher: ({ url }) =>
@@ -81,6 +128,22 @@ const serwist = new Serwist({
 // lendo a versão antiga (mesmo endereço, cache CacheFirst).
 self.addEventListener('activate', (evento) => {
   evento.waitUntil(Promise.all(CACHES_ANTIGOS.map((nome) => caches.delete(nome))));
+});
+
+self.addEventListener('install', (evento) => {
+  evento.waitUntil(
+    caches
+      .open(CACHE_PAGINAS)
+      .then((cache) =>
+        Promise.allSettled(
+          PAGINAS_DO_APP.map(async (caminho) => {
+            const resposta = await fetch(caminho, { cache: 'reload', credentials: 'same-origin' });
+            if (resposta.ok && !resposta.redirected) await cache.put(caminho, resposta);
+          }),
+        ),
+      )
+      .catch(() => undefined),
+  );
 });
 
 serwist.addEventListeners();

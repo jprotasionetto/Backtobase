@@ -52,11 +52,12 @@ const assinar = (f: () => void) => {
     ouvintes.delete(f);
   };
 };
-const ler = () => atual;
+/** Estado atual (o hook usa; exportado para os testes). */
+export const lerTroca = () => atual;
 const noServidor = () => null;
 
 export function useTroca(): Troca | null {
-  return useSyncExternalStore(assinar, ler, noServidor);
+  return useSyncExternalStore(assinar, lerTroca, noServidor);
 }
 
 /**

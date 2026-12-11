@@ -7,6 +7,9 @@ const withSerwist = withSerwistInit({
   disable: process.env.NODE_ENV === 'development',
   // A Bíblia por livro não entra no precache: é cacheada sob demanda (ou "Baixar a Bíblia inteira").
   globPublicPatterns: ['icons/**/*', 'manifest.webmanifest'],
+  // A tela "sem conexão" precisa estar guardada desde a instalação, senão o navegador mostra a
+  // página de erro dele quando falta internet. A revisão muda a cada build.
+  additionalPrecacheEntries: [{ url: '/offline', revision: String(Date.now()) }],
 });
 
 const config: NextConfig = {
